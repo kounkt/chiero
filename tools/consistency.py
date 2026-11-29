@@ -58,7 +58,7 @@ def leak_scan():
  return hits,internal,has
 # Files that must never sit in the public tree (procedure notes, records, stale READMEs).
 # Only the .md files listed here may be tracked; anything else stops the release.
-ALLOWED_MD={'go/README.md','tools/README.md'}
+ALLOWED_MD=set()  # public .md files are only things handed to visitors (see PUBLIC_DOWNLOAD_DIRS)
 PUBLIC_DOWNLOAD_DIRS=('ai-seminar/files/',)  # worksheets handed to visitors on purpose
 FORBIDDEN_NAME=re.compile(r'(README_ADD|HANDOFF|RUNBOOK|INBOX|DIRECTIVE|STATE|手順書|記録|控え)',re.I)
 def forbidden_files():
