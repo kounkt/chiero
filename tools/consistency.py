@@ -56,6 +56,23 @@ def leak_scan():
      k=body.index(w);ln=s.count('\n',0,m.start(1))+body.count('\n',0,k)+1
      hits.append((rel,ln,w,body[max(0,k-40):k+40].replace('\n',' ').strip()))
  return hits,internal,has
+# Files that must never sit in the public tree (procedure notes, records, stale READMEs).
+# Only the .md files listed here may be tracked; anything else stops the release.
+ALLOWED_MD={'go/README.md','tools/README.md'}
+PUBLIC_DOWNLOAD_DIRS=('ai-seminar/files/',)  # worksheets handed to visitors on purpose
+FORBIDDEN_NAME=re.compile(r'(README_ADD|HANDOFF|RUNBOOK|INBOX|DIRECTIVE|STATE|手順書|記録|控え)',re.I)
+def forbidden_files():
+ lp,_,_=load_local();out=[]
+ for rel in tracked():
+  base=rel.rsplit('/',1)[-1]
+  if rel.startswith(PUBLIC_DOWNLOAD_DIRS):continue
+  if rel.endswith('.md') and rel not in ALLOWED_MD:out.append((rel,'.md not in the allowed list'))
+  elif FORBIDDEN_NAME.search(base):out.append((rel,'procedure/record file name'))
+  elif INTERNAL_FILE.search(rel) and rel not in ALLOWED_MD:out.append((rel,'internal-looking file'))
+  else:
+   for w in lp:
+    if w in rel:out.append((rel,'internal name in path: '+w));break
+ return out
 def verify():
  errors=[];checks=0
  def check(ok,label):
@@ -106,6 +123,9 @@ def verify():
  for h in hits:errors.append('LEAK %s:%d [%s] %s'%h)
  if not has:print('WARN: tools/leak_patterns.local.json not found; only generic patterns were checked')
  for r in internal:print('WARN: internal-looking file in public tree:',r)
+ bad=forbidden_files()
+ check(not bad,'forbidden files in public tree: %d'%len(bad))
+ for r,why in bad:errors.append('FORBIDDEN FILE %s (%s)'%(r,why))
  print(f'{checks} checks; {len(errors)} failures')
  for error in errors:print('FAIL:',error)
  return bool(errors)
