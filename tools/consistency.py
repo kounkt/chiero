@@ -20,7 +20,7 @@ class Page(HTMLParser):
 # Generic patterns live here; site-specific internal names live in tools/leak_patterns.local.json (git-ignored).
 import subprocess
 PATH_PATTERNS=['/Users/','/home/','C:\\Users\\']
-COMMENT_WORDS=['TODO','FIXME']
+COMMENT_WORDS=['TODO','FIXME','README','手順']  # HTML comments must not point at procedure notes
 TEXT_EXT={'.html','.md','.py','.sh','.plist','.json','.txt','.xml','.js','.css','.yml','.yaml','.svg','.csv'}
 INTERNAL_FILE=re.compile(r'(^|/)(README[^/]*\.md|HOWTO[^/]*\.md|[^/]*\.bak[^/]*|\.DS_Store|[^/]*\.psd)$',re.I)
 COMMENT_RE=re.compile(r'<!--(.*?)-->',re.S)
