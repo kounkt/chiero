@@ -77,11 +77,12 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-price-notes li{margin:4px 0}
 
 /* 流れの図 */
-.ve-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:f}
+.ve-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:f}
 .ve-flow li{counter-increment:f;position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:46px 16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .ve-flow li::before{content:counter(f);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center}
 .ve-flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--sub);z-index:1}
 .ve-flow b{font-size:1.0625rem}
+.ve-flow img{display:block;width:96px;height:96px;margin:0 auto 6px}
 .ve-flow span{font-size:.8125rem;line-height:1.75;color:var(--ink)}
 .ve-flow-note{margin:22px 0 0;font-weight:700}
 
@@ -223,3 +224,163 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 @media(max-width:900px){.ve-fmts{grid-template-columns:1fr}}
 .ve-nw{white-space:nowrap}
 .ve-page.fluid-mode .fluid-page-hero.ve-hero .eyebrow{font-size:12px;letter-spacing:.06em}
+
+/* ---- 2版（2026-12-11）：真似る型＝見出し＋値段の札＋ボタン（左）／出来上がりの絵（右）→3手順の帯→数字の帯→動画の枠 ---- */
+.ve-page.fluid-mode .ve-hero{min-height:0}
+.ve-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.ve-badge{display:inline-flex;align-items:baseline;gap:4px;margin:14px 0 4px;background:#fff;color:#0e0e0e;border-radius:999px;padding:8px 18px;line-height:1.1;box-shadow:0 8px 24px #0006}
+.ve-badge small{font-size:13px;font-weight:700}
+.ve-badge b{font-size:26px;letter-spacing:-.02em}
+.ve-badge b span{font-size:15px;margin-left:1px}
+.ve-hero-figure a{border:0;border-radius:14px;overflow:hidden;background:#f8f5f1;box-shadow:0 18px 60px #0009}
+.ve-hero-figure img{aspect-ratio:1200/578;object-fit:contain}
+.ve-hero-figure figcaption{display:flex;align-items:stretch;gap:8px;margin-top:12px;color:#e7e8ee}
+.ve-hero-cap{flex:1 1 0;display:flex;flex-direction:column;gap:2px;border:1px solid #ffffff3d;background:#0a0c1699;padding:8px 12px;font-size:13px;line-height:1.5;min-width:0}
+.ve-hero-cap b{font-size:16px;color:#fff}
+.ve-hero-arrow{align-self:center;font-size:20px;color:#fff;flex:none}
+.ve-steps3{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;pointer-events:auto}
+.ve-steps3 li{display:flex;align-items:center;gap:12px;background:#fff;color:#0e0e0e;border-radius:8px;padding:12px 16px;font-weight:700;font-size:15px;line-height:1.5;min-width:0}
+.ve-steps3 b{flex:none;width:30px;height:30px;border-radius:50%;background:#0e0e0e;color:#fff;display:grid;place-items:center;font-size:14px}
+/* 数字の帯（最初の画面の直下） */
+.ve-proof-sec .section-heading{margin-bottom:18px}
+/* 見本：形式ごとの動画の枠 */
+.ve-fmt2-list{display:flex;flex-direction:column;gap:28px}
+.ve-fmt2{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px;min-width:0}
+.ve-fmt2-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+.ve-fmt2-head h3{margin:0;font-size:1.3125rem;line-height:1.5;flex:1 1 100%}
+.ve-fmt2-head .sk-tag{margin:0}
+.ve-fmt2>.sk-line{margin:6px 0 16px}
+.ve-vids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ve-fmt2.is-tate .ve-vids{grid-template-columns:repeat(2,minmax(0,280px));justify-content:start}
+.ve-vid{min-width:0;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ve-vid.is-own{border:2px solid var(--ink);background:#fff}
+.ve-vid.is-ref{border:1px dashed #b9b9b9;background:#f4f4f4}
+.ve-vid-label{margin:0;align-self:flex-start;font-size:.8125rem;font-weight:700;line-height:1.5;padding:3px 10px;border-radius:3px}
+.ve-vid.is-own .ve-vid-label{background:var(--ink);color:#fff}
+.ve-vid.is-ref .ve-vid-label{background:#fff;color:#555;border:1px solid #b9b9b9;font-weight:500}
+.ve-vid-frame{position:relative;width:100%;aspect-ratio:16/9;background:#070810;border-radius:4px;overflow:hidden}
+.ve-vid.is-tate .ve-vid-frame{aspect-ratio:9/16}
+.ve-vid-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ve-vid-title{margin:0;font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}
+.ve-vid-title a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.ve-vid.is-ref .ve-vid-title a{color:#555}
+.ve-vid-ch{margin:0;font-size:.8125rem;color:var(--sub)}
+.ve-frames-wrap{margin-top:40px}
+.ve-frames-wrap h3{margin:0;font-size:1.125rem}
+.ve-midcta{margin-top:40px;padding:24px;border-radius:6px;background:#fff;border:1px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.ve-midcta p{margin:0;font-size:.9375rem;line-height:1.8;max-width:560px}
+.ve-midcta-btns{display:flex;flex-wrap:wrap;gap:10px}
+/* 含む物（絵の札） */
+.ve-incl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ve-incl li{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ve-incl img{width:112px;height:112px}
+.ve-incl b{font-size:1.125rem}
+.ve-incl-note{margin:18px 0 0;font-size:.9375rem;line-height:1.8}
+@media(max-width:1100px){.ve-flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+.ve-hero-grid{grid-template-columns:1fr;gap:24px}
+.ve-steps3{grid-template-columns:1fr;gap:8px;margin-top:24px}
+}
+@media(max-width:640px){
+.ve-badge b{font-size:22px}
+.ve-hero-cap{font-size:12px;padding:6px 8px}
+.ve-hero-cap b{font-size:14px}
+.ve-fmt2{padding:14px}
+.ve-vids,.ve-fmt2.is-tate .ve-vids{grid-template-columns:1fr}
+.ve-fmt2.is-tate .ve-vid{max-width:300px}
+.ve-incl{grid-template-columns:1fr 1fr;gap:10px}
+.ve-incl img{width:88px;height:88px}
+.ve-flow li{padding:14px 14px 14px 96px;min-height:72px}
+.ve-flow img{position:absolute;left:40px;top:14px;width:48px;height:48px;margin:0}
+.ve-midcta{padding:16px}
+.ve-midcta-btns,.ve-midcta-btns .button{width:100%;box-sizing:border-box}
+}
+/* 最初の画面の並び：見出し→（スマホは絵）→ボタン→説明→札 */
+.ve-hero-text{display:flex;flex-direction:column;align-items:flex-start}
+.ve-hero-text>*{max-width:100%}
+.ve-hero-text>.eyebrow{order:1}.ve-hero-text>.ve-badge{order:2}.ve-hero-text>h1{order:3}.ve-hero-text>.fluid-hub-actions{order:4;margin-top:22px}.ve-hero-text>.lead{order:5}.ve-hero-text>.ve-hero-facts{order:6}.ve-hero-text>.ve-hero-note{order:7}
+.ve-page.fluid-mode .fluid-page-hero.ve-hero h1{margin-top:6px}
+@media(max-width:900px){
+.ve-hero-grid{display:flex;flex-direction:column;gap:0}
+.ve-hero-text{display:contents}
+.ve-hero-figure{order:4;margin:18px 0 0;width:100%}
+.ve-hero-text>.fluid-hub-actions{order:5}.ve-hero-text>.lead{order:6}.ve-hero-text>.ve-hero-facts{order:7}.ve-hero-text>.ve-hero-note{order:8}
+}
+@media(max-width:900px){.ve-hero-grid{align-items:stretch;text-align:left}.ve-hero-text>.ve-badge{align-self:flex-start}.ve-hero-text>.fluid-hub-actions{width:100%;margin-left:0;margin-right:0}}
+/* ---- 2版の直し（2026-12-11）：こんな方へ・数字の黒い帯・形式の切り替え・押すと読み込む枠・含む物のコマ ---- */
+.ve-nw{white-space:nowrap}
+/* こんな方へ（最初の画面のすぐ下） */
+.ve-foryou-sec{background:#f7f6f3;border-bottom:1px solid var(--line)}
+.ve-foryou{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ve-foryou li{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 6px 20px #0e0e0e0f}
+.ve-foryou img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#f8f5f1}
+.ve-foryou-q{margin:0;padding:16px 16px 12px;font-size:1.0625rem;font-weight:700;line-height:1.55;flex:1 1 auto}
+.ve-foryou-a{margin:0;padding:12px 16px 14px;background:var(--ink);color:#fff;font-size:.875rem;line-height:1.7;display:flex;gap:8px}
+.ve-foryou-a span{flex:none;font-weight:700}
+/* 数字の帯を黒い面に、太い数字で */
+.ve-proof{background:var(--ink);color:#fff;border-top:0;border-radius:10px;padding:8px 12px}
+.ve-proof li{border-bottom:0}
+.ve-proof li+li{border-left:1px solid #ffffff2e}
+.ve-proof li{padding:22px 18px}
+.ve-proof b{font-size:clamp(2rem,3.4vw,3rem);color:#fff;font-weight:800}
+.ve-proof span{color:#d6d7e0}
+/* 形式の切り替え */
+.ve-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.ve-tabs[hidden]{display:none}
+.ve-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-align:center;min-width:0}
+.ve-tabs button b{font-size:.9375rem;line-height:1.35}
+.ve-tabs button small{font-size:.75rem;line-height:1.35;color:var(--sub)}
+.ve-tabs button:hover{border-color:var(--ink)}
+.ve-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 18px #0e0e0e33}
+.ve-tabs button[aria-selected=true] small{color:#d6d7e0}
+.ve-tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ve-fmt2[hidden]{display:none}
+.ve-tabs:not([hidden])+.ve-fmt2-list{gap:0}
+/* 押すと読み込む枠（サムネイル＋再生のボタン） */
+.ve-yt{display:block;color:#fff}
+.ve-yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ve-yt .ve-play{z-index:1;background:#0e0e0ed9}
+.ve-yt:hover img{opacity:.9}
+.ve-yt:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ve-yt-on iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* 含む物：絵の札＋1〜2行の説明＋当社の制作物の実物のコマ */
+.ve-incl3{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ve-incl3 li{padding:0;align-items:stretch;gap:0;overflow:hidden;border-radius:10px;min-width:0}
+.ve-incl3 figure{margin:0;position:relative;background:#070810}
+.ve-incl3 .ve-incl-frame{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ve-incl3 figcaption{font-size:.75rem;line-height:1.5;color:var(--sub);background:#f7f6f3;padding:6px 12px;border-bottom:1px solid var(--line)}
+.ve-incl-body{position:relative;padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.ve-incl3 .ve-incl-icon{position:absolute;right:12px;top:-34px;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 4px 14px #0e0e0e2e}
+.ve-incl3 b{font-size:1.25rem}
+.ve-incl3 .ve-incl-body p{margin:0;font-size:.875rem;line-height:1.75;padding-right:4px}
+.ve-incl-src{margin:12px 0 0;font-size:.8125rem;color:var(--sub)}
+.ve-incl-sec .ve-incl-note{margin-top:10px}
+@media(max-width:1000px){.ve-foryou,.ve-incl3{grid-template-columns:repeat(2,minmax(0,1fr))}.ve-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+.ve-page.fluid-mode .fluid-page-hero.ve-hero h1{font-size:clamp(26px,7.6vw,34px)}
+.ve-foryou{grid-template-columns:1fr 1fr;gap:10px}
+.ve-foryou-q{font-size:.9375rem;padding:12px 12px 10px}
+.ve-foryou-a{font-size:.8125rem;padding:10px 12px 12px;gap:6px}
+.ve-incl3{grid-template-columns:1fr;gap:12px}
+.ve-proof{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 8px}
+.ve-proof li,.ve-proof li+li{padding:16px 10px;border-left:0}
+.ve-proof li:nth-child(even){border-left:1px solid #ffffff2e}
+.ve-proof li:nth-child(n+3){border-top:1px solid #ffffff2e}
+.ve-tabs button{min-height:52px}
+.ve-tabs button b{font-size:.875rem}
+}
+.ve-proof{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ve-proof li:last-child{grid-column:auto}
+@media(max-width:1100px){.ve-proof{grid-template-columns:repeat(2,minmax(0,1fr))}.ve-proof li:nth-child(odd){border-left:0}.ve-proof li:nth-child(n+3){border-top:1px solid #ffffff2e}}
+@media(max-width:640px){.ve-flow{grid-template-columns:1fr}.ve-flow li:not(:last-child)::after{content:none}}
+@media(max-width:640px){
+.ve-incl3 li{display:grid;grid-template-columns:44% 1fr}
+.ve-incl3 figure{display:flex;flex-direction:column}
+.ve-incl3 figcaption{flex:1 1 auto;border-bottom:0;padding:4px 8px}
+.ve-incl3 .ve-incl-icon{display:none}
+.ve-incl-body{padding:10px 12px 12px;gap:4px}
+.ve-incl3 b{font-size:1.0625rem}
+.ve-incl3 .ve-incl-body p{font-size:.8125rem;line-height:1.65}
+}
+.ve-foryou img{padding:8px 12px;box-sizing:border-box;object-fit:contain}
+@media(max-width:640px){.ve-proof b{font-size:1.5rem}.ve-foryou img{padding:4px 6px}}
