@@ -1,0 +1,225 @@
+/* chiero.jp/video-edit/ だけの追加。土台は /assets/renewal/site.css・/assets/fluid/site.css・/skills/assets/skills.css。
+   赤の掟（skills.css と同じ）：作りの赤は頭のロゴの O と、申込の主ボタンだけ。 */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ve-page{overflow-x:clip}
+.ve-page .section-heading p:not(.eyebrow){max-width:720px}
+
+/* 最初の画面 */
+.ve-page.fluid-mode .ve-hero{min-height:640px}
+.ve-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.ve-page.fluid-mode .fluid-page-hero.ve-hero h1{font-size:clamp(34px,3.7vw,54px);line-height:1.32;letter-spacing:-.03em}
+.ve-page.fluid-mode .fluid-page-hero.ve-hero h1 em{font-style:normal}
+.ve-page.fluid-mode .fluid-page-hero.ve-hero .lead{font-size:16px;line-height:1.95;max-width:620px}
+.ve-hero-facts{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}
+.ve-hero-facts li{border:1px solid #ffffff3d;background:#0a0c1699;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ve-hero-facts b{font-size:22px;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.ve-hero-facts span{font-size:14px;line-height:1.6;color:#d6d7e0}
+.ve-page.fluid-mode .fluid-page-hero.ve-hero .fluid-hub-actions .button{font-size:14px}
+.ve-hero-note{margin:18px 0 0;font-size:14px;line-height:1.8;color:#c9cad6}
+.ve-open{display:inline-block;font-weight:700;color:inherit;border-bottom:2px solid currentColor;line-height:1.3}
+.ve-hero-figure{margin:0;pointer-events:auto}
+.ve-hero-figure a{position:relative;display:block;border:1px solid #ffffff40;box-shadow:0 18px 60px #0009}
+.ve-hero-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ve-hero-figure figcaption{margin-top:10px;font-size:14px;line-height:1.7;color:#c9cad6}
+.ve-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#0e0e0ecc;color:#fff;display:grid;place-items:center;font-size:22px;padding-left:4px;box-sizing:border-box;border:1px solid #ffffff80;transition:transform .2s}
+a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
+
+/* 実績 */
+.ve-proof-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.ve-proof{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid var(--ink)}
+.ve-proof li{padding:22px 18px 22px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
+.ve-proof li+li{padding-left:18px;border-left:1px solid var(--line)}
+.ve-proof b{font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.15;letter-spacing:-.02em}
+.ve-proof span{font-size:.875rem;line-height:1.8;color:var(--ink)}
+.ve-proof-side{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:32px}
+.ve-scale-co{max-width:760px;margin-top:28px}
+.ve-company-mini,.ve-scale{border:1px solid var(--line);border-radius:4px;padding:22px 24px;background:#fff}
+.ve-scale{background:#f7f6f3}
+.ve-company-mini p:not(.eyebrow),.ve-scale p:not(.eyebrow){margin:8px 0 0;font-size:.9375rem;line-height:1.85}
+.ve-company-mini .eyebrow,.ve-scale .eyebrow{margin:0}
+
+/* 見本 */
+.ve-long{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px}
+.ve-embed{position:relative;aspect-ratio:16/9;background:#070810;min-width:0}
+.ve-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ve-embed-btn{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.ve-embed-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ve-embed-btn img{display:block;width:100%;height:100%;object-fit:cover}
+.ve-embed-label{position:absolute;left:12px;bottom:12px;background:#0e0e0ee6;color:#fff;font-size:.8125rem;padding:6px 10px;line-height:1.4}
+.ve-long-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ve-long-body h3{margin:0;font-size:1.375rem;line-height:1.5}
+.ve-frames{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ve-frames figure{margin:0}
+.ve-frames img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
+.ve-frames figcaption{font-size:.8125rem;line-height:1.7;color:var(--sub);margin-top:6px}
+.ve-shorts{margin-top:48px}
+.ve-shorts h3{margin:0 0 8px;font-size:1.375rem}
+.ve-shorts-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.ve-shorts-list a{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 10px 14px;height:100%;box-sizing:border-box}
+.ve-shorts-list img{display:block;width:100%;height:auto;aspect-ratio:9/5;object-fit:cover;background:#000}
+.ve-shorts-list span{font-size:.8125rem;line-height:1.7}
+.ve-shorts-list b{font-size:.8125rem;margin-top:auto}
+
+/* 料金の表 */
+.ve-table-wrap{border:1px solid var(--line);border-radius:4px;background:#fff}
+.ve-table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.7}
+.ve-table th,.ve-table td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ve-table thead th{font-size:1.25rem;padding-top:20px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.ve-table tbody th{width:16%;color:var(--sub);font-weight:500;font-size:.875rem}
+.ve-table td small{color:var(--sub);font-size:.8125rem}
+.ve-table tr:first-child td{font-size:1.375rem;font-weight:700;line-height:1.4}
+.ve-table tr:first-child td small{font-weight:500;font-size:.8125rem}
+.ve-table .ve-plan-trial{background:#f7f6f3}
+.ve-table td:nth-child(2){background:#fbfaf8}
+.ve-table-cta td{border-bottom:0;padding-top:18px;padding-bottom:20px}
+.ve-table-cta .button{width:100%;box-sizing:border-box}
+.ve-price-notes{margin:20px 0 0;padding:0 0 0 1.2em;font-size:.9375rem;line-height:1.9}
+.ve-price-notes li{margin:4px 0}
+
+/* 流れの図 */
+.ve-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:f}
+.ve-flow li{counter-increment:f;position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;padding:46px 16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.ve-flow li::before{content:counter(f);position:absolute;left:16px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;display:grid;place-items:center}
+.ve-flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--sub);z-index:1}
+.ve-flow b{font-size:1.0625rem}
+.ve-flow span{font-size:.8125rem;line-height:1.75;color:var(--ink)}
+.ve-flow-note{margin:22px 0 0;font-weight:700}
+
+/* 作り方 */
+.ve-make{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ve-make h2{margin:12px 0 0;font-size:clamp(1.75rem,3vw,2.5rem)}
+.ve-make-text{font-size:1rem;line-height:2;margin:20px 0 18px}
+.ve-make-diagram{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.ve-make-diagram li{position:relative;border:1px solid var(--line);border-radius:4px;padding:16px 20px;display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px;align-items:baseline;background:#fff}
+.ve-make-diagram li:nth-child(2){border-color:var(--ink);border-width:2px}
+.ve-make-diagram li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-21px;transform:translateX(-50%);color:var(--sub);font-size:14px}
+.ve-make-diagram small{grid-row:1/3;color:var(--sub);font-size:.8125rem}
+.ve-make-diagram b{font-size:1.125rem}
+.ve-make-diagram span{font-size:.8125rem;color:var(--sub)}
+
+/* よくある質問 */
+.ve-faq{max-width:860px}
+.ve-faq .sk-can{padding:8px 0 10px}
+.ve-faq .sk-can summary{font-size:1rem;gap:16px}
+.ve-faq .sk-line{font-size:1rem}
+
+/* 申込 */
+.ve-apply{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.ve-terms-box{background:#f7f6f3;border:1px solid var(--line);border-radius:4px;padding:24px 26px}
+.ve-terms-box h3{margin:0 0 12px;font-size:1.25rem}
+.ve-terms-box dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);border-top:1px solid var(--line)}
+.ve-terms-box dt,.ve-terms-box dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:.875rem;line-height:1.8}
+.ve-terms-box dt{color:var(--sub);font-weight:700;padding-right:10px}
+.ve-form-panel{border:1px solid var(--ink);border-radius:4px;padding:26px 28px;background:#fff;min-width:0}
+.ve-form-lead{margin:0 0 18px;font-size:.9375rem;line-height:1.85}
+#edit-form fieldset{border:0;margin:0;padding:0;min-width:0}
+#edit-form label,#edit-form legend{display:block;font-weight:700;font-size:.9375rem;margin:18px 0 6px;padding:0}
+#edit-form input:not([type=radio]):not([type=checkbox]),#edit-form select,#edit-form textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #bdbdbd;border-radius:4px;background:#fff;color:var(--ink)}
+#edit-form input:focus,#edit-form select:focus,#edit-form textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+#edit-form .required,#edit-form .optional{display:inline-block;margin-left:6px;font-size:.75rem;font-weight:700;padding:1px 7px;border-radius:3px;vertical-align:1px}
+#edit-form .required{background:var(--ink);color:#fff}
+#edit-form .optional{border:1px solid var(--line);color:var(--sub)}
+#edit-form .hint{margin:6px 0 0;font-size:.875rem;line-height:1.7;color:var(--sub)}
+.ve-radios label{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;margin:8px 0!important;font-size:.9375rem!important;line-height:1.6}
+.ve-radios input{margin-top:4px;flex:none;width:18px;height:18px}
+.ve-consent{display:flex!important;gap:10px;align-items:flex-start;margin-top:24px!important;font-weight:500!important;line-height:1.7}
+.ve-consent input{margin-top:4px;flex:none;width:18px;height:18px}
+.ve-consent a{text-decoration:underline;text-underline-offset:3px}
+.trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.ve-submit{margin-top:24px;width:100%;box-sizing:border-box}
+#edit-review h3,#edit-done h3{margin:0 0 14px;font-size:1.25rem}
+#edit-review dl{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);border-top:1px solid var(--line)}
+#edit-review dt,#edit-review dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:.875rem;line-height:1.7;overflow-wrap:anywhere}
+#edit-review dd{white-space:pre-line}
+#edit-review dt{color:var(--sub);font-weight:700;padding-right:8px}
+#edit-review .actions{margin-top:20px;gap:12px;flex-direction:row;align-items:center}
+#edit-review .button{flex:1 1 auto}
+#edit-copy,[data-copy]{background:none;border:0;padding:0;margin-left:8px;font:inherit;cursor:pointer;text-decoration:underline}
+.ve-status{margin:14px 0 0;font-size:.9375rem;font-weight:700;min-height:1px}
+
+/* 会社 */
+.ve-company{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);max-width:760px;border-top:1px solid var(--line)}
+.ve-company dt,.ve-company dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.8}
+.ve-company dt{color:var(--sub);font-weight:700}
+.ve-links{display:flex;flex-wrap:wrap;gap:12px 28px}
+
+/* スマホの下の固定ボタン */
+.ve-sticky{display:none}
+
+@media(max-width:1100px){
+.ve-proof{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ve-proof li:nth-child(4){padding-left:0;border-left:0}
+.ve-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ve-flow li:nth-child(3)::after{display:none}
+.ve-shorts-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+.ve-hero-grid{grid-template-columns:1fr;gap:28px}
+.ve-long,.ve-make,.ve-apply,.ve-proof-side{grid-template-columns:1fr}
+.ve-make{gap:36px}
+}
+@media(max-width:640px){
+.ve-page.fluid-mode .fluid-page-hero.ve-hero h1{font-size:30px;line-height:1.38}
+.ve-page.fluid-mode .fluid-page-hero.ve-hero .lead{font-size:15px}
+.ve-hero-facts{grid-template-columns:1fr;gap:8px}
+.ve-hero-facts li{flex-direction:row;align-items:baseline;gap:10px;padding:10px 12px}
+.ve-hero-facts b{font-size:18px;flex:none}
+.ve-proof{grid-template-columns:1fr 1fr}
+.ve-proof li,.ve-proof li+li{padding:16px 12px 16px 0;border-left:0}
+.ve-proof li:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+.ve-proof li:last-child{grid-column:1/-1}
+.ve-long{padding:12px;gap:18px}
+.ve-frames{grid-template-columns:1fr 1fr;gap:10px}
+.ve-frames li:last-child{grid-column:1/-1}
+.ve-flow{grid-template-columns:1fr;gap:10px}
+.ve-flow li{padding:14px 14px 14px 52px}
+.ve-flow li::before{left:14px;top:15px}
+.ve-flow li::after{display:none}
+.ve-flow span,.ve-proof span,.ve-shorts-list span,.ve-frames figcaption{font-size:.875rem}
+/* 表は、項目ごとの塊にして縦に積む */
+.ve-table-wrap{border:0;background:none}
+.ve-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.ve-table,.ve-table tbody,.ve-table tr,.ve-table th,.ve-table td{display:block;width:auto}
+.ve-table tr{border:1px solid var(--line);border-radius:4px;background:#fff;margin-bottom:12px;padding:4px 0}
+.ve-table tbody th{width:auto;padding:10px 14px 4px;border:0;font-weight:700;color:var(--ink);font-size:.9375rem}
+.ve-table td{position:relative;padding:8px 14px 8px 5.6em;border:0;border-top:1px solid #eee;background:none!important;font-size:.9375rem}
+.ve-table td::before{content:attr(data-label);position:absolute;left:14px;top:9px;color:var(--sub);font-weight:700;font-size:.8125rem}
+.ve-table td small{display:block}
+.ve-table tr:first-child td{font-size:1.125rem}
+.ve-table-cta{border:0!important;background:none!important}
+.ve-table-cta th{display:none}
+.ve-table-cta td{display:block;padding:6px 0!important;border:0}
+.ve-table-cta td::before{display:none}
+.ve-terms-box,.ve-form-panel{padding:20px 16px}
+.ve-terms-box dl,#edit-review dl,.ve-company{grid-template-columns:1fr}
+.ve-terms-box dt,#edit-review dt,.ve-company dt{border-bottom:0;padding-bottom:0}
+#edit-review .actions{flex-direction:column;align-items:stretch}
+.ve-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;justify-content:space-between;box-shadow:0 8px 24px #0004;transition:opacity .2s,transform .2s}
+.ve-sticky.is-hidden{opacity:0;transform:translateY(20px);pointer-events:none}
+.ve-page .footer{padding-bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){.ve-sticky,.ve-play{transition:none}}
+
+/* 作れる形式の一覧（当社の実物と、他のチャンネルの参考を見た目で分ける） */
+.ve-fmts-wrap{margin-top:56px}
+.ve-fmts-wrap h3{margin:0 0 8px;font-size:1.375rem}
+.ve-fmts{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ve-fmt{background:#fff;border:1px solid var(--line);border-radius:4px;padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ve-fmt-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.ve-fmt-head h4{margin:0;font-size:1.125rem;line-height:1.5;flex:1 1 100%}
+.ve-fmt-price{margin:0;font-size:.75rem;font-weight:700;padding:2px 8px;border:1px solid var(--ink);border-radius:3px}
+.ve-fmt-price.is-table{background:var(--ink);color:#fff}
+.ve-fmt-label{margin:0 0 6px;font-size:.8125rem;font-weight:700;line-height:1.6}
+.ve-fmt ul{margin:0;padding:0;list-style:none}
+.ve-fmt li{margin:4px 0;font-size:.875rem;line-height:1.7;overflow-wrap:anywhere}
+.ve-fmt-own{border-left:3px solid var(--ink);padding-left:12px}
+.ve-fmt-own a{text-decoration:underline;text-underline-offset:3px}
+.ve-fmt-ref{background:#f4f4f4;border:1px dashed #b9b9b9;border-radius:4px;padding:12px 14px}
+.ve-fmt-ref .ve-fmt-label{color:var(--sub);font-weight:500}
+.ve-fmt-ref a{color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+.ve-fmt-ref li span{display:block;font-size:.75rem;color:var(--sub)}
+.ve-reply{margin:12px 0 0;font-size:.9375rem;line-height:1.8;font-weight:700}
+.ve-privacy{margin:22px 0 0;font-size:.875rem;line-height:1.8;color:var(--sub);background:#f7f6f3;padding:10px 12px;border-radius:4px}
+@media(max-width:900px){.ve-fmts{grid-template-columns:1fr}}
+.ve-nw{white-space:nowrap}
+.ve-page.fluid-mode .fluid-page-hero.ve-hero .eyebrow{font-size:12px;letter-spacing:.06em}

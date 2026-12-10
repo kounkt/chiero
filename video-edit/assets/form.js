@@ -1,0 +1,79 @@
+'use strict';
+/* chiero.jp/video-edit/ の申込フォーム。sponsor/sponsor.js と同じ「確認→送信」の流れ。
+   見える項目は6つ：お名前か屋号・メール・チャンネルの URL・ご希望（plan）・ご相談の内容（topic）・同意（consent）。
+   受け口（chiero_video_edit_intake/）が必須にしている length・monthly は、フォームに無いので既定の値を入れて送る（DEFAULT_*）。
+   portfolio_ok は既定の「ng（紹介しない）」を送り、紹介してよいかは受付後のメールで聞く。reference_url は空（参考の動画は topic に書いてもらう）。
+   data-api が空の間は、確認の後に「メールで申し込む」＝ info@chiero.jp 宛てのメールの下書きを開く。
+   data-api に受け口の URL を入れると、確認の後に POST {api}/apply（JSON）→ {ok, receipt, mail:"sent"|"queued"}。 */
+(function(){
+const form=document.getElementById('edit-form');if(!form)return;
+const api=(form.getAttribute('data-api')||'').trim().replace(/\/$/,''),mode=api?'api':'mail';
+const review=document.getElementById('edit-review'),done=document.getElementById('edit-done'),status=document.getElementById('edit-status');
+const TO='info@chiero.jp';
+const DEFAULT_LENGTH='ご相談の内容に記載',DEFAULT_MONTHLY='ご相談の内容に記載';
+let body=null,rows=null,busy=false;
+
+/* 画面の字を、送り方に合わせる（mail＝メールの下書き／api＝送信） */
+document.querySelectorAll('[data-mode-mail]').forEach(el=>{el.hidden=mode!=='mail';});
+document.querySelectorAll('[data-mode-api]').forEach(el=>{el.hidden=mode!=='api';});
+
+function message(t){status.textContent=t;}
+/* form.elements.length は要素の数になるので、名前で querySelector する */
+const el=n=>form.querySelector('[name="'+n+'"]');
+const val=n=>{const x=el(n);return x?x.value.trim():'';};
+const checked=n=>form.querySelector('input[name="'+n+'"]:checked');
+
+/* プランのリンク（#apply へ・data-plan）で、プランを先に選んでおく */
+document.querySelectorAll('a[data-plan]').forEach(a=>a.addEventListener('click',()=>{const r=form.querySelector('input[name="plan"][value="'+a.dataset.plan+'"]');if(r)r.checked=true;}));
+
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!form.reportValidity())return;
+ {const v=val('channel_url');if(v&&!/^https?:\/\//i.test(v)){el('channel_url').setCustomValidity('URL は https:// から入力してください。');form.reportValidity();el('channel_url').setCustomValidity('');return;}}
+ const plan=checked('plan');
+ body={name:val('name'),email:val('email'),channel_url:val('channel_url'),topic:val('topic'),length:DEFAULT_LENGTH,monthly:DEFAULT_MONTHLY,plan:plan.value,reference_url:'',portfolio_ok:'ng',consent:!!el('consent').checked,website:val('website')};
+ rows=[['お名前か屋号',body.name],['メールアドレス',body.email],['チャンネルの URL',body.channel_url],['ご希望',plan.dataset.label],['ご相談の内容',body.topic],['同意','利用の約束と、作り方（AI のこと）の説明に同意']];
+ const dl=document.getElementById('edit-review-content');dl.replaceChildren();
+ rows.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);});
+ form.hidden=true;review.hidden=false;message('');document.getElementById('edit-review-title').focus();
+});
+
+document.getElementById('edit-back').onclick=()=>{if(busy)return;review.hidden=true;form.hidden=false;el('name').focus();};
+
+const summary=()=>rows.map(([k,v])=>k+'：'+v).join('\n');
+function mailHref(){
+ const plan=rows[3][1];
+ const subject='動画編集の申し込み（'+plan+'）';
+ const text='株式会社CHIERO 動画編集の窓口へ\n\n下の内容で申し込みます。\n\n'+summary()+'\n\n（このメールは chiero.jp/video-edit/ の申込フォームから作られました）';
+ return 'mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+}
+function showDone(){review.hidden=true;done.hidden=false;message('');document.getElementById('edit-done-title').focus();}
+
+document.getElementById('edit-send').onclick=async()=>{
+ if(busy||!body)return;
+ if(mode==='mail'){if(!body.website)location.href=mailHref();setTimeout(showDone,400);return;}
+ busy=true;const btn=document.getElementById('edit-send');btn.disabled=true;message('送信しています…');
+ try{
+  const r=await fetch(api+'/apply',{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
+  let j={};try{j=await r.json();}catch{}
+  if(j&&j.ok){
+   document.getElementById('edit-done-api').textContent='受付番号は '+j.receipt+' です。'+(j.mail==='sent'?'受付メールをお送りしました。2営業日以内に、お返事のメールで、お支払いの方法（カード）と素材の送り方をご案内します（届かない時は、迷惑メールの欄もご確認ください）。':'受付メールは順次お送りします。2営業日以内に、お返事のメールをお送りします。届かない時は、受付番号を添えて info@chiero.jp へご連絡ください。');
+   form.reset();showDone();
+  }else if(j&&j.error==='validation'){
+   const L={name:'お名前か屋号',email:'メールアドレス',channel_url:'チャンネルの URL',topic:'ご相談の内容',length:'ご相談の内容',monthly:'ご相談の内容',plan:'ご希望',reference_url:'ご相談の内容',consent:'同意'};
+   message('次の項目を確かめてください：'+(j.fields||[]).map(k=>L[k]||k).join('、'));status.focus();
+  }else if(r.status===429){message('混み合っています。しばらくしてから、もう一度お試しください。急ぐ時は info@chiero.jp へご連絡ください。');status.focus();}
+  else throw Error('');
+ }catch(e){message('送信できませんでした。お手数ですが info@chiero.jp へご連絡ください。');status.focus();}
+ finally{busy=false;btn.disabled=false;}
+};
+
+document.querySelectorAll('[data-copy]').forEach(copyBtn=>{copyBtn.onclick=async()=>{if(!rows)return;try{await navigator.clipboard.writeText(summary());message('内容をコピーしました。info@chiero.jp へ貼り付けて送ってください。');}catch{message('内容を選んでコピーしてください。');}};});
+
+/* 見本：押した時だけ YouTube を読み込む（youtube-nocookie） */
+document.querySelectorAll('.ve-embed[data-yt]').forEach(box=>{const b=box.querySelector('button');if(!b)return;b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(box.dataset.yt)+'?autoplay=1&rel=0';f.title='見本：同じ国なのに、なぜ日本の電気は東と西で周波数が違うのか？';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;box.replaceChildren(f);});});
+
+/* スマホの下の固定ボタン：最初の画面・申込・会社の欄が見えている間は隠す */
+const sticky=document.querySelector('.ve-sticky');
+if(sticky&&'IntersectionObserver' in window){const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);});sticky.classList.toggle('is-hidden',seen.size>0);});['apply','fluid-hero','company'].forEach(i=>{const x=document.getElementById(i);if(x)io.observe(x);});}
+})();
