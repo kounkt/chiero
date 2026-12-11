@@ -1,16 +1,15 @@
 'use strict';
 /* chiero.jp/video-edit/ の申込フォーム。sponsor/sponsor.js と同じ「確認→送信」の流れ。
    見える項目は6つ：お名前か屋号・メール・チャンネルの URL・ご希望（plan）・ご相談の内容（topic）・同意（consent）。
-   受け口（chiero_video_edit_intake/）が必須にしている length・monthly は、フォームに無いので既定の値を入れて送る（DEFAULT_*）。
+   受け口の length・monthly は任意（空で可）。フォームに無いので空で送る。
    portfolio_ok は既定の「ng（紹介しない）」を送り、紹介してよいかは受付後のメールで聞く。reference_url は空（参考の動画は topic に書いてもらう）。
-   data-api が空の間は、確認の後に「メールで申し込む」＝ info@chiero.jp 宛てのメールの下書きを開く。
-   data-api に受け口の URL を入れると、確認の後に POST {api}/apply（JSON）→ {ok, receipt, mail:"sent"|"queued"}。 */
+   data-api に受け口の URL が入っている時は、確認の後に POST {api}/apply（JSON）→ {ok, receipt, mail:"sent"|"queued"}。
+   送れなかった時（通信の失敗・4xx・5xx）は、メールの下書きかコピーの道を案内する。data-api が空の時は、最初からメールの下書きを開く。 */
 (function(){
 const form=document.getElementById('edit-form');if(!form)return;
 const api=(form.getAttribute('data-api')||'').trim().replace(/\/$/,''),mode=api?'api':'mail';
 const review=document.getElementById('edit-review'),done=document.getElementById('edit-done'),status=document.getElementById('edit-status');
 const TO='info@chiero.jp';
-const DEFAULT_LENGTH='ご相談の内容に記載',DEFAULT_MONTHLY='ご相談の内容に記載';
 let body=null,rows=null,busy=false;
 
 /* 画面の字を、送り方に合わせる（mail＝メールの下書き／api＝送信） */
@@ -31,7 +30,7 @@ form.addEventListener('submit',e=>{
  if(!form.reportValidity())return;
  {const v=val('channel_url');if(v&&!/^https?:\/\//i.test(v)){el('channel_url').setCustomValidity('URL は https:// から入力してください。');form.reportValidity();el('channel_url').setCustomValidity('');return;}}
  const plan=checked('plan');
- body={name:val('name'),email:val('email'),channel_url:val('channel_url'),topic:val('topic'),length:DEFAULT_LENGTH,monthly:DEFAULT_MONTHLY,plan:plan.value,reference_url:'',portfolio_ok:'ng',consent:!!el('consent').checked,website:val('website')};
+ body={name:val('name'),email:val('email'),channel_url:val('channel_url'),topic:val('topic'),length:'',monthly:'',plan:plan.value,reference_url:'',portfolio_ok:'ng',consent:!!el('consent').checked,website:val('website')};
  rows=[['お名前か屋号',body.name],['メールアドレス',body.email],['チャンネルの URL',body.channel_url],['ご希望',plan.dataset.label],['ご相談の内容',body.topic],['同意','利用の約束と、作り方（AI のこと）の説明に同意']];
  const dl=document.getElementById('edit-review-content');dl.replaceChildren();
  rows.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);});
@@ -47,6 +46,7 @@ function mailHref(){
  const text='株式会社CHIERO 動画編集の窓口へ\n\n下の内容で申し込みます。\n\n'+summary()+'\n\n（このメールは chiero.jp/video-edit/ の申込フォームから作られました）';
  return 'mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
 }
+function showFallback(){const a=document.getElementById('edit-mailto'),box=document.getElementById('edit-fallback');if(a)a.href=mailHref();if(box)box.hidden=false;}
 function showDone(){review.hidden=true;done.hidden=false;message('');document.getElementById('edit-done-title').focus();}
 
 document.getElementById('edit-send').onclick=async()=>{
@@ -54,17 +54,18 @@ document.getElementById('edit-send').onclick=async()=>{
  if(mode==='mail'){if(!body.website)location.href=mailHref();setTimeout(showDone,400);return;}
  busy=true;const btn=document.getElementById('edit-send');btn.disabled=true;message('送信しています…');
  try{
+  {const b=document.getElementById('edit-fallback');if(b)b.hidden=true;}
   const r=await fetch(api+'/apply',{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
   let j={};try{j=await r.json();}catch{}
   if(j&&j.ok){
    document.getElementById('edit-done-api').textContent='受付番号は '+j.receipt+' です。'+(j.mail==='sent'?'受付メールをお送りしました。2営業日以内に、お返事のメールで、お支払いの方法（カード）と素材の送り方をご案内します（届かない時は、迷惑メールの欄もご確認ください）。':'受付メールは順次お送りします。2営業日以内に、お返事のメールをお送りします。届かない時は、受付番号を添えて info@chiero.jp へご連絡ください。');
-   form.reset();showDone();
+   form.reset();body=null;showDone();
   }else if(j&&j.error==='validation'){
    const L={name:'お名前か屋号',email:'メールアドレス',channel_url:'チャンネルの URL',topic:'ご相談の内容',length:'ご相談の内容',monthly:'ご相談の内容',plan:'ご希望',reference_url:'ご相談の内容',consent:'同意'};
-   message('次の項目を確かめてください：'+(j.fields||[]).map(k=>L[k]||k).join('、'));status.focus();
-  }else if(r.status===429){message('混み合っています。しばらくしてから、もう一度お試しください。急ぐ時は info@chiero.jp へご連絡ください。');status.focus();}
+   message('次の項目を確かめてください：'+(j.fields||[]).map(k=>L[k]||k).join('、'));showFallback();status.focus();
+  }else if(r.status===429){message('混み合っています。しばらくしてから、もう一度お試しください。急ぐ時は、下の方法でも申し込めます。');showFallback();status.focus();}
   else throw Error('');
- }catch(e){message('送信できませんでした。お手数ですが info@chiero.jp へご連絡ください。');status.focus();}
+ }catch(e){message('送信できませんでした。');showFallback();status.focus();}
  finally{busy=false;btn.disabled=false;}
 };
 
