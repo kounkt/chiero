@@ -16,6 +16,8 @@ h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;line-heig
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:20px;font-weight:700;line-height:1.7}
 .under{font-size:14px;color:var(--sub);margin:12px 0 4px}
+.supp{font-size:13px;color:var(--sub);line-height:1.8;margin:10px 0 4px}
+.supp p+p{margin-top:2px}
 .cta{display:none;margin:22px 0;text-align:center}
 .cta a{display:inline-block;background:var(--red);color:#fff;font-weight:800;text-decoration:none;padding:16px 34px;border-radius:6px;font-size:17px}
 .cta small{display:block;margin-top:8px;color:var(--sub);font-size:12.5px}
@@ -38,13 +40,130 @@ td{color:#222}
 <div class="brand">CHIERO</div>
 <h1>10の質問で、あなたの仕事に AI の助手を</h1>
 <p class="sub">投稿の下書きと、別の AI の採点を実際の画面で｜約30分の録画の実演</p>
-<div class="video"><div class="ph" id="ph">12/12（土）20:00 から、この場所で見られます。</div></div>
+<div id="notice" class="notice hide"></div>
+<div id="watch">
+<div class="video" id="vbox"><div class="ph" id="ph"></div></div>
 <p class="under">この録画の声は、代表の声をもとに作った AI の声です。台本とスライドは AI 社員が作り、別の AI 社員が採点して合格した物です。</p>
+<div class="supp" id="supp"><p>補足（12/12 時点の記録より）</p>
+<p>・この録画で「定期の依頼」と呼んでいるのは、月8本の契約の仕事です。</p>
+<p>・その4本目は、頼んだ方から音声の差し替えのご連絡があり、音だけを入れ替えて納め直しました。編集の内容への修正の依頼は、この仕事では来ていません。</p></div>
+<section id="cond" class="hide"><h2>お申し込みの条件</h2>
+<table>
+<tr><th>名前</th><td>AI 社員 導入パック（役ごとに仕事を受け持つ AI＝AI 社員を、あなたの事業用に組んでお渡しするサービス）</td></tr>
+<tr><th>中心の4つ</th><td>あなたの事業用の AI 社員5役（10の質問の答えから作ります。10の質問は、あなたの事業と、任せたい仕事についての質問です。うち1つは、出す前に確かめる役（役E）で、採点表が付きます）<br>小さな自動化1本（例：申込みの用紙の答えを表にまとめて知らせる）<br>手順書<br>あなた用の導入の動画（約10分・AI の声）</td></tr>
+<tr><th>特典7つ（値段の中に入っています）</th><td>特典1　「最初の7日の進め方」1枚（お渡しした日から7日、1日に1つの手順）<br>特典2　文字のサポート30日（お渡しした後30日、公式LINE の文字でのご質問にお返事します）<br>特典3　30日目の使い方の見直し（30日目に、見直しの文をお送りします）<br>特典4　直し2回（合わない所を2回まで書き直します）<br>特典5　AI 社員の見本一式（note で販売している「AI 社員一式」と同じ物。5つの役とは別に、参考として付きます）<br>特典6　業種ごとのひな形5つ（教室・税理士や行政書士などの事務所・コーチ・ネットのお店・不動産。note で販売している版）<br>特典7　この録画から申し込んだ方へ：実演で使った10の質問の答えの例（教室の例）と、役E の採点表の見本</td></tr>
+<tr><th>値段</th><td>69,800円（税込）。中心の4つと特典7つが入った値段です</td></tr>
+<tr><th>お支払い</th><td>カード。一括のほか、3回から24回までの分割と、リボ払いを、決済の画面で選べます。分割とリボ払いの手数料は、カード会社の決まりにより、お客様のご負担です<br>決済の画面には、お店の名前として「AIコンサルティング」と出ます</td></tr>
+<tr><th>前提</th><td>Claude Code か ChatGPT の有料プランとパソコン（プランの利用料金はお客様のご負担）</td></tr>
+<tr><th>お渡し</th><td>お支払いの確認と、10の質問の答えがそろった日の次の営業日から数えて、3営業日以内（土日・祝日・年末年始を除く）。公式LINE でファイル一式をお送りした日が、お渡しした日です</td></tr>
+<tr><th>やり取り</th><td>すべて公式LINE の文字です。面談はありません</td></tr>
+<tr><th>返金</th><td>返金は、お支払いの日から受け付けます。<br>お渡しした日の30日後の、その日の終わりまで、理由を問わず、全額をお返しします。<br>お渡しする前でも、同じです。<br>30日が終わった後の返金は、ありません。<br>返金のお申し出は、メールか公式LINE で「返金」と伝えるだけです。<br>その日の終わりは、日本時間の 23:59 です<br>お渡しした日＝公式LINE でファイル一式をお送りした日<br>例：1月10日にお渡しした場合は、2月9日の 23:59（日本時間）まで<br>当社の都合でお渡しできない時は、全額をお返しします<br>「返金」と送った時刻が、返金のご連絡の時刻です</td></tr>
+<tr><th>日の数え方</th><td>返金の30日は、お渡しした日の次の日を1日目として数えます。返金を受け付けるのは、お支払いの日から、その30日目の 23:59（日本時間）までです<br>文字のサポートの30日も、お渡しした日の次の日を1日目として数えます</td></tr>
+<tr><th>お渡しの前</th><td>お渡しの前は、いつでも全額をお返しします<br>質問へのお答えが、お支払いの日の60日後の 23:59（日本時間）までに届かない時は、こちらから全額をお返しして、お申し込みを取り消します。取り消した後にお答えが届いた時は、取り消しは変わりません。あらためてのお申し込みは、その時にご案内している内容で受け付けます<br>60日は、お支払いの日の次の日を1日目として数えます。お渡しした後の30日とは別です<br>例：12月13日にお支払いの場合は、2月11日の 23:59（日本時間）まで<br>お答えが届いた時刻は、こちらが受け取った時刻です</td></tr>
+<tr><th>上限</th><td>この回のお申し込みは、10件までと決めました。お一人ずつ作って、採点を通してからお渡しするためです。10件に届いたら、受付を止めます<br>数え方：締切までに決済が完了した方を、決済が通った時刻の早い順に数えます。決済の知らせと、公式LINE の「支払いました」で確かめます<br>10件を超えたお支払いと、締切の後に決済が通ったお支払いは、確かめてから3営業日以内に全額をお返しします<br>返金で空いた枠は、埋めません</td></tr>
+<tr data-row="period"><th>申込の期間</th><td>2026年12月12日（土）20:00 〜 12月14日（月）23:59（日本時間）までに決済が完了した方。この回は10件まで（10件に届いた時は、その時に受付を終えます）</td></tr>
+<tr data-row="apply"><th>お申し込み</th><td>下の「申し込む」のボタンから。お支払いの後、公式LINE に「支払いました」と送ってください。お支払いを確かめた後、10の質問をお送りします</td></tr>
+<tr data-row="mayou"><th>まだ迷う方へ</th><td>公式LINE に「設計図」と送ると、あなたの事業の5つの役の案を、無料で、文字でお返しします（受付は 12/13（日）23:59 まで）</td></tr>
+<tr><th>表記</th><td>特定商取引法に基づく表記：<a href="https://chiero.jp/tokushoho/">https://chiero.jp/tokushoho/</a></td></tr>
+</table></section>
+<div class="cta" id="cta"><a id="ctaA" href="#">申し込む</a><small>お支払いの後、公式LINE に「支払いました」と送ってください。</small></div>
+<section id="maYou" class="hide"><h2>まだ迷う方へ｜無料の設計図</h2>
+<p>公式LINE に「設計図」と送って、3つの質問に答えると、あなたの事業の5つの役の案を、1枚の文字でお返しします。受付は 12/13（日）23:59 まで（合言葉が届いた時刻で決めます）。答えは 12/14（月）9:00 までに届いた物を受け、遅くても 12/14（月）12:00 までにお返しします。</p></section>
+<section id="faq" class="hide"><h2>よくある質問</h2>
+<dl class="faq">
+<dt>1つ目　パソコンが得意でなくても、始められますか。</dt><dd>お渡しする物は、文字で頼む形です。打つ言葉は、手順書に全部書いてあります。<br>あなた用の導入の動画を見ながら、同じ画面で進められます。</dd>
+<dt>2つ目　有料プランは、何が要りますか。</dt><dd>Claude Code か ChatGPT の有料プランの、どちらか1つです。<br>どちらを使うかは、10の質問で教えてください。4問目が、その質問です。それに合う入口を作ります。</dd>
+<dt>3つ目　自分の業種でも合いますか。</dt><dd>役は、あなたが10の質問に書いた答えから選んで作ります。<br><span id="faq3design">先に確かめたい方は、無料の設計図で、あなたの事業の5つの役の案を見てから決められます。<br></span>業種ごとのひな形も、特典に5つ入っています。あなたの事業の言葉で作るので、業種が違っても、作り方は同じです。</dd>
+<dt>4つ目　合わなかった時は、どうなりますか。</dt><dd>お渡しした日の30日後の、その日の終わりまで、理由を問わず全額をお返しします。<br>メールか公式LINE で「返金」と伝えるだけです。</dd>
+</dl></section>
+
+</div>
+<div id="closedBox" class="closed hide">この回の録画の公開は終わりました。次の回が決まったら、公式LINE でお知らせします。</div>
 <p class="foot">株式会社CHIERO ／ <a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a></p>
 </div>
 <script>
-(function(){var opens=new Date("2026-12-12T20:00:00+09:00").getTime();
-setInterval(function(){if(Date.now()>=opens){document.getElementById('ph').textContent='まもなく見られます。そのままお待ちください。';location.reload()}},20000)})();
+var CONFIG={
+  videoId:"4QtR-l08LB0",
+  opensAt:"2026-12-12T20:00:00+09:00",
+  designEnds:"2026-12-13T23:59:59+09:00",
+  deadline:"2026-12-14T23:59:59+09:00",
+  extended:false,
+  full:false,
+  payDown:false,
+  fixNote:"",
+  buttonUrl:"https://univa.cc/h2dtsM",
+  buttonAfterSec:1110,
+  testimonial:""
+};
+(function(){
+var Q=new URLSearchParams(location.search);
+var local=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+var off=0, shoot=Q.get('shoot')==='1';
+function T(s){return new Date(s).getTime()}
+var fake=local&&Q.get('now')?T(Q.get('now')):null;
+function now(){return fake!==null?fake:Date.now()+off}
+function el(i){return document.getElementById(i)}
+var WD=['日','月','火','水','木','金','土'];
+function jp(ms,withYear){var d=new Date(ms+9*3600*1000);var s=(withYear?d.getUTCFullYear()+'年':'')+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+WD[d.getUTCDay()]+'）';return s}
+function hm(ms){var d=new Date(ms+9*3600*1000);return ('0'+d.getUTCHours()).slice(-2)+':'+('0'+d.getUTCMinutes()).slice(-2)}
+var C=CONFIG,opens=T(C.opensAt),dEnd=T(C.designEnds),dl=T(C.deadline);
+var btnShown=false,btnOn=false,ytTimer=null,player=null,apiState='pending';
+function setNotice(lines){var n=el('notice');if(!lines.length){n.className='notice hide';n.innerHTML='';return}n.className='notice';n.innerHTML=lines.map(function(t){return '<p></p>'}).join('');var ps=n.getElementsByTagName('p');for(var i=0;i<lines.length;i++)ps[i].textContent=lines[i]}
+function refresh(){
+  var t=now(),isOpen=t>=opens,isClosed=t>dl,dc=t>=dEnd+1000;
+  el('watch').className=isClosed?'hide':'';
+  if(isClosed){var yf=el('yt');if(yf&&yf.parentNode)yf.parentNode.removeChild(yf);if(ytTimer){clearInterval(ytTimer);ytTimer=null}}
+  el('closedBox').className=isClosed?'closed':'closed hide';
+  if(isClosed){setNotice([]);return}
+  var lines=[];
+  if(C.full){lines.push('この回のお申し込みは10件に届いたので終えました。動画は期限までご覧いただけます')}
+  if(dc){
+    if(C.extended)lines.push('お申し込みの締切を、12/15（火）23:59 まで延ばしました。録画も、同じ時刻までご覧いただけます。設計図の受付は 12/13 23:59 で終えました');
+    else if(!C.full)lines.push('設計図の受付は 12/13 23:59 で終えました。お申し込みは 12/14 23:59 まで');
+  }
+  if(C.payDown&&!C.full)lines.push('お支払いの画面が使えない状態になっています。1時間を超えた時は、お申し込みの締切を、全員 12/15（火）23:59 まで延ばします');
+  if(C.fixNote)lines.push(C.fixNote);
+  setNotice(lines);
+  var ph=el('ph');
+  if(!isOpen){ph.style.display='flex';ph.textContent='12/12（土）20:00 から、この場所で見られます。';}
+  else if(!C.videoId){ph.style.display='flex';ph.textContent='動画の準備をしています。しばらくしてから、ページを読み込み直してください。';}
+  else if(!el('yt')){ph.style.display='none';var f=document.createElement('iframe');f.id='yt';f.src='https://www.youtube.com/embed/'+C.videoId+'?rel=0&modestbranding=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;el('vbox').appendChild(f);initYT()}
+  el('cond').className=isOpen?'':'hide';
+  el('faq').className=isOpen?'':'hide';
+  var dOpen=isOpen&&!dc&&!C.full;el('maYou').className=dOpen?'':'hide';
+  el('faq3design').style.display=(!dc&&!C.full)?'':'none';
+  // 申込の期間の行
+  var pr=document.querySelector('tr[data-row="period"]');
+  if(pr){ if(shoot){pr.style.display='none'} else {
+    pr.getElementsByTagName('td')[0].textContent=jp(opens,true)+hm(opens)+' 〜 '+jp(dl,false)+hm(dl)+'（日本時間）までに決済が完了した方。この回は10件まで（10件に届いた時は、その時に受付を終えます）';}}
+  var mRow=document.querySelector('tr[data-row="mayou"]');
+  if(mRow)mRow.style.display=(dc||C.full)?'none':'';
+  var aRow=document.querySelector('tr[data-row="apply"]');if(aRow)aRow.style.display=C.full?'none':'';
+  // ボタン
+  btnOn=isOpen&&!C.full;
+  updBtn();
+}
+function updBtn(){
+  var show=btnOn&&!!C.buttonUrl&&!!C.videoId&&(btnShown||apiState==='fail');
+  el('cta').style.display=(show&&!shoot)?'block':'none';
+  el('ctaA').href=C.buttonUrl;
+}
+function initYT(){
+  var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';
+  s.onerror=function(){apiState='fail';updBtn()};document.head.appendChild(s);
+  window.onYouTubeIframeAPIReady=function(){
+    try{player=new YT.Player('yt',{events:{onReady:function(){apiState='ok';
+      ytTimer=setInterval(function(){try{if(player.getCurrentTime()>=C.buttonAfterSec){btnShown=true;updBtn()}}catch(e){}},1000);updBtn()}}})}catch(e){apiState='fail';updBtn()}
+  };
+  setTimeout(function(){if(apiState==='pending'){apiState='fail';updBtn()}},6000);
+}
+function build(){
+  
+  refresh();setInterval(refresh,30000);
+}
+var built=false;function go(){if(!built){built=true;build()}}
+try{setTimeout(go,3000);fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){var d=r.headers.get('Date');if(d)off=T(d)-Date.now()}).catch(function(){}).then(go)}catch(e){go()}
+})();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
 </body></html>
