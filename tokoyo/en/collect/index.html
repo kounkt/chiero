@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOKOYO for your screen · Jellyfish, Ray and Cocoon · CHIERO</title>
+<meta name="description" content="See three works by CHIERO in motion. Ask about a silent, offline edition for your home or venue.">
+<link rel="canonical" href="https://chiero.jp/tokoyo/en/collect/">
+<link rel="alternate" hreflang="ja" href="https://chiero.jp/tokoyo/collect/">
+<link rel="alternate" hreflang="en" href="https://chiero.jp/tokoyo/en/collect/">
+<meta property="og:title" content="TOKOYO for your screen · Jellyfish, Ray and Cocoon">
+<meta property="og:url" content="https://chiero.jp/tokoyo/en/collect/">
+<meta property="og:type" content="website">
+<meta property="og:description" content="See three works by CHIERO in motion. Ask about a silent, offline edition for your home or venue.">
+<meta property="og:image" content="https://chiero.jp/tokoyo/collect/poster.jpg">
+<meta property="og:image:alt" content="Jellyfish drawn with points of light">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../collect/lp.css">
+<link rel="stylesheet" href="../../collect/display.css">
+</head>
+<body class="theme-night">
+<main>
+<nav><a href="../">← All 49 works</a><a href="../../collect/" lang="ja">日本語</a></nav>
+<header>
+<div class="copy"><p class="eyebrow">TOKOYO　/　CHIERO</p>
+<h1>TOKOYO for your screen</h1>
+<p>Jellyfish, Ray and Cocoon. Three works drawn with 40,000 points each, for your home or venue.</p>
+<a class="action" href="#ask">Ask about the edition ↓</a></div>
+<figure><video preload="none" width="720" height="720" playsinline controls muted poster="../../collect/poster.jpg" aria-label="A trace across a jellyfish, a ray in motion and a turning cocoon" src="../../collect/three.mp4"></video>
+<figcaption>Preview all three works　/　18 seconds · silent</figcaption></figure>
+</header>
+<section class="band"><div class="inner">
+<p class="eyebrow">01　/　VIEW</p>
+<h2>One point in a tentacle</h2>
+<p>Watch the tentacles bend as the bell contracts. Open a work below and tap the image repeatedly until one moving point remains.</p>
+<div class="prints"><a href="../001/"><img src="../../collect/../assets/stills/kurage-40000.jpg" alt="" width="840" height="700"><span>Jellyfish ↗</span></a><a href="../026/"><img src="../../collect/../assets/stills/ei-40000.jpg" alt="" width="840" height="700"><span>Ray ↗</span></a><a href="../006/"><img src="../../collect/../assets/stills/mayu-40000.jpg" alt="" width="840" height="700"><span>Cocoon ↗</span></a></div>
+<a href="../">Explore all 49 works for free ↗</a>
+</div></section>
+<section class="inner">
+<p class="eyebrow">02　/　DISPLAY EDITION</p>
+<h2>A work that keeps moving</h2>
+<p>Your computer draws the three works in real time from their equations. The edition runs silently, without an internet connection.</p>
+<p>Rotate through the works at about a minute each or stay with one. The controls fade away, leaving the work alone on a black screen.</p>
+<a href="#ask">Ask about the edition ↓</a>
+</section>
+<section class="band"><div class="inner"><h2>Before you buy</h2><details><summary>What will I receive?</summary><p>A ZIP with the three works in one HTML file and a guide. Unzip it and open the file in Google Chrome on a computer. Hardware is not included. The controls and guide are in Japanese.</p></details><details><summary>Can I use a TV?</summary><p>Connect your computer to a TV and switch to full screen. A square image sits in the centre, with black space around it.</p></details><details><summary>What happens before I buy?</summary><p>CHIERO will send a quote covering where and how long you can show the work, total cost, payment, delivery, cancellations and refunds.</p></details></div></section>
+<section class="inner" id="ask">
+<p class="eyebrow">03　/　CONTACT</p>
+<h2>Ask CHIERO for a quote</h2>
+<p>Choose how you plan to display the works. The buttons open an email draft. Fill in what you know.</p>
+<div class="option"><h3>For your home</h3><p>Tell me about your computer and screen.</p>
+<a class="action" href="mailto:info@chiero.jp?subject=TOKOYO%20%7C%20Home%20edition&amp;body=Please%20send%20a%20quote%20and%20terms%20for%20the%20TOKOYO%20display%20edition.%0A%0AComputer%20and%20display%20%0AQuestions%20">Email about a home edition ↗</a></div>
+<div class="option"><h3>For a venue</h3><p>Include the venue, dates and number of screens.</p>
+<a class="action" href="mailto:info@chiero.jp?subject=TOKOYO%20%7C%20Venue%20display&amp;body=Please%20send%20a%20quote%20and%20terms%20for%20the%20TOKOYO%20display%20edition.%0A%0AVenue%20and%20location%20%0ADates%20%0AScreens%20and%20equipment%20%0AQuestions%20">Email about a venue ↗</a></div>
+<p class="small">An enquiry does not place an order.</p>
+<p>info@chiero.jp</p>
+<button type="button" id="copy" hidden>Copy email address</button>
+<div role="status" id="status"></div>
+</section>
+<section class="band"><div class="inner"><h2>Share TOKOYO</h2><p>Print a card for visitors. The QR code opens the collection of 49 works in Japanese, with an English option.</p><a href="../../collect/TOKOYO-A5.pdf" download>Download the card　PDF · A5 · Japanese ↓</a></div></section>
+<footer><a href="../exhibition/">Exhibitions and screenings ↗</a><a href="../">← TOKOYO</a></footer>
+</main>
+<script>
+const copy = document.getElementById('copy');
+copy.hidden=false;
+copy.onclick=async()=>{
+ let result;
+ try{await navigator.clipboard.writeText('info@chiero.jp');result='Email address copied.'}
+ catch{result='Select and copy this address. info@chiero.jp'}
+ document.getElementById('status').textContent=result
+};
+</script>
+</body></html>
