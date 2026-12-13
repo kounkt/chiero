@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>動画と字幕の公開前チェック｜無料・アップロード不要｜CHIERO</title>
+<meta name="description" content="動画の長さ、画面サイズ、字幕の重なりや終了時刻をブラウザで確認。気になる箇所を時刻付きの修正メモにして保存できます。登録不要。">
+<link rel="canonical" href="https://chiero.jp/video-check/">
+<meta property="og:title" content="動画と字幕の公開前チェック｜CHIERO">
+<meta property="og:description" content="動画を送らずに、時刻付きの修正メモを作れます。">
+<meta property="og:url" content="https://chiero.jp/video-check/">
+<meta property="og:image" content="https://chiero.jp/skills/img/eye-s11.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="check.css">
+<script defer src="check.js"></script>
+</head>
+<body>
+<header><div class="wrap row"><a class="brand" aria-label="CHIERO トップ" href="/">CHIER<span>O</span></a><a href="/video-edit/">動画編集を依頼する ↗</a></div></header>
+<main>
+<section class="dark">
+<div class="wrap grid">
+<div class="intro">
+<div class="kicker">CHIERO　/　VIDEO CHECK</div>
+<h1>公開前に、<br>動画と字幕を<br>チェック<span>。</span></h1>
+<p>動画の長さや字幕の重なりを確認し、<br>時刻付きの修正メモを保存できます。</p>
+<p class="safety">登録不要・無料。ファイルは端末内で処理します。</p>
+</div>
+<section id="work" aria-label="ファイルを選ぶ">
+<noscript>チェックを使うにはブラウザでJavaScriptを有効にしてください。</noscript>
+<div id="tools" hidden>
+<div class="row"><strong>ファイルを選択</strong><button id="reset" type="button">クリア</button></div>
+<p class="hint">動画と字幕のどちらか一つでも使えます。</p>
+<label for="movie">動画 <small>MP4・WebM など</small></label>
+<input id="movie" type="file" accept="video/*">
+<label for="sub">字幕 <small>SRT・WebVTT（UTF-8）</small></label>
+<input id="sub" type="file" accept=".srt,.vtt,text/vtt">
+<div id="message" role="status"></div>
+<button class="cta" id="run">チェックする <span aria-hidden="true">↓</span></button>
+<button id="demo">ファイルを使わずに例を試す</button>
+</div></section></div>
+</section>
+<section class="wrap section" id="result" hidden>
+<div class="kicker">REPORT</div><h2 id="report" tabindex="-1">確認結果</h2>
+<p id="summary"></p>
+<div class="workspace"><div id="monitor" hidden>
+<video id="player" playsinline controls preload="metadata" aria-label="選んだ動画のプレビュー"></video>
+<p class="hint">映像に焼き付けた字幕や音声とのずれは、再生しながら確認してください。</p>
+</div>
+<div><div id="issues"></div>
+<label for="memo">編集者に伝えること</label>
+<textarea id="memo" maxlength="5000" rows="3" placeholder="例　社名の表記を公式サイトと揃えてください。"></textarea>
+<p class="hint">ファイルを差し替えるとメモを消去します。動画を差し替えた場合は字幕も選び直してください。</p>
+<button id="stamp" hidden>再生位置をメモに挿入</button>
+<button class="cta" id="save">修正メモを保存（テキスト）</button>
+<p id="saved" role="status"></p>
+</div></div></section>
+<section class="wrap section sample">
+<div><div class="kicker">SAMPLE　/　修正メモの例</div>
+<h2>気になる箇所を、<br>時刻で伝えられます。</h2>
+<p>字幕の開始と終了が逆の箇所、前の字幕と重なる箇所、動画の終わりを過ぎる箇所を探します。話者ごとに字幕を重ねている場合などは、動画を再生して意図した表示か確かめてください。</p></div>
+<div class="sheet"><strong>字幕の時間を確認</strong><div class="track" aria-hidden="true"><b>字幕 1</b><b>字幕 2</b></div><p><strong>00:00:03.500</strong><br>字幕2が字幕1と0.500秒重なっています。</p><p class="hint">修正例　字幕1を3.5秒で終了するか、字幕2を4秒から表示します。</p></div>
+</section>
+<section class="store" id="kits"><div class="wrap section">
+<div class="kicker">DOWNLOAD　/　note</div>
+<h2>次の動画を作るときに</h2>
+<p>編集者に渡す依頼書を作りたい方と、自分で台本から動画を作りたい方に、用途別のファイルを用意しました。購入後はnoteの有料部分からZIPをダウンロードできます。</p>
+<div class="cards">
+<article><img src="/skills/img/can-youtube.webp" loading="lazy" alt="動画の担当への依頼と出力の見本">
+<h3>外注先に依頼するとき</h3>
+<p>「動画の担当」は、AIと一緒に動画の目的やタイトル、サムネイル案を決め、依頼書を作るためのファイルです。完成後の映り込みや長さも手順に沿って確認できます。</p>
+<p class="hint">AI社員一式をお持ちの方は、同じ担当が含まれています。</p>
+<a class="cta" href="https://note.com/kounkt/n/n5081c53ba142?utm_source=chiero.jp&amp;utm_medium=referral&amp;utm_campaign=video_check">動画の担当　980円（税込） ↗</a></article>
+<article><img src="/skills/img/eye-s11.webp" loading="lazy" alt="YouTube制作一式の見本">
+<h3>自分で動画を作るとき</h3>
+<p>「YouTube制作一式」には、台本の型、音声の作り方、字幕とスライドを組み合わせる手順や、公開時の説明文を作るための見本が入っています。</p>
+<p class="hint">Mac、Python、Node、ffmpegを使います。外部サービスの利用料は別途かかります。</p>
+<a class="cta" href="https://note.com/kounkt/n/n8f2ba865a098?utm_source=chiero.jp&amp;utm_medium=referral&amp;utm_campaign=video_check">YouTube制作一式　4,980円（税込） ↗</a></article>
+</div><p class="hint">いずれもご自身で使うダウンロード商品です。動画の検品代行は含みません。ご購入の前に、noteで購入履歴と利用条件をご確認ください。</p></div></section>
+<section class="wrap section help"><h2>よくある質問</h2>
+<details><summary>字幕ファイルがない場合は？</summary><p>動画だけ選ぶと、長さと画面サイズが分かります。再生を止めて時刻をメモに挿入できます。映像に入っている文字の読み取りや誤字の判定は行いません。</p></details>
+<details><summary>動画や字幕はどこに残りますか？</summary><p>このページは選んだファイルやメモをサーバーに送りません。クリアすると入力を消します。保存したメモは端末のダウンロード先に残ります。</p></details>
+<details><summary>動画が開けない場合は？</summary><p>ブラウザで再生できる形式に変換するか、字幕だけを選んでください。字幕はUTF-8で保存したSRTまたはWebVTTを使えます。上限は2MBです。</p></details>
+<a class="cta" href="#work">ファイルを選ぶ ↑</a></section>
+</main>
+<footer><div class="wrap row"><a href="/">株式会社CHIERO</a><a href="/skills/">制作スキル一覧</a><a href="/contact/">お問い合わせ</a><a href="/tokushoho/">特定商取引法に基づく表記</a><a href="/privacy/">プライバシー</a></div></footer>
+</body></html>
