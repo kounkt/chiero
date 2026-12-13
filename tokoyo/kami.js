@@ -14,7 +14,8 @@ function kami(o) {
   const CSS = o.size || 540, D = o.dpr || 2, N = CSS * D;
   const n = o.n || 40000;
   const step = o.step || TAU / 300;
-  const K = o.ink == null ? 0.5 : o.ink;
+  // Smaller screens put more points on the same pixel. Preserve the dark gaps.
+  const K = (o.ink ?? 0.5) * (o.slug ? max(.38, min(1, (CSS / 560) ** 1.55)) : 1);
   let trail = o.trail || 0;
   const dk = !!o.dark;
 
@@ -41,7 +42,18 @@ function kami(o) {
   const artH = N - band;
   const side = round(min(artH * 0.99, N * 0.88));
   const ox = (N - side) / 2, oy = round((artH - side) * 0.5);
-  const S = side / 400;
+  // Frame small drifting subjects by the extent of a full cycle. Keep the grid fixed.
+  const framing = {
+    '001':[1.25,200,229], '002':[1.21,213,228], '003':[1.22,219,195],
+    '011':[1.2,190,208], '025':[1.18,193,220], '026':[1.22,192,240],
+    '027':[1.26,215,224], '030':[1.38,196,202], '034':[1.23,198,194],
+    '038':[1.32,193,180], '039':[1.26,207,192], '041':[1.38,200,203],
+    '042':[1.4,200,200], '043':[1.32,200,194], '044':[1.48,205,200],
+    '045':[1.44,200,200], '046':[1.38,200,200], '047':[1.48,202,202],
+    '048':[1.47,203,190], '049':[1.47,200,192]
+  };
+  const [zoom,cx,cy] = (!o.grid && !formulaBand && framing[o.slug?.slice(0,3)]) || [1,200,200];
+  const S = side / 400 * zoom, left = ox + side/2 - cx*S, top = oy + side/2 - cy*S;
 
   const cv = document.createElement('canvas');
   cv.width = N; cv.height = N;
@@ -125,22 +137,57 @@ function kami(o) {
 
   /* 間引きの起点。規則の本体は kami.pickOffset（このファイルの末尾）にある。 */
   let thinOff = 0;
+  // The reference layer is visual only. Sound, counts and timing use the selected points.
+  let compare = false, touched, original;
+  const visible = p => !(p[0] === -9 && p[1] === -9) && Number.isFinite(p[0]) && Number.isFinite(p[1]);
+  function present() {
+    let used = 0;
+    if (compare && thin > 1) {
+      touched ||= new Uint32Array(n);
+      original ||= new Uint32Array(n);
+      for (let i=0; i<n; i++) {
+        const p = o.f(i,t);
+        if (!visible(p)) continue;
+        const x = floor(left+p[0]*S), y = floor(top+p[1]*S);
+        if (x < 0 || x >= N || y < 0 || y >= artH) continue;
+        const j = y*N+x;
+        if ((buf[j] & 255) >= 105) continue;
+        touched[used] = j;
+        original[used++] = buf[j];
+        buf[j] += 0x282828;
+      }
+    }
+    g.putImageData(img,0,0);
+    while (used) { used--; buf[touched[used]] = original[used]; }
+    if (thin === n && dk) {
+      const p = o.f(thinOff,t);
+      if (!visible(p)) return;
+      const x = left+p[0]*S, y = top+p[1]*S;
+      if (x < 0 || x >= N || y < 0 || y >= artH) return;
+      g.save();
+      g.beginPath(); g.arc(x,y,D*2.7,0,TAU);
+      g.shadowColor = '#fff'; g.shadowBlur = D*5;
+      g.fillStyle = '#fff'; g.fill(); g.restore();
+    }
+  }
   const pickOffset = (stride) => kami.pickOffset(o.f, n, stride, o.loop || 1);
 
   function frame(dt = 1, paint = true) {
     if (destroyed) return;
     // 60 Hz を基準に、経過時間に合わせて減衰と光量を揃える。
     const decay = Math.pow(trail, dt);
-    const deposit = trail ? 8 * (1 - decay) / (1 - trail) : 8;
+    const gain = thin > 1 ? max(1, (thin === n ? .68 : thin === 64 ? .46 : .56) / K) : 1;
+    const deposit = trail ? 8 * gain * (1 - decay) / (1 - trail) : 8;
     if (o.trail) {
       for (let i = thinOff; i < n; i += thin) {
         const p = o.f(i, t);
-        const x = (ox + p[0] * S) | 0, y = (oy + p[1] * S) | 0;
+        if (!visible(p)) continue;
+        const x = (left + p[0] * S) | 0, y = (top + p[1] * S) | 0;
         if (x < 0 || y < 0 || x >= N || y >= artH) continue;
         for (let by = 0; by < dot; by++) {
-          const yy = y + by; if (yy >= artH) break;
+          const yy = y + by - (dot >> 1); if (yy < 0 || yy >= artH) break;
           for (let bx = 0; bx < dot; bx++) {
-            const xx = x + bx; if (xx >= N) break;
+            const xx = x + bx - (dot >> 1); if (xx < 0 || xx >= N) break;
             const idx = yy * N + xx;
             if (acc[idx] === 0) live[nLive++] = idx;
             acc[idx] += deposit;
@@ -161,7 +208,8 @@ function kami(o) {
       let nHit = 0;
       for (let i = thinOff; i < n; i += thin) {
         const p = o.f(i, t);
-        const x = (ox + p[0] * S) | 0, y = (oy + p[1] * S) | 0;
+        if (!visible(p)) continue;
+        const x = (left + p[0] * S) | 0, y = (top + p[1] * S) | 0;
         if (x < 0 || y < 0 || x >= N || y >= artH) continue;
         const idx = y * N + x;
         if (dens[idx] === 0 && nHit < n) hit[nHit++] = idx;
@@ -174,7 +222,19 @@ function kami(o) {
       }
       const tmp = prev; prev = hit; hit = tmp; nPrev = nHit;
     }
-    if (paint) g.putImageData(img, 0, 0);
+    if (paint) present();
+  }
+
+  // Rebuild a trail from past samples of the same equation, even on a paused frame.
+  function expose() {
+    const at = t, period = (o.loop || 1)*TAU;
+    const history = thin === n ? 165 : thin > 1 ? 16 : 0;
+    for (let j=history; j>0; j--) {
+      t = ((at - step*j) % period + period) % period;
+      frame(1,false);
+    }
+    t = at;
+    frame(thin === 1 && held ? 4 : 1);
   }
 
   // 時刻はフレーム数でなく実時間で進める。
@@ -189,6 +249,7 @@ function kami(o) {
     t = base + (ms - t0) / 1000 * RATE;
     frame(last === null ? 1 : Math.max(.01, (ms - last) * .06));
     last = ms;
+    o.onFrame?.(t);
     raf = requestAnimationFrame(tick);
   };
   const play = () => {
@@ -216,7 +277,8 @@ function kami(o) {
        帯ごと三枚並べると赤い落款が三つになり、赤一点の掟を破る。
        単位は内部解像度の画素。CSS px に直すには dpr で割る。 */
     dpr: D, size: CSS, artH, side, ox, oy,
-    seek(v) { t = v; base = t; t0 = last = null; frame(); },
+    seek(v) { t = v; base = t; t0 = last = null; expose(); },
+    compare(on) { compare = !!on; present(); },
     advance(paint = true) { t += step; frame(1, paint); },
     reset() { t = 0; frame(); },
     now() { return t; },
@@ -226,7 +288,7 @@ function kami(o) {
     // 関係を薄める。1=全部、大きいほど点が減る
     setThin(v, silent = false, paint = true) {
       const next = max(1, min(n, v | 0)), changed = next !== thin;
-      thin = next; thinOff = pickOffset(thin); if (paint) frame();
+      thin = next; thinOff = pickOffset(thin); if (paint) expose();
       if (changed && !silent) host.dispatchEvent(new CustomEvent('tokoyo:pointschange'));
     },
     selection() { return {stride: thin, offset: thinOff, count: Math.ceil((n - thinOff) / thin)}; },
@@ -280,6 +342,9 @@ function kami(o) {
 const offMemo = new WeakMap();
 kami.pickOffset = function (f, n, stride, loop) {
   if (stride <= 1) return 0;
+  // Keep the very same point in the 625, 40 and 1 point sets.
+  if (n === 40000 && (stride === 64 || stride === 1000))
+    return kami.pickOffset(f, n, n, loop) % stride;
   if (Math.ceil(n / stride) > 64) return 0;
   let memo = offMemo.get(f);
   if (!memo) { memo = new Map(); offMemo.set(f, memo); }
@@ -291,18 +356,20 @@ kami.pickOffset = function (f, n, stride, loop) {
     const off = (c * stride / cand) | 0;
     let score = 0;
     for (let i = off; i < n; i += stride) {
-      let px = null, py = null, seen = 0, mv = 0, blink = 0, was = false;
+      let px = null, py = null, seen = 0, mv = 0, blink = 0, was = false, atStart = false;
       for (let s = 0; s < TS; s++) {
         const p = f(i, s * span / TS);
         const x = p[0], y = p[1];
         const ok = Number.isFinite(x) && Number.isFinite(y)
           && !(x === -9 && y === -9) && x >= 0 && y >= 0 && x <= 400 && y <= 400;
+        if (!s) atStart = ok;
         if (ok) { seen++; if (px !== null) mv += hypot(x - px, y - py); px = x; py = y; }
         else px = null;
         if (s && ok !== was) blink++;
         was = ok;
       }
-      score += seen ? min(mv, 600) + 12 * blink : -1000;
+      // Favour a point visible even in the first still, while keeping blink-only works alive.
+      score += seen && (mv > .01 || blink) ? min(mv, 600) + 12*blink + seen*3 + (atStart ? 60 : 0) : -1000;
     }
     if (score > bestScore) { bestScore = score; best = off; }
   }
@@ -316,7 +383,7 @@ kami.pickOffset = function (f, n, stride, loop) {
 kami.lazy = function(o) {
   const host = typeof o.mount === 'string' ? document.querySelector(o.mount) : o.mount;
   host.style.aspectRatio = '1';
-  let live = null, dead = false, size = o.size, time = 0, stride = 1, dot = 1;
+  let comparison = false, live = null, dead = false, size = o.size, time = 0, stride = 1, dot = 1;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   let trail = o.trail || 0, held = preference.matches, seal = o.seal !== false;
   const changedPreference = () => {
@@ -333,6 +400,7 @@ kami.lazy = function(o) {
       live = kami({...o, mount: host, size, deferFirstFrame:true, seal});
       live.hold(); live.clear(); live.setTrail(trail); live.setDot(dot); live.setThin(stride, true, false);
       live.seek(time);
+      if (comparison) live.compare(true);
       if (!held) live.release();
     }
     return live;
@@ -357,6 +425,7 @@ kami.lazy = function(o) {
       stride = next; if (live) live.setThin(v);
       else if (changed) host.dispatchEvent(new CustomEvent('tokoyo:pointschange')); },
     setTrail(v) { trail = v; live?.setTrail(v); }, setDot(v) { dot = v; live?.setDot(v); },
+    compare(on) { comparison = !!on; live?.compare(on); },
     setSeal(v) { seal = !!v; live?.setSeal(seal); }, sealed: () => seal,
     clear() { live?.clear(); }, seek(v) { time = v; live?.seek(v); },
     frame(dt) { ensure().frame(dt); }, advance() { ensure().advance(); },

@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tokoyo — CHIERO</title>
-<meta name="description" content="Points are placed by the same equation and time. Reduce their number and the remaining points follow the same paths.">
+<meta name="description" content="Touch the jellyfish to trace one point among 40,000. Explore 49 moving works by CHIERO, listen to their patterns and edit their equations.">
 <meta property="og:title" content="Tokoyo">
-<meta property="og:description" content="Points are placed by the same equation and time. Reduce their number and the remaining points follow the same paths.">
+<meta property="og:description" content="Touch the jellyfish to trace one point among 40,000. Explore 49 moving works by CHIERO, listen to their patterns and edit their equations.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chiero.jp/tokoyo/en/">
 <meta property="og:image" content="https://chiero.jp/tokoyo/ogp/en/_top.png">
@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tokoyo">
-<meta name="twitter:description" content="Points are placed by the same equation and time. Reduce their number and the remaining points follow the same paths.">
+<meta name="twitter:description" content="Touch the jellyfish to trace one point among 40,000. Explore 49 moving works by CHIERO, listen to their patterns and edit their equations.">
 <meta name="twitter:image" content="https://chiero.jp/tokoyo/ogp/en/_top.png">
 <link rel="canonical" href="https://chiero.jp/tokoyo/en/">
 <link rel="alternate" hreflang="ja" href="https://chiero.jp/tokoyo/">
@@ -131,33 +131,35 @@
   @media (max-width:560px){ .wrap{padding:0 20px} .works{gap:22px} h1{margin-bottom:4px} }
   @media (max-width:430px){ .lp{display:none} }
 </style>
-<link rel="stylesheet" href="../ui.css?v=202609281243">
+<link rel="stylesheet" href="../ui.css?v=2026121401">
 
 <a class="skip" href="#main">Skip to content</a>
-<main class="wrap" id="main">
-  <p class="lang"><a href="../">日本語</a> <span>/</span> <span class="on">EN</span></p>
+<main class="wrap gallery" id="main">
+  <p class="lang"><button type="button" id="pause-gallery" hidden></button><a href="../">日本語</a> <span>/</span> <span class="on">EN</span></p>
 
   <header class="hero">
     <div class="hz">
       <h1>Tokoyo</h1>
-      <p class="yomi">常世</p>
-      <p class="hlede">Write an equation. Let time pass.<br>Something begins to take shape.</p>
-      <p class="hint">Reduce the points.<br>What remains when the shape disappears?</p>
-      <nav class="hero-nav" aria-label="Explore the work"><a href="#works">Three works from the film</a><a href="#life-works">New creatures</a><a href="#new-works">Awai and five more</a><a href="#chs">Explore by chapter</a></nav>
+      <p class="yomi">常世　 /　 CHIERO</p>
+      <p class="hlede">Touch the jellyfish.<br>Reduce 40,000 points<br>to just one.</p>
+      <p class="hint">When the shape disappears, <br>where does the last point go?</p>
+      <a id="enter" href="./001/">Explore the jellyfish with sound <span>→</span></a>
+      <nav class="hero-nav" aria-label="Explore the work"><a href="#works">Film works</a><a href="#chs">Chapters</a><a href="#index">Find all 49 works</a><a href="#records">Screenings</a></nav>
     </div>
     <!-- STATIC:hero:START --><figure id="hero" class="tokoyo-card" data-work="001_kurage"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/001.png" alt="Kurage — Jellyfish" width="1200" height="630" loading="lazy"></noscript></div><div class="card-bar"><a class="card-title" href="./001/"><span>Kurage — Jellyfish</span><small>Observation 001</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure><!-- STATIC:hero:END -->
   </header>
 
-  <h2 class="section-title">Three observations from the film</h2>
+  <h2 class="section-title">Three more works from the film</h2>
+  <p class="guide">Tap the image to reduce the points. Open a title to pause the work or listen to it.</p>
   <div class="works film-works" id="works"><!-- STATIC:works:START --><figure id="work-026" class="tokoyo-card" data-work="026_ei"><a class="pic" href="./026/" aria-label="Ei — Ray"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/026.png" alt="Ei — Ray" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./026/"><span>Ei — Ray</span><small>Observation 026</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure>
 <figure id="work-020" class="tokoyo-card" data-work="020_ikazuchi"><a class="pic" href="./020/" aria-label="Ikazuchi — Lightning"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/020.png" alt="Ikazuchi — Lightning" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./020/"><span>Ikazuchi — Lightning</span><small>Observation 020</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure>
 <figure id="work-006" class="tokoyo-card" data-work="006_mayu"><a class="pic" href="./006/" aria-label="Mayu — Cocoon"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/006.png" alt="Mayu — Cocoon" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./006/"><span>Mayu — Cocoon</span><small>Observation 006</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure><!-- STATIC:works:END --></div>
-  <section class="intro"><p class="thesis">Points are placed by the same equation and time.<br>Reduce their number and the whole shape becomes harder to see.<br>The remaining points still follow the same paths.</p></section>
-  <h2 class="section-title">Three newly found creatures</h2>
+  <section class="intro"><p class="thesis">Write an equation. Let time pass. Something begins to take shape.<br>Together the points form the bell of a jellyfish or the fins of a ray.</p></section>
+  <h2 class="section-title">Sea creatures</h2>
   <div class="works film-works" id="life-works"><!-- STATIC:life-works:START --><figure id="work-047" class="tokoyo-card" data-work="047_clione"><a class="pic" href="./047/" aria-label="Clione — Sea Angel"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/047.png" alt="Clione — Sea Angel" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./047/"><span>Clione — Sea Angel</span><small>Observation 047</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure>
 <figure id="work-048" class="tokoyo-card" data-work="048_tatsunootoshigo"><a class="pic" href="./048/" aria-label="Tatsunootoshigo — Seahorse"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/048.png" alt="Tatsunootoshigo — Seahorse" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./048/"><span>Tatsunootoshigo — Seahorse</span><small>Observation 048</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure>
 <figure id="work-049" class="tokoyo-card" data-work="049_isoginchaku"><a class="pic" href="./049/" aria-label="Isoginchaku — Sea Anemone"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/049.png" alt="Isoginchaku — Sea Anemone" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./049/"><span>Isoginchaku — Sea Anemone</span><small>Observation 049</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure><!-- STATIC:life-works:END --></div>
-  <h2 class="section-title">Awai and five new observations</h2>
+  <h2 class="section-title">Awai and five variations</h2>
   <div class="works" id="new-works"><!-- STATIC:new-works:START --><figure id="work-041" class="tokoyo-card" data-work="041_awai"><a class="pic" href="./041/" aria-label="Awai — Between"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/041.png" alt="Awai — Between" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./041/"><span>Awai — Between</span><small>Observation 041</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure>
 <figure id="work-042" class="tokoyo-card" data-work="042_hida"><a class="pic" href="./042/" aria-label="Hida — Folds"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/042.png" alt="Hida — Folds" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./042/"><span>Hida — Folds</span><small>Observation 042</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure>
 <figure id="work-043" class="tokoyo-card" data-work="043_futae"><a class="pic" href="./043/" aria-label="Futae — Two Layers"><div class="art-box art-loading"><span>Loading the work…</span><noscript><img src="../ogp/en/043.png" alt="Futae — Two Layers" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./043/"><span>Futae — Two Layers</span><small>Observation 043</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u"> points</span><span class="act">Fewer</span></button></div></figure>
@@ -167,8 +169,60 @@
   <h2 class="section-title" id="chapters-h">Explore by chapter</h2>
   <nav class="chs" id="chs" aria-labelledby="chapters-h"><!-- STATIC:chs:START --><a class="ch" href="./umi/"><span class="k">One</span><span class="nm">The Sea</span><span class="cnt">18 works</span></a><a class="ch" href="./sora/"><span class="k">Two</span><span class="nm">The Sky</span><span class="cnt">7 works</span></a><a class="ch" href="./nanonai/"><span class="k">Three</span><span class="nm">The Nameless</span><span class="cnt">11 works</span></a><a class="ch" href="./katadori/"><span class="k">Four</span><span class="nm">Likeness</span><span class="cnt">7 works</span></a><a class="ch" href="./sakai/"><span class="k">Five</span><span class="nm">The Boundary</span><span class="cnt">6 works</span></a><!-- STATIC:chs:END --></nav>
   <p class="chnote" id="chnote">Numbers follow the order of discovery.</p>
+  <section id="index"><h2 class="section-title">All 49 works</h2>
+    <div class="finder"><input type="search" id="find" aria-label="Search by title or number" placeholder="Search by title or number"><span id="matches" role="status"></span></div>
+    <nav class="index-grid" aria-label="Works by number"><a href="./001/" data-key="001_kurage 水母 Kurage — Jellyfish"><small>001</small>Jellyfish</a>
+<a href="./002/" data-key="002_hana 花 Hana — Flower"><small>002</small>Flower</a>
+<a href="./003/" data-key="003_kai 貝 Kai — Shell"><small>003</small>Shell</a>
+<a href="./004/" data-key="004_ushio 潮 Ushio — Tide"><small>004</small>Tide</a>
+<a href="./005/" data-key="005_sazanami 漣 Sazanami — Ripples"><small>005</small>Ripples</a>
+<a href="./006/" data-key="006_mayu 繭 Mayu — Cocoon"><small>006</small>Cocoon</a>
+<a href="./007/" data-key="007_umiushi 海牛 Umiushi — Sea slug"><small>007</small>Sea slug</a>
+<a href="./008/" data-key="008_umishida 海羊歯 Umishida — Feather star"><small>008</small>Feather star</a>
+<a href="./009/" data-key="009_kingyo 金魚 Kingyo — Goldfish"><small>009</small>Goldfish</a>
+<a href="./010/" data-key="010_tako 蛸 Tako — Octopus"><small>010</small>Octopus</a>
+<a href="./011/" data-key="011_chou 蝶 Chou — Butterfly"><small>011</small>Butterfly</a>
+<a href="./012/" data-key="012_uzu 渦 Uzu — Whirl"><small>012</small>Whirl</a>
+<a href="./013/" data-key="013_obi 帯 Obi — Sash"><small>013</small>Sash</a>
+<a href="./014/" data-key="014_kouseki 航跡 Kouseki — Wake"><small>014</small>Wake</a>
+<a href="./015/" data-key="015_tani 谷 Tani — Valley"><small>015</small>Valley</a>
+<a href="./016/" data-key="016_yose 寄せ Yose — Gathering"><small>016</small>Gathering</a>
+<a href="./017/" data-key="017_meguri めぐり Meguri — Circuit"><small>017</small>Circuit</a>
+<a href="./018/" data-key="018_kaname かなめ Kaname — Pivot"><small>018</small>Pivot</a>
+<a href="./019/" data-key="019_saki さきの谷 Saki no Tani — The valley beyond"><small>019</small>The valley beyond</a>
+<a href="./020/" data-key="020_ikazuchi 雷 Ikazuchi — Lightning"><small>020</small>Lightning</a>
+<a href="./021/" data-key="021_torii 鳥居 Torii — Gate"><small>021</small>Gate</a>
+<a href="./022/" data-key="022_ori 折り Ori — Fold"><small>022</small>Fold</a>
+<a href="./023/" data-key="023_shima 島 Shima — Island"><small>023</small>Island</a>
+<a href="./024/" data-key="024_samon 砂紋 Samon — Sand ripples"><small>024</small>Sand ripples</a>
+<a href="./025/" data-key="025_uo 魚 Uo — Fish"><small>025</small>Fish</a>
+<a href="./026/" data-key="026_ei 鱏 Ei — Ray"><small>026</small>Ray</a>
+<a href="./027/" data-key="027_ika 烏賊 Ika — Squid"><small>027</small>Squid</a>
+<a href="./028/" data-key="028_same 鮫 Same — Shark"><small>028</small>Shark</a>
+<a href="./029/" data-key="029_mure 群れ Mure — Flock"><small>029</small>Flock</a>
+<a href="./030/" data-key="030_fukurou 梟 Fukurou — Owl"><small>030</small>Owl</a>
+<a href="./031/" data-key="031_ryuu 龍 Ryuu — Dragon"><small>031</small>Dragon</a>
+<a href="./032/" data-key="032_hebi 蛇 Hebi — Snake"><small>032</small>Snake</a>
+<a href="./033/" data-key="033_kao 顔 Kao — Face"><small>033</small>Face</a>
+<a href="./034/" data-key="034_iwashidama 鰯玉 Iwashidama — Bait Ball"><small>034</small>Bait Ball</a>
+<a href="./035/" data-key="035_kujirazame 鯨鮫 Kujirazame — Whale Shark"><small>035</small>Whale Shark</a>
+<a href="./036/" data-key="036_ourai 往来 Ōrai — Coming and Going"><small>036</small>Coming and Going</a>
+<a href="./037/" data-key="037_shiome 潮目 Shiome — Tide Line"><small>037</small>Tide Line</a>
+<a href="./038/" data-key="038_neko 猫 Neko — Cat"><small>038</small>Cat</a>
+<a href="./039/" data-key="039_inu 犬 Inu — Dog"><small>039</small>Dog</a>
+<a href="./040/" data-key="040_watari 渡り Watari — The Crossing"><small>040</small>The Crossing</a>
+<a href="./041/" data-key="041_awai あわい Awai — Between"><small>041</small>Between</a>
+<a href="./042/" data-key="042_hida ひだ Hida — Folds"><small>042</small>Folds</a>
+<a href="./043/" data-key="043_futae ふたえ Futae — Two Layers"><small>043</small>Two Layers</a>
+<a href="./044/" data-key="044_hodoke ほどけ Hodoke — Loosening"><small>044</small>Loosening</a>
+<a href="./045/" data-key="045_uraomote うらおもて Uraomote — Front and Back"><small>045</small>Front and Back</a>
+<a href="./046/" data-key="046_hiraki ひらき Hiraki — Opening"><small>046</small>Opening</a>
+<a href="./047/" data-key="047_clione クリオネ Clione — Sea Angel"><small>047</small>Sea Angel</a>
+<a href="./048/" data-key="048_tatsunootoshigo 海馬 Tatsunootoshigo — Seahorse"><small>048</small>Seahorse</a>
+<a href="./049/" data-key="049_isoginchaku 磯巾着 Isoginchaku — Sea Anemone"><small>049</small>Sea Anemone</a>
+</nav></section>
   <details id="catalog"><summary>All observations</summary><div class="works" id="all-works"></div></details>
-  <p class="note">40,000 → 625 → 40 → 1, then back to 40,000. The equation stays the same.<br>At fewer points, dots grow and trails linger to help you follow their paths.<br>Open an observation to hold time or read and rewrite its equation.</p>
+  <p class="note">Tap once more after reaching one point to bring back all 40,000. Open a work to overlay its original shape and trace the last point.</p>
   <div id="records"><!-- STATIC:records:START --><section class="records" aria-labelledby="records-h"><h2 class="section-title" id="records-h">Records</h2><div class="rec-wrap"><ol class="rec-list"><li><time datetime="2026-09-11">2026.09.11</time><div class="rec-what"><span class="rec-ev">O-FEST 2026 International Festival of Experimental Art</span><span class="rec-pl">Moscow · Rouf Space / Video Art Programme #2</span></div><span class="rec-kind">Official Selection &amp; Screening</span><span class="rec-src">Source <a href="https://o-fest.art/en/pages/films/va-02-03">O-FEST film page ↗</a></span></li><li><time datetime="2026-08-01">2026.08.01</time><div class="rec-what"><span class="rec-ev">Published at chiero.jp/tokoyo/</span><span class="rec-pl">14 observations at launch, 49 now</span></div><span class="rec-kind">Published</span><span class="rec-src">Source <a href="https://chiero.jp/tokoyo/">Tokoyo ↗</a></span></li></ol><img class="laurel" src="../assets/o-fest-2026-official-selection-white.svg" alt="O-FEST 2026 Official Selection" width="128" height="128" loading="lazy"></div><dl class="film" aria-label="The short film"><div><dt>Short film</dt><dd>TOKOYO</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Length</dt><dd>3 min 34 sec (screening cut)</dd></div><div><dt>Frame</dt><dd>16:9 · 1920×1080</dd></div><div><dt>Sound</dt><dd>Stereo, no dialogue</dd></div><div><dt>Colour</dt><dd>Black &amp; white</dd></div><div><dt>Equations, drawing, sound, editing</dt><dd>CHIERO</dd></div></dl></section><!-- STATIC:records:END --></div>
   <footer>
     <a href="exhibition/">Exhibitions and screenings</a>
@@ -181,14 +235,14 @@
   </footer>
 </main>
 
-<script src="../kami.js?v=202609281243"></script>
-<script src="../koe.js?v=202609281243"></script>
-<script src="../tsumami.js?v=202609281243"></script>
-<script src="../works.js?v=202609281243"></script>
-<script src="../observations.js?v=202609281243"></script>
+<script src="../kami.js?v=2026121401"></script>
+
+<script src="../tsumami.js?v=2026121401"></script>
+<script src="../works.js?v=2026121401"></script>
+<script src="../observations.js?v=2026121401"></script>
 <!-- 機械に向けた口（WebMCP）。非対応のブラウザでは何も起きない -->
-<script src="../mcp.js?v=202609281243"></script>
-<script src="../events.js?v=202609281243"></script>
-<script src="../cards.js?v=202609281243"></script>
+<script src="../mcp.js?v=2026121401"></script>
+<script src="../events.js?v=2026121401"></script>
+<script src="../cards.js?v=2026121401"></script>
 <script>TOKOYO_CARD.home();</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></html>

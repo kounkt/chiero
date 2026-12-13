@@ -13,6 +13,21 @@ const TOKOYO_CARD = (() => {
   const t = (ja,en) => EN ? en : ja;
 
   const cards = new Set();
+  const pause = document.getElementById('pause-gallery');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  function setPaused(value) {
+    paused = value;
+    for (const {k} of cards) paused ? k.hold() : k.release();
+    if (pause) {
+      pause.hidden = false;
+      pause.textContent = paused ? t('すべて動かす','Play all') : t('すべて止める','Pause all');
+      pause.setAttribute('aria-pressed',String(paused));
+    }
+  }
+  if (pause) pause.onclick = () => setPaused(!paused);
+  motion.addEventListener?.('change', () => { if (motion.matches) setPaused(true); });
+  setPaused(paused);
   let current = null, hover = null, queued = false;
   const setCurrent = c => {
     if (c === current) return;
@@ -36,6 +51,7 @@ const TOKOYO_CARD = (() => {
   addEventListener('resize', queue);
   function watch(entry) {
     cards.add(entry);
+    if (paused) entry.k.hold(); else entry.k.release();
     entry.fig.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = entry; setCurrent(entry); } });
     entry.fig.addEventListener('pointerleave', () => { if (hover === entry) { hover = null; queue(); } });
     entry.fig.addEventListener('focusin', () => setCurrent(entry));
@@ -44,15 +60,11 @@ const TOKOYO_CARD = (() => {
 
   function mount(w, fig, o={}) {
     const root = o.root || './', obs = o.obs || {}, no = w.slug.slice(0,3);
-    const name = EN ? (obs.gloss || w.name) : w.name;
+    const name = EN ? (obs.gloss || w.name).split(' — ').pop() : w.name;
     fig.classList.add('tokoyo-card'); fig.dataset.work = w.slug;
     fig.replaceChildren(); // Replace the static fallback in one synchronous turn.
     const box = document.createElement('div'); box.className = 'art-box';
-    if (!o.head) {
-      const link = document.createElement('a'); link.className = 'pic'; link.href = root+no+'/';
-      link.setAttribute('aria-label',t(name+'の観測を開く','Open observation: '+name));
-      link.append(box); fig.append(link);
-    } else fig.append(box);
+    fig.append(box);
     const fittedSize=()=>Math.max(160,Math.min(o.size||500,Math.round(box.getBoundingClientRect().width)||(o.size||500)));
     let renderSize=fittedSize();
     const k = kami.lazy({...STYLE,...w,mount:box,size:renderSize,step:TAU/300,formulaBand:false,seal:false});
@@ -65,10 +77,50 @@ const TOKOYO_CARD = (() => {
     const title = document.createElement('a'); title.href=root+no+'/'; title.className='card-title';
     const nm = document.createElement('span'); nm.textContent=name;
     const num = document.createElement('small'); num.textContent=t('観測 ','Observation ')+no;
-    title.append(nm,num); bar.append(title);
+    title.append(nm,num);
+    title.setAttribute('aria-label',t(name+'の作品ページへ','Open '+name));
+    bar.append(title);
     const pts = document.createElement('button'); pts.type = 'button'; pts.className = 'card-pts';
     bar.append(pts);
-    const thinner = TSUMAMI.thin(pts, () => k, {n:w.n, cycle:true, compact:true, art:o.head?box:null, slug:w.slug});
+    const thinner = TSUMAMI.thin(pts, () => k, {n:w.n, cycle:true, compact:true, art:box, slug:w.slug});
+    box.setAttribute('aria-describedby','work-title-'+no);
+    const path = title.getAttribute('href');
+    const sync = () => {
+      title.href = path + (thinner.at() ? '?points='+k.shown() : '');
+      if (o.head) {
+        const compare = document.getElementById('cover-compare');
+        if (compare) {
+          compare.hidden = !thinner.at();
+          if (!thinner.at()) { k.compare(false); compare.setAttribute('aria-pressed','false'); compare.textContent = t('元の姿を重ねる','Overlay original'); }
+        }
+        const go = document.getElementById('enter');
+        if (go) go.href = title.href;
+      }
+    };
+    box.addEventListener('tokoyo:pointschange',sync);
+    if (o.head) {
+      const label = document.createElement('span');
+      label.className = 'point-label';
+      label.textContent = t('点の数','Points');
+      pts.hidden = true;
+      bar.append(label);
+      TSUMAMI.scale(bar,thinner,()=>k);
+      const compare = document.createElement('button');
+      compare.id = 'cover-compare';
+      compare.hidden = true; compare.type='button';
+      compare.textContent = t('元の姿を重ねる','Overlay original');
+      compare.setAttribute('aria-pressed','false');
+      compare.onclick = () => {
+        const on = compare.getAttribute('aria-pressed') !== 'true';
+        compare.setAttribute('aria-pressed',String(on));
+        compare.textContent = on ? t('重ねた姿を消す','Hide original') : t('元の姿を重ねる','Overlay original');
+        k.compare(on);
+      };
+      fig.append(compare);
+    }
+    const overlay = o.head ? fig.querySelector('#cover-compare') : null;
+    TSUMAMI.carry(title,()=>k,TAU*(w.loop||1),overlay);
+    if (o.head) TSUMAMI.carry(document.getElementById('enter'),()=>k,TAU*(w.loop||1),overlay);
     fig.append(bar);
     fig.setAttribute('aria-label',t('観測 ','Observation ')+no+' '+name);
     const titleId='work-title-'+no; title.id=titleId; pts.setAttribute('aria-describedby',titleId);
@@ -96,8 +148,23 @@ const TOKOYO_CARD = (() => {
       const nm=document.createElement('span');nm.className='nm';nm.textContent=c.name;
       const count=document.createElement('span');count.className='cnt';count.textContent=c.count+t('作品',' works');
       a.append(ord,nm,count);chs.append(a);}
-    const rest=WORKS.filter(w=>w.slug!=='001_kurage'&&!featured.includes(w.slug)&&!creatures.includes(w.slug)&&!latest.includes(w.slug));
+    const rest=WORKS.slice().sort((a,b)=>a.slug.localeCompare(b.slug)).filter(w=>w.slug!=='001_kurage'&&!featured.includes(w.slug)&&!creatures.includes(w.slug)&&!latest.includes(w.slug));
     document.querySelector('#catalog summary').textContent=t('ほかの観測をひらく（'+rest.length+'作品）','Open the remaining observations ('+rest.length+')');
+    const search = document.getElementById('find');
+    if (search) {
+      const links = [...document.querySelectorAll('.index-grid a')];
+      const filter = () => {
+        const q = search.value.normalize('NFKC').trim().toLowerCase();
+        let n = 0;
+        for (const link of links) {
+          link.hidden = !(link.textContent+' '+link.dataset.key).toLowerCase().includes(q);
+          if (!link.hidden) n++;
+        }
+        document.getElementById('matches').textContent = n ? t(n+'作品',n===1?'1 work':n+' works') : t('該当する作品はありません','No matching works');
+      };
+      search.addEventListener('input',filter);
+      filter();
+    }
     let built=false;document.getElementById('catalog').addEventListener('toggle',e=>{
       if(e.target.open&&!built){built=true;for(const w of rest)build(w.slug,document.getElementById('all-works'));}
     });

@@ -38,22 +38,17 @@
   summary { cursor: pointer; }
   .en { color: #6E6E74; font-size: 12.5px; }
 </style>
-<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="../ui.css?v=2026121401">
 </head>
 <body>
-<main>
+<main class="lab">
+  <nav><a id="return" href="../">← 常世</a><a id="switch" href="../en/run/">English</a></nav>
   <h1>式を走らせる</h1>
   <p class="sub">RUN AN EQUATION — TOKOYO</p>
 
-  <ol>
-    <li><a href="../">作品の頁</a>で「式をコピー」を押す</li>
-    <li>下の枠に貼る</li>
-    <li>「走らせる」を押す</li>
-  </ol>
-  <p class="en">Copy an equation from any work page, paste it below, and run.
-    The same point number and time give the same coordinates.</p>
+  <p id="tip">水母の式を読み込みました。最初の「110」を「75」に変えて「走らせる」を押すと、傘が小さくなります。</p>
 
-  <textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off"
+  <textarea id="src" aria-label="作品の式" spellcheck="false" autocapitalize="off" autocorrect="off"
     placeholder="(i, t, ...) => [x, y]  の形の式をここに貼る"></textarea>
   <div class="btns">
     <button id="run">走らせる</button>
@@ -61,9 +56,10 @@
     <button id="hold" class="ghost" disabled>止める</button>
     <button id="hear">聴く</button>
     <button id="share">共有</button>
+    <button id="reset">元の式に戻す</button>
     <button id="ex">例を入れる</button>
   </div>
-  <p id="err"></p>
+  <p id="err" role="status"></p>
   <div id="stage"></div>
 
   <details>
@@ -79,10 +75,10 @@
   <div class="seal"></div>
 </main>
 
-<script src="../kami.js"></script>
-<script src="../tsumami.js"></script>
-<script src="../koe.js"></script>
-<script src="../works.js"></script>
+<script src="../kami.js?v=2026121401"></script>
+<script src="../tsumami.js?v=2026121401"></script>
+<script src="../koe.js?v=2026121401"></script>
+<script src="../works.js?v=2026121401"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -92,7 +88,8 @@
   /* 基準パラメータ。作品から読み込んだときはその作品の値、素の貼り付けは既定値。
      声（koe）は loop で息の長さが決まるので、ここを引き継ぐ */
   let base = { ink: .22, trail: .85, n: 40000, loop: 1, grid: false };
-  const LADDER = [1, 64, 1000, 40000];
+  const initialTip = $('tip').textContent;
+  stage.addEventListener('tokoyo:play',()=>{ if (k?.isHeld()) $('hold').click(); });
 
   // 例: 繭の骨格を簡素にしたもの（works.js の式そのものではなく、書き換えの入口）
   const EXAMPLE = `(i, t,
@@ -122,7 +119,7 @@
     const size = Math.min(540, stage.clientWidth || 540);
     try {
       k = kami({ mount: stage, size, dpr: 2, n: base.n, ink: base.ink,
-                 trail: base.trail, grid: base.grid, loop: base.loop, step: TAU / 300, dark: true, f });
+                 formulaBand:false, slug:base.slug, trail: base.trail, grid: base.grid, loop: base.loop, step: TAU / 300, dark: true, f });
     } catch (e) {
       err.textContent = '走らせられませんでした（' + e.message + '）。';
       return;
@@ -143,29 +140,32 @@
   /* 作品から来たとき: run/#006_mayu で式を積んで自動で走る。
      番号だけ（#006）でも通す */
   function fromHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = location.hash.slice(1) || '001';
     if (!h) return false;
     const w = WORKS.find(x => x.slug === h || x.slug.slice(0, 3) === h);
     if (!w) return false;
-    base = { ink: w.ink ?? .22, trail: w.trail ?? .85, n: w.n || 40000,
+    base = { slug: w.slug, ink: w.ink ?? .22, trail: w.trail ?? .85, n: w.n || 40000,
              loop: w.loop || 1, grid: !!w.grid };
+    $('return').href='../'+w.slug.slice(0,3)+'/';
+    $('switch').hash=w.slug;
+    $('tip').textContent=w.slug==='001_kurage' ? initialTip : '式の数字を書き換えて「走らせる」を押すと、画が変わります。「元の式に戻す」で初めの姿に戻せます。';
     $('src').value = w.f.toString();
     run();
-    err.textContent = w.name + ' の式を読み込みました。数字を変えて、もう一度走らせてみてください。';
     return true;
   }
 
   $('run').addEventListener('click', run);
   $('hear').disabled = true;      // 走らせるまで声は無い（run() が配線して有効化する）
   addEventListener('hashchange', fromHash);
-  fromHash();
+  $('reset').onclick = fromHash;
+  if (!fromHash()) { location.replace('#001'); }
   TSUMAMI.share($('share'), {
     title: '常世 \u2500 式を走らせる',
     top: '常世 \u30fb 走らせた式', name: '走る式', file: 'tokoyo-run',
     lead: '式を、自分の画面で走らせました。', tail: '',
     url: 'https://chiero.jp/tokoyo/run/'
   }, () => { if (!k) err.textContent = '先に走らせてください。'; return k; });
-  $('ex').addEventListener('click', () => { $('src').value = EXAMPLE; run(); });
+  $('ex').addEventListener('click', () => { $('src').value = EXAMPLE; base={ink:.22, trail:.84, n:40000,loop:2,grid:true}; $('tip').textContent='繭の式を簡単にした例です。「132」を変えると円の大きさが変わります。'; run(); });
 
 })();
 </script>

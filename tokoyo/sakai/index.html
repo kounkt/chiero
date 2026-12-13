@@ -162,12 +162,12 @@
   .tsu b{color:var(--sub);font-weight:400}
   .wrap{max-width:960px}
 </style>
-<link rel="stylesheet" href="../ui.css?v=202609281243">
+<link rel="stylesheet" href="../ui.css?v=2026121401">
 
 <a class="skip" href="#main">本文へ</a>
 <main class="wrap" id="main">
   <a class="back" href="../">← 常世</a>
-  <p class="lang"><a href="../en/sakai/">English</a></p>
+  <p class="lang"><button type="button" id="pause-gallery" hidden></button><a href="../en/sakai/">English</a></p>
 
   <header>
     <p class="no">第五の観測 ・ 6点</p>
@@ -185,10 +185,11 @@
      一度に渡ってしまいます。</p>
     </div>
     
-    <p class="tsu"><b>点を減らしてみてください。</b>40,000 → 625 → 40 → 1。式は同じままです。</p>
+    <p class="tsu">画に触れると、4万の点が625点、40点、1点と減り、次に元の姿に戻ります。作品名を押すと音も聴けます。</p>
   </header>
 
   <div class="list" id="list"></div>
+  <noscript><nav class="index-grid"><a href="../020/">020　雷</a><a href="../021/">021　鳥居</a><a href="../022/">022　折り</a><a href="../023/">023　島</a><a href="../024/">024　砂紋</a><a href="../032/">032　蛇</a></nav></noscript>
 
   <nav class="pn">
     <a class="l" href="../katadori/"><span class="d">前の観測</span>第四の観測　象り</a>
@@ -205,14 +206,14 @@
   </footer>
 </main>
 
-<script src="../kami.js?v=202609281243"></script>
-<script src="../koe.js?v=202609281243"></script>
-<script src="../tsumami.js?v=202609281243"></script>
-<script src="../works.js?v=202609281243"></script>
+<script src="../kami.js?v=2026121401"></script>
+
+<script src="../tsumami.js?v=2026121401"></script>
+<script src="../works.js?v=2026121401"></script>
 <!-- 機械に向けた口（WebMCP）。非対応のブラウザでは何も起きない -->
-<script src="../mcp.js?v=202609281243"></script>
-<script src="../events.js?v=202609281243"></script>
-<script src="../cards.js?v=202609281243"></script>
+<script src="../mcp.js?v=2026121401"></script>
+<script src="../events.js?v=2026121401"></script>
+<script src="../cards.js?v=2026121401"></script>
 <script>
 
 const MINE = ["020_ikazuchi","021_torii","022_ori","023_shima","024_samon","032_hebi"];

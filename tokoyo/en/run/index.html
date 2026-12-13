@@ -40,22 +40,17 @@
   .ja { color: #6E6E74; font-size: 12.5px;
     font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; }
 </style>
-<link rel="stylesheet" href="../../ui.css">
+<link rel="stylesheet" href="../../ui.css?v=2026121401">
 </head>
 <body>
-<main>
+<main class="lab">
+  <nav><a id="return" href="../">← Tokoyo</a><a id="switch" href="../../run/">日本語</a></nav>
   <h1>Run an equation</h1>
   <p class="sub">常世 — 式を走らせる</p>
 
-  <ol>
-    <li>Press <b>Copy the equation</b> on any <a href="../">work page</a></li>
-    <li>Paste it into the box below</li>
-    <li>Press <b>Run</b></li>
-  </ol>
-  <p class="ja">作品の頁で「式をコピー」を押し、下の枠に貼って「走らせる」。
-    同じ点番号と時刻から、同じ座標を計算します。</p>
+  <p id="tip">Change the first 110 to 75 and press Run to shrink the bell of the jellyfish.</p>
 
-  <textarea id="src" spellcheck="false" autocapitalize="off" autocorrect="off"
+  <textarea id="src" aria-label="Equation" spellcheck="false" autocapitalize="off" autocorrect="off"
     placeholder="paste an equation of the form  (i, t, ...) => [x, y]"></textarea>
   <div class="btns">
     <button id="run">Run</button>
@@ -63,9 +58,10 @@
     <button id="hold" class="ghost" disabled>Hold</button>
     <button id="hear">Listen</button>
     <button id="share">Share</button>
+    <button id="reset">Reset equation</button>
     <button id="ex">Load an example</button>
   </div>
-  <p id="err"></p>
+  <p id="err" role="status"></p>
   <div id="stage"></div>
 
   <details>
@@ -81,10 +77,10 @@
   <div class="seal"></div>
 </main>
 
-<script src="../../kami.js"></script>
-<script src="../../tsumami.js"></script>
-<script src="../../koe.js"></script>
-<script src="../../works.js"></script>
+<script src="../../kami.js?v=2026121401"></script>
+<script src="../../tsumami.js?v=2026121401"></script>
+<script src="../../koe.js?v=2026121401"></script>
+<script src="../../works.js?v=2026121401"></script>
 <script>
 /* 英語の面では、つまみの文字と種の一文を先に差し替える。
    これを忘れると札だけ日本語で残る（作品頁と同じ手当て） */
@@ -97,7 +93,8 @@
   /* 基準パラメータ。作品から読み込んだときはその作品の値、素の貼り付けは既定値。
      声（koe）は loop で息の長さが決まるので、ここを引き継ぐ */
   let base = { ink: .22, trail: .85, n: 40000, loop: 1, grid: false };
-  const LADDER = [1, 64, 1000, 40000];
+  const initialTip = $('tip').textContent;
+  stage.addEventListener('tokoyo:play',()=>{ if (k?.isHeld()) $('hold').click(); });
 
   // 例: 繭の骨格を簡素にしたもの（works.js の式そのものではなく、書き換えの入口）
   const EXAMPLE = `(i, t,
@@ -127,7 +124,7 @@
     const size = Math.min(540, stage.clientWidth || 540);
     try {
       k = kami({ mount: stage, size, dpr: 2, n: base.n, ink: base.ink,
-                 trail: base.trail, grid: base.grid, loop: base.loop, step: TAU / 300, dark: true, f });
+                 formulaBand:false, slug:base.slug, trail: base.trail, grid: base.grid, loop: base.loop, step: TAU / 300, dark: true, f });
     } catch (e) {
       err.textContent = 'It could not be run (' + e.message + ').';
       return;
@@ -148,32 +145,32 @@
   /* 作品から来たとき: en/run/#006_mayu で式を積んで自動で走る。
      番号だけ（#006）でも通す */
   function fromHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = location.hash.slice(1) || '001';
     if (!h) return false;
     const w = WORKS.find(x => x.slug === h || x.slug.slice(0, 3) === h);
     if (!w) return false;
-    base = { ink: w.ink ?? .22, trail: w.trail ?? .85, n: w.n || 40000,
+    base = { slug: w.slug, ink: w.ink ?? .22, trail: w.trail ?? .85, n: w.n || 40000,
              loop: w.loop || 1, grid: !!w.grid };
+    $('return').href='../'+w.slug.slice(0,3)+'/';
+    $('switch').hash=w.slug;
+    $('tip').textContent=w.slug==='001_kurage' ? initialTip : 'Change a number and press Run. Choose Reset equation to return to the original.';
     $('src').value = w.f.toString();
     run();
-    /* works.js は日本語名しか持たない（w.name = '繭'）。英語の面に日本語を出さないよう、
-       slug のローマ字部分を使う: '006_mayu' → 'Mayu' */
-    const romaji = w.slug.slice(4).replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
-    err.textContent = 'Loaded the equation of ' + romaji + '. Change a number and run it again.';
     return true;
   }
 
   $('run').addEventListener('click', run);
   $('hear').disabled = true;      // 走らせるまで声は無い（run() が配線して有効化する）
   addEventListener('hashchange', fromHash);
-  fromHash();
+  $('reset').onclick = fromHash;
+  if (!fromHash()) { location.replace('#001'); }
   TSUMAMI.share($('share'), {
     title: 'TOKOYO ─ Run an equation',
     top: 'TOKOYO ・ the equation, run', name: 'a running equation', file: 'tokoyo-run',
     lead: 'I ran the equation on my own screen.', tail: '',
     url: 'https://chiero.jp/tokoyo/en/run/'
   }, () => { if (!k) err.textContent = 'Run it first.'; return k; });
-  $('ex').addEventListener('click', () => { $('src').value = EXAMPLE; run(); });
+  $('ex').addEventListener('click', () => { $('src').value = EXAMPLE; base={ink:.22, trail:.84, n:40000,loop:2,grid:true}; $('tip').textContent='In this simplified Cocoon example, change 132 to resize the circles.'; run(); });
 
 })();
 </script>

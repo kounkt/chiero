@@ -162,12 +162,12 @@
   .tsu b{color:var(--sub);font-weight:400}
   .wrap{max-width:960px}
 </style>
-<link rel="stylesheet" href="../ui.css?v=202609281243">
+<link rel="stylesheet" href="../ui.css?v=2026121401">
 
 <a class="skip" href="#main">本文へ</a>
 <main class="wrap" id="main">
   <a class="back" href="../">← 常世</a>
-  <p class="lang"><a href="../en/umi/">English</a></p>
+  <p class="lang"><button type="button" id="pause-gallery" hidden></button><a href="../en/umi/">English</a></p>
 
   <header>
     <p class="no">第一の観測 ・ 18点</p>
@@ -183,10 +183,11 @@
     <p>烏賊と鮫が来て、いちど閉じました。</p>
     </div>
     <span class="st">この章はまだ開いています</span>
-    <p class="tsu"><b>点を減らしてみてください。</b>40,000 → 625 → 40 → 1。式は同じままです。</p>
+    <p class="tsu">画に触れると、4万の点が625点、40点、1点と減り、次に元の姿に戻ります。作品名を押すと音も聴けます。</p>
   </header>
 
   <div class="list" id="list"></div>
+  <noscript><nav class="index-grid"><a href="../001/">001　水母</a><a href="../004/">004　潮</a><a href="../005/">005　漣</a><a href="../007/">007　海牛</a><a href="../008/">008　海羊歯</a><a href="../009/">009　金魚</a><a href="../010/">010　蛸</a><a href="../025/">025　魚</a><a href="../026/">026　鱏</a><a href="../027/">027　烏賊</a><a href="../028/">028　鮫</a><a href="../034/">034　鰯玉</a><a href="../035/">035　鯨鮫</a><a href="../037/">037　潮目</a><a href="../040/">040　渡り</a><a href="../047/">047　クリオネ</a><a href="../048/">048　海馬</a><a href="../049/">049　磯巾着</a></nav></noscript>
 
   <nav class="pn">
     <span></span>
@@ -203,14 +204,14 @@
   </footer>
 </main>
 
-<script src="../kami.js?v=202609281243"></script>
-<script src="../koe.js?v=202609281243"></script>
-<script src="../tsumami.js?v=202609281243"></script>
-<script src="../works.js?v=202609281243"></script>
+<script src="../kami.js?v=2026121401"></script>
+
+<script src="../tsumami.js?v=2026121401"></script>
+<script src="../works.js?v=2026121401"></script>
 <!-- 機械に向けた口（WebMCP）。非対応のブラウザでは何も起きない -->
-<script src="../mcp.js?v=202609281243"></script>
-<script src="../events.js?v=202609281243"></script>
-<script src="../cards.js?v=202609281243"></script>
+<script src="../mcp.js?v=2026121401"></script>
+<script src="../events.js?v=2026121401"></script>
+<script src="../cards.js?v=2026121401"></script>
 <script>
 
 const MINE = ["001_kurage","004_ushio","005_sazanami","007_umiushi","008_umishida","009_kingyo","010_tako","025_uo","026_ei","027_ika","028_same","034_iwashidama","035_kujirazame","037_shiome","040_watari","047_clione","048_tatsunootoshigo","049_isoginchaku"];

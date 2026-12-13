@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>常世 — CHIERO</title>
-<meta name="description" content="点は、同じ式と時間から配置されています。数を減らしても、残った点は同じ道を進みます。">
+<meta name="description" content="水母を描く4万の点をひとつまで減らして、残った点の道をたどれます。数式と時間が生む49作品をブラウザで動かし、点の配置を音でも楽しめます。">
 <meta property="og:title" content="常世">
-<meta property="og:description" content="点は、同じ式と時間から配置されています。数を減らしても、残った点は同じ道を進みます。">
+<meta property="og:description" content="水母を描く4万の点をひとつまで減らして、残った点の道をたどれます。数式と時間が生む49作品をブラウザで動かし、点の配置を音でも楽しめます。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chiero.jp/tokoyo/">
 <meta property="og:image" content="https://chiero.jp/tokoyo/ogp/_top.png">
@@ -13,7 +13,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="常世">
-<meta name="twitter:description" content="点は、同じ式と時間から配置されています。数を減らしても、残った点は同じ道を進みます。">
+<meta name="twitter:description" content="水母を描く4万の点をひとつまで減らして、残った点の道をたどれます。数式と時間が生む49作品をブラウザで動かし、点の配置を音でも楽しめます。">
 <meta name="twitter:image" content="https://chiero.jp/tokoyo/ogp/_top.png">
 <link rel="canonical" href="https://chiero.jp/tokoyo/">
 <link rel="alternate" hreflang="ja" href="https://chiero.jp/tokoyo/">
@@ -161,33 +161,35 @@
   /* 狭い画面で畳むのは巡りの秒だけ。点の数は中心のつまみの手応えなので残す */
   @media (max-width:430px){ .lp{display:none} }
 </style>
-<link rel="stylesheet" href="./ui.css?v=202609281243">
+<link rel="stylesheet" href="./ui.css?v=2026121401">
 
 <a class="skip" href="#main">本文へ</a>
-<main class="wrap" id="main">
-  <p class="lang"><span class="on">日本語</span> <span>/</span> <a href="./en/">EN</a></p>
+<main class="wrap gallery" id="main">
+  <p class="lang"><button type="button" id="pause-gallery" hidden></button><span class="on">日本語</span> <span>/</span> <a href="./en/">EN</a></p>
 
   <header class="hero">
     <div class="hz">
       <h1>常世</h1>
-      <p class="yomi">TOKOYO</p>
-      <p class="hlede">式を書く。時間を流す。<br>すると、何かに見えてくる。</p>
-      <p class="hint">点を減らしてみてください。<br>姿が消えたあとに、何が残るでしょう。</p>
-      <nav class="hero-nav" aria-label="作品の入口"><a href="#works">短編の三作品</a><a href="#life-works">新しい生き物</a><a href="#new-works">あわいと五つ</a><a href="#chs">章から探す</a></nav>
+      <p class="yomi">TOKOYO　 /　 CHIERO</p>
+      <p class="hlede">水母に触れて、<br>4万の点をひとつまで<br>減らしてみてください。</p>
+      <p class="hint">姿が消えたあと、最後の一点は<br>どこを通るでしょう。</p>
+      <a id="enter" href="./001/">水母の動きと音を楽しむ <span>→</span></a>
+      <nav class="hero-nav" aria-label="作品の入口"><a href="#works">短編の作品</a><a href="#chs">五つの章</a><a href="#index">全49作品を探す</a><a href="#records">上映記録</a></nav>
     </div>
     <!-- STATIC:hero:START --><figure id="hero" class="tokoyo-card" data-work="001_kurage"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/001.png" alt="水母" width="1200" height="630" loading="lazy"></noscript></div><div class="card-bar"><a class="card-title" href="./001/"><span>水母</span><small>観測 001</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure><!-- STATIC:hero:END -->
   </header>
 
-  <h2 class="section-title">短編から、三つの観測</h2>
+  <h2 class="section-title">水母とともに短編『TOKOYO』に登場する三作</h2>
+  <p class="guide">画に触れると点が減ります。作品名を押すと、動きを止めたり、音を聴いたりできます。</p>
   <div class="works film-works" id="works"><!-- STATIC:works:START --><figure id="work-026" class="tokoyo-card" data-work="026_ei"><a class="pic" href="./026/" aria-label="鱏"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/026.png" alt="鱏" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./026/"><span>鱏</span><small>観測 026</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
 <figure id="work-020" class="tokoyo-card" data-work="020_ikazuchi"><a class="pic" href="./020/" aria-label="雷"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/020.png" alt="雷" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./020/"><span>雷</span><small>観測 020</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
 <figure id="work-006" class="tokoyo-card" data-work="006_mayu"><a class="pic" href="./006/" aria-label="繭"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/006.png" alt="繭" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./006/"><span>繭</span><small>観測 006</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure><!-- STATIC:works:END --></div>
-  <section class="intro"><p class="thesis">点は、同じ式と時間から配置されています。<br>数を減らすと、全体の姿が見えなくなります。<br>残った点は、それでも同じ道を進んでいます。</p></section>
-  <h2 class="section-title">新しく見つけた、三つの生き物</h2>
+  <section class="intro"><p class="thesis">式を書く。時間を流す。すると、何かに見えてくる。<br>水母の傘も、鱏のひれも、点が集まって初めて見えてきます。</p></section>
+  <h2 class="section-title">海の生き物</h2>
   <div class="works film-works" id="life-works"><!-- STATIC:life-works:START --><figure id="work-047" class="tokoyo-card" data-work="047_clione"><a class="pic" href="./047/" aria-label="クリオネ"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/047.png" alt="クリオネ" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./047/"><span>クリオネ</span><small>観測 047</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
 <figure id="work-048" class="tokoyo-card" data-work="048_tatsunootoshigo"><a class="pic" href="./048/" aria-label="海馬"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/048.png" alt="海馬" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./048/"><span>海馬</span><small>観測 048</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
 <figure id="work-049" class="tokoyo-card" data-work="049_isoginchaku"><a class="pic" href="./049/" aria-label="磯巾着"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/049.png" alt="磯巾着" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./049/"><span>磯巾着</span><small>観測 049</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure><!-- STATIC:life-works:END --></div>
-  <h2 class="section-title">あわいと、新しい五つ</h2>
+  <h2 class="section-title">「あわい」からの六作</h2>
   <div class="works" id="new-works"><!-- STATIC:new-works:START --><figure id="work-041" class="tokoyo-card" data-work="041_awai"><a class="pic" href="./041/" aria-label="あわい"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/041.png" alt="あわい" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./041/"><span>あわい</span><small>観測 041</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
 <figure id="work-042" class="tokoyo-card" data-work="042_hida"><a class="pic" href="./042/" aria-label="ひだ"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/042.png" alt="ひだ" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./042/"><span>ひだ</span><small>観測 042</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
 <figure id="work-043" class="tokoyo-card" data-work="043_futae"><a class="pic" href="./043/" aria-label="ふたえ"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/043.png" alt="ふたえ" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./043/"><span>ふたえ</span><small>観測 043</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
@@ -197,8 +199,60 @@
   <h2 class="section-title" id="chapters-h">章から探す</h2>
   <nav class="chs" id="chs" aria-labelledby="chapters-h"><!-- STATIC:chs:START --><a class="ch" href="./umi/"><span class="k">第一</span><span class="nm">海</span><span class="cnt">18作品</span></a><a class="ch" href="./sora/"><span class="k">第二</span><span class="nm">空</span><span class="cnt">7作品</span></a><a class="ch" href="./nanonai/"><span class="k">第三</span><span class="nm">名のないもの</span><span class="cnt">11作品</span></a><a class="ch" href="./katadori/"><span class="k">第四</span><span class="nm">象り</span><span class="cnt">7作品</span></a><a class="ch" href="./sakai/"><span class="k">第五</span><span class="nm">境</span><span class="cnt">6作品</span></a><!-- STATIC:chs:END --></nav>
   <p class="chnote" id="chnote">番号は見つかった順です。</p>
+  <section id="index"><h2 class="section-title">全49作品</h2>
+    <div class="finder"><input type="search" id="find" aria-label="作品名か番号で検索" placeholder="作品名か番号で検索"><span id="matches" role="status"></span></div>
+    <nav class="index-grid" aria-label="番号順の作品一覧"><a href="./001/" data-key="001_kurage 水母 Kurage — Jellyfish"><small>001</small>水母</a>
+<a href="./002/" data-key="002_hana 花 Hana — Flower"><small>002</small>花</a>
+<a href="./003/" data-key="003_kai 貝 Kai — Shell"><small>003</small>貝</a>
+<a href="./004/" data-key="004_ushio 潮 Ushio — Tide"><small>004</small>潮</a>
+<a href="./005/" data-key="005_sazanami 漣 Sazanami — Ripples"><small>005</small>漣</a>
+<a href="./006/" data-key="006_mayu 繭 Mayu — Cocoon"><small>006</small>繭</a>
+<a href="./007/" data-key="007_umiushi 海牛 Umiushi — Sea slug"><small>007</small>海牛</a>
+<a href="./008/" data-key="008_umishida 海羊歯 Umishida — Feather star"><small>008</small>海羊歯</a>
+<a href="./009/" data-key="009_kingyo 金魚 Kingyo — Goldfish"><small>009</small>金魚</a>
+<a href="./010/" data-key="010_tako 蛸 Tako — Octopus"><small>010</small>蛸</a>
+<a href="./011/" data-key="011_chou 蝶 Chou — Butterfly"><small>011</small>蝶</a>
+<a href="./012/" data-key="012_uzu 渦 Uzu — Whirl"><small>012</small>渦</a>
+<a href="./013/" data-key="013_obi 帯 Obi — Sash"><small>013</small>帯</a>
+<a href="./014/" data-key="014_kouseki 航跡 Kouseki — Wake"><small>014</small>航跡</a>
+<a href="./015/" data-key="015_tani 谷 Tani — Valley"><small>015</small>谷</a>
+<a href="./016/" data-key="016_yose 寄せ Yose — Gathering"><small>016</small>寄せ</a>
+<a href="./017/" data-key="017_meguri めぐり Meguri — Circuit"><small>017</small>めぐり</a>
+<a href="./018/" data-key="018_kaname かなめ Kaname — Pivot"><small>018</small>かなめ</a>
+<a href="./019/" data-key="019_saki さきの谷 Saki no Tani — The valley beyond"><small>019</small>さきの谷</a>
+<a href="./020/" data-key="020_ikazuchi 雷 Ikazuchi — Lightning"><small>020</small>雷</a>
+<a href="./021/" data-key="021_torii 鳥居 Torii — Gate"><small>021</small>鳥居</a>
+<a href="./022/" data-key="022_ori 折り Ori — Fold"><small>022</small>折り</a>
+<a href="./023/" data-key="023_shima 島 Shima — Island"><small>023</small>島</a>
+<a href="./024/" data-key="024_samon 砂紋 Samon — Sand ripples"><small>024</small>砂紋</a>
+<a href="./025/" data-key="025_uo 魚 Uo — Fish"><small>025</small>魚</a>
+<a href="./026/" data-key="026_ei 鱏 Ei — Ray"><small>026</small>鱏</a>
+<a href="./027/" data-key="027_ika 烏賊 Ika — Squid"><small>027</small>烏賊</a>
+<a href="./028/" data-key="028_same 鮫 Same — Shark"><small>028</small>鮫</a>
+<a href="./029/" data-key="029_mure 群れ Mure — Flock"><small>029</small>群れ</a>
+<a href="./030/" data-key="030_fukurou 梟 Fukurou — Owl"><small>030</small>梟</a>
+<a href="./031/" data-key="031_ryuu 龍 Ryuu — Dragon"><small>031</small>龍</a>
+<a href="./032/" data-key="032_hebi 蛇 Hebi — Snake"><small>032</small>蛇</a>
+<a href="./033/" data-key="033_kao 顔 Kao — Face"><small>033</small>顔</a>
+<a href="./034/" data-key="034_iwashidama 鰯玉 Iwashidama — Bait Ball"><small>034</small>鰯玉</a>
+<a href="./035/" data-key="035_kujirazame 鯨鮫 Kujirazame — Whale Shark"><small>035</small>鯨鮫</a>
+<a href="./036/" data-key="036_ourai 往来 Ōrai — Coming and Going"><small>036</small>往来</a>
+<a href="./037/" data-key="037_shiome 潮目 Shiome — Tide Line"><small>037</small>潮目</a>
+<a href="./038/" data-key="038_neko 猫 Neko — Cat"><small>038</small>猫</a>
+<a href="./039/" data-key="039_inu 犬 Inu — Dog"><small>039</small>犬</a>
+<a href="./040/" data-key="040_watari 渡り Watari — The Crossing"><small>040</small>渡り</a>
+<a href="./041/" data-key="041_awai あわい Awai — Between"><small>041</small>あわい</a>
+<a href="./042/" data-key="042_hida ひだ Hida — Folds"><small>042</small>ひだ</a>
+<a href="./043/" data-key="043_futae ふたえ Futae — Two Layers"><small>043</small>ふたえ</a>
+<a href="./044/" data-key="044_hodoke ほどけ Hodoke — Loosening"><small>044</small>ほどけ</a>
+<a href="./045/" data-key="045_uraomote うらおもて Uraomote — Front and Back"><small>045</small>うらおもて</a>
+<a href="./046/" data-key="046_hiraki ひらき Hiraki — Opening"><small>046</small>ひらき</a>
+<a href="./047/" data-key="047_clione クリオネ Clione — Sea Angel"><small>047</small>クリオネ</a>
+<a href="./048/" data-key="048_tatsunootoshigo 海馬 Tatsunootoshigo — Seahorse"><small>048</small>海馬</a>
+<a href="./049/" data-key="049_isoginchaku 磯巾着 Isoginchaku — Sea Anemone"><small>049</small>磯巾着</a>
+</nav></section>
   <details id="catalog"><summary>ほかの観測をひらく</summary><div class="works" id="all-works"></div></details>
-  <p class="note">40,000 → 625 → 40 → 1 の次は、40,000に戻ります。式は同じままです。<br>少数点では、点を大きくし、残像を長くして通り道を見やすくしています。<br>各観測の頁では、時を止めたり、式を読んで書き換えたりできます。</p>
+  <p class="note">点をひとつまで減らしたら、もう一度画に触れると4万点に戻ります。作品ページでは、元の姿を重ねて一点の道をたどれます。</p>
   <div id="records"><!-- STATIC:records:START --><section class="records" aria-labelledby="records-h"><h2 class="section-title" id="records-h">記録</h2><div class="rec-wrap"><ol class="rec-list"><li><time datetime="2026-09-11">2026.09.11</time><div class="rec-what"><span class="rec-ev">O-FEST 2026 国際実験芸術祭</span><span class="rec-pl">モスクワ・Rouf Space ／ Video Art Programme #2</span></div><span class="rec-kind">公式選出・上映</span><span class="rec-src">出典 <a href="https://o-fest.art/en/pages/films/va-02-03">O-FEST 公式の作品頁 ↗</a></span></li><li><time datetime="2026-08-01">2026.08.01</time><div class="rec-what"><span class="rec-ev">chiero.jp/tokoyo/ で公開</span><span class="rec-pl">公開時は14の観測。いまは49</span></div><span class="rec-kind">公開</span><span class="rec-src">出典 <a href="https://chiero.jp/tokoyo/">常世 ↗</a></span></li></ol><img class="laurel" src="assets/o-fest-2026-official-selection-white.svg" alt="O-FEST 2026 Official Selection" width="128" height="128" loading="lazy"></div><dl class="film" aria-label="短編の仕様"><div><dt>短編</dt><dd>TOKOYO</dd></div><div><dt>制作</dt><dd>2026</dd></div><div><dt>尺</dt><dd>3分34秒（上映版）</dd></div><div><dt>画面</dt><dd>16:9・1920×1080</dd></div><div><dt>音</dt><dd>ステレオ・台詞なし</dd></div><div><dt>色</dt><dd>モノクロ</dd></div><div><dt>式・描画・音・編集</dt><dd>CHIERO</dd></div></dl></section><!-- STATIC:records:END --></div>
   <footer>
     <a href="exhibition/">展示・上映の相談</a>
@@ -211,15 +265,15 @@
   </footer>
 </main>
 
-<script src="./kami.js?v=202609281243"></script>
-<script src="./koe.js?v=202609281243"></script>
-<script src="./tsumami.js?v=202609281243"></script>
-<script src="./works.js?v=202609281243"></script>
-<script src="./observations.js?v=202609281243"></script>
+<script src="./kami.js?v=2026121401"></script>
+
+<script src="./tsumami.js?v=2026121401"></script>
+<script src="./works.js?v=2026121401"></script>
+<script src="./observations.js?v=2026121401"></script>
 <!-- 機械に向けた口（WebMCP）。対応していないブラウザでは何も起きない。
      人が見る面はここより上で完結しており、この一行は見た目に触れない -->
-<script src="./mcp.js?v=202609281243"></script>
-<script src="./events.js?v=202609281243"></script>
-<script src="./cards.js?v=202609281243"></script>
+<script src="./mcp.js?v=2026121401"></script>
+<script src="./events.js?v=2026121401"></script>
+<script src="./cards.js?v=2026121401"></script>
 <script>TOKOYO_CARD.home();</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></html>

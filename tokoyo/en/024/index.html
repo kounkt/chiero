@@ -169,7 +169,7 @@
     .lb-more{grid-column:2;grid-row:5;padding-bottom:10px}
   }
 </style>
-<link rel="stylesheet" href="../../ui.css?v=202609281243">
+<link rel="stylesheet" href="../../ui.css?v=2026121401">
 
 <a class="skip" href="#main">Skip to content</a>
 <main class="room" id="main">
@@ -186,28 +186,37 @@
   </header>
 
   <div class="room-stage">
-  <figure id="fig">
-    <div id="art"></div>
-    <div class="time" id="track" role="slider" tabindex="0" aria-label="Time in the work" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="rail"><span class="tm" id="tm"></span></div></div>
+  <figure id="fig" data-work="024_samon">
+    <div id="art" aria-describedby="description"><img src="../../ogp/024.png" width="1200" height="630" alt="Samon — Sand ripples"></div>
+    <div class="timeline">
+      <div class="time" id="track" role="slider" tabindex="0" aria-label="Time in the work" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="rail" id="rail"><span class="tm" id="tm"></span></div></div>
+      <span id="clock" aria-hidden="true"></span>
+    </div>
+    <div class="fs-actions">
+      <button id="fs-play">Pause</button>
+      <button id="fs-thin">Fewer points</button>
+      <button class="exit-full">Exit full screen</button>
+    </div>
   </figure>
   </div>
 
   <div class="lb-act">
-    <button id="thin" class="lb-primary">Fewer points</button>
-    <div class="lb-sub" role="group" aria-label="Other controls">
-      <button id="hold" type="button">Hold</button>
-      <button id="full" type="button">Full screen</button>
-      <button id="hear" type="button">Listen</button>
-      <button id="share" type="button">Share</button>
-      <a class="playlink" href="../run/#024_samon">Play with it</a>
+    <div id="levels"><p>Tap the image or choose a point count.</p></div>
+    <div class="actions">
+      <button id="thin" hidden>Fewer points</button>
+      <button id="compare" aria-pressed="false" disabled>Overlay original</button>
+      <button id="hold">Pause</button>
+      <button id="full">Full screen</button>
     </div>
-    <p class="tsu">
-    <b>Press the picture or the button to reduce the points.</b>40,000 → 625 → 40 → 1, then back to 40,000.<br>
-    At fewer points, dots grow and trails linger to help you follow their paths.<br>
-    <b>“Listen” maps the displayed points to sound.</b>Changing the count rebuilds the sound.
-    </p>
+    <div class="lb-sub">
+      <button id="hear">Listen</button>
+      <a class="playlink" href="../run/#024_samon">Edit equation</a>
+      <button id="share">Share</button>
+    </div>
+    <label hidden class="volume">Volume <input type="range" min="0" max="100" value="75" id="volume"></label>
+    <p class="tsu">Drag the timeline to pause at any moment. Choose Listen to hear the pattern of the points.</p>
   </div>
-
+  <noscript><p>Enable JavaScript to animate this work.</p></noscript>
   <dl class="lb-meta">
     <div><dt>Chapter</dt><dd><a href="../sakai/">The Boundary</a></dd></div>
     <div><dt>Year</dt><dd>2026</dd></div>
@@ -218,7 +227,7 @@
   </dl>
 
   <div class="lb-more">
-  <div class="obs">
+  <div class="obs" id="description">
     <p>Joining the places equally near to three stones.</p>
     <p>Around a stone it becomes a ring.<br>
      Far from the stones the lines run straight.</p>
@@ -246,15 +255,13 @@
     <code id="sha">sha256:dc866128c6647e224ad29a6ccf8ae50e89e790007137995a34727f09f3e74867</code>
     <p id="warn"></p>
     <p class="say">The same point number and time give the same coordinates.<br>Trails and the appearance of points depend on rendering settings and the device.</p>
-    <p class="how">The button above takes the equation out as it is. To count it again yourself:</p>
+    <p class="how">On a Mac, copy the equation and run this command in Terminal to verify its fingerprint.</p>
     <pre>pbpaste &gt; f.txt &amp;&amp; printf %s "$(cat f.txt)" | shasum -a 256</pre>
     <p class="take"><b>Take it and run it.</b>What appears when you change the equation? <a class="runlink" href="../run/#024_samon">Run and rewrite this equation →</a></p>
   </details>
 
-  <nav class="pn">
-    <a class="l" href="../023/"><span class="d">Previous</span>Shima — Island</a>
-    <a class="r" href="../025/"><span class="d">Next</span>Uo — Fish</a>
-  </nav>
+  <nav class="pn"><a class="l" href="../023/"><span class="d">Previous　023</span>Shima — Island</a><a class="r" href="../025/"><span class="d">Next　025</span>Uo — Fish</a></nav>
+  <a class="all-link" href="../#index">Browse all 49 works →</a>
 
   <footer>
     <span>Tokoyo — CHIERO</span>
@@ -268,156 +275,12 @@
  </div>
 </main>
 
-<script src="../../kami.js?v=202609281243"></script>
-<script src="../../koe.js?v=202609281243"></script>
-<script src="../../tsumami.js?v=202609281243"></script>
-<script src="../../works.js?v=202609281243"></script>
+<script src="../../kami.js?v=2026121401"></script>
+<script src="../../koe.js?v=2026121401"></script>
+<script src="../../tsumami.js?v=2026121401"></script>
+<script src="../../works.js?v=2026121401"></script>
 <!-- 機械に向けた口（WebMCP）。非対応のブラウザでは何も起きない -->
-<script src="../../mcp.js?v=202609281243"></script>
-<script src="../../events.js?v=202609281243"></script>
-<script src="../../cards.js?v=202609281243"></script>
-<script>
-
-const w = WORKS.find(x => x.slug === '024_samon');
-const art = document.getElementById('art'), fig = document.getElementById('fig');
-let formulaBand = false;
-const fittedSize=()=>Math.max(160,Math.min(820,Math.round(art.getBoundingClientRect().width)||612));
-let k = kami(Object.assign({ mount: art, size: fittedSize(), step: TAU / 300, formulaBand }, STYLE, w));
-
-/* 時を手に渡す。
-   残像は履歴なので、時刻を飛ばしただけだと前にいた場所の光が幽霊として残る。
-   飛んだら残像を消し、少し手前から順に進めて履歴を作り直す。
-   作り直すコマ数は作品の重さで変わる（海牛は繭の5倍重い）ので、
-   1コマの実測時間から予算内に収まる数を決める。 */
-const FR = Math.round(1 * 300);
-const track = document.getElementById('track'), tm = document.getElementById('tm');
-const rail = track.firstElementChild;
-
-let per = 8;                                   // 1コマの所要ミリ秒（作り直すたび実測）
-function measure() {
-  const before = k.now();
-  const t0 = performance.now(); for (let i = 0; i < 5; i++) k.advance();
-  per = Math.max(1, (performance.now() - t0) / 5);
-  k.clear(); k.seek(before);
-}
-measure();
-const depth = (budget) => Math.max(4, Math.min(34, Math.round(budget / per)));
-
-function jump(f, budget) {
-  k.clear();
-  const back = depth(budget);
-  let s = f - back; if (s < 0) s += FR;        // 周期なので、戻る代わりに回り込む
-  k.seek(s * k.step);
-  for (let i = 0; i < back; i++) k.advance();
-}
-
-const hb = document.getElementById('hold');
-const setHold = (on) => {
-  if (on) k.hold(); else k.release();
-  hb.textContent = on ? "Resume" : "Hold";
-  hb.setAttribute('aria-pressed', String(on));
-  if (typeof sync === 'function') sync(on);
-};
-hb.onclick = () => setHold(!k.isHeld());
-art.addEventListener('tokoyo:holdchange', () => setHold(k.isHeld()));
-track.addEventListener('keydown', e => {
-  if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-  e.preventDefault(); setHold(true);
-  const current = Math.round(k.now()/k.step)%FR;
-  jump(e.key === 'Home' ? 0 : e.key === 'End' ? FR-1 : (current + (e.key === 'ArrowRight' ? 3 : -3) + FR)%FR, 110);
-});
-
-const at = (e) => {
-  const r = rail.getBoundingClientRect();
-  return Math.max(0, Math.min(FR - 1, Math.round((e.clientX - r.left) / r.width * FR)));
-};
-let drag = false, want = null, busy = false;
-const pump = () => {
-  busy = false;
-  if (want === null) return;
-  const f = want; want = null;
-  jump(f, 110);
-};
-track.addEventListener('pointerdown', (e) => {
-  track.setPointerCapture(e.pointerId);
-  drag = true; setHold(true); jump(at(e), 110); e.preventDefault();
-});
-track.addEventListener('pointermove', (e) => {
-  if (!drag) return;
-  want = at(e);
-  if (!busy) { busy = true; requestAnimationFrame(pump); }
-});
-const drop = (e) => { if (!drag) return; drag = false; want = null; jump(at(e), 260); };
-track.addEventListener('pointerup', drop);
-track.addEventListener('pointercancel', drop);
-
-// 印は実際の時刻から描く。表示と中身がずれない
-(function paint() {
-  const f = ((k.now() / k.step) % FR + FR) % FR;
-  tm.style.left = (f / FR * 100) + '%';
-  track.setAttribute('aria-valuenow', (f / 60).toFixed(2));
-  requestAnimationFrame(paint);
-})();
-
-/* 全画面。canvas を CSS で引き伸ばすと点が滲むので（一点＝実ピクセル1個）、
-   その大きさで作り直す。残像は履歴なので、作り直したあと少し進めて溜め直す。 */
-function remake(size, full) {
-  if (full) fig.style.setProperty('--fsw', size + 'px');
-  else fig.style.removeProperty('--fsw');
-  const at = k.now(), was = k.isHeld();
-  k.destroy();
-  art.innerHTML = '';
-  k = kami(Object.assign({ mount: art, size, step: TAU / 300, formulaBand }, STYLE, w));
-  k.seek(at - 34 * k.step);
-  for (let i = 0; i < 34; i++) k.advance();
-  if (was) k.hold(); else k.release();
-  thinner.apply();          // 減らしていた段を、作り直した画にも戻す
-  measure();
-}
-
-/* 関係を減らす。この作品の中心にあるつまみなので、つまみの先頭に置く。
-   実体は tsumami.js（一覧・章の頁と同じもの）。画を押しても同じことが起きる。 */
-const cnt = document.getElementById('cnt');
-const thinner = TSUMAMI.thin(document.getElementById('thin'), () => k,
-  { n: w.n, cnt, art, cycle: true, slug:w.slug });
-
-// 全画面と聴くは共有のつまみ（一覧・章の頁と同じもの）。同時に鳴るのは一体だけ
-TSUMAMI.full(document.getElementById('full'), fig, (px) => remake(px || fittedSize(), !!px));
-const voice = TSUMAMI.hear(document.getElementById('hear'), w, () => k);
-function sync(held) { voice.sync(held); }
-setHold(k.isHeld());
-document.getElementById('formula').textContent = k.src;
-document.getElementById('plate').addEventListener('change', e => {
-  formulaBand = e.target.checked;
-  remake(k.size, !!document.fullscreenElement || fig.classList.contains('full'));
-});
-
-// 第三引数を渡すと、いま見えている画から縦の一枚を組んで一緒に出す（ストーリーズ向け）
-TSUMAMI.share(document.getElementById('share'), {
-  title: "Tokoyo 024 Samon — Sand ripples",
-  top: "OBSERVATION 024", name: '砂紋', file: 'tokoyo-024',
-  lead: "Joining the places equally near to three stones.", tail: "The lines are the same width from beginning to end.It looks crowded not because the spacing is narrowbut because that is where nearness changes fastest.",
-  url: 'https://chiero.jp/tokoyo/en/024/'
-}, () => k);
-
-const btn = document.getElementById('copy');
-btn.onclick = async () => {
-  try { await navigator.clipboard.writeText(k.src); }
-  catch { const ta = document.createElement('textarea'); ta.value = k.src;
-          (document.body || document.documentElement).appendChild(ta);
-          ta.select(); document.execCommand('copy'); ta.remove(); }
-  btn.textContent = "Copied"; btn.className = 'done';
-  setTimeout(() => { btn.textContent = "Copy the equation"; btn.className = 'ghost'; }, 1600);
-};
-
-// 刻んだ指紋と、いま走っている式の指紋を突き合わせる。違えば黙らずに申告する
-(async () => {
-  if (!crypto.subtle) return;
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k.src));
-  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-  if (hex === 'dc866128c6647e224ad29a6ccf8ae50e89e790007137995a34727f09f3e74867') return;
-  const el = document.getElementById('warn');
-  el.textContent = 'The equation now running has fingerprint sha256:' + hex + ', which does not match the value stamped above. Either the stamp is stale or the equation has been replaced.';
-})();
-</script>
+<script src="../../mcp.js?v=2026121401"></script>
+<script src="../../events.js?v=2026121401"></script>
+<script src="../../room.js?v=2026121401"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></html>
