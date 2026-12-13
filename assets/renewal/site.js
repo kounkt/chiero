@@ -5,11 +5,19 @@ const canvas=document.querySelector('.slope-canvas');
 let stopSlope=()=>{};
 if(canvas)stopSlope=startSlope(canvas,{reduced:preference.matches});
 document.querySelectorAll('.mobile-menu').forEach(menu=>{
+  const closeOutside = event => { if (menu.open && !menu.contains(event.target)) menu.open=false; };
+  document.addEventListener('click',closeOutside);
+  document.addEventListener('focusin',closeOutside);
+  matchMedia('(max-width:960px)').addEventListener('change',()=>{menu.open=false;});
   menu.addEventListener('click',event=>{if(event.target.closest('a'))menu.open=false;});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
 });
 const motionButton=document.querySelector('.motion-button');
-if(motionButton){motionButton.hidden=false;motionButton.addEventListener('click',()=>{
+if(motionButton){
+  const syncMotionButton=()=>{motionButton.hidden=preference.matches;};
+  syncMotionButton();
+  preference.addEventListener('change',syncMotionButton);
+  motionButton.addEventListener('click',()=>{
   const paused=document.body.classList.toggle('motion-off');
   motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=paused?(en?'Resume motion':'動きを再開する'):(en?'Pause motion':'動きを止める');
   stopSlope();if(canvas)stopSlope=startSlope(canvas,{reduced:paused||preference.matches});

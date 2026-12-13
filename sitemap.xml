@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://chiero.jp/</loc><lastmod>2026-10-20</lastmod>
+    <loc>https://chiero.jp/</loc><lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,8 +11,7 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://chiero.jp/en/</loc>
-    <lastmod>2026-09-09</lastmod>
+    <loc>https://chiero.jp/en/</loc><lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -738,24 +737,24 @@
     <priority>0.8</priority>
   </url>
 <url><loc>https://chiero.jp/about/</loc><lastmod>2026-10-20</lastmod></url>
-<url><loc>https://chiero.jp/works/</loc><lastmod>2026-09-09</lastmod></url>
+<url><loc>https://chiero.jp/works/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://chiero.jp/books/</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://chiero.jp/press/</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://chiero.jp/journal/</loc><lastmod>2026-09-09</lastmod></url>
-<url><loc>https://chiero.jp/contact/</loc><lastmod>2026-09-09</lastmod></url>
-<url><loc>https://chiero.jp/interviews/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://chiero.jp/free/</loc><lastmod>2026-09-09</lastmod></url>
-<url><loc>https://chiero.jp/en/works/</loc><lastmod>2026-09-09</lastmod></url>
+<url><loc>https://chiero.jp/contact/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://chiero.jp/interviews/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://chiero.jp/free/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://chiero.jp/en/works/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://chiero.jp/en/books/</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://chiero.jp/en/about/</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://chiero.jp/en/press/</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://chiero.jp/en/journal/</loc><lastmod>2026-09-09</lastmod></url>
-<url><loc>https://chiero.jp/en/contact/</loc><lastmod>2026-09-09</lastmod></url>
-<url><loc>https://chiero.jp/en/free/</loc><lastmod>2026-09-09</lastmod></url>
-<url><loc>https://chiero.jp/en/interviews/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://chiero.jp/en/contact/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://chiero.jp/en/free/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://chiero.jp/en/interviews/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://chiero.jp/en/ai-search/</loc><lastmod>2026-09-09</lastmod></url>
 <url><loc>https://chiero.jp/sponsor/</loc><lastmod>2026-09-09</lastmod></url>
-  <url><loc>https://chiero.jp/neko-habit/</loc><lastmod>2026-09-22</lastmod></url>
+  <url><loc>https://chiero.jp/neko-habit/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://chiero.jp/neko-habit/privacy/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://chiero.jp/neko-habit/support/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://chiero.jp/neko-habit/terms/</loc><lastmod>2026-09-22</lastmod></url>
@@ -784,8 +783,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-  <url><loc>https://chiero.jp/skills/</loc><lastmod>2026-10-21</lastmod></url>
-  <url><loc>https://chiero.jp/video-edit/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://chiero.jp/skills/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/terms/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://chiero.jp/ai/php-vulnerability/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://chiero.jp/tokushoho/</loc><lastmod>2026-10-23</lastmod></url>
@@ -915,4 +914,13 @@
   <!-- hp:begin 全国版の索引。この間は outreach-national-20261024/pages/root_sitemap.py が作り直す。手で足さない -->
   <url><loc>https://chiero.jp/hp/</loc><lastmod>2026-12-13</lastmod></url>
   <!-- hp:end -->
+  <url><loc>https://chiero.jp/games/</loc></url>
+  <url><loc>https://chiero.jp/games/arrow/</loc></url>
+  <url><loc>https://chiero.jp/games/block/</loc></url>
+  <url><loc>https://chiero.jp/games/giri/</loc></url>
+  <url><loc>https://chiero.jp/neko-habit/referral/</loc></url>
+  <url><loc>https://chiero.jp/neko-habit/en/privacy/</loc></url>
+  <url><loc>https://chiero.jp/neko-habit/en/referral/</loc></url>
+  <url><loc>https://chiero.jp/neko-habit/en/support/</loc></url>
+  <url><loc>https://chiero.jp/neko-habit/en/terms/</loc></url>
 </urlset>

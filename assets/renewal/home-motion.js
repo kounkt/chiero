@@ -45,7 +45,7 @@ const selector = subpage ? pageTargets : homeTargets;
 // Animate a card or its heading once, rather than nesting two entrance effects.
 const targets = [...document.querySelectorAll(selector)].filter(el => !subpage || !el.parentElement.closest(selector));
 const number = new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-US' : 'ja-JP');
-const animations = new Map();
+
 let enterObserver, scheduled = false;
 const enabled = () => !preference.matches && !printing.matches && !body.classList.contains('motion-off') && 'IntersectionObserver' in window;
 
@@ -56,9 +56,10 @@ targets.forEach(el => {
 });
 
 function finishCounters() {
-  for (const id of animations.values()) cancelAnimationFrame(id);
-  animations.clear();
-  counters.forEach(el => { el.textContent = number.format(Number(el.dataset.count)); });
+  counters.forEach(el => {
+    const value = number.format(Number(el.dataset.count));
+    if (el.textContent !== value) el.textContent = value;
+  });
 }
 
 
@@ -70,12 +71,16 @@ function initialize() {
     targets.forEach(el => el.classList.add('entered'));
     return;
   }
-  const visible = targets.map(el => el.getBoundingClientRect().top < innerHeight);
-  targets.forEach((el, i) => el.classList.toggle('entered', visible[i]));
+  // Keep the first screen and previously revealed sections readable immediately.
+  targets.forEach(el => {
+    if (el.closest('.hero-copy,.page-hero') || el.matches(':focus-within')) el.classList.add('entered');
+  });
   enterObserver = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
     if (isIntersecting) { target.classList.add('entered'); enterObserver.unobserve(target); }
   }), {threshold: .08, rootMargin: '0px 0px -25px 0px'});
-  targets.forEach(el => enterObserver.observe(el));
+  targets.forEach(el => {
+    if (!el.classList.contains('entered')) enterObserver.observe(el);
+  });
 }
 
 const progress = document.querySelector('.reading-progress');
@@ -117,4 +122,4 @@ addEventListener('hashchange', () => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) finishCounters(); });
 initialize();
-scrollFrame();
+requestAnimationFrame(scrollFrame);

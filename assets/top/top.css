@@ -2,7 +2,7 @@
 :root{--ball:radial-gradient(circle at 34% 30%,#FF7A7E 0,#E60012 52%,#BD0010 100%);--top-rail:clamp(12px,2.9vw,44px)}
 
 /* ---------- 見出しの書体：Noto Sans JP Bold（本人 2026-10-03「B採用」）。このページの見出しの字だけを切り出した Webフォント（SIL OFL 1.1） ---------- */
-@font-face{font-family:"CHIERO Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/chiero-sans-700.woff2?v=a531aff4becb) format("woff2")}
+@font-face{font-family:"CHIERO Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/chiero-sans-700.woff2?v=1397a5435da4) format("woff2")}
 html[lang="ja"] :is(h1,h2,h3,.course-promise,.press-strip strong,.button,.nav-cta,.footer-wordmark){font-family:"CHIERO Sans","Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 
 /* ---------- 赤い点 ---------- */
@@ -96,3 +96,47 @@ html[lang="ja"] :is(h1,h2,h3,.course-promise,.press-strip strong,.button,.nav-ct
 .home-free-gpt .home-free-actions .text-link+.text-link{margin-top:6px}
 @media (max-width:1000px){.home-free-gpt{grid-template-columns:190px minmax(0,1fr)}.home-free-gpt .home-free-cover{max-width:190px}}
 @media (max-width:680px){.home-free-gpt{grid-template-columns:118px minmax(0,1fr)}.home-free-gpt .home-free-cover{max-width:118px}}
+
+.ve-card{grid-column:1/-1;flex-direction:row;align-items:center;gap:32px;min-height:0;background:var(--soft);color:var(--ink)}.ve-card-text{flex:1 1 52%;min-width:0}.ve-card h3{margin-top:20px}.ve-card p:not(.eyebrow){max-width:520px}.ve-card-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.ve-card-figure{flex:1 1 48%;min-width:0;display:block}.ve-card-figure img{display:block;width:100%;height:auto;border-radius:6px}@media(max-width:820px){.ve-card{flex-direction:column;align-items:stretch;gap:24px}}
+.fluid-mode[data-home-editorial] .corporate-hero .lead{font-size:clamp(16px,1.3vw,19px);line-height:1.9;text-wrap:balance}
+.fluid-mode[data-home-editorial] .corporate-hero .button{font-size:.9375rem;min-height:54px;gap:14px}
+.fluid-mode[data-home-editorial] .hero-copy .eyebrow,.fluid-mode[data-home-editorial] .hero-bottom,.home-free-copy .eyebrow{font-size:.75rem}
+.fluid-mode[data-home-editorial] .hero-bottom{letter-spacing:.04em}
+.fluid-mode .corporate-hero .button.secondary{border-color:#ffffff88}
+.apps-names a,.inline-link{text-decoration:underline;text-underline-offset:.25em}
+.apps-names a:hover,.inline-link:hover{color:#b8000e}
+@media(max-width:860px){
+ .fluid-mode[data-home-editorial] .corporate-hero .hero-copy{padding-bottom:180px}
+ .fluid-mode[data-home-editorial] .corporate-hero .button{font-size:.875rem;gap:6px;padding:10px 8px}
+ .fluid-mode[data-home-editorial] .corporate-hero.hero{padding-top:40px}
+ .fluid-mode[data-home-editorial] .hero-bottom{gap:10px;padding-block:6px}
+ .hero-kurage-note{display:none}
+ .fluid-mode[data-home-editorial] .corporate-hero .lead{line-height:1.75}
+ .fluid-mode[data-home-editorial] .corporate-hero .actions{margin-top:20px}
+}
+@media(max-width:680px){
+ html[lang=ja] .fluid-mode[data-home-editorial] .corporate-hero.hero h1{font-size:clamp(30px,9.15vw,52px);line-height:1.35}
+ .fluid-mode[data-home-editorial] .hero-bottom>span:first-child{font-size:.6875rem;letter-spacing:0}
+ .fluid-mode[data-home-editorial] .hero-bottom a{white-space:nowrap}
+ .fluid-mode[data-home-editorial] .hero-copy .eyebrow{letter-spacing:.14em}
+ .fluid-mode[data-home-editorial] .social-total>.count-number{font-size:clamp(50px,18.5vw,90px)}
+ .apps-names{display:flex;align-items:center;flex-wrap:wrap}
+ .apps-names a{display:inline-flex;align-items:center;min-height:44px}
+}
+@media(max-width:370px){
+ .fluid-mode[data-home-editorial] .hero-bottom>span:first-child{display:none}
+ .fluid-mode[data-home-editorial] .hero-bottom{justify-content:flex-end}
+ .fluid-mode[data-home-editorial] .corporate-hero .button{gap:4px;padding-inline:4px}
+}
+
+@media(max-width:680px){
+ html[lang=en] [data-home-editorial] .social-total>.count-number{font-size:clamp(50px,18vw,87px)}
+ .fluid-mode[data-home-editorial] .corporate-hero .hero-copy{padding-bottom:222px}
+ .fluid-mode[data-home-editorial] .corporate-hero .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[lang=en] .fluid-mode[data-home-editorial] .corporate-hero .button{font-size:clamp(13px,3.5vw,15px)}
+}
+
+@media(max-width:350px){
+ html[lang=ja] .fluid-mode[data-home-editorial] .corporate-hero .button.secondary span{display:none}
+ html[lang=ja] .fluid-mode[data-home-editorial] .corporate-hero .lead{letter-spacing:-.025em}
+}

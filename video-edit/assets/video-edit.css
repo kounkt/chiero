@@ -126,7 +126,7 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-consent{display:flex!important;gap:10px;align-items:flex-start;margin-top:24px!important;font-weight:500!important;line-height:1.7}
 .ve-consent input{margin-top:4px;flex:none;width:18px;height:18px}
 .ve-consent a{text-decoration:underline;text-underline-offset:3px}
-.trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.trap{position:absolute!important;inset:auto!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ve-submit{margin-top:24px;width:100%;box-sizing:border-box}
 #edit-review h3,#edit-done h3{margin:0 0 14px;font-size:1.25rem}
 #edit-review dl{margin:0;display:grid;grid-template-columns:9em minmax(0,1fr);border-top:1px solid var(--line)}
@@ -196,7 +196,7 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-terms-box dt,#edit-review dt,.ve-company dt{border-bottom:0;padding-bottom:0}
 #edit-review .actions{flex-direction:column;align-items:stretch}
 .ve-sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;justify-content:space-between;box-shadow:0 8px 24px #0004;transition:opacity .2s,transform .2s}
-.ve-sticky.is-hidden{opacity:0;transform:translateY(20px);pointer-events:none}
+.ve-sticky.is-hidden{visibility:hidden;opacity:0;transform:translateY(20px);pointer-events:none}
 .ve-page .footer{padding-bottom:84px}
 }
 @media(prefers-reduced-motion:reduce){.ve-sticky,.ve-play{transition:none}}
@@ -384,3 +384,12 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 }
 .ve-foryou img{padding:8px 12px;box-sizing:border-box;object-fit:contain}
 @media(max-width:640px){.ve-proof b{font-size:1.5rem}.ve-foryou img{padding:4px 6px}}
+
+.ve-page :is(.ve-hero-cap,.ve-fmt-price,.ve-vid-label,.ve-vid-ch,.ve-incl-src,.ve-incl-body p,.ve-flow span,#edit-form .required,#edit-form .optional){font-size:.875rem}
+.ve-page .ve-foryou-a{font-size:1rem}
+.ve-page .ve-foryou-q,.ve-page figcaption{text-wrap:balance}
+.ve-page [role=tabpanel][hidden],#edit-form[hidden]{display:none}
+.ve-page :is(input,textarea,button,summary,[tabindex]):focus-visible{outline:3px solid #ae0010;outline-offset:3px}
+.ve-page .ve-sticky:focus-visible{outline:3px solid white;outline-offset:-5px}
+.ve-page .ve-make-diagram span{font-size:.875rem}
+.ve-page :is(.ve-foryou-a,.ve-incl-note,.ve-hero-note,.ve-flow span,dd){text-wrap:balance}

@@ -265,14 +265,16 @@ def render_grid(data, lang):
             for e in pr["posts"]:
                 label = kind_label(e, lang)
                 if lang == "ja":
-                    aria = f'{esc(e["title"])}をThreadsで読む'
+                    aria = f' aria-label="{esc(label)} {short_date(e["date"], lang)} · {esc(e["title"])}をThreadsで読む"'
+                    extra = ''
                 else:
-                    aria = f'Read {esc(pr["en"])}: {esc(label.lower())} on Threads (Japanese)'
+                    aria = ''
+                    extra = f'<span class="sr-only"> · {esc(pr["en"])} on Threads (Japanese)</span>'
                 items.append(
-                    f'<li><a href="{e["url"]}" aria-label="{aria}">'
+                    f'<li><a href="{e["url"]}"{aria}>'
                     f'<span class="pref-kind {kind_class(e)}">{esc(label)}</span>'
                     f'<time datetime="{e["date"]}">{short_date(e["date"], lang)}</time>'
-                    f'<b aria-hidden="true">↗</b></a></li>')
+                    f'{extra}<b aria-hidden="true">↗</b></a></li>')
             out.append(f'<li id="{pid}" data-prefecture="{esc(key)}" class="{cls}">{head}<ul class="pref-posts">{"".join(items)}</ul></li>')
         out.append("</ul></section>")
     return "".join(out)

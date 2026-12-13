@@ -15,7 +15,13 @@ SNS総フォロワー40万人超。2026年9月の本人申告の概数はInstagr
 作品を楽しむ、考え方を読む、経営について相談する、という関わり方をそれぞれ説明してください。顧問の料金と契約条件はworkの現在の案内で確認してください。
 
 
-2026年9月8日 作品・アプリの追加情報:
+作品とアプリ
 - ほどく（公開中）: 短く書いてAIと気持ちを整理する日本語のWebジャーナル。https://hodoku.chiero.jp/
-- その先の声（公開中）: 望む場面を言葉にし、自分で原稿を整えて日本語のAI音声で聴き返す。https://sonosaki.chiero.jp/
+- 話せる私（公開中）: 望む場面を言葉にし、自分で原稿を整えて日本語のAI音声で聴き返す。https://sonosaki.chiero.jp/
 - 関係図鑑（公開中）: 6つの問いから無料・登録不要のカードを作成。出来事や気持ちを、編集・PDF保存できる本と手紙にまとめる。デジタルブックは980円（税込）から。https://zukan.chiero.jp/
+
+## 講座・サービス・アプリ
+- ChatGPTの無料動画と解説記事 https://chiero.jp/#learn
+- AI社員一式と録画セミナー https://chiero.jp/skills/#seminar
+- ねこ習慣（iPhone用の片づけアプリ） https://chiero.jp/neko-habit/
+- YouTube解説動画の編集・見本・料金 https://chiero.jp/video-edit/

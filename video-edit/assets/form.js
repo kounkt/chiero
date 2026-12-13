@@ -37,7 +37,8 @@ form.addEventListener('submit',e=>{
  form.hidden=true;review.hidden=false;message('');document.getElementById('edit-review-title').focus();
 });
 
-document.getElementById('edit-back').onclick=()=>{if(busy)return;review.hidden=true;form.hidden=false;el('name').focus();};
+form.hidden=false;
+document.getElementById('edit-back').onclick=()=>{if(busy)return;document.getElementById('edit-fallback').hidden=true; message('');review.hidden=true;form.hidden=false;el('name').focus();};
 
 const summary=()=>rows.map(([k,v])=>k+'：'+v).join('\n');
 function mailHref(){
@@ -57,7 +58,7 @@ document.getElementById('edit-send').onclick=async()=>{
   {const b=document.getElementById('edit-fallback');if(b)b.hidden=true;}
   const r=await fetch(api+'/apply',{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
   let j={};try{j=await r.json();}catch{}
-  if(j&&j.ok){
+  if(r.ok&&j&&j.ok&&j.receipt){
    document.getElementById('edit-done-api').textContent='受付番号は '+j.receipt+' です。'+(j.mail==='sent'?'受付メールをお送りしました。2営業日以内に、お返事のメールで、お支払いの方法（カード）と素材の送り方をご案内します（届かない時は、迷惑メールの欄もご確認ください）。':'受付メールは順次お送りします。2営業日以内に、お返事のメールをお送りします。届かない時は、受付番号を添えて info@chiero.jp へご連絡ください。');
    form.reset();body=null;showDone();
   }else if(j&&j.error==='validation'){
@@ -69,13 +70,13 @@ document.getElementById('edit-send').onclick=async()=>{
  finally{busy=false;btn.disabled=false;}
 };
 
-document.querySelectorAll('[data-copy]').forEach(copyBtn=>{copyBtn.onclick=async()=>{if(!rows)return;try{await navigator.clipboard.writeText(summary());message('内容をコピーしました。info@chiero.jp へ貼り付けて送ってください。');}catch{message('内容を選んでコピーしてください。');}};});
+document.querySelectorAll('[data-copy-review]').forEach(copyBtn=>{copyBtn.onclick=async()=>{if(!rows)return;try{await navigator.clipboard.writeText(summary());message('内容をコピーしました。info@chiero.jp へ貼り付けて送ってください。');}catch{message('内容を選んでコピーしてください。');}};});
 
 /* 見本：押した時だけ YouTube を読み込む（youtube-nocookie） */
 // 見本：押すと読み込む YouTube の枠（JS が無い時は YouTube へのリンクのまま）
 document.querySelectorAll('a.ve-yt[data-yt]').forEach(a=>{a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();const box=document.createElement('div');box.className=a.className.replace('ve-yt','ve-yt-on');const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.dataset.yt)+'?autoplay=1&rel=0';f.title='YouTube の動画：'+(a.dataset.title||'');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';box.appendChild(f);a.replaceWith(box);f.focus();});});
 // 見本：形式の切り替え（JS が無い時は全部の形式が縦に並ぶ）
-(()=>{const bar=document.querySelector('.ve-tabs');if(!bar)return;const tabs=[...bar.querySelectorAll('[role=tab]')];const show=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});if(focus)t.focus();};document.querySelectorAll('.ve-fmt2').forEach(p=>p.setAttribute('role','tabpanel'));bar.hidden=false;tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length],true);}});});const h=location.hash.replace('#','');show(tabs.find(t=>t.getAttribute('aria-controls')===h)||tabs[0]);addEventListener('hashchange',()=>{const t=tabs.find(x=>x.getAttribute('aria-controls')===location.hash.slice(1));if(t)show(t);});})();
+(()=>{const bar=document.querySelector('.ve-tabs');if(!bar)return;const tabs=[...bar.querySelectorAll('[role=tab]')];const show=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;const p=document.getElementById(x.getAttribute('aria-controls'));if(p)p.hidden=!on;});if(focus)t.focus();};document.querySelectorAll('.ve-fmt2').forEach(p=>p.setAttribute('role','tabpanel'));bar.hidden=false;tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(e.key==='Home'||e.key==='End'){e.preventDefault();show(e.key==='Home'?tabs[0]:tabs.at(-1),true);}else if(d){e.preventDefault();show(tabs[(i+d+tabs.length)%tabs.length],true);}});});const h=location.hash.replace('#','');show(tabs.find(t=>t.getAttribute('aria-controls')===h)||tabs[0]);addEventListener('hashchange',()=>{const t=tabs.find(x=>x.getAttribute('aria-controls')===location.hash.slice(1));if(t)show(t);});})();
 
 /* スマホの下の固定ボタン：最初の画面・申込・会社の欄が見えている間は隠す */
 const sticky=document.querySelector('.ve-sticky');

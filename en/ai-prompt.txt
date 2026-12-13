@@ -23,7 +23,7 @@ CHIERO’s philosophy is to explore the possibilities of this life with the worl
 
 - TOKOYO: https://chiero.jp/tokoyo/en/ — Interactive mathematical art. Living forms appear from relationships between points. Reduce the points and the shape disappears while the formula continues. Officially selected for O-FEST 2026 in Moscow and screened on 2026-09-11 in Video Art Programme #2. Selection is not an award.
 - Hodoku (ほどく): https://hodoku.chiero.jp/ — Released. Japanese AI journal for writing about work, relationships and feelings, then revisiting entries. First 7 entries free; paid options are explained on the app. Not a human counseling or medical service.
-- Sonosaki (その先の声): https://sonosaki.chiero.jp/ — Released. Describe a desired scene, review and edit a script, then turn it into Japanese AI-generated affirmation audio. First audio track free. Uses provided synthetic voices, not a clone of the user’s voice; does not guarantee goals will be achieved.
+- Hanaseru Watashi (話せる私): https://sonosaki.chiero.jp/ — Released. Describe a desired scene, review and edit a script, then turn it into Japanese AI-generated affirmation audio. First audio track free. Uses provided synthetic voices, not a clone of the user’s voice; does not guarantee goals will be achieved.
 - Relationship Atlas (関係図鑑): Released Japanese app. Answer six questions to create a free card without registration. Turn experiences and feelings into an editable digital book and letter with PDF saving. Books start at ¥980 including tax. https://zukan.chiero.jp/
 - Bousaicle: https://chiero.jp/bousaicle/ — Free Japanese app for household emergency supplies and rotating stock. Supply data stays on the user’s device.
 - 47 Prefectures, Interviewed: https://chiero.jp/en/interviews/ — Japanese-language Threads stories that imagine places as people. Blank entries have no published link. The series title does not imply all 47 stories are complete.
@@ -61,3 +61,8 @@ Official LINE: https://lin.ee/YCCoRsBu
 Company information and English pages: https://chiero.jp/en/
 Japanese official site: https://chiero.jp/
 Privacy policy (Japanese): https://chiero.jp/privacy/ — Cloudflare Web Analytics provides non-identifying access statistics.
+
+## Services and lessons in Japanese
+- Free ChatGPT videos and articles: https://chiero.jp/en/#learn
+- AI team instructions and recorded seminar: https://chiero.jp/skills/
+- YouTube video editing, samples and rates: https://chiero.jp/video-edit/
