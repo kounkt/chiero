@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIへの依頼文を作る｜返信・見積もり・動画構成・週報｜CHIERO</title>
+<meta name="description" content="仕事と仕上げ方を選ぶと、ChatGPTやClaudeに貼れる依頼文ができます。問い合わせ返信、見積もり、動画構成、週報に対応。無料・登録不要。">
+<link rel="canonical" href="https://chiero.jp/ai/request/">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="lp.css">
+<link rel="stylesheet" href="request.css">
+<script defer src="request.js"></script>
+</head>
+<body>
+<header><a href="/">CHIERO<span>.</span></a><a href="/ai/">AIのはじめ方 ↗</a></header>
+<main>
+<section class="desk">
+<div>
+<p class="tag">無料ツール　/　登録不要</p>
+<h1>仕事を選んで、<br>AIへの依頼文を作る</h1>
+<p>選んだ仕事に合わせて、ChatGPTやClaudeに貼れる文章を用意します。</p>
+<form autocomplete="off">
+<fieldset><legend>01　何を頼みますか？</legend>
+<div class="tasks">
+<label><input type="radio" name="task" value="reply" checked>問い合わせ返信</label>
+<label><input type="radio" name="task" value="quote">見積もり</label>
+<label><input type="radio" name="task" value="video">動画の構成</label>
+<label><input type="radio" name="task" value="report">週報</label>
+</div></fieldset>
+<label for="mode">02　どこまで頼みますか？</label>
+<select id="mode">
+<option>下書きを作る</option><option>足りない情報を洗い出す</option><option>書いたものを点検する</option>
+</select>
+</form>
+</div>
+<div class="sheet">
+<h2>AIに貼る依頼文</h2>
+<button id="copy" type="button" hidden>依頼文をコピー</button>
+<div role="status" id="status"></div>
+<div id="result" tabindex="0" aria-label="依頼文">問い合わせへの返信を下書きしてください。質問に先に答え、まだ決まっていないことを分け、最後に相手にお願いしたいことを書いてください。料金や納期を勝手に約束しないでください。送信はせず、下書きだけを返してください。</div>
+<noscript>上の返信用の例を選択してコピーできます。他の仕事を選ぶにはJavaScriptを有効にしてください。</noscript>
+</div>
+</section>
+<section class="use">
+<div><h2>使い方</h2>
+<p>依頼文をAIに貼り、末尾の［ ］を手元の情報に置き換えます。氏名や連絡先、社外秘の情報は伏せてください。</p>
+<p>入力例でも試せます。返ってきた文章の数字や約束は、ご自身で確認してください。</p></div>
+<div class="sample"><h3 id="exampleTitle">問い合わせ返信の入力例</h3><p id="example">質問は「来週の水曜日に体験できますか」。水曜は満席。木曜の午前は空きがある。予約はまだ確定していない。</p></div>
+</section>
+<section class="kit">
+<div><p class="tag">パソコンで繰り返し使う方へ</p>
+<h2>毎回、同じ指示を<br>書いているなら</h2>
+<p>たとえば、返信のたびに「納期は確認してから伝える」と書く代わりに、会社の決まりをファイルに残してAIに読ませる方法があります。</p>
+<p>チエロの「AI社員一式」には、問い合わせ対応や発信、点検など25の担当に分けた手順書が53本入っています。</p>
+<a href="/skills/" class="plain">担当ごとの仕事内容を見る →</a></div>
+<div class="product"><h3>AI社員一式</h3>
+<p><strong>19,800円</strong>（税込）</p>
+<p>パソコンと、Claude CodeまたはCodexを使える環境が必要です。利用プランにより別途料金がかかります。</p>
+<p>noteで購入すると、有料部分からZIPファイルをダウンロードできます。支払いと返金の条件はnoteでご確認ください。</p>
+<a class="buy" href="/go/ai-team/request/">noteで購入条件を見る ↗</a>
+</div>
+</section>
+<section class="more"><h2>よくある質問</h2>
+<details><summary>無料の範囲はどこまでですか？</summary><p>このページでは4つの仕事について依頼文を何度でも作れます。AIに送る操作は、ご自身が使うサービスで行います。</p></details>
+<details><summary>このページに顧客の情報を入れますか？</summary><p>入力は不要です。選択肢の組み合わせで依頼文が変わります。コピーした後に、個人や取引先を特定できない形で必要な情報を補ってください。</p></details>
+<a class="plain" href="/go/ai-team/request/">AI社員一式をnoteで確認する ↗</a>
+</section>
+</main>
+<footer><a href="/">株式会社CHIERO</a><a href="/privacy/">プライバシー</a><a href="/tokushoho/">特商法表記</a></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
