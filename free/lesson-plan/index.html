@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>社内AI研修の演習案を無料で作る｜株式会社CHIERO</title><meta name="description" content="架空のメモからAIに案内文を作らせ、原文と比べる練習です。進め方を選んで、見本を別の架空の例に書き換えると、時間配分とAIへの依頼文ができます。">
+<link rel="canonical" href="https://chiero.jp/free/lesson-plan/">
+<meta property="og:title" content="社内AI研修の演習案を無料で作る｜株式会社CHIERO"><meta property="og:url" content="https://chiero.jp/free/lesson-plan/">
+<meta property="og:type" content="website"><meta property="og:image" content="https://chiero.jp/skills/img/sample-course-1.webp">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/ai/request/lp.css"><link rel="stylesheet" href="/free/workbench/form.css">
+<script defer src="/free/workbench/form.js"></script></head>
+<body style="--tone:#334ca6">
+<nav><a href="/"><strong>CHIERO</strong></a><a href="/free/">無料ツール一覧</a></nav>
+<main>
+<header><p class="tag">社内の生成AI研修を準備する方へ</p><h1><span>生成AI研修で使う</span><span>10分の演習案を作る</span></h1><p>架空のメモからAIに案内文を作らせ、原文と比べる練習です。進め方を選んで、見本を別の架空の例に書き換えると、時間配分とAIへの依頼文ができます。</p>
+<a href="#preview">完成例を見る ↓</a></header>
+<section class="work"><div><h2>作り方を選ぶ</h2><div class="row"><button type="button" aria-pressed="true" data-choice="【2分】受講者は架空のメモを読み、案内に必要な情報に線を引きます。
+{1}
+
+【4分】社内で利用を認められたAIに次のように頼みます。
+「{0}に向けて、次のメモにある情報だけで案内文を書いてください。未定の項目は未定と書いてください。メモは『{1}』です」
+
+【4分】案内文をメモと照らし合わせ、必要なら直します。確認する点は「{2}」です。">一人で実習</button><button type="button" aria-pressed="false" data-choice="【3分】二人一組で、片方が社内で利用を認められたAIに頼みます。
+「{0}に向けて、次の架空のメモを案内文にしてください。『{1}』」
+
+【4分】もう一人は「{2}」を確認します。メモのどの部分と照らし合わせたかを相手に見せてください。
+
+【3分】二人でメモと案内文を比べ、情報の抜けやメモにない記述があれば直します。">二人で点検</button><button type="button" aria-pressed="false" data-choice="【2分】講師が架空のメモを映します。
+{1}
+受講者は「{2}」に注目してください。
+
+【4分】講師が社内で利用を認められたAIに依頼します。
+「{0}に向けて、メモ『{1}』を案内文にしてください」
+続けて「メモのどこを根拠にしたか、一文ずつ示してください」と頼みます。
+
+【4分】受講者は原文と案内文を照らし、残す文と書き直す文を理由とともに発表します。">講師が実演</button></div>
+<label>案内を読む人<input autocomplete="off" maxlength="180" data-field="案内を読む人" value="社内の勉強会に参加する人"></label><label>架空の業務メモ<input autocomplete="off" maxlength="180" data-field="架空の業務メモ" value="勉強会は6月5日午後2時から。会場は未定。"></label><label>答え合わせのポイント<input autocomplete="off" maxlength="180" data-field="答え合わせのポイント" value="開始時刻が午後2時で、会場が未定と分かるか"></label>
+<div class="tools"><button id="clear">入力を消す</button><button id="restore">見本に戻す</button></div>
+<p class="note">無料・登録不要。入力内容は外部に送信しません。個人情報や機密情報は入力しないでください。</p>
+</div><div id="preview" class="paper"><h2>できあがり</h2>
+<textarea readonly id="result" aria-label="作成した文章" rows="9">【2分】受講者は架空のメモを読み、案内に必要な情報に線を引きます。
+勉強会は6月5日午後2時から。会場は未定。
+
+【4分】社内で利用を認められたAIに次のように頼みます。
+「社内の勉強会に参加する人に向けて、次のメモにある情報だけで案内文を書いてください。未定の項目は未定と書いてください。メモは『勉強会は6月5日午後2時から。会場は未定。』です」
+
+【4分】案内文をメモと照らし合わせ、必要なら直します。確認する点は「開始時刻が午後2時で、会場が未定と分かるか」です。</textarea>
+<button id="copy" class="primary">文章をコピーする</button><p aria-live="polite" id="msg"></p>
+<a href="#kit">講座と教材の制作に使う（980円）↓</a></div></section>
+<section class="sale" id="kit"><div class="pair">
+<a class="sample" href="/skills/img/sample-course-1.webp" target="_blank" rel="noopener"><img loading="lazy" src="/skills/img/sample-course-1.webp" alt="講座の設計図（章ごとの「できあがる物」と本数）（拡大）"></a>
+<div><p class="tag">有料教材・ダウンロード版</p><h2>AI社員「講座と教材の担当」単品</h2><p>研修担当者が、講座の章立てや各章で使う資料をAIと決めるための手順です。受講者に何ができるようになってほしいかをもとに、課題と模範解答、採点基準をまとめて作れます。</p>
+<p class="price">980円 <small>（税込）</small></p>
+<p class="note">Claude CodeかCodexの契約と利用料が別途必要です。販売者はApple Silicon搭載のMacでCodex CLIを使って確認しました。</p><p class="note">noteで購入後、記事の有料部分からZIPをダウンロードし、展開してSTART.mdを開きます。自社での利用と書き換えができます。再配布と転売は禁止です。</p>
+<p class="note">購入とお支払いはnoteで行います。金額と支払い方法は確定前にご確認ください。購入後の返金はできません。</p>
+<a class="buy" href="/go/direct/lesson-plan/">noteで購入条件を見る ↗</a></div></div></section>
+<section class="info"><h2>練習問題で試す</h2>
+<p>架空のメモには「勉強会は6月5日午後2時から。会場は未定」とあります。次の案内文をこのまま送れますか？</p>
+<p><strong>「6月5日午後2時に第1会議室にお集まりください。出欠は前日までにお知らせください。」</strong></p>
+<details><summary>答えと採点のしかたを見る</summary><p>会場を「未定」に直し、メモにない出欠の依頼を削除します。修正例は「勉強会は6月5日午後2時に始まります。会場は未定です。」です。</p>
+<p>日時を正しく残す、会場を未定と伝える、余計な依頼を加えない。各1点で採点します。別の架空のメモでもう一度試し、直し忘れた箇所を比べてください。</p></details>
+<a href="/free/ai-pilot/">研修の後に、AIに任せる仕事を決める →</a></section><section class="info"><h2>よくある質問</h2>
+<details><summary>どこまで無料で使えますか？</summary><p>このページで3種類の見本を選び、書き換えた文章を何度でもコピーできます。見本の空欄に入力内容を当てはめます。AIへの送信や自動投稿は行いません。</p></details>
+<details><summary>購入すると講師が研修をしてくれますか？</summary><p>講師による研修は含みません。ご自身で研修を作るときに、教材の構成や課題の作成をAIに頼むためのファイルを受け取れます。</p></details>
+<a href="#preview">作った文章に戻る ↑</a></section></main>
+<footer><a href="/">株式会社CHIERO</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシー</a><a href="/tokushoho/">特商法表記</a></footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
