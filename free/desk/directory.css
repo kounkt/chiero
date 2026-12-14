@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+body.corporate-site :is(h1,h2,h3,p,li,a,button,span,dd,summary){font-family:"Noto Sans JP",sans-serif!important}
+body.corporate-site :is(.brand,.brand span,.resource-jumps a,.resource-facts span,.micro,.eyebrow,.footer-bottom span,.sheet-teaser span,.footer-wordmark span){font-size:14px!important}
+body.corporate-site p{text-wrap:balance}
+body.corporate-site :is(.breadcrumbs a,.breadcrumbs span,.resource-visual p){font-size:14px!important}

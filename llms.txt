@@ -190,3 +190,16 @@ Threadsアカウント全体で、30日分の表示数は **10,723,259（1,000�
 ## 教室の動画づくり
 - [パン教室のInstagramリール](https://chiero.jp/free/bread-reels/)：体験レッスンの撮影台本と投稿例4本。架空の授業例。
 - [字幕編集と絵コンテの無料演習](https://chiero.jp/free/video-lab/)：無料演習2問と、別売りのダウンロード教材2点の案内。
+
+## [仕事の文例100選](https://chiero.jp/free/desk/)
+株式会社CHIEROの無料の文例集。例はすべて架空で、個別に編集・保存できます。
+- [体験レッスンの案内](https://chiero.jp/free/desk/school/)　10例
+- [問い合わせへの返信](https://chiero.jp/free/desk/support/)　10例
+- [通販の商品説明](https://chiero.jp/free/desk/shop/)　10例
+- [取引先への確認メール](https://chiero.jp/free/desk/writing/)　10例
+- [AIと人の業務分担](https://chiero.jp/free/desk/rollout/)　10例
+- [解説動画の台本](https://chiero.jp/free/desk/creators/)　10例
+- [開業時のSNS投稿](https://chiero.jp/free/desk/founders/)　10例
+- [初回相談と面談の準備](https://chiero.jp/free/desk/coach/)　10例
+- [社内AI研修の演習](https://chiero.jp/free/desk/course/)　10例
+- [企業案件の条件確認](https://chiero.jp/free/desk/pr/)　10例
