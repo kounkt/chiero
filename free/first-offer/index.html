@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相談を仕事にするノート｜聞き返す質問と提案文を作る｜CHIERO</title>
+<meta name="description" content="友人や仕事仲間から相談されたことを一つ思い出して、相手に聞き返す質問と、最初に引き受ける仕事の提案文を作れます。無料・登録不要。">
+<link rel="canonical" href="https://chiero.jp/free/first-offer/">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="note.js" defer></script>
+</head>
+<body>
+<header><a href="/" class="logo">CHIERO</a><a href="/free/">無料の道具一覧 ↗</a></header>
+<main>
+<section class="hero">
+<div>
+<div class="kicker">仕事づくりのノート　 /　無料・登録不要</div>
+<h1>誰かの相談から、<br>最初の仕事を<br>提案する<span>。</span></h1>
+<p class="intro">「ちょっと教えて」と頼まれたことはありますか？<br class="wide">相手に聞き返す質問と、どこまで引き受けるかを<br class="wide">伝える提案文を作れます。</p>
+<a class="primary" href="#notebook">相談されたことを書く <span>↓</span></a>
+</div>
+<div class="demo">
+<canvas aria-hidden="true"></canvas>
+<div class="kicker">会話の例　 /　動画編集</div>
+<p class="quote">「動画を短くしたいんだけど」</p>
+<p>自分で切る場所を決めたいですか？<br>それとも、編集まで任せたいですか？</p>
+<div class="tabs" role="group" aria-label="相手の返事を選ぶ">
+<button type="button" aria-pressed="true">自分で直したい</button>
+<button type="button" aria-pressed="false">編集を任せたい</button>
+</div>
+<div class="out" aria-live="polite"><small>最初に提案する仕事</small><strong id="gift">削れる箇所を時刻つきで3つ書き出す</strong></div>
+</div>
+</section>
+<noscript>ノートを使うにはJavaScriptを有効にしてください。</noscript>
+<section id="notebook">
+<div class="side"><div class="kicker">CHIERO　 /　仕事づくりのノート</div>
+<h2>どんな相談を<br>受けましたか？</h2>
+<p>相手の言葉を一つ思い出してください。名前や会社名は省きましょう。</p>
+<p class="fine">入力内容を送信せず、この画面で文を組み立てます。ページを閉じる前に、必要な文をコピーするか保存してください。</p>
+</div>
+<div>
+<div class="examples"><strong>架空の例で試す</strong>
+<button data-n="0">動画編集</button><button data-n="1">教室の案内</button><button data-n="2">仕事の相談</button></div>
+<form autocomplete="off">
+<div id="first">
+<label for="ask">相手は何と言っていましたか？</label>
+<input id="ask" maxlength="160" required placeholder="動画を短くしたいんだけど">
+<label for="skill">その相談で、あなたが得意なことは？</label>
+<input id="skill" maxlength="140" required placeholder="話の流れを残して、重複を見つける">
+<label for="point">相手が迷っていそうなところは？</label>
+<input id="point" maxlength="120" required placeholder="どの話を削るか">
+<small>ここはあなたの予想です。次に、相手に確かめます。</small>
+<button class="primary" type="submit">聞き返す質問を作る <span>↓</span></button>
+</div>
+<section id="question" hidden>
+<small>相談内容や予想を書き直すと、ここから先の入力は消えます。残したいときは、先にノートを保存してください。</small>
+<h3 tabindex="-1">相手に確かめる</h3>
+<p>読み返して、自分の話し方に直してください。返事をもらったら、その人が使った言葉を次の欄に書きます。</p>
+<label for="q">聞き返す質問</label><textarea id="q" rows="5" required></textarea>
+<button type="button" data-copy="q">質問をコピー</button>
+<p class="fine" style="margin-top:16px">「違う」と言われたら、こう聞いてみてください。<br>「もしそれが解決したら、明日から何が変わりますか？」</p>
+<label for="reply">相手が望んでいること</label>
+<input id="reply" maxlength="160" required placeholder="大事な話は残して、自分で短くしたい">
+<label for="mode">相手はどんな手助けを望んでいますか？</label>
+<select id="mode"><option value="unknown">まだ聞いていない</option><option value="self">自分でできるようになりたい</option><option value="both">一緒に決めたい</option><option value="done">作業を任せたい</option></select>
+<div id="scope" hidden>
+<p id="strength"></p><p id="hint"></p>
+<label for="give">一度の依頼で、何をどこまで引き受けますか？</label>
+<input id="give" required maxlength="180">
+<label for="terms">料金や納期の希望があれば書いてください（任意）</label>
+<input id="terms" maxlength="140" placeholder="空欄なら、着手前に相談する文になります">
+<button class="primary" type="submit">提案文を作る <span>↓</span></button>
+</div>
+<p id="waiting">まだ返事がなければ、まず質問だけを持ち帰れます。返事を聞いてから、上の選択肢を選んでください。</p>
+</section>
+<section id="result" hidden>
+<h3 tabindex="-1">最初の仕事を提案する</h3>
+<p>相手の希望と、あなたが引き受けられる範囲が合っているか、文を直しながら確かめてください。</p>
+<label for="proposal">相手に渡す提案文</label><textarea rows="9" id="proposal"></textarea>
+<button type="button" data-copy="proposal">提案文をコピー</button>
+</section>
+</form>
+<div class="tools"><button id="save">ノートを保存（テキスト）</button><button id="clear">全部消す</button></div>
+<div role="status" id="status"></div>
+</div>
+</section>
+<aside><h2>別の人にも頼まれたら</h2><p>二人の相談で、同じように手伝えたのはどこでしたか？<br>その部分を、いつでも引き受けられる仕事として書き出してみてください。</p><a href="/free/#workbook">自分商品設計シートを見る（無料・メールで受け取り） ↗</a></aside>
+</main>
+<footer><a href="/">株式会社CHIERO</a><a href="/privacy/">プライバシーポリシー</a></footer>
+</body>
+</html>
