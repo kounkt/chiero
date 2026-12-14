@@ -82,6 +82,7 @@ function valid(ids){
 form.noValidate=true;
 form.addEventListener('input',e=>{
  const el=e.target;el.setCustomValidity('');statusText.textContent='';
+ if(el.id==='reply'){ $('mode').value='unknown';modeChange(); }
  if(el.id==='skill')$('strength').textContent='あなたが得意なこと　「'+val('skill')+'」';
  if((el.id==='ask'||el.id==='point')&&!$('question').hidden){
   $('q').value='';$('reply').value='';$('mode').value='unknown';
@@ -140,3 +141,12 @@ $('save').onclick=()=>{
  const url=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/plain;charset=utf-8'}));
  const a=document.createElement('a');a.href=url;a.download='仕事づくりのノート.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
+
+for(const id of ['scopeCopy','share']){
+ const button=$(id),label=button.textContent;
+ button.onclick=async()=>{
+  const message=id==='share'?'https://chiero.jp/free/first-offer/':document.querySelector('.follow p').textContent.slice(1,-1);
+  try{await navigator.clipboard.writeText(message);button.textContent='コピーしました';setTimeout(()=>button.textContent=label,2000);}
+  catch{window.prompt('以下をコピーしてください',message);}
+ };
+}

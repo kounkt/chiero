@@ -10,6 +10,7 @@
 <link rel="preload" href="title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="note.js" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
 </head>
 <body>
 <header><a href="/" class="logo">CHIERO</a><a href="/free/">無料の道具一覧 ↗</a></header>
@@ -38,7 +39,7 @@
 <div class="side"><div class="kicker">CHIERO　 /　仕事づくりのノート</div>
 <h2>どんな相談を<br>受けましたか？</h2>
 <p>相手の言葉を一つ思い出してください。名前や会社名は省きましょう。</p>
-<p class="fine">入力内容を送信せず、この画面で文を組み立てます。ページを閉じる前に、必要な文をコピーするか保存してください。</p>
+<p class="fine">入力した文章はこの端末で処理します。サイトではページの閲覧状況を集計します。閉じる前に必要な文を保存しましょう。</p>
 </div>
 <div>
 <div class="examples"><strong>架空の例で試す</strong>
@@ -62,6 +63,7 @@
 <button type="button" data-copy="q">質問をコピー</button>
 <p class="fine" style="margin-top:16px">「違う」と言われたら、こう聞いてみてください。<br>「もしそれが解決したら、明日から何が変わりますか？」</p>
 <label for="reply">相手が望んでいること</label>
+<small>希望を書き直すと、作業範囲や料金もいったん消えます。</small>
 <input id="reply" maxlength="160" required placeholder="大事な話は残して、自分で短くしたい">
 <label for="mode">相手はどんな手助けを望んでいますか？</label>
 <select id="mode"><option value="unknown">まだ聞いていない</option><option value="self">自分でできるようになりたい</option><option value="both">一緒に決めたい</option><option value="done">作業を任せたい</option></select>
@@ -80,14 +82,31 @@
 <p>相手の希望と、あなたが引き受けられる範囲が合っているか、文を直しながら確かめてください。</p>
 <label for="proposal">相手に渡す提案文</label><textarea rows="9" id="proposal"></textarea>
 <button type="button" data-copy="proposal">提案文をコピー</button>
+<div class="follow"><b>相手から「そこまで頼むといくら？」と聞かれたら</b>
+<p>「今回は〇〇までで、税込〇円です。△△も必要なら、先に追加分の金額をお伝えします。どこまでお願いしたいですか？」</p>
+<small>〇〇には作業の範囲、△△には別料金で受ける作業を入れます。相手が金額と範囲を確認してから始めましょう。</small>
+<button type="button" id="scopeCopy">料金の伝え方をコピー</button></div>
 </section>
 </form>
 <div class="tools"><button id="save">ノートを保存（テキスト）</button><button id="clear">全部消す</button></div>
 <div role="status" id="status"></div>
 </div>
 </section>
-<aside><h2>別の人にも頼まれたら</h2><p>二人の相談で、同じように手伝えたのはどこでしたか？<br>その部分を、いつでも引き受けられる仕事として書き出してみてください。</p><a href="/free/#workbook">自分商品設計シートを見る（無料・メールで受け取り） ↗</a></aside>
+<aside><h2>別の人にも頼まれたら</h2><p>二人の相談で、同じように手伝えたのはどこでしたか？<br>その部分を、いつでも引き受けられる仕事として書き出してみてください。</p><a href="/free/#workbook" target="_blank" rel="noopener">自分商品設計シートを見る（無料・メールで受け取り） ↗</a></aside>
+<aside id="paid">
+<div><div class="kicker">個人で相談を受けている方へ　／　有料</div>
+<h2>次の相談に備えて、<br>何を聞くか整理する</h2>
+<p>相談の前に、相手の今の状況、当日聞くこと、自分で決めることを一枚にまとめる。そんな準備を毎回している方のために、AIへの指示と記入例をまとめました。</p>
+<a href="/free/session-plan/" target="_blank" rel="noopener">面談の準備メモを無料で試す →</a></div>
+<div class="product"><strong>AI社員（コーチ・コンサル版）</strong>
+<p>発信、面談の準備と提案、継続中の方への連絡を下書きするためのファイル一式です。noteで購入し、有料部分からZIPをダウンロードします。</p>
+<p><b>2,980円（税込）</b><br>購入後の返金はできません。</p>
+<details><summary>使うために必要なものは？</summary><p>Claude CodeまたはCodexの契約と利用料はご自身でご用意ください。販売記事には、旧版をApple Silicon搭載のMacでCodexから試した範囲と、修正後の版では再確認していないことを記載しています。</p></details>
+<details><summary>すでにAI社員を持っている場合は？</summary><p>一式や単品と役割が重なります。お手元の内容をご確認ください。すでにこの版を購入した方は、購入済みの記事から受け取れます。</p></details>
+<a class="primary" href="/go/first-offer/" target="_blank" rel="noopener">noteで購入条件を見る ↗</a></div>
+</aside>
+<div class="share"><button id="share">ノートのURLをコピー</button><small>入力した内容は含みません。</small></div>
 </main>
-<footer><a href="/">株式会社CHIERO</a><a href="/privacy/">プライバシーポリシー</a></footer>
+<footer><a href="/">株式会社CHIERO</a><a href="/tokushoho/">特定商取引法に基づく表記</a><a href="/privacy/">プライバシーポリシー</a></footer>
 </body>
 </html>

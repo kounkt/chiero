@@ -1,4 +1,4 @@
-@font-face{font-family:Title;src:url(title.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Title;src:url(title.woff2);font-weight:400 900;font-display:swap}
 *{box-sizing:border-box}
 body{margin:auto;width:min(1160px,89%);font:16px/1.85 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#171717;background:#fff}
 header,footer,.tools,.tabs,.examples{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -60,3 +60,18 @@ header,footer{font-size:13px;padding:17px 0}.logo{font-size:21px}.intro{font-siz
 }
 
 h3{scroll-margin-top:25px}#strength{overflow-wrap:anywhere;font-weight:700}
+
+header a,footer a,aside a{display:inline-flex;align-items:center;min-height:44px}
+#paid{display:grid;grid-template-columns:1fr 1.28fr;gap:6%;padding:55px 0}
+.product,.follow{background:#f4f4f2;padding:clamp(20px,3vw,42px)}
+.product strong{display:block;font-size:20px;margin-bottom:14px}
+.product p,.follow p{margin:12px 0;text-wrap:pretty}
+summary{cursor:pointer;line-height:1.6;padding:14px 0;border-top:1px solid #aaa;font-weight:bold}
+.product .primary,.follow,.follow button{margin-top:20px}
+.share{display:flex;align-items:center;flex-wrap:wrap;gap:16px;padding:26px 0;border-bottom:1px solid}
+.out strong,.intro,p{ text-wrap:pretty }
+@media(max-width:800px){#paid{display:block;padding:32px 0}.product{margin-top:24px}.product strong{font-size:17px}}
+
+body,.logo,.primary span{font-family:Title,sans-serif}
+header,footer,.tabs button{font-size:14px}
+@media(max-width:365px){.tabs button{font-size:13px}.tabs [aria-pressed=true]:before{content:''}}
