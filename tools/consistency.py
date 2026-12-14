@@ -90,9 +90,17 @@ def stale_share_cards():
   urls=set(re.findall(re.escape(prefix)+r'[a-zA-Z0-9_./-]+\.png',head))
   if any(retired.fullmatch('/'+u[len(prefix):]) for u in urls):
    yield rel+' retired share image'
-  if not any(u.startswith(prefix+'flow/share-') for u in urls):continue
+  tool=re.fullmatch(r'free/(ai-pilot|first-offer|first-reply)/index.html',rel)
+  if not tool and not any(u.startswith(prefix+'flow/share-') for u in urls):continue
   p=Page(head)
   image=defaults['en' if rel.startswith('en/') else 'ja']
+  if tool:
+   from hashlib import sha256
+   image=p.meta('og:image') or ''
+   token=re.fullmatch(re.escape(prefix+'flow/share-'+tool[1])+r'-([a-f0-9]{12})\.png',image)
+   f=ROOT/urlsplit(image).path.lstrip('/')
+   if not token or not f.is_file() or sha256(f.read_bytes()).hexdigest()[:12]!=token[1]:
+    yield rel+' missing or outdated tool share card'
   if any(p.meta(k)!=image for k in ('og:image','og:image:secure_url','twitter:image')) or any(
      u.startswith(prefix+'flow/share-') and u!=image for u in urls):
    yield rel+' inconsistent share image'
