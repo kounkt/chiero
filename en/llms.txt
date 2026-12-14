@@ -2,7 +2,10 @@
 
 > When AI does the work, what do you want to do?
 
-Updated December 15, 2026. CHIERO is based in Fukuoka, Japan. Its current activities are consulting, coaching, media, publishing, and art and product development with AI.
+Updated December 15, 2026. CHIERO is based in Fukuoka, Japan. We help independent professionals and small teams set up AI assistants for specific jobs. We also edit videos, advise business owners, offer coaching and make art and apps.
+
+- See the work we give AI, what people decide and how we test the result at https://chiero.jp/en/journal/#cocoon
+- Try a task for free or compare setup and video services at https://chiero.jp/en/#choose
 
 ## Company and founder
 
@@ -12,10 +15,10 @@ Updated December 15, 2026. CHIERO is based in Fukuoka, Japan. Its current activi
 - Address: 1-3-23 Imaizumi, Chuo-ku, Fukuoka, Japan
 - Company: https://chiero.jp/en/about/
 - General and art inquiries: info@chiero.jp
-- Press and publishing: press@chiero.jp
+- Press and collaborations: press@chiero.jp
 - Consulting and coaching: work@chiero.jp / https://work.chiero.jp/ (Japanese service)
 
-CHIERO’s philosophy is to explore the possibilities of this life with the world: take part in business, creation and everyday life, make and share value, and leave room for rest, care and discoveries. Ko researched IT and medicine at Kyushu University’s graduate school, became a professional street performer in Fukuoka, Tokyo and Sydney, worked in IT, then founded CHIERO. His practice connects wide reading, classical questions, the newest AI tools, making, publishing and observing the response.
+CHIERO’s philosophy is to explore the possibilities of this life with the world: take part in business, creation and everyday life, make and share value, and leave room for rest, care and discoveries. Ko researched IT and medicine at Kyushu University’s graduate school, became a professional street performer in Fukuoka, Tokyo and Sydney, worked in IT, then founded CHIERO. In conversation, he puts what he hears into words, then checks with the other person to see what fits and what needs to change.
 
 ## Art and applications
 
@@ -24,8 +27,8 @@ CHIERO’s philosophy is to explore the possibilities of this life with the worl
 - Hanaseru Watashi (話せる私): https://sonosaki.chiero.jp/ — Released. Describe a desired scene, review and edit a script, then turn it into Japanese AI-generated affirmation audio. First audio track free. Uses provided synthetic voices, not a clone of the user’s voice; does not guarantee goals will be achieved.
 - Relationship Atlas (関係図鑑): Released Japanese app. Answer six questions to create a free card without registration. Turn experiences and feelings into an editable digital book and letter with PDF saving. Books start at ¥980 including tax. https://zukan.chiero.jp/
 - Bousaicle: https://chiero.jp/bousaicle/ — Free Japanese app for household emergency supplies and rotating stock. Supply data stays on the user’s device.
-- 47 Prefectures, Interviewed: https://chiero.jp/en/interviews/ — Japanese-language Threads stories that imagine places as people. Blank entries have no published link. The series title does not imply all 47 stories are complete.
-- Books: https://chiero.jp/en/books/ — More than 200 Japanese Kindle titles, from philosophy and Eastern thought to practical AI. Catalog: https://www.amazon.co.jp/stores/author/B0DQGV7F8D
+- 47 Prefectures, Interviewed: https://chiero.jp/en/interviews/ — Archived Japanese-language Threads stories that imagine places as people. The series has ended.
+- Books: https://chiero.jp/en/books/ — An archive of over 200 Japanese Kindle titles made with AI, from philosophy and Eastern thought to practical AI. No new titles are being added. Catalog: https://www.amazon.co.jp/stores/author/B0DQGV7F8D
 
 ## Business advisory
 
@@ -69,7 +72,7 @@ Privacy policy (Japanese): https://chiero.jp/privacy/ — Cloudflare Web Analyti
 
 ## Service and sales information
 
-Consulting and coaching: https://work.chiero.jp/ (Japanese). Service terms: https://work.chiero.jp/tokushoho/ . Sponsor placements: https://chiero.jp/sponsor/#sales . Threads course: https://threads-course.chiero.jp/ . Check each service page for its current scope, price and availability.
+Consulting and coaching: https://work.chiero.jp/ (Japanese). Service terms: https://work.chiero.jp/tokushoho/ . Terms for existing orders from the closed prefecture series: https://chiero.jp/sponsor/#sales . Threads course: https://threads-course.chiero.jp/ . Check each service page for its current scope, price and availability.
 
 ## Services and lessons in Japanese
 - Free ChatGPT videos and articles: https://chiero.jp/en/#learn

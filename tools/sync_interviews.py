@@ -292,13 +292,10 @@ def render_latest(data, lang):
 
 
 def render_meta(data, lang):
-    g = datetime.fromisoformat(data["generated_at"])
     n, k = data["count"], data["prefectures_with_posts"]
     if lang == "ja":
-        return (f'<p class="micro space-top">{g.year}年{g.month}月{g.day}日 更新。Threadsの投稿から自動で反映しています。'
-                f'現在 {k}都道府県・{n}話。改訂版や二次面接が増えると、この欄も増えます。</p>')
-    return (f'<p class="micro space-top">Updated {g.strftime("%B %-d, %Y")} from the Threads feed. '
-            f'{n} stories across {k} prefectures so far. New revisions and second interviews appear here automatically.</p>')
+        return f'<p class="micro space-top">掲載記録　{k}都道府県・{n}話</p>'
+    return f'<p class="micro space-top">Archive of {n} stories across {k} prefectures.</p>'
 
 
 def replace_block(text, name, body):
