@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="228" viewBox="0 0 640 228">
+<rect width="640" height="228" rx="22" fill="#102448"/>
+<g font-family="Arial,sans-serif" fill="white" font-size="25" font-weight="bold"><text x="26" y="43">00:00</text><text x="265" y="43">00:08</text><text x="534" y="43">00:14</text></g>
+<path d="M26 62H614" stroke="#7286b0" stroke-width="6" stroke-dasharray="2 14"/>
+<path d="M28 125h582" stroke="#425981"/><g stroke-linecap="round" stroke-width="7" stroke="#76d8ff">
+<path d="M35 118v14m12-32v50m12-35v20m12-25v30m12-51v72m12-67v62m12-43v24m12-25v26m12-21v16m12-15v14m12-30v46m12-50v54m12-40v26m12-41v56m12-34v12m12-11v10m12-18v26m12-21v16m12-26v36m12-32v28m12-20v12m12-10v8"/>
+<path stroke="#ffd263" d="M347 114v22m12-35v48m12-36v24m12-37v50m12-60v70m12-61v52m12-38v24m12-18v12m12-18v24m12-32v40m12-55v70m12-48v26m12-21v16m12-39v62m12-51v40m12-33v26m12-25v24m12-15v6m12-12v18m12-28v38m12-42v46m12-28v10m12-17v24m12-16v8"/></g>
+<rect x="26" y="180" width="264" height="24" rx="6" fill="#477ab6"/><rect x="335" y="180" width="279" height="24" rx="6" fill="#ffc440"/><path d="M310 56V214" stroke="#fcfaf6" stroke-width="3"/><path d="M300 55h20l-10 16z" fill="white"/></svg>

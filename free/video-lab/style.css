@@ -1,0 +1,21 @@
+body{background:#fff}
+header,article,.inside,.end{width:min(100% - 40px,680px);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap}
+a{display:inline-flex;align-items:center;min-height:46px;text-underline-offset:4px;color:#133f8c;font-weight:700}
+header{padding:10px 0}header a{font-size:15px}.badge{font:800 22px var(--f-num);text-decoration:none;color:var(--ink)}
+#intro{background:var(--grad-soft);padding:42px 0 22px}h1 span,h2 span{display:block}h1{font-size:clamp(26px,7.3vw,42px)}h2{font-size:clamp(23px,6.1vw,32px)}
+h1,h2{margin-bottom:20px}h3{margin:20px 0 7px}
+nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}nav a{flex:auto;justify-content:center;text-decoration:none;background:var(--blue);color:white;border-radius:12px;min-height:60px;padding:4px 14px}
+article{padding:46px 0}article img{width:100%;height:auto;display:block;margin:18px 0}
+#reel{background:#eef6ff}
+.task{background:#f4f7fb;border-radius:18px;padding:22px;margin:18px 0}
+.task strong{display:block;color:#134890;margin-bottom:8px}.task p{margin-bottom:14px}
+#reel .task{background:white}
+.task summary{font-weight:700;color:#1047aa;padding:14px 0;cursor:pointer;border-top:1px solid #c2d7ee}
+.offer{border-left:4px solid #2d69d9;padding:2px 0 2px 17px;margin:26px 0}
+.offer h3{margin:0 0 8px;font-size:19px}
+.offer b{display:block;color:var(--ink);margin-top:8px}
+.btn{font-size:17px;line-height:1.55;text-decoration:none;padding:12px 29px 12px 12px}
+.btn::after{right:16px}.mailinfo{margin:18px 0 0;font-size:15px;text-align:center;color:#364665}
+.end{padding:40px 0} footer{padding:16px 0;border-top:1px solid #bfcee2;justify-content:flex-start}footer a{font-size:14px}
+@media(max-width:560px){#intro{padding:24px 0 8px}nav a{width:100%}article{padding:32px 0}.task{padding:18px}.faq .a{padding-left:4px}}
