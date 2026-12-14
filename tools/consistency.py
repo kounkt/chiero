@@ -73,6 +73,32 @@ def forbidden_files():
    for w in lp:
     if w in rel:out.append((rel,'internal name in path: '+w));break
  return out
+def stale_share_cards():
+ # Historical generators outside this repository can restore an old default.
+ # Only check shared assets. Books, interviews and products have their own art.
+ prefix='https://chiero.jp/assets/'
+ retired=re.compile(r'/(?:og\.png|renewal/og-(?:index|en|journal|about|contact|press|works|workbook)-[0-9a-f]+\.png)$')
+ defaults={lang:Page((ROOT/path).read_text()).meta('og:image') for lang,path in
+           [('ja','index.html'),('en','en/index.html')]}
+ for lang,image in defaults.items():
+  if not re.fullmatch(re.escape(prefix)+'flow/share-'+lang+r'-[0-9a-f]{12}\.png',image or ''):
+   yield lang+' home share image needs a versioned URL'
+ for rel in tracked():
+  if not rel.endswith('.html') or rel.startswith('thanks/'):continue
+  head=(ROOT/rel).read_bytes().partition(b'</head>')[0].decode('utf-8','replace')
+  if prefix not in head:continue
+  urls=set(re.findall(re.escape(prefix)+r'[a-zA-Z0-9_./-]+\.png',head))
+  if any(retired.fullmatch('/'+u[len(prefix):]) for u in urls):
+   yield rel+' retired share image'
+  if not any(u.startswith(prefix+'flow/share-') for u in urls):continue
+  p=Page(head)
+  image=defaults['en' if rel.startswith('en/') else 'ja']
+  if any(p.meta(k)!=image for k in ('og:image','og:image:secure_url','twitter:image')) or any(
+     u.startswith(prefix+'flow/share-') and u!=image for u in urls):
+   yield rel+' inconsistent share image'
+  if not p.meta('og:image:alt') or p.meta('og:image:alt')!=p.meta('twitter:image:alt') or p.meta('twitter:card')!='summary_large_image':
+   yield rel+' incomplete share metadata'
+
 def verify():
  errors=[];checks=0
  def check(ok,label):
@@ -118,6 +144,7 @@ def verify():
  check(not list((ROOT/'assets/renewal').glob('*.pdf')),'gated PDF stays private')
  for filename in ['llms.txt','en/llms.txt','en/ai-prompt.txt']:
   s=(ROOT/filename).read_text();check('Turning tilt into structure' not in s and 'numberOfEmployees' not in s and 'No employees' not in s and '7290001091210' not in s,filename+' current public context')
+ for issue in stale_share_cards():check(False,issue)
  hits,internal,has=leak_scan()
  check(not hits,'public files leak internal text: %d hits'%len(hits))
  for h in hits:errors.append('LEAK %s:%d [%s] %s'%h)
