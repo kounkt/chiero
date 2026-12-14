@@ -14,7 +14,11 @@ for path in CORE:
   check(len(switches)==1 and switches[0]['href']==expected['en' if lang=='ja' else 'ja'],path+lang+' same-page language switch')
   header=p.text.split('</header>')[0]
   check(header.find('class="language-switch"')>header.find('</nav>'),path+lang+' language switch outside hidden nav')
-  check(p.count_class('corporate-site')==1 and '/assets/renewal/site.css?' in p.text,path+lang+' shared design')
+  stylesheet = '/assets/renewal/site.css?' if path else '/assets/flow/home.css?'
+  check(p.count_class('corporate-site')==1 and stylesheet in p.text,path+lang+' shared design')
+  if not path:
+   check('/assets/flow/cocoon.js?' in p.text and '/assets/flow/brand.woff2?' in p.text,lang+' home animation and font')
+   check('1,000,000,000' in p.text and '400,000' in p.text,lang+' home metrics')
  for cls in ['activity-card','app-card','book-cover','contact-row','follower-breakdown']:check(ja.count_class(cls)==en.count_class(cls),path+' translated '+cls)
  for slug in ['hodoku','sonosaki','relationship-atlas','social','company','metrics','television','press-contact','prefectures']:check((slug in ja.ids())==(slug in en.ids()),path+' anchor '+slug)
  if path=='interviews/':

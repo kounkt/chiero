@@ -1,8 +1,8 @@
 # CHIERO Inc.
 
-> In business. In creation. Led by curiosity.
+> When AI does the work, what do you want to do?
 
-Updated September 22, 2026. CHIERO is based in Fukuoka, Japan. Its current activities are consulting, coaching, media, publishing, and art and product development with AI.
+Updated December 15, 2026. CHIERO is based in Fukuoka, Japan. Its current activities are consulting, coaching, media, publishing, and art and product development with AI.
 
 ## Company and founder
 
@@ -75,3 +75,8 @@ Consulting and coaching: https://work.chiero.jp/ (Japanese). Service terms: http
 - Free ChatGPT videos and articles: https://chiero.jp/en/#learn
 - AI team instructions and recorded seminar: https://chiero.jp/skills/
 - YouTube video editing, samples and rates: https://chiero.jp/video-edit/
+
+## Services and learning
+- https://chiero.jp/en/#choose — Services, AI staff and business coaching.
+- https://chiero.jp/en/#journal — Channel directory and learning resources.
+- https://chiero.jp/en/contact/ — Media, partnerships and production inquiries.
