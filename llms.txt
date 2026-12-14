@@ -186,3 +186,7 @@ Threadsアカウント全体で、30日分の表示数は **10,723,259（1,000�
 - ChatGPTの無料動画と解説記事 https://chiero.jp/#learn
 - AI社員一式と録画セミナー https://chiero.jp/skills/#seminar
 - ねこ習慣（iPhone用の片づけアプリ） https://chiero.jp/neko-habit/
+
+## 教室の動画づくり
+- [パン教室のInstagramリール](https://chiero.jp/free/bread-reels/)：体験レッスンの撮影台本と投稿例4本。架空の授業例。
+- [字幕編集と絵コンテの無料演習](https://chiero.jp/free/video-lab/)：無料演習2問と、別売りのダウンロード教材2点の案内。
