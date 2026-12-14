@@ -1,9 +1,9 @@
 // chiero.jp トップ：今のサイトに足す3つの動き（2026-10-03）
-// 1. 最初の画面の水母（常世 001 と同じ式。点は指やカーソルで動く）
+// 1. 最初の画面の繭（常世 006。タップで波紋、ドラッグで回転）
 // 2. 赤い点（見出しの句点から出て、章の印をたどり、最後に CHIERO の O に着く）
 // 3. 数字の数え上げ（画面に入った時に、0 から本当の値まで）
 // 今ある動き（home-motion.js・home-editorial.js）と、動きを止める仕組み（body.motion-off）はそのまま使う。
-import { initField } from './field.js?v=c887f99ac342';
+import { initField } from './mayu.js?v=c0fc7017c545';
 
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);

@@ -32,11 +32,10 @@ html[lang="ja"] :is(h1,h2,h3,.course-promise,.press-strip strong,.button,.nav-ct
 .js-dot .footer-wordmark .wm-o::before{transform:scale(0);transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
 .js-dot .footer-wordmark .wm-o.is-landed::before{transform:scale(1)}
 
-/* ---------- 最初の画面：水母 ---------- */
+/* ---------- 最初の画面：繭 ---------- */
 .fluid-mode .kurage-hero .fluid-surface{display:block;position:absolute;inset:0;z-index:-2;background:#07080d}
 .kurage-hero .fluid-surface canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:1}
 .kurage-hero .fluid-shade{background:linear-gradient(90deg,rgba(5,6,11,.5) 0%,rgba(5,6,11,.22) 40%,transparent 70%),linear-gradient(0deg,rgba(5,6,11,.7) 0%,transparent 26%)}
-.hero-kurage-note{margin-left:auto;margin-right:24px}
 
 /* ---------- 講座：ChatGPT講座の画像 ---------- */
 .keep{display:inline-block}
@@ -77,7 +76,6 @@ html[lang="ja"] :is(h1,h2,h3,.course-promise,.press-strip strong,.button,.nav-ct
   .press-strip-7>div{padding:26px 12px;gap:12px}
   .press-strip-7>*,.press-strip-7>*:not(:nth-child(3n+1)):not(.press-wide){border-left:0 !important;border-top:1px solid var(--line)}
   .press-strip-7>*:first-child{border-top:0}
-  .hero-kurage-note{display:none}
   .eyebrow.has-dot>.dot-anchor{width:8px;height:8px;margin-top:-4px}
 }
 
@@ -110,7 +108,6 @@ html[lang="ja"] :is(h1,h2,h3,.course-promise,.press-strip strong,.button,.nav-ct
  .fluid-mode[data-home-editorial] .corporate-hero .button{font-size:.875rem;gap:6px;padding:10px 8px}
  .fluid-mode[data-home-editorial] .corporate-hero.hero{padding-top:40px}
  .fluid-mode[data-home-editorial] .hero-bottom{gap:10px;padding-block:6px}
- .hero-kurage-note{display:none}
  .fluid-mode[data-home-editorial] .corporate-hero .lead{line-height:1.75}
  .fluid-mode[data-home-editorial] .corporate-hero .actions{margin-top:20px}
 }
@@ -139,4 +136,15 @@ html[lang="ja"] :is(h1,h2,h3,.course-promise,.press-strip strong,.button,.nav-ct
 @media(max-width:350px){
  html[lang=ja] .fluid-mode[data-home-editorial] .corporate-hero .button.secondary span{display:none}
  html[lang=ja] .fluid-mode[data-home-editorial] .corporate-hero .lead{letter-spacing:-.025em}
+}
+
+#fluid-hero .silk-touch{border:none;background:transparent;position:absolute;z-index:1;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;border-radius:50%;padding:0;margin:0;-webkit-tap-highlight-color:transparent}
+#fluid-hero .silk-touch:active{cursor:grabbing}
+#fluid-hero .silk-touch:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#fluid-hero .mayu-note{visibility:hidden;color:#c4c7d0;margin-left:auto;margin-right:24px;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:.025em;text-transform:none}
+#fluid-hero.mayu-ready .mayu-note{visibility:visible}
+@media(max-width:960px){
+  #fluid-hero .hero-bottom{display:grid;grid-template-columns:1fr auto;row-gap:2px;padding-block:4px}
+  #fluid-hero .hero-bottom .mayu-note{grid-column:1/-1;grid-row:1;text-align:center;margin:0;letter-spacing:0}
+  #fluid-hero .hero-bottom a{grid-column:2;grid-row:2}
 }
