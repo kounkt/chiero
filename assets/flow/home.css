@@ -458,3 +458,9 @@ p,.names strong,.sub,.options button,.proof span{text-wrap:pretty}
 @media(max-width:480px){#about .coaching-point span:first-child{display:inline}}
 #about .coaching-point span:last-child{white-space:nowrap}
 @media(max-width:370px){#about .dual .coaching-point{letter-spacing:-.025em}}
+
+/* The final value reserves its width, keeping the plus sign and units steady. */
+.stat-value{display:inline-block;position:relative}
+#results .stat-value>span{font:inherit;letter-spacing:inherit;margin:0}
+.stat-value>span:not(:only-child):first-child{opacity:0}
+.stat-value>span[aria-hidden]{position:absolute;inset:0;text-align:right;user-select:none}
