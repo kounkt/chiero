@@ -1,4 +1,4 @@
-@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=443e5cd4c165) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=03c555e97beb) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#101115;--red:#d80921;--accent:#fa2338;--line:#d9dbe0;--paper:#f4f5f6;--dark:#090a0e;--muted:#515560;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,button,input,textarea,select{font:500 16px/1.88 Chiero,"Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.025em}
@@ -426,9 +426,13 @@ p,.names strong,.sub,.options button,.proof span{text-wrap:pretty}
 .credentials strong{font-size:22px;display:block;margin-bottom:4px}
 .credentials a{display:block}
 @media(max-width:760px){.credentials{grid-template-columns:1fr;gap:20px}}
-#about .by+button{margin-right:18px}
+#about .by+a:lang(ja){margin-right:24px}
+#about .by+a+button{font-weight:500}
+#about .photo .note{letter-spacing:.05em}
 #channels .paths{row-gap:26px}
 #channels .explain{max-width:44em}
 .choices .example[hidden]{display:none}
 @media(max-width:360px){:lang(en) h1{font-size:6.85vw}}
 @media(max-width:960px){nav.show{max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain}}
+
+#about .by strong:lang(en){text-wrap:balance}
