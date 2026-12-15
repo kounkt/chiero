@@ -1,4 +1,4 @@
-@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=eb0f482268a1) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=75e75912631e) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#101115;--red:#d80921;--accent:#fa2338;--line:#d9dbe0;--paper:#f4f5f6;--dark:#090a0e;--muted:#515560;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,button,input,textarea,select{font:500 16px/1.88 Chiero,"Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.025em}
@@ -464,3 +464,30 @@ p,.names strong,.sub,.options button,.proof span{text-wrap:pretty}
 #results .stat-value>span{font:inherit;letter-spacing:inherit;margin:0}
 .stat-value>span:not(:only-child):first-child{opacity:0}
 .stat-value>span[aria-hidden]{position:absolute;inset:0;text-align:right;user-select:none}
+
+/* Keep platform ratings separate from the scope of a new project. */
+.first-job{display:grid;grid-template-columns:32% minmax(0,1fr);align-items:start;gap:5%;margin-top:32px;padding-top:36px;border-top:1px solid var(--line)}
+.trade-score{padding-top:8px}
+.trade-score h3{font-size:17px;letter-spacing:0}
+.rating-line,.trade-score a,.job-mail{display:flex;align-items:center;flex-wrap:wrap}
+.rating-line{gap:0 14px;margin-block:7px;color:var(--muted);font-size:14px}
+.rating-line svg{color:var(--ink);width:105px}
+.rating-line b{color:var(--ink);font-size:28px;letter-spacing:-.04em;line-height:1.5}
+.trade-score time,.trade-score a,.job-mail div{display:block;color:var(--muted);font-size:14px;line-height:1.65;letter-spacing:0}
+.trade-score a{display:inline-flex;gap:8px;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.job-inquiry h3{font-size:clamp(26px,2.4vw,36px);text-wrap:balance}
+.job-inquiry p{margin-top:10px;max-width:43em;text-wrap:pretty}
+.job-inquiry p:lang(ja){word-break:auto-phrase;text-wrap:balance}
+.job-mail{gap:16px 24px;margin-top:23px}
+.job-mail .cta{min-height:60px;gap:1em;padding:10px 1.45em}
+@media(max-width:980px){.first-job{grid-template-columns:265px minmax(0,1fr);gap:4%}}
+@media(max-width:760px){
+.first-job{grid-template-columns:1fr;gap:23px;margin-top:22px;padding-top:25px}
+.trade-score{padding:0}
+.rating-line{margin:4px 0}
+.job-inquiry h3{font-size:clamp(21px,6.4vw,30px)}
+.job-mail .cta{width:100%;padding-inline:12px;gap:.7em}
+.job-mail div{width:100%;text-align:center}
+.job-mail br{display:none}
+.job-mail br+*{margin-left:8px}
+}
