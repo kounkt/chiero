@@ -1,4 +1,4 @@
-@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=5d76fcec6d6d) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=443e5cd4c165) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#101115;--red:#d80921;--accent:#fa2338;--line:#d9dbe0;--paper:#f4f5f6;--dark:#090a0e;--muted:#515560;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,button,input,textarea,select{font:500 16px/1.88 Chiero,"Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.025em}
@@ -412,7 +412,15 @@ p,.dark p{font-size:16px}.scope{font-size:14px}
 .past strong{font-size:clamp(18px,1.65vw,27px);text-wrap:balance}
 p,.names strong,.sub,.options button,.proof span{text-wrap:pretty}
 @media(max-width:760px){.past{display:grid;gap:8px}.past a{margin:0}.past strong{line-height:1.7}}
-#about .dual p{text-wrap:balance}
+#about .dual p{max-width:34em;text-wrap:pretty}
+:lang(ja) #about .dual p{text-wrap:balance}
+#about .dual .wish,#about .dual .about-question{color:white;font-weight:700;text-wrap:balance}
+#about .dual .about-question{font-size:clamp(18px,1.55vw,23px);line-height:1.7;margin-top:1.7em}
+#about .about-question span{display:block}
+@media(min-width:761px) and (min-height:640px){
+  #about .photo{position:sticky;align-self:start;top:max(90px,calc(50vh - min(18vw,267px) - 16px))}
+}
+@media(max-width:760px){#about .dual p{margin-top:20px;line-height:1.92}}
 @media(max-width:760px){.numbers h3 .part{display:block}#results .numbers h3{max-width:10em}#results .numbers strong{font-size:clamp(21px,6.55vw,37px)}}
 .credentials{margin-top:28px;border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:15px}
 .credentials strong{font-size:22px;display:block;margin-bottom:4px}
