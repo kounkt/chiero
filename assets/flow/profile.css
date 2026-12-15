@@ -10,7 +10,7 @@ main .philosophy p+p{margin-top:1.15em}
 main .philosophy .signature{text-align:right;font-weight:700;margin-top:2em}
 :lang(ja) .philosophy h2 span{display:block}
 @media(max-width:600px){html[lang=ja] body[data-fluid-page=about] .about-hero h1{font-size:6.25vw}main .philosophy h2:lang(ja){font-size:5.1vw}.about-hero .jump{gap:8px 18px}}
-@font-face{font-family:"Chiero Profile";src:url(/assets/flow/profile.woff2?v=83a064376261) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Chiero Profile";src:url(/assets/flow/profile.woff2?v=1cd4792c97aa) format("woff2");font-weight:100 900;font-display:swap}
 html body.corporate-site,html body.corporate-site :is(h1,h2,h3,p,li,a,button,span,dd,dt,summary,em,figcaption,strong){font-family:"Chiero Profile","Hiragino Sans","Yu Gothic",sans-serif!important}
 body.corporate-site :is(.breadcrumbs a,.breadcrumbs span,.person-signature p span,.follower-breakdown dt,p.micro,.micro .underlined,.resource-detail,.contact-links a>span){font-size:14px!important}
 main .philosophy:lang(ja) p,.person-copy:lang(ja) p,.timeline:lang(ja) p,.company-table:lang(ja) dd{text-wrap:balance}
@@ -20,3 +20,7 @@ main .philosophy:lang(en){line-height:1.8}
 main .about-hero .jump a{letter-spacing:0}
 @media(min-width:761px) and (max-width:1300px){html[lang=ja] body[data-fluid-page=about] .about-hero h1{font-size:4.55vw}}
 @media(max-width:380px){.about-hero .jump{gap:6px 12px}.about-hero .jump a{font-size:14px}html[lang=ja] .about-hero .lead{font-size:15px}}
+
+#coaching{scroll-margin-top:112px}
+.about-hero .jump{gap:4px 1.2em}
+@media(max-width:620px){.about-hero .jump{gap:2px 14px}.about-hero .jump a{font-size:14px}.about-hero .jump a:lang(ja){letter-spacing:-.03em}}

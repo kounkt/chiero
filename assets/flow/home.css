@@ -1,4 +1,4 @@
-@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=03c555e97beb) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2?v=eb0f482268a1) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#101115;--red:#d80921;--accent:#fa2338;--line:#d9dbe0;--paper:#f4f5f6;--dark:#090a0e;--muted:#515560;scroll-behavior:smooth}
 *{box-sizing:border-box}
 body,button,input,textarea,select{font:500 16px/1.88 Chiero,"Hiragino Sans","Yu Gothic",sans-serif;letter-spacing:.025em}
@@ -436,3 +436,25 @@ p,.names strong,.sub,.options button,.proof span{text-wrap:pretty}
 @media(max-width:960px){nav.show{max-height:calc(100dvh - 72px);overflow:auto;overscroll-behavior:contain}}
 
 #about .by strong:lang(en){text-wrap:balance}
+
+.hero-copy .actions{align-items:flex-start;flex-direction:column;gap:clamp(20px,2vw,30px)}
+.hero-copy .hero-links{display:flex;align-items:center;gap:clamp(20px,2.4vw,34px)}
+.actions .purpose{display:inline-flex;align-items:center;gap:16px;padding:1px 4px 1px 15px;font-size:clamp(16px,1.23vw,20px);line-height:1.65;letter-spacing:.035em;font-weight:550;color:#f0f0f2;border-left:2px solid var(--accent);text-shadow:0 1px 4px #090a0e}
+.actions .purpose .ic{width:18px;height:18px;transition:transform .25s}
+.actions .purpose:is(:hover,:focus-visible) .ic{transform:translateY(3px);color:#ff7d83}
+.hero-copy{padding-block:40px 32px}
+.hero-copy .actions{margin-top:26px}
+@media(max-width:760px){
+ .hero-copy{padding:clamp(29px,8vw,53px) 0 clamp(265px,84vw,390px)}
+ .hero-copy .hero-links{gap:5vw}
+ .hero-copy .actions{gap:25px;margin-top:20px}
+ .actions .purpose{font-size:clamp(15px,4vw,17px);line-height:1.58;padding-left:12px;letter-spacing:.01em;gap:14px}
+}
+@media(max-width:365px){.hero-copy .hero-links{gap:9px}.actions .purpose:lang(en){font-size:14px;gap:5px}}
+#about .dual .coaching-point{color:#fff;font-weight:700;text-wrap:balance}
+.actions .purpose{background:linear-gradient(90deg,#090a0eab,transparent);text-shadow:0 1px 3px #090a0e,0 0 5px #090a0e}
+
+#about .coaching-point span{display:inline-block}
+@media(max-width:480px){#about .coaching-point span:first-child{display:inline}}
+#about .coaching-point span:last-child{white-space:nowrap}
+@media(max-width:370px){#about .dual .coaching-point{letter-spacing:-.025em}}
