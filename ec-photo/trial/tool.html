@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex"><title>商品写真の納品室｜CHIERO</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#172f31;font:15px/1.65 system-ui,"Hiragino Sans",sans-serif}header{background:#103739;color:white}header>div,main{width:min(1220px,94%);margin:auto}header>div,.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}header>div{padding:16px 0}header b{letter-spacing:.1em}small,.sub{font-size:13px;color:#486361}header small{color:#cff3df}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;line-height:1.4;margin:0 0 8px}h2{font-size:19px;margin:0 0 14px}h2 span{font:700 14px monospace;background:#dcefe5;color:#16584a;padding:5px 7px;border-radius:6px;margin-right:8px}p{margin:6px 0 12px}.intro{padding:30px 0 20px}.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:18px;align-items:start}section{background:white;border:1px solid #d7e1dc;border-radius:16px;margin-bottom:16px;padding:clamp(14px,2vw,24px);min-width:0}button,.btn,input,select,textarea{font:inherit;color:inherit;border:1px solid #b1c6bf;border-radius:8px;background:white;min-width:0;max-width:100%;padding:8px 10px;min-height:44px}button,.btn{cursor:pointer;font-weight:650;text-align:center;display:inline-block}button:hover,.btn:hover{background:#eef7f1}button.primary{background:#096954;color:white;border-color:#096954}button.primary:hover{background:#075244}button:disabled{cursor:default;opacity:.48}input:not([type=checkbox]),select,textarea{width:100%}textarea{font:14px/1.6 ui-monospace,monospace;resize:vertical;white-space:pre}label{font-weight:600;font-size:14px;display:block}label>*{font-weight:400}input[type=checkbox]{width:19px;min-height:19px;vertical-align:middle;accent-color:#096954}input[type=file]{font-size:13px}summary{cursor:pointer;font-weight:600;padding:10px 0}details{margin-top:10px}.two{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.drop{border:1.5px dashed #699f8c;background:#f2faf5;border-radius:10px;padding:16px;text-align:center}.drop b{display:block;margin-bottom:8px}.drop input{background:white}#status{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#edf5f0;border-radius:8px;font-size:14px}.bad{color:#8f3018!important;background:#fff1e9!important}#stage{min-height:268px;background:repeating-conic-gradient(#edf2ee 0 25%,#f5f7f5 0 50%) 0/22px 22px;display:grid;place-items:center;border-radius:10px;overflow:hidden}#stage canvas{max-width:100%;max-height:390px;object-fit:contain}#stage div{text-align:center;color:#46645e;padding:20px}#thumbs{display:flex;gap:8px;overflow:auto;padding:10px 0}#thumbs button{width:94px;flex:none;padding:5px;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#thumbs button.on{border:2px solid #087155}#thumbs img{width:100%;height:60px;object-fit:contain;display:block;background:#f5f6f5}#caption{overflow-wrap:anywhere;font-size:14px}#export{width:100%;font-size:17px;padding:12px}#demo{padding:12px 18px}#audit{max-height:240px;overflow:auto;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}progress{accent-color:#096954;width:100%}footer{padding:6px 0 35px}#mode{background:#e0f0e8;padding:4px 10px;color:#124939;border-radius:6px;font-weight:600}button:focus-visible,input:focus-visible{outline:3px solid #d58122}fieldset{border:0;padding:0;margin:0;min-width:0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.intro{padding:18px 0}.two{gap:9px}#stage{min-height:180px}main{width:94%}.grid>div{min-width:0}#stage canvas{max-height:310px}#demo{width:100%}}
+</style>
+<header><div><b>CHIERO　/　商品写真の納品室</b><small>端末内で処理　・　写真の送信なし</small></div></header>
+<main><div class="intro row"><div><h1>商品写真と検品表を、品番別のZIPに。</h1>写真と台帳を照合し、明るさと透かしをまとめて調整します。</div><button id="demo" class="primary">架空の3枚で試す</button></div>
+<div class="row" style="margin-bottom:15px"><span id="mode"></span><small>JPEG・PNG対応　/　元の写真は変更しません</small></div>
+<fieldset id="work"><div class="grid"><div>
+<section><h2><span>01</span>写真と台帳を照合</h2>
+<div class="drop" id="drop"><b>ここに写真をまとめてドロップ</b><input aria-label="商品写真" type="file" id="photos" multiple accept=".jpg,.jpeg,.png"></div>
+<p class="sub" id="files">選び直すと写真一式が入れ替わります。</p>
+<div class="row"><button id="auto">写真名から台帳を作る</button><button id="template">台帳をCSVで保存</button></div>
+<p class="sub">例　AB-01_正面.jpg → 品番 AB-01。最後の「_」より前を仮の品番にします。必ず下の表で確認してください。</p>
+<label>台帳を読み込む（CSV・TSV）<input type="file" id="csv" accept=".csv,.tsv,.txt"></label>
+<label style="margin-top:12px">画像名, SKU, 表示順<textarea id="sheet" rows="5" spellcheck="false" placeholder="画像名,SKU,表示順&#10;AB-01_正面.jpg,AB-01,1&#10;AB-01_側面.jpg,AB-01,2"></textarea></label>
+<small>Excelから3列を貼り付けても使えます。表示順は品番ごとに1から連番。台帳にない写真も検出します。</small>
+</section>
+<section><h2><span>02</span>加工条件</h2><div class="two">
+<label>出力サイズ<select id="size"><option value="0">元の縦横比と寸法</option><option value="800">正方形 800 px</option><option value="1200">正方形 1200 px</option><option value="1600">正方形 1600 px</option><option value="2000">正方形 2000 px</option></select></label>
+<label>明るさ（−100〜100）<input type="number" id="light" min="-100" max="100" value="0"></label></div>
+<small>正方形は全体を収め、余白は白。明るさはRGB各値への加算です。</small>
+<div class="two"><label>透かし<select id="kind"><option value="none">なし</option><option value="text">文字</option><option value="logo">ロゴ画像</option></select></label>
+<label>位置<select id="pos"><option value="both">中央と右下</option><option value="corner">右下</option><option value="middle">中央</option></select></label></div>
+<label id="textLabel">透かしの文字<input id="mark" maxlength="50" placeholder="店舗名など"></label>
+<label id="logoLabel">透かし用PNG・JPEG<input type="file" id="logo" accept=".png,.jpg,.jpeg"></label>
+<div class="two"><label>幅（画像の5〜50%）<input id="scale" type="number" min="5" max="50" value="26"></label><label>不透明度（1〜100%）<input id="opacity" type="number" min="1" max="100" value="45"></label></div>
+<small>有料版では、加工条件を保存して次回復元できます。</small>
+</section></div>
+<div><section><h2><span>03</span>仕上がりと不足を確認</h2>
+<div id="stage"><div id="empty"><svg width="104" height="76" viewBox="0 0 104 76" fill="none" stroke="#547e74" stroke-width="2"><rect x="12" y="7" width="64" height="50" rx="6" fill="#dae9e0"/><rect x="26" y="18" width="64" height="50" rx="6" fill="#fff"/><circle cx="71" cy="33" r="5"/><path d="M27 57L46 37 63 54 72 46 90 62"/></svg><br>写真を選ぶと加工後の見本が出ます。</div></div>
+<div id="thumbs"></div><div class="row"><b id="caption">写真未選択</b><label><input id="original" type="checkbox"> 元画像と比較</label></div>
+<div id="status" role="status"></div><details><summary>照合明細を開く</summary><div id="audit"></div></details>
+</section>
+<section><h2><span>04</span>納品ファイルを作成</h2>
+<div class="two"><label>作業日<input id="date" type="date"></label><label>担当者・チーム名<input id="staff" maxlength="30" value="制作部"></label></div>
+<p class="sub">作業日・担当名のフォルダに、品番別の写真、検品表.csv、写真一覧.htmlをまとめます。ファイル名はそのままです。</p>
+<label style="margin:14px 0"><input type="checkbox" id="ok"> 品番・表示順と加工条件を確認しました</label>
+<button id="export" class="primary" disabled>納品ZIPを保存</button><progress id="progress" hidden></progress>
+<p role="status" id="notice"></p><button id="reset">作業をリセット</button>
+</section></div></div></fieldset><footer class="sub">加工前に販売先の透かし・余白の規定を確認してください。作業中の内容は画面を閉じると消えます。PC版Chrome推奨。</footer></main>
+<script>
+'use strict';
+const enc=new TextEncoder();
+const crcTable=Array.from({length:256},(_,v)=>{for(let i=0;i<8;i++)v=(v>>>1)^((v&1)?0xedb88320:0);return v>>>0});
+function crc(bytes){let v=-1;for(const b of bytes)v=(v>>>8)^crcTable[(v^b)&255];return (~v)>>>0}
+function binary(...fields){
+ const b=new Uint8Array(fields.reduce((s,f)=>s+f[0],0)),v=new DataView(b.buffer);let at=0;
+ for(const [n,x] of fields){if(n===2)v.setUint16(at,x,true);else v.setUint32(at,x,true);at+=n}
+ return b
+}
+function zip(){
+ const parts=[],central=[],now=new Date();let offset=0,cd=0,count=0;
+ const dt=(now.getFullYear()-1980)*512+(now.getMonth()+1)*32+now.getDate(),tm=now.getHours()*2048+now.getMinutes()*32+(now.getSeconds()>>1);
+ return {add(path,data){
+  const name=enc.encode(path),bytes=typeof data==='string'?enc.encode(data):data,n=bytes.length,check=crc(bytes);
+  const fields=[[2,20],[2,2048],[2,0],[2,tm],[2,dt],[4,check],[4,n],[4,n],[2,name.length],[2,0]];
+  const l=binary([4,0x04034b50],...fields),c=binary([4,0x02014b50],[2,20],...fields,[2,0],[2,0],[2,0],[4,0],[4,offset]);
+  if(offset+n>350*1024*1024)throw Error('出力が350MBを超えます。正方形に縮小するか、品番ごとに分けてください。');
+  parts.push(l,name,bytes);central.push(c,name);cd+=c.length+name.length;offset+=l.length+name.length+n;count++;
+  return check.toString(16).padStart(8,'0')
+ },finish(){return new Blob([...parts,...central,binary([4,0x06054b50],[2,0],[2,0],[2,count],[2,count],[4,cd],[4,offset],[2,0])],{type:'application/zip'})}}
+}
+function save(name,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function readTable(s){
+ s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+ const sep=s.split('\n')[0].includes('\t')?'\t':',',rows=[];let row=[],cell='',quoted=false,closed=false;
+ for(let i=0;i<=s.length;i++){
+  const c=s[i]??'\n';
+  if(quoted){
+   if(c==='"'){if(s[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}}
+   else cell+=c
+  }else if(c===sep||c==='\n'){
+   row.push(cell);cell='';closed=false;
+   if(c==='\n'){if(row.length>1||row[0].trim())rows.push(row);row=[]}
+  }else if(c==='"'&&!cell&&!closed)quoted=true;
+  else if(closed||c==='"')throw Error('台帳の引用符を確認してください。');
+  else cell+=c
+ }
+ if(quoted)throw Error('台帳の引用符が閉じていません。');
+ if(rows[0]&&/^(画像名|ファイル名|filename)$/i.test(rows[0][0])&&/^(sku|品番)$/i.test(rows[0][1]))rows.shift();
+ return rows
+}
+const csv=rows=>'\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+const key=s=>s.normalize('NFC').toLowerCase();
+function safe(s){
+ return !!s&&s.trim()===s&&s.length<=100&&enc.encode(s).length<=255&&!/[\\/:*?"<>|\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(s)&&!/^([.=+@-]|con(?:\.|$)|nul(?:\.|$)|aux(?:\.|$)|prn(?:\.|$)|(?:com|lpt)[0-9](?:\.|$))|[.]$/i.test(s.normalize('NFKC'))
+}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function manifest(rows,images){
+ const errors=[],found=new Set(),slots=new Set(),groups=new Map(),records=[],used=new Map();
+ for(const im of images){
+  if(!safe(im.name)||!/[.](png|jpe?g)$/i.test(im.name))errors.push('非対応の画像名　'+im.name);
+  if(used.has(key(im.name)))errors.push('同名の写真　'+im.name);
+  if(im.error)errors.push(im.name+'　'+im.error);
+  used.set(key(im.name),im)
+ }
+ rows.forEach((r,i)=>{
+  const [name,sku,num]=r;
+  if(r.length!==3||!safe(name)||!safe(sku)||['検品表.csv','写真一覧.html'].includes(key(sku))||!(/^[1-9]\d{0,3}$/).test(num)){
+   errors.push('データ'+(i+1)+'行目　画像名・品番・表示順の書式を確認してください。');return
+  }
+  const id=key(name),g=key(sku),slot=g+'/'+num,im=used.get(id);
+  if(!im||im.name.normalize('NFC')!==name.normalize('NFC'))errors.push('写真不足・名前違い　'+name);
+  if(found.has(id))errors.push('台帳に同じ画像名　'+name);
+  if(slots.has(slot))errors.push('表示順が重複　'+slot);
+  if(groups.has(g)&&groups.get(g).sku!==sku)errors.push('品番の表記ゆれ　'+sku);
+  if(!groups.has(g))groups.set(g,{sku,nums:[]});
+  groups.get(g).nums.push(+num);found.add(id);slots.add(slot);
+  if(im)records.push({name:im.name,sku,num:+num,im})
+ });
+ for(const {sku,nums} of groups.values())if(Math.max(...nums)!==nums.length)errors.push(sku+'　表示順は1から連番にしてください。');
+ for(const im of images)if(!found.has(key(im.name)))errors.push('台帳未登録　'+im.name);
+ records.sort((a,b)=>a.sku.localeCompare(b.sku,'ja',{numeric:true})||a.num-b.num);
+ return {errors,records,total:groups.size}
+}
+
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function blob(c,type){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('画像を保存できません。')),type,.94))}
+async function decode(f){
+ const head=new Uint8Array(await f.slice(0,8).arrayBuffer()),jpg=/\.jpe?g$/i.test(f.name),png=/\.png$/i.test(f.name);
+ if(!(jpg&&head[0]===255&&head[1]===216||png&&head.join(',')==='137,80,78,71,13,10,26,10'))throw Error('拡張子と中身が違います。');
+ const img=await createImageBitmap(f);
+ if(img.width*img.height>24000000||Math.max(img.width,img.height)>8192){img.close();throw Error('写真は2,400万画素、長辺8,192px以内にしてください。')}
+ return img
+}
+function paint(img,opt,limit=Infinity,logo=null){
+ const size=opt.size,r=Math.min(1,limit/(size||Math.max(img.width,img.height)));
+ const w=Math.max(1,Math.round((size||img.width)*r)),h=Math.max(1,Math.round((size||img.height)*r));
+ const c=canvas(w,h),ctx=c.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingQuality='high';
+ if(size){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+ const k=Math.min(w/img.width,h/img.height),dw=img.width*k,dh=img.height*k;
+ ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+ if(opt.light){
+  const frame=ctx.getImageData(0,0,w,h),px=frame.data;
+  const x0=Math.round((w-dw)/2),y0=Math.round((h-dh)/2);
+  for(let y=y0;y<h-y0;y++)for(let i=(y*w+x0)*4;i<(y*w+w-x0)*4;i+=4){
+   px[i]+=opt.light;px[i+1]+=opt.light;px[i+2]+=opt.light
+  }
+  ctx.putImageData(frame,0,0)
+ }
+ if(opt.kind!=='none'){
+  const span=opt.scale*w/100,gap=Math.min(w,h)*.035;
+  ctx.globalAlpha=opt.opacity/100;
+  const stamp=(right)=>{
+   if(opt.kind==='logo'){
+    const ratio=Math.min(span/logo.width,h*.3/logo.height),a=logo.width*ratio,b=logo.height*ratio;
+    ctx.drawImage(logo,right?w-gap-a:(w-a)/2,right?h-gap-b:(h-b)/2,a,b)
+   }else{
+    const face='bold 100px sans-serif';ctx.font=face;
+    const font=Math.min(100*span/ctx.measureText(opt.mark).width,h*.19);
+    ctx.font='bold '+font+'px sans-serif';ctx.textAlign=right?'right':'center';ctx.textBaseline='middle';
+    ctx.lineJoin='round';ctx.strokeStyle='#142c30';ctx.lineWidth=font*.085;ctx.fillStyle='white';
+    const x=right?w-gap:w/2,y=right?h-gap-font*.6:h/2;
+    ctx.strokeText(opt.mark,x,y,span);ctx.fillText(opt.mark,x,y,span)
+   }
+  };
+  if(opt.pos!=='corner')stamp(false);
+  if(opt.pos!=='middle')stamp(true)
+ }
+ return c
+}
+async function demoFiles(){
+ const result=[];
+ for(let i=0;i<3;i++){
+  const c=canvas(i===1?800:1080,i===1?1080:800),g=c.getContext('2d',{willReadFrequently:true}),w=c.width,h=c.height;
+  const back=g.createLinearGradient(0,0,w,h);back.addColorStop(0,'#faf6ee');back.addColorStop(1,'#d6cdbc');g.fillStyle=back;g.fillRect(0,0,w,h);
+  g.translate(w/2,h/2);g.fillStyle='#48361b44';g.filter='blur(19px)';g.beginPath();g.ellipse(29,250,213,27,0,0,7);g.fill();g.filter='none';
+  const clr=i===2?['#904224','#d88755','#a74d29']:['#1d403e','#548680','#153633'];
+  const grad=g.createLinearGradient(-173,0,173,0);clr.forEach((v,j)=>grad.addColorStop(j/2,v));
+  g.fillStyle=grad;g.beginPath();g.roundRect(-165,-202,330,455,48);g.fill();
+  g.fillStyle='#d2ae77';g.beginPath();g.roundRect(-118,-261,236,76,15);g.fill();
+  for(let j=-105;j<=105;j+=7){g.fillStyle='#654a2844';g.fillRect(j,-255,2,64)}
+  g.fillStyle='#fff9e8';g.fillRect(-152,-104,304,242);g.textAlign='center';g.fillStyle='#233939';g.font='bold 42px serif';g.fillText(i===1?'商品情報':'茶  葉',0,-10);
+  g.font='24px sans-serif';g.fillText(i===1?'茶葉  80 g':i===2?'ほうじ茶':'煎茶',0,49);g.font='16px sans-serif';g.fillText('架空商品  /  SAMPLE',0,101);
+  result.push(new File([await blob(c,'image/jpeg')],['緑茶01_正面.jpg','緑茶01_裏面.jpg','焙茶02_正面.jpg'][i],{type:'image/jpeg'}))
+ }
+ return result
+}
+
+const by=id=>document.getElementById(id),limit=3,trial=limit===3;
+by('mode').textContent=(trial?'体験版　写真3枚まで・完成ZIPを保存可':'通常版　写真150枚まで')+'　／　合計250MB以内';
+by('date').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const ids=['size','light','kind','pos','mark','scale','opacity'];
+const values=()=>Object.fromEntries(ids.map(id=>[id,by(id).value]));
+let images=[],active=0,logo=null,locked=false,revision=0,confirmed=false;
+function lock(on){locked=on;by('work').disabled=on;by('demo').disabled=on}
+function notice(t,bad=false){by('notice').textContent=t;by('notice').className=bad?'bad':''}
+function option(v){
+ for(const id of ['size','kind','pos'])if(!Array.from(by(id).options).some(o=>o.value===v[id]))throw Error('設定の選択肢が不正です。');
+ for(const id of ['light','scale','opacity']){
+  const el=by(id);
+  if(!/^-?\d+$/.test(v[id])||+v[id]<+el.min||+v[id]>+el.max)throw Error(el.parentElement.firstChild.textContent+'の範囲で整数を指定してください。')
+ }
+ if(typeof v.mark!=='string'||v.mark.length>50||/[\r\n]/.test(v.mark))throw Error('透かし文字は50文字までです。');
+ if(v.kind==='text'&&!v.mark.trim())throw Error('透かしの文字を入力してください。');
+ return {...v,size:+v.size,light:+v.light,scale:+v.scale,opacity:+v.opacity,mark:v.mark.trim()}
+}
+function inspect(){
+ const m=manifest(readTable(by('sheet').value),images);
+ if(!images.length)m.errors.unshift('商品写真を選択してください。');
+ if(!safe(by('staff').value)||!safe(by('date').value+'_'+by('staff').value+'_完了.zip')||!by('date').value)m.errors.push('作業日とフォルダ名にできる担当名を入力してください。');
+ try{m.opt=option(values());if(m.opt.kind==='logo'&&!logo)throw Error('透かし用の画像を選択してください。')}
+ catch(e){m.errors.push(e.message);m.opt=null}
+ return m
+}
+async function render(){
+ const rev=++revision;by('export').disabled=true;
+ by('textLabel').hidden=by('kind').value!=='text';by('logoLabel').hidden=by('kind').value!=='logo';
+ for(const id of ['pos','opacity','scale'])by(id).disabled=by('kind').value==='none';
+ by('audit').textContent='';by('stage').replaceChildren(by('empty')||document.createTextNode('プレビューを準備中'));
+ by('caption').textContent=images[active]?.name||'写真未選択';
+ let m;
+ try{m=inspect()}catch(e){m={errors:[e.message],records:[]}}
+ const bad=m.errors.length>0;
+ by('status').classList.toggle('bad',bad&&!!(images.length||by('sheet').value));
+ by('status').textContent=bad?m.errors.slice(0,4).join('\n')+(m.errors.length>4?'\nほか'+(m.errors.length-4)+'件。明細を確認してください。':''):m.total+'品番・'+m.records.length+'枚　台帳と一致';
+ by('audit').textContent=m.errors.concat(m.records.map(r=>r.sku+'　'+r.num+'　'+r.name)).join('\n');
+ const im=images[active];if(!im)return;
+ const rec=m.records.find(x=>x.im===im);
+ by('caption').textContent=(rec?rec.sku+' / '+rec.num+'　':'')+im.name;
+ for(const [i,b] of [...by('thumbs').children].entries())b.classList.toggle('on',active===i);
+ if(im.error||!m.opt){by('stage').textContent='下の確認事項を修正してください。';return}
+ let img;
+ try{
+  img=await decode(im.file);if(rev!==revision)return;
+  const preview=paint(img,by('original').checked?{kind:'none',size:0}:m.opt,960,logo);
+  by('stage').replaceChildren(preview);
+  by('export').disabled=bad||!by('ok').checked;
+ }catch(e){by('status').textContent='画像を確認できません。'+e.message;by('stage').textContent='プレビューを表示できません。'}
+ finally{img?.close()}
+}
+function dirty(){confirmed=false;by('ok').checked=false;notice('');render()}
+function guessed(){
+ const counts=new Map();
+ return csv([['画像名','SKU','表示順'],...images.map(im=>{
+  const base=im.name.replace(/\.[^.]+$/,''),i=base.lastIndexOf('_'),sku=i>0?base.slice(0,i):base;
+  counts.set(sku,(counts.get(sku)||0)+1);return [im.name,sku,counts.get(sku)]
+ })]).slice(1)
+}
+function setSheet(){
+ if(images.some(im=>!safe(im.name)))throw Error('使用できない画像名があります。写真名を修正してください。');
+ by('sheet').value=guessed()
+}
+async function loadPhotos(files,demo=false){
+ if(locked||!files.length)return;
+ lock(true);++revision;images=[];active=0;by('thumbs').replaceChildren();by('original').checked=false;
+ try{
+  if(files.length>limit||files.reduce((s,f)=>s+f.size,0)>250*1024*1024)throw Error('一度に扱えるのは'+limit+'枚・合計250MBまでです。写真を選び直してください。');
+  for(const f of files){
+   const im={name:f.name,file:f},idx=images.length;images.push(im);
+   by('files').textContent='確認中　'+(idx+1)+' / '+files.length;let img;
+   const btn=document.createElement('button');btn.type='button';btn.title=f.name;
+   try{
+    img=await decode(f);im.w=img.width;im.h=img.height;
+    const thumb=new Image();thumb.alt='';thumb.src=paint(img,{kind:'none',size:0},144).toDataURL('image/jpeg',.8);btn.append(thumb)
+   }catch(e){im.error='画像を開けません。'+(e.name==='Error'?e.message:'データの破損を確認してください。')}
+   finally{img?.close()}
+   btn.append(document.createTextNode(f.name));btn.onclick=()=>{active=idx;render()};by('thumbs').append(btn)
+  }
+  by('files').textContent=images.length+'枚を読み込みました。再選択すると写真一式が入れ替わります。';
+  if(demo){by('kind').value='text';by('mark').value='見本';by('size').value='1200';by('staff').value='見本担当';setSheet()}
+  else if(!by('sheet').value.trim()&&images.every(im=>safe(im.name)))setSheet();
+ }catch(e){by('files').textContent=e.message}
+ finally{lock(false);dirty()}
+}
+by('demo').onclick=async()=>{
+ if((images.length||by('sheet').value)&&!confirm('写真と台帳を架空の見本に置き換えますか？'))return;
+ by('photos').value='';by('csv').value='';await loadPhotos(await demoFiles(),true)
+};
+by('photos').onchange=e=>loadPhotos([...e.target.files]);
+window.ondragover=e=>e.preventDefault();window.ondrop=e=>e.preventDefault();
+by('drop').ondrop=e=>{e.preventDefault();if(!locked){by('photos').value='';loadPhotos([...e.dataTransfer.files])}};
+by('auto').onclick=()=>{
+ if(!images.length)return notice('先に写真を選んでください。',true);
+ if(by('sheet').value.trim()&&!confirm('今の台帳を写真名から作り直しますか？'))return;
+ try{setSheet();dirty()}catch(e){notice(e.message,true)}
+};
+by('template').onclick=()=>{
+ try{
+  const r=readTable(by('sheet').value);
+  if(r.some(([name,sku,n])=>!safe(name)||!safe(sku)||!/^\d+$/.test(n)))throw Error('台帳の入力を確認してください。');
+  save('写真台帳.csv',new Blob([csv([['画像名','SKU','表示順'],...r.map(x=>x.slice(0,3))])],{type:'text/csv'}))
+ }catch(e){notice(e.message,true)}
+};
+by('csv').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;lock(true);let error='';
+ try{
+  if(f.size>1024*1024)throw Error('台帳は1MB以下にしてください。');
+  const bytes=await f.arrayBuffer();let s;
+  try{s=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{s=new TextDecoder('shift_jis',{fatal:true}).decode(bytes)}
+  if(!s.trim())throw Error('台帳が空です。');by('sheet').value=s
+ }catch(err){by('sheet').value='';error=err.message}
+ finally{e.target.value='';lock(false);dirty();if(error)notice(error,true)}
+};
+by('logo').onchange=async e=>{
+ lock(true);++revision;logo?.close();logo=null;
+ try{if(e.target.files.length)logo=await decode(e.target.files[0])}catch{e.target.value=''}
+ finally{lock(false);dirty()}
+};
+for(const id of [...ids,'sheet','staff','date'])by(id).oninput=dirty;
+by('original').onchange=render;by('ok').onchange=render;
+by('reset').onclick=()=>{if(confirm('この画面の写真・台帳・設定を消去しますか？'))location.reload()};
+async function deliver(){
+ if(locked||!by('ok').checked)return;
+ const m=inspect();if(m.errors.length)return render();
+ lock(true);const start=performance.now(),z=zip(),progress=by('progress'),o=m.opt;
+ const dir=by('date').value.replaceAll('-','_')+'_'+by('staff').value+'_完了',root=dir+'/';
+ const table=[['SKU','表示順','ファイル名','元の幅','元の高さ','納品幅','納品高さ','バイト数','CRC32','明るさ','透かし','位置','幅%','不透明度%']];
+ const html=['<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>商品写真の検品</title><style>body{font:15px/1.6 system-ui;margin:4%;color:#143738}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}figure{margin:0;padding:10px;border:1px solid #abc;break-inside:avoid;overflow-wrap:anywhere}img{display:block;width:100%;height:220px;object-fit:contain}a{color:inherit}</style><h1>商品写真の検品</h1><p>'+esc(dir)+'　'+m.total+'品番 / '+m.records.length+'枚</p><main>'];
+ progress.hidden=false;progress.max=m.records.length;progress.value=0;
+ try{
+  for(const r of m.records){
+   notice('加工中　'+(progress.value+1)+' / '+m.records.length);
+   const img=await decode(r.im.file);let c;
+   try{c=paint(img,o,Infinity,logo)}finally{img.close()}
+   const type=/\.png$/i.test(r.name)?'image/png':'image/jpeg';
+   let data;
+   if(c.width*c.height<=4500000){
+    const url=c.toDataURL(type,.94);
+    if(!url.startsWith('data:'+type+';base64,'))throw Error('写真を保存できません。');
+    const binary=atob(url.slice(url.indexOf(',')+1));
+    data=new Uint8Array(binary.length);
+    for(let i=0;i<binary.length;i++)data[i]=binary.charCodeAt(i)
+   }else data=new Uint8Array(await (await blob(c,type)).arrayBuffer());
+   const code=z.add(root+r.sku+'/'+r.name,data);
+   table.push([r.sku,r.num,r.name,r.im.w,r.im.h,c.width,c.height,data.length,'0x'+code,o.light,({none:'なし',logo:'ロゴ',text:'文字'})[o.kind],...(o.kind==='none'?['','','']:[({both:'中央と右下',corner:'右下',middle:'中央'})[o.pos],o.scale,o.opacity])]);
+   const path=encodeURIComponent(r.sku)+'/'+encodeURIComponent(r.name);
+   html.push('<figure><a href="'+path+'"><img loading="lazy" alt="" src="'+path+'"><strong>'+esc(r.sku)+'　'+r.num+'</strong><br>'+esc(r.name)+'</a><br>'+c.width+' × '+c.height+' px</figure>');
+   c.width=c.height=1;progress.value++
+  }
+  z.add(root+'検品表.csv',csv(table));z.add(root+'写真一覧.html',html.join('')+'</main></html>');
+  const file=z.finish();save(dir+'.zip',file);parent.postMessage('export','*');
+  notice(m.records.length+'枚のZIPを作成しました（'+(file.size/1048576).toFixed(2)+' MB・'+((performance.now()-start)/1000).toFixed(2)+'秒）。展開後に写真一覧.htmlで確認してください。')
+ }catch(e){notice('ZIPを作成できませんでした。'+e.message,true)}
+ finally{progress.hidden=true;lock(false)}
+}
+by('export').onclick=deliver;
+render();
+
+by('demo').addEventListener('click',()=>parent.postMessage('sample','*'));
+by('photos').addEventListener('change',()=>{if(by('photos').files.length)parent.postMessage('own','*')});
+by('drop').addEventListener('drop',()=>parent.postMessage('own','*'));
+</script></html>
