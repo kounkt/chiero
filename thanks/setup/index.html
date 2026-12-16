@@ -11,10 +11,12 @@
 <link rel="alternate icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
+@font-face{font-family:ChieroJP;src:url(/skills/fonts/body-ja.woff2) format("woff2");font-weight:400 800;font-display:swap}
+
 :root{
-  --red:#E60012; --ink:#0E0E0E; --sub:#565656; --faint:#8E8E8E;
+  --red:#E60012; --ink:#0E0E0E; --sub:#565656; --faint:#555;
   --paper:#FFFFFF; --alt:#F7F6F3; --line:#E5E3DE;
-  --g:"Hiragino Sans","Yu Gothic Medium","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;
+  --g:ChieroJP,"Hiragino Sans","Yu Gothic Medium","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--g);color:var(--ink);background:var(--paper);
@@ -64,7 +66,7 @@ footer{border-top:1px solid var(--line);padding:34px 0}
   td{border-top:none;margin-bottom:-1px}
   .foot{flex-direction:column;text-align:center}
 }
-</style>
+main p,li,h1{text-wrap:balance}main .cta{display:inline-block;padding:12px 18px;color:white;background:#14161a;border-radius:32px;text-decoration:none;font-size:16px}body main :is(li,p){font-size:16px} .updated,.copy{font-size:15px}</style>
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="プライバシーポリシー｜株式会社CHIERO"><meta name="twitter:description" content="株式会社CHIEROのプライバシーポリシー。アクセス統計、ワークブックのお申し込み、メール配信、お問い合わせでの情報の取り扱いをご案内します。"><meta name="twitter:image" content="https://chiero.jp/assets/renewal/og-journal-3024a0f6bd18.png"></head>
 <body>
 
@@ -78,15 +80,17 @@ footer{border-top:1px solid var(--line);padding:34px 0}
   <div class="wrap">
     <h1>お支払いありがとうございました</h1>
     <div class="updated">AI社員 導入代行（株式会社CHIERO）</div>
-    <div class="box"><p><strong>お手数ですが、公式LINEのトークに「支払いました」とお送りください。</strong>入金を確認でき次第、ヒアリングシート（10問）をお送りします。</p></div>
+    <div class="box"><p><strong>公式LINEで「支払いました」と送ってください。</strong>すでにお知らせいただいた方は、再送も再決済も不要です。</p><p><a class="cta" href="https://line.me/R/oaMessage/%40980wypbo/?%E6%94%AF%E6%89%95%E3%81%84%E3%81%BE%E3%81%97%E3%81%9F">支払い済みの連絡を開く ↗</a></p><p>LINEの入力欄に文が入ります。内容を確認して送信してください。</p></div>
     <h2>このあとの流れ</h2>
     <ul>
-      <li><strong>ヒアリング</strong>：トークでお送りするシートに、文章でご回答ください（15〜30分ほど）。取引先や顧客の個人情報は、「Aさん」のような仮名でお書きください。</li>
-      <li><strong>設計・点検・納品</strong>：ご回答と入金が揃った翌営業日から3営業日で、zip・導入手順書・導入動画（約10分）をお届けします。</li>
+      <li>入金を確認したら、チエロがこれまでのご相談をもとに仕事の分担をまとめます。まだご希望を伺っていない場合は、任せたい仕事を一つ教えてください。個人情報やパスワードは不要です。</li>
+      <li>チエロから届いた確認シートで、違う所だけお知らせください。使うAIなど、設計に必要な情報が足りない場合は追加で伺います。</li>
+      <li>最終案に同意いただけたら「この内容で進めてください」とお送りください。この回答を受けて設計を始めます。設計開始前のキャンセルは全額返金します。</li>
+      <li>最終回答と入金がそろった翌営業日から3営業日で、設定ファイル一式、手順書、約10分の動画をお届けします。</li>
       <li><strong>サポートと修正</strong>：納品からプランの期間（7日または30日）、トークで文章サポートを行い、修正は2回まで承ります。</li>
     </ul>
     <p>お客様のパソコンやアカウントの操作は、手順書を見ながら、お客様の手元で行っていただきます。カード番号は決済の提供元が取り扱い、当社は受け取りません。</p>
-    <p><a href="https://chiero.jp/go/official/setup/">公式LINEを開く</a> ／ <a href="https://chiero.jp/skills/#setup">サービスの内容</a> ／ <a href="https://chiero.jp/privacy/">プライバシーポリシー</a> ／ <a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a></p>
+    <p><a href="https://chiero.jp/go/official/setup/">LINEの友だち追加</a> ／ <a href="/skills/start/">手順の見本</a> ／ <a href="https://chiero.jp/skills/#setup">サービスの内容</a> ／ <a href="https://chiero.jp/privacy/">プライバシーポリシー</a> ／ <a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a></p>
   </div>
 </main>
 
