@@ -5,11 +5,23 @@
     video: ['動画の構成', '冒頭で視聴者の疑問に答え、実演の順序、画面に映すもの、話す内容を時間順に並べてください。合計が指定の尺に収まるようにしてください。', '視聴者、題材、動画の長さ、使える素材', '初めてパンを焼く人向けの3分動画。発酵の進み具合を見分ける方法を紹介。発酵前後の生地を並べた映像がある。'],
     report: ['週報', '完了したこと、止まっていること、来週決めることを分けてください。予定を実績に含めず、各項目の担当と期限は分かる範囲で添えてください。', '今週の作業記録、未決事項、来週の予定', '今週は新商品の写真を8点撮影し、5点を掲載。残り3点は説明文の確認待ち。来週の月曜に担当者と掲載日を決める。']
   };
+  const exercises = {
+    reply: ['「木曜の午前でご予約を承りました」と返信してもいいでしょうか？', '木曜は空きがあるだけです。「水曜は満席です。木曜の午前はいかがですか？」と希望を聞いてから予約を確定します。'],
+    quote: ['「背景の切り抜きも含めて税込8,000円」と書けますか？', '税込800円の色調整が10枚で8,000円です。切り抜きは別見積もりなので、色調整の金額とは分けて書きます。'],
+    video: ['「発酵すると生地が膨らみます」と説明する場面で、どの映像を使いますか？', '発酵前と発酵後の生地を同じ画面に並べます。大きさの違いを見比べられるよう、器の縁まで映っている部分を探します。'],
+    report: ['週報に「商品写真8点を掲載しました」と書いてもいいでしょうか？', '撮影したのは8点で、掲載したのは5点です。残り3点は説明文の確認待ちです。掲載日は来週の月曜に決めます。']
+  };
   const get = id => document.getElementById(id);
   const result = get('result'), copy = get('copy'), status = get('status');
   const form = document.querySelector('form');
   const render = () => {
     const [name, rule, material, example] = jobs[form.elements.task.value];
+    const [question, answer] = exercises[form.elements.task.value];
+    if (get('practice-question')) {
+      get('practice-question').textContent = question;
+      get('practice-answer').textContent = answer;
+      get('answer').open = false;
+    }
     const mode = get('mode').selectedIndex;
     const goal = [
       name + 'の下書きを作ってください。' + rule,
