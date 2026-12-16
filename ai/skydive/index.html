@@ -53,6 +53,10 @@
 .demo small,.reading-body .refs{color:var(--sub);font-size:.91rem}
 .reading-body>section:last-of-type{margin-bottom:1.6rem;padding-bottom:1.6rem}
 @media(max-width:760px){.reading-page .page-hero{padding-top:1.3rem}.reading-toc{display:none}.page-hero h1{font-size:clamp(2.18rem,9.4vw,3rem)}.reading-body h2{font-size:1.075rem}.reading-body>section{margin-bottom:1.9rem;padding-bottom:1.9rem}}
+.reading-body .evidence{margin:1.3rem 0 1.6rem}
+.reading-body .evidence :is(img,video){max-width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line)}
+.reading-body .evidence figcaption{margin-top:.7rem;line-height:1.7;font-size:.94rem}
+.reading-body .evidence code{white-space:normal;overflow-wrap:anywhere}
 </style>
 </head>
 <body class="corporate-site"><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="brand" href="https://chiero.jp/"><span>CHIER<b>O</b><small>株式会社CHIERO</small></span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="https://chiero.jp/contact/">お問い合わせ <span aria-hidden="true">↗</span></a></nav><details class="mobile-menu"><summary>メニュー <span aria-hidden="true">＋</span></summary><nav aria-label="モバイルナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="https://chiero.jp/contact/">お問い合わせ <span aria-hidden="true">↗</span></a></nav></details></header><main id="main"><nav class="breadcrumbs wrap" aria-label="パンくずリスト"><a href="https://chiero.jp/">CHIERO</a><span aria-hidden="true">/</span><a href="https://chiero.jp/ai/">AIのはじめ方</a><span aria-hidden="true">/</span><span>Skydiveの使い方</span></nav>
@@ -82,6 +86,12 @@
 <li>ChatGPTのアプリメニューで「アップデートを確認」を選び、更新があればインストールします。</li>
 <li>すでに最新版でも、ChatGPTをいったん終了して開き直します。左のサイドバーの一番下で、プロフィールの横を確認してください。</li>
 </ol>
+<figure class="evidence">
+<img src="version.png" alt="Macで sw_vers -productVersion を実行すると15.8と表示された" width="373" height="105">
+<figcaption><strong>チエロのMacで確認した結果</strong>（2026年12月16日）<br>ターミナルで <code>sw_vers -productVersion</code> を実行し、出力を端末ソフトのxterm.jsで表示しました。先頭の「$」は入力不要です。</figcaption>
+</figure>
+<p>このMacのOSは15.8でした。<a href="https://help.openai.com/ja-jp/articles/20001745-using-skydive-on-your-mac">OpenAIのヘルプ</a>には「Skydive を利用するには macOS 26 以降が必要です。」とあります。この場合、ChatGPTだけを更新しても利用条件を満たせません。まず「システム設定」の「一般」から「ソフトウェアアップデート」を開いて、提供されているバージョンを確認します。</p>
+<p>OSと契約の条件が合う方は、<a href="https://openai.com/index/meet-skydive/#:~:text=How%20Skydive%20works">OpenAIの画面写真（英語版「How Skydive works」）</a>で、プロフィールの右にあるアイコンと、Dockのアイコンを見比べてください。<a href="https://openai.com/ja-JP/index/meet-skydive/">日本語の紹介記事</a>でも起動の手順を読めます。</p>
 <p>すべて確認しても出ない場合は、<a href="https://help.openai.com/ja-jp/articles/20001745-using-skydive-on-your-mac">OpenAIの利用条件</a>を確認し、使っているmacOSとアプリのバージョン、試した手順を添えてサポートに相談してください。</p>
 </details>
 <details name="issue"><summary>Macの権限一覧にSkydiveがない</summary>
@@ -109,13 +119,15 @@
 </section>
 <section id="practice">
 <h2>このページのチェック欄で操作を試す</h2>
+<p>操作の様子は<a href="https://openai.com/index/meet-skydive/">OpenAI公式の実演動画（ページ冒頭）</a>で確認できます。チエロのMacではOSの条件を満たさないため、Skydiveによる操作は未検証です。下の練習欄は手動でも試せます。</p>
 <p>Skydiveを開いたら、このページを表示したまま、次の文を入力してみてください。</p>
 <pre class="prompt">「資料を確認」のチェック欄がどこにあるか、クリックせずに指し示してください。</pre>
 <div class="demo">
 <strong>練習用の作業リスト</strong>
 <label><input type="checkbox" autocomplete="off">資料を確認</label>
 <label><input type="checkbox" autocomplete="off">見積書を作成</label>
-<small>練習用です。チェックしても情報は送信されません。</small>
+<span role="status" id="feedback"></span>
+<small>この練習欄には、チェック結果を送信する機能はありません。</small>
 </div>
 <p>場所が合っていたら、次は「『資料を確認』だけにチェックを入れて、そこで止まってください」と頼みます。意図と違う動きをしたら「停止」を選びます。チェックは自分でクリックして外せます。</p>
 <p>仕事で使うときは「返信案をメモに書いてください。送信は私がします」のように、任せる範囲も伝えましょう。</p>
@@ -130,4 +142,5 @@
 </ul>
 </aside>
 </div></div></article></main>
+<script defer src="/ai/skydive/check.js"></script>
 <footer class="footer"><div class="footer-top"><a class="footer-wordmark" href="https://chiero.jp/">CHIERO<span>株式会社CHIERO</span></a><div class="footer-nav"><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://work.chiero.jp/">コンサルティング・コーチング</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a href="https://chiero.jp/press/">取材・掲載</a><a href="https://chiero.jp/journal/">実験と記録</a><a href="https://chiero.jp/free/">無料で試す</a><a href="https://chiero.jp/contact/">お問い合わせ</a><a href="https://chiero.jp/ai/">AIのはじめ方</a><a href="https://chiero.jp/notes/">考え方のノート</a><a href="https://chiero.jp/skills/">AI社員一式</a><a href="https://chiero.jp/skills/#seminar">AI社員の録画セミナー</a></div><div class="socials"><a href="https://www.threads.com/@chiero_piero">Threads ↗</a><a href="https://x.com/chiero_piero">X ↗</a><a href="https://www.instagram.com/chiero_piero/">Instagram ↗</a><a href="https://note.com/kounkt">note ↗</a></div></div><div class="footer-bottom"><span>© CHIERO Inc.</span><span>FUKUOKA, JAPAN / EST. 2020</span><a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a><a href="https://chiero.jp/privacy/">プライバシーポリシー</a><button class="share-button" type="button" data-share-page hidden>このページを共有 ↗</button><button class="motion-button" type="button" aria-pressed="false" hidden>動きを止める</button></div></footer><div class="status" role="status" aria-live="polite"></div><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></body></html>
