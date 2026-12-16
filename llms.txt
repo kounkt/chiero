@@ -86,6 +86,7 @@ Threadsアカウント全体で、30日分の表示数は **10,723,259（1,000�
 ## 読み物（2026年9月28日公開・2026年10月20日更新。一部の記事に、よくある質問と当社の運用記録を掲載）
 
 - [AIのはじめ方](https://chiero.jp/ai/): ChatGPT・Gemini・Claudeを初めて使う方向け。料金・設定は公式ページで確認した日付つき、使い方は同じ頼みごとを実際に試した記録つき
+  - [Excelの月次集計を外注する前に](https://chiero.jp/ai/monthly-report/): 架空の明細と見積もり依頼文
   - [Mac版ChatGPTのSkydive](https://chiero.jp/ai/skydive/): ボタンが出ないときの確認手順と操作練習
   - [AIへの依頼文を作る](https://chiero.jp/ai/request/): 返信・見積もり・動画の構成・週報の無料ツール
   - [AI初心者は何から始める？最初の1週間](https://chiero.jp/ai/ai-start/): どれを選ぶか、始める前の2つ、1日5分・7日間のメニュー、答えの確かめ方

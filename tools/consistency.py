@@ -91,6 +91,7 @@ def stale_share_cards():
   if any(retired.fullmatch('/'+u[len(prefix):]) for u in urls):
    yield rel+' retired share image'
   tool=re.fullmatch(r'free/(ai-pilot|first-offer|first-reply)/index.html',rel)
+  tool=tool or re.fullmatch(r'ai/(skydive|monthly-report)/index.html',rel)
   if not tool and not any(u.startswith(prefix+'flow/share-') for u in urls):continue
   p=Page(head)
   image=defaults['en' if rel.startswith('en/') else 'ja']

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Excelの月次集計を自動化したい。外注前に何を用意する？｜CHIERO</title>
+<meta name="description" content="Excelの集計を外注する前に、架空の6行で重複・返品・日付の扱いを試せます。列名、集計ルール、期待する合計と希望納期を伝える見積もり依頼文付き。">
+<link rel="canonical" href="https://chiero.jp/ai/monthly-report/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Excelの月次集計を自動化したい。外注前に何を用意する？">
+<meta property="og:description" content="Excelの集計を外注する前に、架空の6行で重複・返品・日付の扱いを試せます。列名、集計ルール、期待する合計と希望納期を伝える見積もり依頼文付き。">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:url" content="https://chiero.jp/ai/monthly-report/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://chiero.jp/assets/flow/share-monthly-report-9175884ca2c8.png">
+<meta property="og:image:alt" content="Excelの月次集計を外注する前に用意するもの。架空の出荷明細と返品を集計した例は9,500円。">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:secure_url" content="https://chiero.jp/assets/flow/share-monthly-report-9175884ca2c8.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="Excelの月次集計を自動化したい。外注前に何を用意する？">
+<meta name="twitter:description" content="Excelの集計を外注する前に、架空の6行で重複・返品・日付の扱いを試せます。列名、集計ルール、期待する合計と希望納期を伝える見積もり依頼文付き。">
+<meta name="twitter:image" content="https://chiero.jp/assets/flow/share-monthly-report-9175884ca2c8.png">
+<meta name="twitter:image:alt" content="Excelの月次集計を外注する前に用意するもの。架空の出荷明細と返品を集計した例は9,500円。">
+<link rel="stylesheet" href="/assets/renewal/site.css?v=56b9277cfe30"><link rel="stylesheet" href="/assets/renewal/learn.css?v=06a2a3f8677e">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://chiero.jp/#organization", "name": "株式会社CHIERO", "url": "https://chiero.jp/about/"}, {"@type": "Article", "headline": "Excelの月次集計を自動化したい。外注前に何を用意する？", "description": "Excelの集計を外注する前に、架空の6行で重複・返品・日付の扱いを試せます。列名、集計ルール、期待する合計と希望納期を伝える見積もり依頼文付き。", "url": "https://chiero.jp/ai/monthly-report/", "mainEntityOfPage": "https://chiero.jp/ai/monthly-report/", "inLanguage": "ja", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@id": "https://chiero.jp/#organization"}, "publisher": {"@id": "https://chiero.jp/#organization"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CHIERO", "item": "https://chiero.jp/"}, {"@type": "ListItem", "position": 2, "name": "AIのはじめ方", "item": "https://chiero.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "Excelの月次集計", "item": "https://chiero.jp/ai/monthly-report/"}]}]}</script>
+<style>
+.reading-page .page-hero{padding-block:clamp(1.75rem,4vw,3.5rem)}
+.page-hero h1{font-size:clamp(2.25rem,5.2vw,4.3rem);line-height:1.33;letter-spacing:-.04em;margin-top:.6rem;text-wrap:balance}
+.page-hero .lead{max-width:47em;font-size:clamp(1rem,1.65vw,1.28rem);line-height:1.85;margin-top:1.1rem}
+.page-hero .article-meta{font-size:.84rem;line-height:1.7;margin-top:.9rem}
+.reading-layout{margin-top:clamp(2rem,5vw,4rem)}
+.reading-body{font-size:1rem;line-height:1.9;overflow-wrap:anywhere}
+.reading-body h2{font-size:clamp(1.1rem,2.25vw,1.72rem);margin-bottom:.8rem}
+.reading-body p+p,.reading-body details p{margin-top:.85rem}
+
+.reading-body :is(a,button,input):focus-visible{outline:3px solid #195296;outline-offset:3px}
+.reading-body h1,.reading-body h2{overflow-wrap:anywhere}
+.reading-body .demo-data{border-collapse:collapse;width:100%;margin:16px 0;font-size:1rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.demo-data th,.demo-data td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.demo-data th:last-child,.demo-data td:last-child{text-align:right}
+.demo-data thead th{background:var(--ink);color:white}
+.demo-data caption{text-align:left;color:var(--sub);font-size:.92rem;padding-bottom:.5rem}
+.demo-data tbody tr[data-state="out"]{background:var(--soft);color:#595959}
+.demo-data tbody tr[data-state="out"] td:last-child{text-decoration:line-through}
+.demo-data tbody tr[data-state="in"] td:first-child{font-weight:700;color:#054633}
+.reading-body .picker,.reading-body .quote-preview{border:1px solid var(--line);padding:1.25rem;margin-block:1.4rem;border-radius:.5rem}
+.picker fieldset{margin:0;padding:0;border:0;min-width:0}
+.picker label{display:flex;align-items:center;gap:.6rem;cursor:pointer;min-height:2.85rem;line-height:1.5}
+.picker input{width:1.2rem;height:1.2rem;flex:none;accent-color:#0c583d}
+.picker legend{font-weight:700;margin:0 0 .5rem;padding:0}
+.picker .result{margin:1rem 0 .45rem;border-top:1px solid var(--line);padding-top:.7rem;font-variant-numeric:tabular-nums}
+.result strong{font-size:1.6rem;margin-left:.3rem}
+.result span{display:block;font-size:.93rem}
+.reading-body button{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:inherit;cursor:pointer;font-size:1rem;background:transparent;border:none;padding:0}
+.reading-body .letter{white-space:pre-wrap;font-family:inherit;overflow-wrap:anywhere;line-height:1.9;font-size:1rem;user-select:text;margin:0}
+.reading-body .quote-preview{background:var(--soft)}
+.reading-body .email{font-weight:700;color:var(--red-dark);text-decoration:underline;text-underline-offset:5px;display:inline-block;padding:10px 0}
+.reading-body .hint{font-size:.92rem;color:var(--sub)}
+#notice{display:block;font-size:.9rem}
+@media(max-width:760px){.reading-page .page-hero{padding-top:1.3rem}.reading-toc{display:none}.page-hero h1{font-size:clamp(2.18rem,9.4vw,3rem)}.reading-body h2{font-size:1.075rem}.reading-body>section{margin-bottom:1.9rem;padding-bottom:1.9rem}.reading-body .picker,.reading-body .quote-preview{padding:14px}.demo-data th,.demo-data td{padding:9px 3px}.reading-body .demo-data{font-size:clamp(.81rem,3.7vw,.95rem)}}
+</style>
+</head>
+<body class="corporate-site"><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="brand" href="https://chiero.jp/"><span>CHIER<b>O</b><small>株式会社CHIERO</small></span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="https://chiero.jp/contact/">お問い合わせ <span aria-hidden="true">↗</span></a></nav><details class="mobile-menu"><summary>メニュー <span aria-hidden="true">＋</span></summary><nav aria-label="モバイルナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="https://chiero.jp/contact/">お問い合わせ <span aria-hidden="true">↗</span></a></nav></details></header><main id="main"><nav class="breadcrumbs wrap" aria-label="パンくずリスト"><a href="https://chiero.jp/">CHIERO</a><span aria-hidden="true">/</span><a href="https://chiero.jp/ai/">AIのはじめ方</a><span aria-hidden="true">/</span><span>Excelの月次集計</span></nav>
+<article class="reading-page">
+<header class="wrap page-hero">
+<p class="eyebrow">Excelの月次集計</p>
+<h1>集計の自動化を外注する前に<br>何を用意する？</h1>
+<p class="lead">まず、<strong>架空の明細と、計算後に出てほしい合計額</strong>を用意します。たとえば、同じ6行でも、11月分を出荷日で集計すると9,500円、注文日なら8,500円です。どちらを使うか、依頼先と確認できます。</p>
+<p class="article-meta"><a href="/about/">株式会社CHIERO</a>　<time datetime="2026-12-16">2026年12月16日</time> 更新</p>
+</header>
+<div class="wrap reading-layout">
+<nav class="reading-toc" aria-label="目次">
+<p class="eyebrow">このページでできること</p>
+<a href="#sample">架空の売上表を見る</a>
+<a href="#trial">集計条件を試す</a>
+<a href="#prepare">依頼の準備をする</a>
+<a href="#quote">見積もりを相談する</a>
+</nav>
+<div class="reading-body">
+<section id="sample">
+<h2>この売上表のうち、11月分はどの行？</h2>
+<p>Bの明細は、同じファイルをもう一度取り込んだため、2行あります。CとDは注文月と出荷月が違います。最後の行は、Bの商品のうち500円分が返品された記録です。</p>
+<table class="demo-data">
+<caption>架空の明細6行。返品の行だけは返品日を記載。</caption>
+<thead><tr><th scope="col">明細ID</th><th scope="col">注文日</th><th scope="col">出荷日</th><th scope="col">金額（円）</th></tr></thead>
+<tbody>
+<tr><th scope="row">A</th><td>11/1</td><td>11/2</td><td>5,000</td></tr>
+<tr><th scope="row">B</th><td>11/3</td><td>11/5</td><td>3,000</td></tr>
+<tr><th scope="row">B</th><td>11/3</td><td>11/5</td><td>3,000</td></tr>
+<tr><th scope="row">C</th><td>11/30</td><td>12/1</td><td>1,000</td></tr>
+<tr><th scope="row">D</th><td>10/31</td><td>11/2</td><td>2,000</td></tr>
+<tr><th scope="row">返品</th><td colspan="2">返品日 11/20</td><td>−500</td></tr>
+</tbody></table>
+<p class="hint">社内で使う集計表の仕様を決めるための例です。会計や税務で売上をいつ計上するかは扱いません。</p>
+</section>
+<section id="trial">
+<h2>日付、重複、返品の扱いを変えてみる</h2>
+<div id="trialBox" class="picker" hidden>
+<fieldset>
+<legend>11月分の集計条件</legend>
+<label><input type="checkbox" id="ship" checked>出荷日で集計する（外すと注文日）</label>
+<label><input type="checkbox" id="unique" checked>重複したBを1回だけ数える</label>
+<label><input type="checkbox" id="returns" checked>返品日の月に500円を引く</label>
+</fieldset>
+<div class="result" role="status" aria-atomic="true">11月分の合計 <strong id="total"></strong><span id="formula"></span><span id="why"></span></div>
+<button type="button" id="reset">最初の条件に戻す</button>
+</div>
+<noscript>以下の計算例をそのまま確認できます。条件を切り替えるときはJavaScriptを有効にしてください。</noscript>
+<p><strong>出荷日で、Bは1回、返品を引く場合</strong>は、Aの5,000円、Bの3,000円、Dの2,000円から500円を引き、合計9,500円です。</p>
+<p>注文日に変えると、Dの2,000円が外れ、代わりにCの1,000円が入ります。合計は8,500円です。どちらの日付でも、Bを二重に数えると3,000円、返品を引かなければ500円多くなります。</p>
+<p>ここでBをまとめられるのは、同じ明細を2回取り込んだと分かっているからです。実際の表では、同じ注文に複数の商品がある場合もあります。注文番号だけで重複を消すと、別の商品まで消えるおそれがあります。</p>
+</section>
+<section id="prepare">
+<h2>外注先に渡す前に、仕上がりを決める</h2>
+<p>たとえば「来月は新しい明細を追加して、店舗ごとの合計を自分で更新したい」と伝えると、依頼先は更新方法も含めて見積もれます。</p>
+<ul>
+<li><strong>元の表</strong>　使っているExcelのバージョン、ファイルの形式、月ごとのファイル数とおよその行数、列名を書きます。</li>
+<li><strong>計算の決まり</strong>　集計する単位と基準日、重複を見分ける列、返品の扱いを書きます。決まっていない点は「要相談」と記します。</li>
+<li><strong>納品時の確認</strong>　同じ架空の明細で期待した合計が出るか、翌月分を自分で更新できるかを確認します。手順書が必要なら、希望納期と一緒に伝えます。</li>
+</ul>
+</section>
+<section id="quote">
+<h2>Excelの月次集計をチエロに相談する</h2>
+<p>チエロは集計の自動化を1件から有料で承ります。ご依頼前に、作業範囲と金額をメールでお伝えします。</p>
+<p>下の［ ］をメールの下書きで書き換えてください。最初のご相談は列名と架空の例で十分です。顧客の氏名や連絡先を含む実際のファイルは添付しないでください。</p>
+<div class="quote-preview">
+<pre class="letter" id="letter">株式会社CHIERO ご担当者様
+
+Excelの月次集計を自動化したいので、作業範囲、費用、納期の見積もりをお願いします。
+
+利用環境　［OSとExcelのバージョン］
+元の表　［ファイル形式・月のファイル数と行数］
+列名　［明細ID、出荷日、金額など］
+集計単位　［月ごと、店舗ごとなど］
+対象月の決め方　［どの日付を使うか］
+重複と返品　［判定方法と集計ルール］
+確認用の例　［架空の数行と期待する合計］
+希望する納品物　［集計用のExcelファイル、手順書など］
+希望納期　［年月日］</pre>
+<button type="button" id="copy" hidden>依頼文をコピーする</button>
+<span role="status" id="notice"></span>
+</div>
+<a class="email" id="email" href='mailto:info@chiero.jp?subject=Excel%E6%9C%88%E6%AC%A1%E9%9B%86%E8%A8%88%E3%81%AE%E8%87%AA%E5%8B%95%E5%8C%96%EF%BD%9C%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E7%9B%B8%E8%AB%87&amp;body=%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BECHIERO%20%E3%81%94%E6%8B%85%E5%BD%93%E8%80%85%E6%A7%98%0D%0A%0D%0AExcel%E3%81%AE%E6%9C%88%E6%AC%A1%E9%9B%86%E8%A8%88%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%E3%81%97%E3%81%9F%E3%81%84%E3%81%AE%E3%81%A7%E3%80%81%E4%BD%9C%E6%A5%AD%E7%AF%84%E5%9B%B2%E3%80%81%E8%B2%BB%E7%94%A8%E3%80%81%E7%B4%8D%E6%9C%9F%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E3%82%92%E3%81%8A%E9%A1%98%E3%81%84%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0D%0A%0D%0A%E5%88%A9%E7%94%A8%E7%92%B0%E5%A2%83%E3%80%80%EF%BC%BBOS%E3%81%A8Excel%E3%81%AE%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%EF%BC%BD%0D%0A%E5%85%83%E3%81%AE%E8%A1%A8%E3%80%80%EF%BC%BB%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%BD%A2%E5%BC%8F%E3%83%BB%E6%9C%88%E3%81%AE%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E6%95%B0%E3%81%A8%E8%A1%8C%E6%95%B0%EF%BC%BD%0D%0A%E5%88%97%E5%90%8D%E3%80%80%EF%BC%BB%E6%98%8E%E7%B4%B0ID%E3%80%81%E5%87%BA%E8%8D%B7%E6%97%A5%E3%80%81%E9%87%91%E9%A1%8D%E3%81%AA%E3%81%A9%EF%BC%BD%0D%0A%E9%9B%86%E8%A8%88%E5%8D%98%E4%BD%8D%E3%80%80%EF%BC%BB%E6%9C%88%E3%81%94%E3%81%A8%E3%80%81%E5%BA%97%E8%88%97%E3%81%94%E3%81%A8%E3%81%AA%E3%81%A9%EF%BC%BD%0D%0A%E5%AF%BE%E8%B1%A1%E6%9C%88%E3%81%AE%E6%B1%BA%E3%82%81%E6%96%B9%E3%80%80%EF%BC%BB%E3%81%A9%E3%81%AE%E6%97%A5%E4%BB%98%E3%82%92%E4%BD%BF%E3%81%86%E3%81%8B%EF%BC%BD%0D%0A%E9%87%8D%E8%A4%87%E3%81%A8%E8%BF%94%E5%93%81%E3%80%80%EF%BC%BB%E5%88%A4%E5%AE%9A%E6%96%B9%E6%B3%95%E3%81%A8%E9%9B%86%E8%A8%88%E3%83%AB%E3%83%BC%E3%83%AB%EF%BC%BD%0D%0A%E7%A2%BA%E8%AA%8D%E7%94%A8%E3%81%AE%E4%BE%8B%E3%80%80%EF%BC%BB%E6%9E%B6%E7%A9%BA%E3%81%AE%E6%95%B0%E8%A1%8C%E3%81%A8%E6%9C%9F%E5%BE%85%E3%81%99%E3%82%8B%E5%90%88%E8%A8%88%EF%BC%BD%0D%0A%E5%B8%8C%E6%9C%9B%E3%81%99%E3%82%8B%E7%B4%8D%E5%93%81%E7%89%A9%E3%80%80%EF%BC%BB%E9%9B%86%E8%A8%88%E7%94%A8%E3%81%AEExcel%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%80%81%E6%89%8B%E9%A0%86%E6%9B%B8%E3%81%AA%E3%81%A9%EF%BC%BD%0D%0A%E5%B8%8C%E6%9C%9B%E7%B4%8D%E6%9C%9F%E3%80%80%EF%BC%BB%E5%B9%B4%E6%9C%88%E6%97%A5%EF%BC%BD'>依頼文をメールで開く ↗</a>
+<p class="hint">メールはご自身で送信してください。開かない場合の宛先は info@chiero.jp です。</p>
+</section>
+</div></div></article></main>
+<script defer src="/ai/monthly-report/demo.js?v=1216"></script>
+<footer class="footer"><div class="footer-top"><a class="footer-wordmark" href="https://chiero.jp/">CHIERO<span>株式会社CHIERO</span></a><div class="footer-nav"><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://work.chiero.jp/">コンサルティング・コーチング</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a href="https://chiero.jp/press/">取材・掲載</a><a href="https://chiero.jp/journal/">実験と記録</a><a href="https://chiero.jp/free/">無料で試す</a><a href="https://chiero.jp/contact/">お問い合わせ</a><a href="https://chiero.jp/ai/">AIのはじめ方</a><a href="https://chiero.jp/notes/">考え方のノート</a><a href="https://chiero.jp/skills/">AI社員一式</a><a href="https://chiero.jp/skills/#seminar">AI社員の録画セミナー</a></div><div class="socials"><a href="https://www.threads.com/@chiero_piero">Threads ↗</a><a href="https://x.com/chiero_piero">X ↗</a><a href="https://www.instagram.com/chiero_piero/">Instagram ↗</a><a href="https://note.com/kounkt">note ↗</a></div></div><div class="footer-bottom"><span>© CHIERO Inc.</span><span>FUKUOKA, JAPAN / EST. 2020</span><a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a><a href="https://chiero.jp/privacy/">プライバシーポリシー</a><button class="share-button" type="button" data-share-page hidden>このページを共有 ↗</button><button class="motion-button" type="button" aria-pressed="false" hidden>動きを止める</button></div></footer><div class="status" role="status" aria-live="polite"></div><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></body></html>
