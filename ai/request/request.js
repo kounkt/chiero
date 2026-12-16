@@ -22,6 +22,14 @@
       get('practice-answer').textContent = answer;
       get('answer').open = false;
     }
+    const estimate = get('estimate');
+    if (estimate) {
+      const job = {reply:'返信案作成',quote:'見積書作成',video:'動画の構成案作成',report:'週報作成'}[form.elements.task.value];
+      estimate.textContent = job + 'の見積もりをメールで相談する ↗';
+      const subject = 'AI依頼文ツール｜' + job + 'の見積もり相談';
+      const body = '株式会社CHIERO ご担当者様\r\n\r\n' + job + 'について、見積もりをお願いします。\r\n作業内容：\r\n希望納期：\r\n手元にある資料の種類：';
+      estimate.href = 'mailto:info@chiero.jp?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
     const mode = get('mode').selectedIndex;
     const goal = [
       name + 'の下書きを作ってください。' + rule,
