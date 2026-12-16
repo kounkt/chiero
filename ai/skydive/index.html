@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac版ChatGPTでSkydiveが表示されないときの確認手順と使い方｜CHIERO</title>
+<meta name="description" content="Mac版ChatGPTの左下にSkydiveが出ないときに、macOSのバージョン、契約プラン、アプリの更新を順に確認できます。操作の許可や停止方法、画面上で試せる練習欄も用意しました。">
+<link rel="canonical" href="https://chiero.jp/ai/skydive/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mac版ChatGPTでSkydiveが表示されないときの確認手順と使い方">
+<meta property="og:description" content="Mac版ChatGPTの左下にSkydiveが出ないときに、macOSのバージョン、契約プラン、アプリの更新を順に確認できます。操作の許可や停止方法、画面上で試せる練習欄も用意しました。">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:url" content="https://chiero.jp/ai/skydive/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/renewal/site.css?v=56b9277cfe30"><link rel="stylesheet" href="/assets/renewal/learn.css?v=06a2a3f8677e">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://chiero.jp/#organization", "name": "株式会社CHIERO", "url": "https://chiero.jp/about/"}, {"@type": "Article", "headline": "Mac版ChatGPTでSkydiveが表示されないときの確認手順と使い方", "description": "Mac版ChatGPTの左下にSkydiveが出ないときに、macOSのバージョン、契約プラン、アプリの更新を順に確認できます。操作の許可や停止方法、画面上で試せる練習欄も用意しました。", "url": "https://chiero.jp/ai/skydive/", "mainEntityOfPage": "https://chiero.jp/ai/skydive/", "inLanguage": "ja", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@id": "https://chiero.jp/#organization"}, "publisher": {"@id": "https://chiero.jp/#organization"}, "citation": ["https://help.openai.com/ja-jp/articles/20001745-using-skydive-on-your-mac", "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac", "https://support.apple.com/ja-jp/109033"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CHIERO", "item": "https://chiero.jp/"}, {"@type": "ListItem", "position": 2, "name": "AIのはじめ方", "item": "https://chiero.jp/ai/"}, {"@type": "ListItem", "position": 3, "name": "Skydiveの使い方", "item": "https://chiero.jp/ai/skydive/"}]}]}</script>
+<style>
+.reading-page .page-hero{padding-block:clamp(1.75rem,4vw,3.5rem)}
+.page-hero h1{font-size:clamp(2.25rem,5.2vw,4.3rem);line-height:1.33;letter-spacing:-.04em;margin-top:.6rem;text-wrap:balance}
+.page-hero .lead{max-width:47em;font-size:clamp(1rem,1.65vw,1.28rem);line-height:1.85;margin-top:1.1rem}
+.page-hero .article-meta{font-size:.84rem;line-height:1.7;margin-top:.9rem}
+.reading-layout{margin-top:clamp(2rem,5vw,4rem)}
+.reading-body{font-size:1rem;line-height:1.9;overflow-wrap:anywhere}
+.reading-body h2{font-size:clamp(1.1rem,2.25vw,1.72rem);margin-bottom:.8rem}
+.reading-body p+p,.reading-body details p{margin-top:.85rem}
+.reading-body details{border-top:1px solid var(--line);padding-block:.25rem}
+.reading-body summary{font-weight:700;cursor:pointer;padding-block:.85rem;line-height:1.55}
+.reading-body summary::marker{color:var(--red-dark)}
+.reading-body details[open]{padding-bottom:1.5rem}
+.reading-body details[open] summary{padding-bottom:.3rem}
+.reading-body ol{margin:.85rem 0 0}
+.reading-body li{margin-bottom:.6rem}
+.reading-body li:last-child{margin-bottom:0}
+.reading-body a{text-decoration:underline;text-underline-offset:.28em}
+.reading-body :is(a,summary):focus-visible{outline:3px solid #195296;outline-offset:2px}
+.reading-body .demo{border:1px solid var(--line);padding:1.25rem;margin:1rem 0 1.4rem;border-radius:.5rem;background:var(--soft)}
+.demo label{display:flex;gap:.75rem;align-items:center;min-height:3.25rem;cursor:pointer;line-height:1.4}
+.demo input{width:1.35rem;height:1.35rem;accent-color:#063d36;cursor:pointer}
+.demo label:has(:checked){color:#063d36;font-weight:700}
+.demo small,.reading-body .refs{color:var(--sub);font-size:.91rem}
+.reading-body>section:last-of-type{margin-bottom:1.6rem;padding-bottom:1.6rem}
+@media(max-width:760px){.reading-page .page-hero{padding-top:1.3rem}.reading-toc{display:none}.page-hero h1{font-size:clamp(2.18rem,9.4vw,3rem)}.reading-body h2{font-size:1.075rem}.reading-body>section{margin-bottom:1.9rem;padding-bottom:1.9rem}}
+</style>
+</head>
+<body class="corporate-site"><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="brand" href="https://chiero.jp/"><span>CHIER<b>O</b><small>株式会社CHIERO</small></span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="https://chiero.jp/contact/">お問い合わせ <span aria-hidden="true">↗</span></a></nav><details class="mobile-menu"><summary>メニュー <span aria-hidden="true">＋</span></summary><nav aria-label="モバイルナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="https://chiero.jp/contact/">お問い合わせ <span aria-hidden="true">↗</span></a></nav></details></header><main id="main"><nav class="breadcrumbs wrap" aria-label="パンくずリスト"><a href="https://chiero.jp/">CHIERO</a><span aria-hidden="true">/</span><a href="https://chiero.jp/ai/">AIのはじめ方</a><span aria-hidden="true">/</span><span>Skydiveの使い方</span></nav>
+<article class="reading-page">
+<header class="wrap page-hero">
+<p class="eyebrow">Mac版ChatGPT</p>
+<h1>Skydiveが表示されないときの<br>確認手順と使い方</h1>
+<p class="lead">Mac版ChatGPTの左下にSkydiveが出ないときは、<strong>macOSのバージョン、契約プラン、アプリの更新</strong>を順に確認します。画面収録の許可は、Skydiveを開いた後に設定します。</p>
+<p class="article-meta"><a href="/about/">株式会社CHIERO</a>　<time datetime="2026-12-16">2026年12月16日</time> 更新</p>
+</header>
+<div class="wrap reading-layout">
+<nav class="reading-toc" aria-label="目次">
+<p class="eyebrow">このページでできること</p>
+<a href="#check">表示されない理由を探す</a>
+<a href="#permissions">操作の権限を確認する</a>
+<a href="#stop">操作や聞き取りを止める</a>
+<a href="#practice">この画面で試す</a>
+</nav>
+<div class="reading-body">
+<section id="check">
+<h2>どこで困っていますか？</h2>
+<details name="issue" open><summary>左下にSkydiveが見当たらない</summary>
+<ol>
+<li><strong>Macのアプリを開きます。</strong>Skydive（スカイダイブ）はMac用のChatGPTデスクトップアプリで使えます。Windows版やブラウザ版では表示されません。</li>
+<li>画面左上のAppleメニューから「このMacについて」を開きます。<strong>macOS 26以降</strong>が必要です。</li>
+<li>日本での対象は<strong>Pro 100・Pro 200・Pro 500</strong>と、<strong>BusinessのPremiumシート</strong>です。PlusとBusinessのStandardシートは対象外です。Proを契約したアカウントでログインしているか、BusinessならPremiumが割り当てられたワークスペースを選んでいるかを確認します。</li>
+<li>ChatGPTのアプリメニューで「アップデートを確認」を選び、更新があればインストールします。</li>
+<li>すでに最新版でも、ChatGPTをいったん終了して開き直します。左のサイドバーの一番下で、プロフィールの横を確認してください。</li>
+</ol>
+<p>すべて確認しても出ない場合は、<a href="https://help.openai.com/ja-jp/articles/20001745-using-skydive-on-your-mac">OpenAIの利用条件</a>を確認し、使っているmacOSとアプリのバージョン、試した手順を添えてサポートに相談してください。</p>
+</details>
+<details name="issue"><summary>Macの権限一覧にSkydiveがない</summary>
+<p>ChatGPTの左下からSkydiveの初期設定を開きます。クリックや入力を許可する画面で一覧に名前がなければ、初期設定のウィンドウからSkydiveのアイコンを一覧へドラッグします。操作を任せる場合にスイッチを入れます。</p>
+</details>
+<details name="issue"><summary>日本以外の地域で使いたい</summary>
+<p>Proでは欧州経済領域（EEA）、英国、スイスが対象外です。BusinessのPremiumシートなら、この3地域を含め、ChatGPTの提供地域で利用できます。</p>
+</details>
+</section>
+<section id="permissions">
+<h2>Skydiveが開いたら、どこまで許可する？</h2>
+<p>Skydiveは、Macの画面を見ながら操作する場所を教えたり、代わりにクリックや入力をしたりできます。初期設定では用途ごとに許可を求められます。</p>
+<ul>
+<li><strong>画面を見てもらう</strong>ときは「画面収録」を許可します。先に、顧客情報や見せたくない書類を閉じておきます。</li>
+<li><strong>クリックや文字入力を任せる</strong>ときは、案内に従い「アクセシビリティ」または「デバイスコントロールとデータアクセス」でSkydiveを許可します。</li>
+<li><strong>声で頼む</strong>ときはマイクを許可します。キーボードで入力するなら、この手順は省けます。</li>
+</ul>
+<p>あとで変更するときはMacの「システム設定」から「プライバシーとセキュリティ」を開き、該当する項目のSkydiveのスイッチを切り替えます。</p>
+</section>
+<section id="stop">
+<h2>作業を止めるには「停止」を選びます</h2>
+<p>「停止」（Stop）で今の作業が終わります。「×」は最小化のボタンです。</p>
+<p>聞き取りだけを止めるには入力欄を広げてマイクをミュートします。使い終えたらDockのSkydiveアイコンを右クリックし、「終了」を選びます。</p>
+<p>SkydiveはChatGPT WorkやCodexと利用枠を共有します。無言でも聞き取り中は利用枠を消費します。上限を超えて作業が続くと、利用可能なクレジットを使う場合があります。</p>
+</section>
+<section id="practice">
+<h2>このページのチェック欄で操作を試す</h2>
+<p>Skydiveを開いたら、このページを表示したまま、次の文を入力してみてください。</p>
+<pre class="prompt">「資料を確認」のチェック欄がどこにあるか、クリックせずに指し示してください。</pre>
+<div class="demo">
+<strong>練習用の作業リスト</strong>
+<label><input type="checkbox" autocomplete="off">資料を確認</label>
+<label><input type="checkbox" autocomplete="off">見積書を作成</label>
+<small>練習用です。チェックしても情報は送信されません。</small>
+</div>
+<p>場所が合っていたら、次は「『資料を確認』だけにチェックを入れて、そこで止まってください」と頼みます。意図と違う動きをしたら「停止」を選びます。チェックは自分でクリックして外せます。</p>
+<p>仕事で使うときは「返信案をメモに書いてください。送信は私がします」のように、任せる範囲も伝えましょう。</p>
+<p><a href="/ai/request/">返信や見積もりをAIに頼む文を作る（無料・登録不要） →</a></p>
+</section>
+<aside class="refs" aria-label="参考にした公式情報">
+<p><strong>公式情報</strong>　2026年12月16日確認</p>
+<ul>
+<li>OpenAI「<a href="https://help.openai.com/ja-jp/articles/20001745-using-skydive-on-your-mac">Mac での Skydive の使い方</a>」と<a href="https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac" lang="en">Using Skydive on your Mac</a>（利用枠・停止方法）</li>
+<li>Apple「<a href="https://support.apple.com/ja-jp/109033">Macに搭載されているmacOSを調べる</a>」</li>
+</ul>
+</aside>
+</div></div></article></main>
+<footer class="footer"><div class="footer-top"><a class="footer-wordmark" href="https://chiero.jp/">CHIERO<span>株式会社CHIERO</span></a><div class="footer-nav"><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://work.chiero.jp/">コンサルティング・コーチング</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a href="https://chiero.jp/press/">取材・掲載</a><a href="https://chiero.jp/journal/">実験と記録</a><a href="https://chiero.jp/free/">無料で試す</a><a href="https://chiero.jp/contact/">お問い合わせ</a><a href="https://chiero.jp/ai/">AIのはじめ方</a><a href="https://chiero.jp/notes/">考え方のノート</a><a href="https://chiero.jp/skills/">AI社員一式</a><a href="https://chiero.jp/skills/#seminar">AI社員の録画セミナー</a></div><div class="socials"><a href="https://www.threads.com/@chiero_piero">Threads ↗</a><a href="https://x.com/chiero_piero">X ↗</a><a href="https://www.instagram.com/chiero_piero/">Instagram ↗</a><a href="https://note.com/kounkt">note ↗</a></div></div><div class="footer-bottom"><span>© CHIERO Inc.</span><span>FUKUOKA, JAPAN / EST. 2020</span><a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a><a href="https://chiero.jp/privacy/">プライバシーポリシー</a><button class="share-button" type="button" data-share-page hidden>このページを共有 ↗</button><button class="motion-button" type="button" aria-pressed="false" hidden>動きを止める</button></div></footer><div class="status" role="status" aria-live="polite"></div><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></body></html>

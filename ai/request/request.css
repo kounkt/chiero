@@ -64,3 +64,17 @@ footer{border-top:1px solid var(--line);justify-content:center;gap:10px 24px;fon
 
 .hire{margin-top:28px;border-top:1px solid #c1d1ea;padding-top:22px}
 .hire h3{margin:0 0 12px}.hire p{margin:8px 0}.hire a{display:inline-block;overflow-wrap:anywhere;max-width:100%;white-space:normal;line-height:1.65}
+
+.choices{min-width:0}.choices h2{font-size:clamp(21px,5vw,26px)}
+.choices details{padding:0;margin-top:0;border:0;border-bottom:1px solid #c1d1ea;color:var(--ink)}
+.choices summary{padding:16px 0;color:#153e82;line-height:1.5}
+.choices summary span{display:block;color:#455470;margin:4px 0 0 1.25em;font-size:14px;font-weight:500}
+.choices .hire{padding:0;border:0;margin:0}.choices p{padding-bottom:0;text-wrap:pretty}
+.choices .hire,.choices .follow{padding-bottom:18px}
+.choices .kit{grid-template-columns:minmax(0,1fr);padding:22px;gap:20px;border-radius:12px;margin-bottom:18px}
+.choices .kit h2,.choices .kit a.plain{color:#fff}.choices .kit .product{padding:18px}
+.choices .kit .buy{color:#241a02;margin-top:16px}
+@media(max-width:420px){.choices .kit{padding:14px}.choices .kit .product{padding:14px}}
+
+.choices #manual{border-top:1px solid #c1d1ea}
+.choices .follow .take-line{margin-bottom:14px}

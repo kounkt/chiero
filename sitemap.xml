@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chiero.jp/free/first-offer/</loc><lastmod>2026-12-14</lastmod></url>
   <url>
-    <loc>https://chiero.jp/</loc><lastmod>2026-12-15</lastmod>
+    <loc>https://chiero.jp/</loc><lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -773,8 +773,8 @@
   <url><loc>https://chiero.jp/neko-habit/privacy/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://chiero.jp/neko-habit/support/</loc><lastmod>2026-09-22</lastmod></url>
   <url><loc>https://chiero.jp/neko-habit/terms/</loc><lastmod>2026-09-22</lastmod></url>
-  <url><loc>https://chiero.jp/ai/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://chiero.jp/ai/request/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://chiero.jp/ai/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://chiero.jp/ai/request/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://chiero.jp/ai/ai-start/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://chiero.jp/ai/chatgpt-guide/</loc><lastmod>2026-10-20</lastmod></url>
   <url><loc>https://chiero.jp/ai/claude-guide/</loc><lastmod>2026-10-20</lastmod></url>
@@ -962,4 +962,5 @@
   <url><loc>https://chiero.jp/free/desk/coach/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://chiero.jp/free/desk/course/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://chiero.jp/free/desk/pr/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://chiero.jp/ai/skydive/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
