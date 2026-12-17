@@ -39,7 +39,7 @@ dialog[open]{margin:18px auto auto;max-height:var(--maxDialog,76svh);overflow-y:
 <aside><b>縦動画や資料も必要ですか？</b><p>製品版は最大24シーン。データを保存して次回も使えます。</p><a href="/zukai-clip/#buy" target="_top">製品版の発売案内を見る →</a></aside>
 <footer>CHIERO　｜　画像と原稿はこの端末で処理します。ブラウザを閉じると編集中の内容は消えます。</footer>
 </main>
-<dialog id="memo"><h2>内訳を貼る</h2><p>同じ単位で1以上の整数を2〜5行。名前と数の間を空けます。</p>
+<dialog id="memo"><h2>内訳を貼る</h2><p>名前は8文字まで。空白の後に1以上の整数を付け、同じ単位で2〜5行並べます。</p>
 <label>題名<input id="parttitle" maxlength="20" placeholder="講座の時間配分（例）"></label>
 <label>名前と数字<textarea spellcheck="false" id="partdata" rows="4" placeholder="説明 40分&#10;演習 30分&#10;質問 20分"></textarea></label>
 <p id="partmsg" role="alert"></p>
@@ -698,7 +698,7 @@ root.ZUKAI={kinds,themes}
   const parts=s.trim().match(/^(.+?)\s+([0-9０-９,，]+)\s*([^0-9０-９,，.\s]{0,5})$/u)
   if(!parts)throw Error((i+1)+'行目を「説明 40分」のように、名前と数字の間を空けて入力してください。')
   let label=parts[1].trim(),a=parts[2].normalize('NFKC'),u=parts[3].normalize('NFKC')
-  if(!label||label.length>10)throw Error('項目の名前を10文字以内にしてください。')
+  if(!label||label.length>8)throw Error('項目の名前を8文字以内にしてください。')
   if(!/^(\d+|\d{1,3}(,\d{3})+)$/.test(a))throw Error('数字のカンマを確認してください。')
   let value=Number(a.replaceAll(',',''))
   if(!Number.isSafeInteger(value)||value<=0||value>99999999)throw Error('数は1〜99,999,999の整数で入力してください。')
