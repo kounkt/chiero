@@ -32,7 +32,17 @@ function draft(){
  return '声の録音から、'+kn+'を'+hon+'お願いします。\n題材：'+dai+'\n長さ：'+len+'\n参考にしたい動画：なし';
 }
 let auto='';
-function refreshTopic(){const d=draft();if(topic.value===''||topic.value===auto){topic.value=d;}auto=d;}
+/* /video-edit/guide/ のページから来た時の文。URL の ?guide= は、この表を引く鍵にだけ使う（build.py が content の cta から作る） */
+const GUIDE={"hojokin-arakawa":["intro","荒川区の魅力発信動画制作補助金の申請に使う、動画制作の見積書を相談したいです。契約は申請の後にします。"],
+ "hojokin-arida":["intro","有田市の魅力発信動画等製作補助金の申請に使う、動画制作の見積書を相談したいです。発注の時期は市に確かめます。"],
+ "hojokin-list":["intro","市区の補助金の申請に使う、動画制作の見積書を相談したいです。\n市区と制度の名前："],
+ "hojokin-nagareyama":["intro","流山市の求人情報発信等支援補助金の申請に使う、求人動画の見積書を相談したいです。発注は交付の決定の後にします。"],
+ "hojokin-niigata":["intro","新潟市の補助金のページを見ました。補助金は使わずに、採用向けの会社紹介の動画を相談したいです。"]};
+const guideKey=location.hash==='#apply'?new URLSearchParams(location.search).get('guide'):null;
+const guide=guideKey!==null&&Object.hasOwn(GUIDE,guideKey)?GUIDE[guideKey]:null;
+/* 種類を選び直した時も、どのページから来たかの文は残す */
+const withGuide=d=>!guide?d:(checked('kind')||{}).value===guide[0]?guide[1]:guide[1]+'\n'+d;
+function refreshTopic(){const d=withGuide(draft());if(topic.value===''||topic.value===auto){topic.value=d;}auto=d;}
 
 /* 申し込む内容（短い行・条件の意味は「くわしい条件」と同じ） */
 const CANCEL='取り消し：作り始める前は全額返金・作り始めた後は返金なし';
@@ -124,6 +134,11 @@ if (location.hash === '#apply' && new URLSearchParams(location.search).get('cons
  if (!topic.value || topic.value === auto) {
   form.querySelector('input[name="kind"][value="intro"]').checked = true;
  }
+}
+// 案内のページから来た時も、相談から始める。手で直した文と、その時に選んだ種類は替えない。
+if (guide) {
+ advice = true;
+ if (!topic.value || topic.value === auto) form.querySelector('input[name="kind"][value="'+guide[0]+'"]').checked = true;
 }
 refreshTopic();refreshFinal();form.hidden=false;
 /* 「くわしい条件」への印で開く */
