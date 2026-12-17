@@ -482,3 +482,6 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-four-cta{margin:24px 0 0;text-align:center}
 @media(max-width:900px){.ve-four{grid-template-columns:1fr}.ve-four-item:last-child{display:flex}.ve-four-fig{margin-top:6px}.ve-four-cta .button{width:100%;box-sizing:border-box}}
 .ve-four-item .ve-nw{white-space:nowrap}
+.ve-price-init{margin:10px 0 0;font-size:.875rem;color:#666}
+/* 12/17 スマホの最初の画面で「声だけ・9,800円・72時間以内」を見出しのすぐ下に */
+@media(max-width:900px){.ve-hero-text>.ve-hero-facts{order:3;margin-top:14px}.ve-hero-facts li{padding:8px 12px}}
