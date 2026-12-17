@@ -393,3 +393,6 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-page .ve-sticky:focus-visible{outline:3px solid white;outline-offset:-5px}
 .ve-page .ve-make-diagram span{font-size:.875rem}
 .ve-page :is(.ve-foryou-a,.ve-incl-note,.ve-hero-note,.ve-flow span,dd){text-wrap:balance}
+/* サイトに置いた見本の動画 */
+.ve-vid-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#070810}
+.ve-vid-local{scroll-margin-top:96px}
