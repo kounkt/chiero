@@ -9,7 +9,8 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="lp.css">
 <link rel="stylesheet" href="request.css?v=1216e">
-<script defer src="request.js?v=1216b"></script>
+<script defer src="request.js?v=1217reply1"></script>
+<style>#example-option[hidden]{display:none}</style>
 </head>
 <body>
 <header><a href="/">CHIERO<span>.</span></a><a href="/ai/">AIのはじめ方 ↗</a></header>
@@ -31,10 +32,11 @@
 <select id="mode">
 <option>下書きを作る</option><option>足りない情報を洗い出す</option><option>書いたものを点検する</option>
 </select>
+<label id="example-option" hidden style="margin-top:14px;line-height:1.7;cursor:pointer"><input id="use-example" type="checkbox"> 架空の日程調整メールで試す</label>
 </form>
 </div>
 <div class="sheet">
-<h2>AIに貼る依頼文</h2>
+<h2 id="result-title">AIに貼る依頼文</h2>
 <button id="copy" type="button" hidden>依頼文をコピー</button>
 <div role="status" id="status"></div>
 <div id="result" tabindex="0" aria-label="依頼文">問い合わせへの返信を下書きしてください。質問に先に答え、まだ決まっていないことを分け、最後に相手にお願いしたいことを書いてください。料金や納期を勝手に約束しないでください。送信はせず、下書きだけを返してください。</div>
@@ -43,7 +45,7 @@
 </section>
 <section class="use">
 <div><h2>使い方</h2>
-<p>依頼文をAIに貼り、末尾の［ ］を手元の情報に置き換えます。氏名や連絡先、社外秘の情報は伏せてください。</p>
+<p id="usage">依頼文をAIに貼り、末尾の［ ］を手元の情報に置き換えます。氏名や連絡先、社外秘の情報は伏せてください。</p>
 <p>入力例でも試せます。返ってきた文章の数字や約束は、ご自身で確認してください。</p></div>
 <div class="sample"><h3 id="exampleTitle">問い合わせ返信の入力例</h3><p id="example">質問は「来週の水曜日に体験できますか」。水曜は満席。木曜の午前は空きがある。予約はまだ確定していない。</p></div>
 </section>
@@ -58,6 +60,8 @@
 <p>1件から有料で承ります。作業内容と希望納期をお知らせください。ご依頼の前に範囲と金額をお伝えします。</p>
 <a id="estimate" href="/#first-project">依頼例と見積もり窓口を見る →</a>
 <p>メールが開かない場合は info@chiero.jp へ。</p>
+<div id="reply-setup"><p>毎回の返信を任せたい方は、下書きまでをAI社員に任せ、送信前に自分で確かめる手順を相談できます。</p>
+<a href="/skills/#setup">AI社員の導入例と料金を見る →</a></div>
 </div>
 </div>
 <div class="choices">

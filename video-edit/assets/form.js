@@ -116,7 +116,16 @@ form.addEventListener('submit',async e=>{
 });
 document.querySelectorAll('[data-copy-review]').forEach(b=>{b.onclick=async()=>{if(!lastRows)lastRows=rowsOf(bodyNow());try{await navigator.clipboard.writeText(summary());message('内容をコピーしました。info@chiero.jp へ貼り付けて送ってください。');}catch{message('内容を選んでコピーしてください。');}};});
 
-restore();refreshTopic();refreshFinal();form.hidden=false;
+restore();
+// A visitor arriving from a company video example asked for a quote.
+// Never submit, opt in or overwrite manually written text on arrival.
+if (location.hash === '#apply' && new URLSearchParams(location.search).get('consult') === 'intro') {
+ advice = true;
+ if (!topic.value || topic.value === auto) {
+  form.querySelector('input[name="kind"][value="intro"]').checked = true;
+ }
+}
+refreshTopic();refreshFinal();form.hidden=false;
 /* 「くわしい条件」への印で開く */
 const cond=document.getElementById('conditions');const openCond=()=>{if(location.hash==='#conditions'&&cond)cond.open=true;};openCond();addEventListener('hashchange',openCond);
 document.querySelectorAll('a[href="#conditions"]').forEach(a=>a.addEventListener('click',()=>{if(cond)cond.open=true;}));
