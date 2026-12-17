@@ -1,0 +1,14 @@
+Sample Booking App (fictional) - Japanese text in the App Store screenshots
+Sample made by CHIERO, fictional product.
+
+#  Where         English                                   Japanese
+1  Caption       Book in three taps                        予約は、3回のタップで
+1  Sub-caption   Pick a day, pick a time, tap Book.        日にちと時間を選んで「予約する」を押すだけ
+1  In the app    December / Book / 6 PM 7 PM 8 PM          12月 / 予約する / 18:00 19:00 20:00
+2  Caption       A reminder, the day before                前日に、お知らせが届く
+2  Sub-caption   Guests get a reminder automatically.      お客さまに、お知らせが自動で届きます
+2  In the app    Reminder / Your booking is tomorrow, 7 PM. ご予約のお知らせ / 明日 19:00 のご予約です
+3  Caption       Every booking in one list                 予約は、ひと目で一覧に
+3  Sub-caption   See today and tomorrow at a glance.       今日と明日の予約を、ひと目で確認
+3  In the app    Bookings / Today / Tomorrow / Table for 2  予約一覧 / 今日 / 明日 / 2名さま
+-  App name      Sample Booking App                        予約アプリ（見本）
