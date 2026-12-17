@@ -4,16 +4,17 @@
 <title>図解クリップ ｜ CHIERO</title>
 <style>*{box-sizing:border-box}body{margin:0;color:#14213d;background:#f1f4fa;font:15px/1.6 "Hiragino Sans","Yu Gothic",sans-serif}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #c6cede;border-radius:10px;background:white;padding:9px 14px;min-height:44px}button,.btn,summary{cursor:pointer;font-weight:700}button:hover{background:#eef4ff;border-color:#4073e6}button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #7fabf9;outline-offset:1px}button:disabled{opacity:.52;cursor:default}button[aria-pressed=true]{color:#143cba;background:#eaf3ff;border-color:#3f6bea}button.blue{background:#1e4ad1;color:white;border:1px solid #1e4ad1}button.blue:hover{background:#143994}label,b{font-weight:700}input,textarea,select{font-weight:500;min-width:0}header{background:#101a35;color:#fff}.bar,main{width:min(1400px,94%);margin:auto}.bar,.head,.row,.ribbon,strong,.line{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{min-height:74px;padding:12px 0}.bar strong{margin-right:auto;font-size:21px;letter-spacing:.025em;flex-wrap:nowrap}.bar i{display:inline-block;width:30px;height:30px;background:linear-gradient(135deg,#88eeff,#4563ff);border-radius:10px;position:relative}.bar i:before{content:'';position:absolute;inset:8px;background:white;clip-path:polygon(12% 0,100% 50%,12% 100%)}small{font-size:12px;letter-spacing:.07em;font-weight:600;color:#a6f2e4}header button{background:#222f50;color:white;border-color:#41506f}header button:hover{background:#324677}.head{justify-content:space-between;padding-top:22px}.head input{flex:1;font-weight:700;font-size:21px;border:1px solid #cbd4e4;min-width:245px;max-width:560px}.stage{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(375px,1fr);gap:20px;align-items:start}.paper,.panel,aside{padding:22px;background:white;border-radius:20px;box-shadow:0 6px 22px #293d6b08;border:1px solid #dfe5ef;min-width:0}.push{flex:1}#drop{background:#eaf0fb;border:1.5px dashed #afbfdb;border-radius:12px;position:relative;margin-top:12px;overflow:hidden}#empty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#153da4;padding:20px 28px;min-width:200px}#empty span{display:block;color:#51607d;font-size:13px;font-weight:500}canvas{display:block;max-width:100%;margin:auto}#edit{cursor:crosshair;touch-action:none;width:100%}p,footer,#count,#length{color:#445475;font-size:14px}#hint{margin:10px 1px 14px;min-height:1.6em}#steps{display:flex;overflow:auto;gap:8px;margin:15px 0;padding:3px}#steps button{flex:0 0 110px;padding:5px 7px;text-align:left;font-size:13px}#steps button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #2757d2}#steps canvas{border-radius:6px;margin-top:2px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}textarea,select,label input{width:100%;display:block;margin-top:5px}textarea{resize:vertical}#monitor{background:#101833;border-radius:10px;overflow:hidden}#preview{max-height:340px;width:auto;height:auto}#scrub{width:100%;padding:0;margin:0;accent-color:#1941bf;cursor:pointer;min-height:28px}#play{min-width:95px}.big{width:100%;margin-top:9px}#status{margin-bottom:0}.line{margin:15px 0 9px}details{margin-top:14px}summary{color:#193eae}details button{margin:8px 0}.ribbon{padding:15px 0;margin-top:14px;border-top:1px solid #dde4f0}.ribbon button{padding:8px 14px}aside{margin-top:20px;text-align:center}a{color:#123cb6}footer{padding:22px 0}dialog{max-width:min(590px,95%);padding:26px;border:0;border-radius:17px;color:inherit}dialog::backdrop{background:#111d3a99}li{margin-bottom:12px}progress{display:block;width:100%;margin:13px 0}#sheets,[hidden]{display:none!important}#fields{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;padding-bottom:21px;border-bottom:1px solid #dae2f2}#fields b,#fields label:has(#vhead),#fields label:has([id^=vitems]){grid-column:1/-1}#fields:has(#vhead) label{grid-column:1/-1}#fields b{font-size:18px}#fields input{font-size:17px}#warning{color:#ac1535}#calc p{margin:12px 0}#calc h2{margin-top:0}#calc form{max-width:520px}#calc label{display:block}#cancelprice{margin-top:12px}#caption{font-size:16px}#voice audio{max-width:100%;display:block;width:100%}#voice button{margin-right:6px}#recstatus{color:#a40b25}
 @media(min-width:1060px){.paper{position:sticky;top:12px}}@media(max-width:930px){.stage{grid-template-columns:1fr}.bar,main{max-width:690px}.head input{max-width:100%}.paper,.panel{padding:15px}.row{gap:6px}.row button,.bar button,.head button,.ribbon button{padding:9px;font-size:14px}.bar strong{font-size:19px}.head input{font-size:17px}.bar{gap:6px}#tools{font-size:13px}#fields{gap:12px;grid-template-columns:1.2fr 1fr}#fields input{font-size:16px;padding:9px}.ribbon{gap:5px}#drop{min-height:135px}.bar strong{width:100%}.stage{gap:14px}.ribbon b{width:100%}.pair{gap:8px}#steps button{flex-basis:87px}select{padding:9px 5px}}@page{size:A4 landscape;margin:10mm}@media print{body{background:white}body>header,main,dialog{display:none!important}#sheets{display:block!important}#sheets canvas{width:100%;break-after:page;break-inside:avoid}#sheets canvas:last-child{break-after:auto}}
-</style>
+dialog[open]{margin:18px auto auto;max-height:var(--maxDialog,76svh);overflow-y:auto}#memo{width:min(95%,630px)}#memo p{margin:6px 0 12px}#memo label{margin-top:14px}#memo textarea,#memo input{font-size:21px;line-height:1.5;font-weight:600}#partmsg{color:#bb1738}#memo h2{margin:0}
+#fields .memoText{white-space:pre-line;grid-column:1/-1;font-size:20px;border-left:4px solid #2749bc;background:#f2f6fc;padding:13px 22px;border-radius:6px;line-height:1.85}#fields .memoAgain{grid-column:1/-1;text-align:left;color:#1a45bc}#fields .memoAgain[hidden]{display:none}</style>
 <body>
 <header><div class="bar"><strong><i></i>図解クリップ <small>無料体験</small></strong><button id="help">使い方</button>
 
 </div></header>
 <main>
 <div class="head"><input id="title" aria-label="タイトル" maxlength=28 placeholder="動画のタイトル" value="今日のポイント">
-<div class="row"><button id="demo">操作説明の例</button><button class="blue" id="add">＋ 画像を追加</button>
+<div class="row"><button id="parts" class="blue">内訳を貼る</button><button id="demo">操作説明の例</button><button class="blue" id="add">＋ 画像を追加</button>
 <input id="files" type=file multiple accept="image/jpeg,image/png,image/webp" hidden></div></div>
-<p id="hint" role="status">まずは「料金比較を自動で作る」で試すか、シーンを追加してください。</p>
+<p id="hint" role="status">「内訳を貼る」で棒グラフと円グラフを作れます。</p>
 <div class="ribbon"><b>シーンを追加</b><button data-add="headline">見出し</button><button data-add="compare">棒グラフ</button><button data-add="count">数字</button><button data-add="steps">手順</button><span class="push"></span><button id="price">料金比較を自動で作る ↗</button></div>
 <div class="stage">
 <section class="paper"><div class="row tools" id="tools"><b id=which>手順 01</b><span class=push></span><button id="focus" aria-pressed=true>押す場所</button><button id="mask" aria-pressed=false>塗りつぶす</button><button id="undo" disabled>戻す</button></div>
@@ -38,6 +39,12 @@
 <aside><b>縦動画や資料も必要ですか？</b><p>製品版は最大24シーン。データを保存して次回も使えます。</p><a href="/zukai-clip/#buy" target="_top">製品版の発売案内を見る →</a></aside>
 <footer>CHIERO　｜　画像と原稿はこの端末で処理します。ブラウザを閉じると編集中の内容は消えます。</footer>
 </main>
+<dialog id="memo"><h2>内訳を貼る</h2><p>同じ単位で1以上の整数を2〜5行。名前と数の間を空けます。</p>
+<label>題名<input id="parttitle" maxlength="20" placeholder="講座の時間配分（例）"></label>
+<label>名前と数字<textarea spellcheck="false" id="partdata" rows="4" placeholder="説明 40分&#10;演習 30分&#10;質問 20分"></textarea></label>
+<p id="partmsg" role="alert"></p>
+<button id="partSample">例を入れる</button> <button class="blue" id="partGo">棒グラフと円グラフを作る</button> <button id="partBack">戻る</button></dialog>
+
 <dialog id="calc"><h2>料金比較を自動で作る</h2><form id="priceform">
 <label>タイトル<input name="title" required maxlength=28 value="レンタサイクルの料金例"></label>
 <div class="pair"><label>都度払いの名前<input name="use" maxlength=8 required value="時間払い"></label><label>単価（円）<input name="a" type=number step=1 min=1 max=99999999 required value="600"></label>
@@ -148,7 +155,7 @@ function paint(cv,t,still=false,doc=false){
  centered(g,$('title').value||'操作ガイド',left+236,top,W-2*left-236,46,fg,tall?2:1,'left')
  const y=tall?314:158,h=tall?854:674
  g.save();g.shadowBlur=51;g.shadowColor='#0b246429';g.shadowOffsetY=20;box(g,left,y,W-2*left,h,32,'white');g.restore()
- if(p.kind)graph(g,p,left,y,W-2*left,h,still?2:elapsed,tall,bar==="#95f7c7"?"#007055":bar,"#14213d");else place(g,p,left,y,W-2*left,h,still?1.4:elapsed,tall?40:34,32,true,doc)
+ if(p.kind)graph(g,p,left,y,W-2*left,h,still?p.duration:elapsed,tall,bar==="#95f7c7"?"#007055":bar,"#14213d");else place(g,p,left,y,W-2*left,h,still?1.4:elapsed,tall?40:34,32,true,doc)
  centered(g,p.caption,W/2,tall?1380:PRO?938:919,W-2*left-28,tall?71:PRO?69:58,fg,tall?3:2)
  const gap=10,yy=tall?1618:1042,seg=(W-left*2-gap*(pages.length-1))/pages.length
  for(let j=0;j<pages.length;j++){
@@ -171,8 +178,9 @@ function showEditor(){
 
 
 const money=n=>Number(n).toLocaleString('ja-JP')
-const types={compare:'棒グラフ',count:'数字',steps:'手順',headline:'見出し'}
+const types={bars:'内訳の棒グラフ',donut:'内訳の円グラフ',compare:'棒グラフ',count:'数字',steps:'手順',headline:'見出し'}
 function graph(g,p,x,y,w,h,time,tall,col,ink,face){
+ if(['bars','donut'].includes(p.kind))return ZUKAI.kinds[p.kind].draw(g,{data:p.data,x,y,w,h,t:time,dur:p.duration,tall,theme:ZUKAI.themes.sky})
  const a=p.data,prog=(d=0,span=.85)=>1-Math.pow(1-clamp((time-d)/span),3.5)
  g.save();g.translate(x,y)
  g.fillStyle=ink;g.textBaseline='middle';g.textAlign='left'
@@ -224,7 +232,7 @@ function graphic(kind,details={},caption='',duration=4){
  thumbnail(item);return item
 }
 function thumbnail(p){
- let g=p.img.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,800,480);g.save();g.scale(800/1600,480/674);graph(g,p,0,0,1600,674,2,false,'#1647cb','#15234d');g.restore()
+ let g=p.img.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,800,480);g.save();g.scale(800/1600,480/674);graph(g,p,0,0,1600,674,p.duration,false,'#1647cb','#15234d');g.restore()
 }
 function textInput(k,label,sz,num=false,j=null){
  const l=document.createElement('label'),el=document.createElement('input'),p=pages[idx]
@@ -246,6 +254,12 @@ function fields(){
  $('how').hidden=!!p?.kind;$('zoom').parentElement.hidden=!!p?.kind;$('replace').hidden=!!p?.kind
  if(!p?.kind)return
  const t=document.createElement('b');t.textContent='シーン '+(idx+1)+'　／　'+types[p.kind];$('fields').append(t)
+ if(['bars','donut'].includes(p.kind)){
+ const txt=document.createElement('div');txt.className='memoText';txt.textContent=p.data.head+'\n'+p.data.rows.map(x=>x.label+'　'+money(x.value)+p.data.unit).join('\n')
+ const b=document.createElement('button');b.className='memoAgain';b.textContent='元の内訳を編集し、2つの図を作り直す →'
+ b.onclick=()=>{$('parttitle').value=p.data.head;$('partdata').value=p.data.rows.map(x=>x.label+' '+x.value+p.data.unit).join('\n');$('parts').click()}
+ $('fields').append(txt,b);return
+ }
  if(p.kind==='compare'||p.kind==='count'){
  textInput('left',p.kind==='count'?'見出し':'項目 A',16);textInput('a','数字',9,true)
  if(p.kind==='compare'){textInput('right','項目 B',16);textInput('b','数字',9,true)}
@@ -414,11 +428,316 @@ $('make').onclick=async()=>{
 refresh()
 
 
-if(parent!==window){
+;/* 図解クリップ 図の部品 scenes.js（株式会社CHIERO・2026-12-17）
+   約束は SPEC.md。グローバルは ZUKAI だけ。絵は時刻 t だけで決まる（Date・乱数・前のコマを使わない）。
+   動きの式（ease・弾み）は一般的な式を自作。日本地図の陸の形は Natural Earth（パブリックドメイン）由来の略図。 */
+(function(root){
+'use strict';
+const FONT='"Hiragino Sans","Yu Gothic","Meiryo",sans-serif';
+const TAU=Math.PI*2;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const seg=(t,a,d)=>cl((t-a)/(d||1e-6));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const E={
+ out:k=>1-Math.pow(1-cl(k),3),
+ out5:k=>1-Math.pow(1-cl(k),5),
+ io:k=>{k=cl(k);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2},
+ back:k=>{k=cl(k);const c=1.9,c3=c+1;return 1+c3*Math.pow(k-1,3)+c*Math.pow(k-1,2)},
+ el:k=>{k=cl(k);if(k===0||k===1)return k;return Math.pow(2,-10*k)*Math.sin((k*10-.75)*TAU/3)+1}
+};
+const font=(sz,wt=800)=>wt+' '+Math.round(sz)+'px '+FONT;
+function hexA(c,a){ // '#rrggbb' → rgba
+ if(!c||c[0]!=='#')return c;let h=c.slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');
+ const n=parseInt(h.slice(0,6),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function mix(c1,c2,k){
+ const p=c=>{let h=c.slice(1);if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);return [n>>16&255,n>>8&255,n&255]};
+ const a=p(c1),b=p(c2);return 'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*k)).join(',')+')'}
+function rr(g,x,y,w,h,r){g.beginPath();if(w<0){x+=w;w=-w}if(h<0){y+=h;h=-h}r=Math.max(0,Math.min(r,w/2,h/2));g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
+function fillRR(g,x,y,w,h,r,c){rr(g,x,y,w,h,r);g.fillStyle=c;g.fill()}
+function circ(g,x,y,r,c){g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU);g.fillStyle=c;g.fill()}
+function ring(g,x,y,r,c,lw){g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU);g.strokeStyle=c;g.lineWidth=lw;g.stroke()}
+const num=v=>{const n=typeof v==='string'?Number(v.replace(/[,，\s]/g,'')):Number(v);return Number.isFinite(n)?n:0};
+const decs=v=>{const s=String(v);const i=s.indexOf('.');return i<0?0:Math.min(2,s.length-i-1)};
+function fmt(v,d=0){const A=Math.abs(v);
+ const s=Math.abs(v).toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d});return (v<0?'−':'')+s}
+const str=v=>(v==null?'':String(v)).replace(/[^\S\n]+/g,' ').trim();
+const rowsOf=d=>Array.isArray(d&&d.rows)?d.rows:[];
+
+/* ---------- 文字：禁則つきの折り返しと自動縮小 ---------- */
+const NOSTART='、。，．,.)）」』】〕〉》！？!?ー～〜・：；:;ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ%％';
+const NOEND='（「『【〔〈《(';
+function tokens(s){
+ const re=/[0-9０-９][0-9０-９,，.．]*(?:[%％]|万円|億円|千円|万人|万件|[円人件個本回日月年時分秒歳倍位点名社店度割枚冊杯台軒週])?|[A-Za-z][A-Za-z0-9'’\-]*|\n|./gu;
+ const raw=s.match(re)||[];const out=[];
+ for(const tk of raw){
+  if(out.length&&tk!=='\n'&&NOSTART.includes(tk[0])&&out[out.length-1]!=='\n'){out[out.length-1]+=tk;continue}
+  if(out.length&&out[out.length-1]!=='\n'&&NOEND.includes(out[out.length-1].slice(-1))){out[out.length-1]+=tk;continue}
+  out.push(tk)}
+ return out}
+function wrapLines(g,s,maxW){
+ const lines=[''];
+ for(const tk of tokens(s)){
+  if(tk==='\n'){lines.push('');continue}
+  const cur=lines[lines.length-1];
+  if(cur&&g.measureText(cur+tk).width>maxW){lines.push(tk===' '?'':tk)}
+  else lines[lines.length-1]+=tk}
+ return lines.map(l=>l.trim()).filter((l,i,a)=>l||a.length===1)}
+const FIT=new Map();
+function fitText(g,s,maxW,maxH,sz,o={}){
+ const min=o.min||44,maxL=o.lines||3,wt=o.wt||800,lh=o.lh||1.24;
+ s=str(s);const key=[s,Math.round(maxW),Math.round(maxH),sz,min,maxL,wt,lh].join('|');
+ const hit=FIT.get(key);if(hit)return hit;
+ let z=sz,lines,ok=false;
+ for(;;){
+  g.font=font(z,wt);lines=wrapLines(g,s,maxW);
+  const wid=Math.max(0,...lines.map(l=>g.measureText(l).width));
+  if(lines.length<=maxL&&lines.length*z*lh-(lh-1)*z<=maxH+1&&wid<=maxW+1){ok=true;break}
+  if(z<=min)break;z=Math.max(min,z-2)}
+ if(ok&&lines.length>1&&!o.noBalance){ // 行の長さをそろえる
+  g.font=font(z,wt);
+  for(let f=.5;f<1;f+=.04){const l2=wrapLines(g,s,maxW*f);if(l2.length===lines.length){lines=l2;break}}}
+ g.font=font(z,wt);
+ const res={lines,sz:z,ok,w:Math.max(0,...lines.map(l=>g.measureText(l).width)),h:lines.length*z*lh-(lh-1)*z,lh};
+ if(FIT.size>4000)FIT.clear();FIT.set(key,res);return res}
+// y は塊の縦の中心。返り値は fitText の結果
+function text(g,s,x,y,maxW,maxH,sz,color,o={}){
+ const f=fitText(g,s,maxW,maxH,sz,o);
+ g.font=font(f.sz,o.wt||800);g.fillStyle=color;g.textAlign=o.align||'left';g.textBaseline='middle';
+ const top=y-f.h/2+f.sz/2;
+ f.lines.forEach((l,i)=>g.fillText(l,x,top+i*f.sz*f.lh+f.sz*.04,maxW));
+ return f}
+// 大きな数字＋小さな単位（離さない）。align: left/center/right。返り値＝幅
+function bigNum(g,nstr,unit,x,y,sz,color,align='center',maxW=1e4,wt=900){
+ unit=str(unit);let z=sz,uw,nw,us;
+ for(;;){us=Math.max(Math.min(z,44),z*.45);g.font=font(z,wt);nw=g.measureText(nstr).width;g.font=font(us,800);uw=unit?g.measureText(unit).width+z*.06:0;
+  if(nw+uw<=maxW||z<=36)break;z-=4}
+ const tw=nw+uw;let x0=align==='left'?x:align==='right'?x-tw:x-tw/2;
+ g.textAlign='left';g.textBaseline='alphabetic';g.fillStyle=color;
+ const base=y+z*.36;
+ g.font=font(z,wt);g.fillText(nstr,x0,base);
+ if(unit){g.font=font(us,800);g.fillText(unit,x0+nw+z*.06,base)}
+ g.textBaseline='middle';return {w:tw,sz:z,x0}}
+
+/* ---------- 共通の部品 ---------- */
+function lay(a){const wide=a.w/a.h>1.6;const pad=wide?64:48;return {W:a.w,H:a.h,wide,pad}}
+// 見出し（左上・色の線が伸びる）。返り値＝中身の上端
+function head(g,s,L,t,th,chip){
+ s=str(s);if(!s&&!chip)return L.pad*.8;
+ if(chip&&!L.wide){const y=s?head(g,s,L,t,th):40;g.save();g.globalAlpha=E.out(seg(t,0,.45));badge(g,chip,L.W-L.pad,y+10,40,th.soft,th.ink,'right');g.restore();return y+60}
+ let cw=0;if(chip){g.font=font(44,800);cw=g.measureText(chip).width+70}
+ const k=E.out(seg(t,0,.45)),mw=L.W-L.pad*2-34-cw;
+ if(chip){g.save();g.globalAlpha=k;badge(g,chip,L.W-L.pad,62,40,th.soft,th.ink,'right');g.restore()}
+ if(!s)return 120;
+ const f=fitText(g,s,mw,130,58,{lines:2,min:44,noBalance:true}),y=40+f.h/2;
+ g.save();g.globalAlpha=k;
+ fillRR(g,L.pad,y-f.h/2+2,12,(f.h-4)*E.back(seg(t,0,.4)),6,th.accent);
+ g.translate((1-k)*-24,0);
+ text(g,s,L.pad+34,y,mw,130,58,th.ink,{lines:2,min:44,noBalance:true});
+ g.restore();return Math.round(y+f.h/2+(L.wide?34:30))}
+// 光の帯が横切る（出そろった後の小さな動き）
+function shine(g,x,y,w,h,r,t,period=2.6,alpha=.45){
+ const p=((t%period)+period)%period/period;if(p>.5)return;
+ const k=p/.5,bx=x-w*.3+(w*1.6)*k;
+ g.save();rr(g,x,y,w,h,r);g.clip();
+ const gr=g.createLinearGradient(bx-w*.15,0,bx+w*.15,0);
+ gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.5,'rgba(255,255,255,'+alpha+')');gr.addColorStop(1,'rgba(255,255,255,0)');
+ g.fillStyle=gr;g.fillRect(x,y,w,h);g.restore()}
+const breathe=(t,amp=.035,per=1.8)=>1+amp*Math.sin(t*TAU/per);
+// 出る時刻の並び（n 個を dur に合わせて）
+function slots(n,dur,start=.35,share=.55,maxGap=.55){
+ const gap=n>1?Math.min(maxGap,Math.max(.12,(Math.max(1.2,dur*share)-start)/(n))):0;
+ return Array.from({length:n},(_,i)=>start+i*gap)}
+function badge(g,s,x,y,sz,bg,fg,align='center',maxW=600){
+ g.font=font(sz,800);const w=Math.min(maxW,g.measureText(s).width+sz*1.1),h=sz*1.6;
+ const x0=align==='left'?x:align==='right'?x-w:x-w/2;
+ fillRR(g,x0,y-h/2,w,h,h/2,bg);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x0+w/2,y+sz*.04,w-sz*.6);
+ return w}
+function arrowHead(g,x,y,ang,s,c){g.save();g.translate(x,y);g.rotate(ang);g.beginPath();g.moveTo(s*.2,0);g.lineTo(-s,-s*.75);g.lineTo(-s*.55,0);g.lineTo(-s,s*.75);g.closePath();g.fillStyle=c;g.fill();g.restore()}
+function check(g,x,y,s,k,c,lw){ // チェックの印を k で描く
+ if(k<=0)return;const p=[[x-s*.42,y+s*.02],[x-s*.12,y+s*.32],[x+s*.45,y-s*.34]];
+ const l1=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1]),l2=Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1]),L=(l1+l2)*k;
+ g.beginPath();g.moveTo(...p[0]);
+ if(L<=l1){g.lineTo(lerp(p[0][0],p[1][0],L/l1),lerp(p[0][1],p[1][1],L/l1))}
+ else{g.lineTo(...p[1]);const q=(L-l1)/l2;g.lineTo(lerp(p[1][0],p[2][0],q),lerp(p[1][1],p[2][1],q))}
+ g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.stroke()}
+function cross(g,x,y,s,k,c,lw){
+ g.strokeStyle=c;g.lineWidth=lw;g.lineCap='round';
+ const a=cl(k*2),b=cl(k*2-1);
+ if(a>0){g.beginPath();g.moveTo(x-s*.38,y-s*.38);g.lineTo(x-s*.38+s*.76*a,y-s*.38+s*.76*a);g.stroke()}
+ if(b>0){g.beginPath();g.moveTo(x+s*.38,y-s*.38);g.lineTo(x+s*.38-s*.76*b,y-s*.38+s*.76*b);g.stroke()}}
+function popScale(g,cx,cy,k){const s=E.back(k);g.translate(cx,cy);g.scale(s,s);g.translate(-cx,-cy)}
+// 折れ線の一部（0〜k）を描く
+function polyPart(g,pts,k){
+ if(pts.length<2)return null;const seglen=[];let tot=0;
+ for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seglen.push(d);tot+=d}
+ let L=tot*cl(k);g.beginPath();g.moveTo(...pts[0]);let end=pts[0];
+ for(let i=1;i<pts.length;i++){if(L>=seglen[i-1]){g.lineTo(...pts[i]);L-=seglen[i-1];end=pts[i]}else{const q=L/seglen[i-1];end=[lerp(pts[i-1][0],pts[i][0],q),lerp(pts[i-1][1],pts[i][1],q)];g.lineTo(...end);break}}
+ return end}
+function pointAt(pts,k){
+ const seglen=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seglen.push(d);tot+=d}
+ let L=tot*cl(k);for(let i=1;i<pts.length;i++){if(L<=seglen[i-1]){const q=L/(seglen[i-1]||1);return [lerp(pts[i-1][0],pts[i][0],q),lerp(pts[i-1][1],pts[i][1],q)]}L-=seglen[i-1]}
+ return pts[pts.length-1]}
+function avatar(g,name,x,y,r,bg,fg){circ(g,x,y,r,bg);const c=Array.from(str(name)||'？')[0];g.font=font(r*1.05,800);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(c,x,y+r*.05)}
+
+const kinds={};
+function K(id,def){kinds[id]=def}
+
+/* ================= 数字 ================= */
+K('bars',{name:'棒くらべ',group:'数字',hint:'2〜6個の数を棒の長さでくらべる。一番大きい棒が主役。',
+ fields:[{key:'head',label:'見出し',type:'text',max:20,placeholder:'例：月ごとの問い合わせ数'},
+  {key:'unit',label:'単位',type:'text',max:5,placeholder:'件'},
+  {key:'rows',label:'棒',type:'rows',min:2,maxRows:6,cols:[{key:'label',label:'名前',type:'text',max:12},{key:'value',label:'数',type:'number'}]}],
+ sample:{head:'例：月ごとの問い合わせ数',unit:'件',rows:[{label:'1月',value:12},{label:'2月',value:18},{label:'3月',value:31}]},
+ cues(d,dur){const n=rowsOf(d).length;const s=slots(n,dur,.4,.5);return [{t:0,type:'whoosh'},...s.map(t=>({t,type:'pop'})),{t:s[n-1]+.55,type:'ding'}]},
+ draw(g,a){
+  const L=lay(a),th=a.theme,t=a.t,d=a.data||{},rows=rowsOf(d).slice(0,6),n=rows.length;if(!n)return;
+  const u0=str(d.unit),chipU=u0&&(n>=5||Array.from(u0).length>=3);
+  const top=head(g,d.head,L,t,th,chipU?'単位：'+u0:'');
+  const vals=rows.map(r=>num(r.value)),mx=Math.max(1e-9,...vals.map(Math.abs)),best=vals.indexOf(Math.max(...vals));
+  const S=slots(n,a.dur,.35,.5),unit0=str(d.unit);
+  const unit=chipU?'':u0;
+  const pulse=(i,k)=>i===best&&k>=1?breathe(t):1;
+  if(L.wide||n<=4){
+   const bigS=L.wide?(n>4?110:140):(n>3?96:130),bot=L.H-30,labH=n>4||!L.wide?110:100,valH=bigS*1.08+12,area=bot-labH-top-valH,cw=(L.W-L.pad*2)/n,bw=Math.min(L.wide?260:200,cw*.62);
+   const base=bot-labH;
+   fillRR(g,L.pad,base-2,L.W-L.pad*2,6,3,th.soft);
+   rows.forEach((r,i)=>{
+    const k=seg(t,S[i],.7),e=E.back(k),cx=L.pad+cw*(i+.5),v=vals[i],hh=Math.max(10,area*Math.abs(v)/mx)*e,isB=i===best;
+    g.save();g.globalAlpha=cl(k*3);
+    const gr=g.createLinearGradient(0,base-hh,0,base);gr.addColorStop(0,isB?th.accent:th.muted);gr.addColorStop(1,isB?mix(th.accent,th.card,.25):mix(th.muted,th.card,.3));
+    rr(g,cx-bw/2,base-hh,bw,hh,Math.min(24,bw/4));g.fillStyle=gr;g.fill();
+    if(isB&&k>=1)shine(g,cx-bw/2,base-hh,bw,hh,24,t-S[i]-.7,2.8);
+    const sz=isB?bigS:(L.wide?(n>4?72:84):(n>3?64:76)),pul=pulse(i,k);
+    g.save();g.translate(cx,base-hh-sz*.52-12);g.scale(pul,pul);
+    bigNum(g,fmt(v*E.out(k),decs(r.value)),unit,0,0,sz,isB?th.accent:th.ink,'center',cw*.98);g.restore();
+    text(g,r.label,cx,base+labH*.55,cw*.94,labH-14,64,th.ink,{align:'center',lines:2,min:40,wt:isB?800:700});
+    g.restore()});
+  }else{
+   const bot=L.H-26,rh=(bot-top)/n,labW=Math.min(330,(L.W-L.pad*2)*.34),bx=L.pad+labW+20;
+   g.font=font(64,900);const vw=Math.min(330,Math.max(...vals.map(v=>g.measureText(fmt(v,2)).width))+(unit?60:10)+20);
+   const maxBw=L.W-L.pad-bx-vw;
+   rows.forEach((r,i)=>{
+    const k=seg(t,S[i],.7),e=E.back(k),cy=top+rh*(i+.5),v=vals[i],bw=Math.max(10,maxBw*Math.abs(v)/mx)*e,isB=i===best,bh=Math.min(70,rh*.58);
+    g.save();g.globalAlpha=cl(k*3);
+    text(g,r.label,L.pad,cy,labW,rh-8,56,th.ink,{lines:2,min:40,wt:isB?800:700});
+    fillRR(g,bx,cy-bh/2,bw,bh,bh/2.6,isB?th.accent:th.muted);
+    if(isB&&k>=1)shine(g,bx,cy-bh/2,bw,bh,bh/2.6,t-S[i]-.7,2.8);
+    g.save();g.translate(bx+bw+14,cy);g.scale(pulse(i,k),pulse(i,k));
+    bigNum(g,fmt(v*E.out(k),decs(r.value)),unit,0,0,isB?72:58,isB?th.accent:th.ink,'left',vw-14);g.restore();
+    g.restore()})}
+ }});
+
+K('donut',{name:'割合',group:'数字',hint:'全体の中の割合を輪で見せる。一番大きい部分を真ん中に大きく出す。',
+ fields:[{key:'head',label:'見出し',type:'text',max:20,placeholder:'例：売上の内訳'},
+  {key:'unit',label:'単位',type:'text',max:5,placeholder:'%'},
+  {key:'rows',label:'部分',type:'rows',min:2,maxRows:5,cols:[{key:'label',label:'名前',type:'text',max:10},{key:'value',label:'数',type:'number'}]}],
+ sample:{head:'例：お客さまの来店のきっかけ',unit:'%',rows:[{label:'紹介',value:46},{label:'検索',value:32},{label:'看板',value:22}]},
+ cues(d,dur){const n=rowsOf(d).length;return [{t:0,type:'whoosh'},...slots(n,dur,.35,.45).map(t=>({t,type:'tick'})),{t:Math.min(dur*.6,1.9),type:'ding'}]},
+ draw(g,a){
+  const L=lay(a),th=a.theme,t=a.t,d=a.data||{},rows=rowsOf(d).slice(0,5),n=rows.length;if(!n)return;
+  const top=head(g,d.head,L,t,th),vals=rows.map(r=>Math.max(0,num(r.value))),sum=vals.reduce((s,v)=>s+v,0)||1;
+  const best=vals.indexOf(Math.max(...vals)),unit=str(d.unit);
+  const pal=[th.accent,th.accent2,mix(th.accent,th.card,.45),mix(th.accent2,th.card,.45),th.muted];
+  let cx,cy,R,lx,ly,lw,lh;
+  if(L.wide){R=Math.min((L.H-top-36)/2,300);cx=L.W*.3;cy=(top+L.H-24)/2;lx=cx+R+120;lw=Math.min(860,L.W-L.pad-lx);ly=top;lh=L.H-36-top}
+  else{R=Math.min(205,(L.H-top)*.3);cx=L.W/2;cy=top+R+10;lx=L.pad;lw=L.W-L.pad*2;ly=cy+R+34;lh=L.H-24-ly}
+  const S=slots(n,a.dur,.35,.45),lwid=R*.36;
+  ring(g,cx,cy,R-lwid/2,th.soft,lwid);
+  let acc=-Math.PI/2;
+  rows.forEach((r,i)=>{
+   const span=vals[i]/sum*TAU,k=E.io(seg(t,S[i],.6));
+   if(k>0&&span>0){
+    const off=i===best&&t>S[n-1]+.6?(R*.04)*(.5+.5*Math.sin((t-S[n-1])*TAU/1.8)):0,mid=acc+span/2;
+    g.beginPath();g.arc(cx+Math.cos(mid)*off,cy+Math.sin(mid)*off,R-lwid/2,acc,acc+span*k);
+    g.strokeStyle=pal[i%pal.length];g.lineWidth=lwid;g.lineCap='butt';g.stroke()}
+   acc+=span});
+  // 真ん中＝主役
+  const kb=seg(t,S[n-1]+.3,.6);
+  if(kb>0){g.save();g.globalAlpha=cl(kb*2);const sc=E.back(kb)*(kb>=1?breathe(t,.025):1);g.translate(cx,cy);g.scale(sc,sc);
+   const pct=unit==='%'||unit==='％';const v=pct?vals[best]:vals[best];
+   bigNum(g,fmt(v*E.out(kb),decs(rows[best].value)),unit,0,R*.12,Math.min(150,R*.62),th.accent,'center',R*1.2);
+   text(g,rows[best].label,0,-R*.36,R*1.1,R*.34,48,th.ink,{align:'center',lines:2,min:30});g.restore()}
+  // 凡例
+  const cols=(!L.wide&&n>3)?2:1,per=Math.ceil(n/cols),rh=Math.min(L.wide?110:96,lh/per),cw=lw/cols;
+  rows.forEach((r,i)=>{
+   const k=E.out(seg(t,S[i]+.2,.5)),c=Math.floor(i/per),j=i%per,x=lx+c*cw,y=ly+rh*(j+.5)+(lh-rh*per)/2;
+   g.save();g.globalAlpha=k;g.translate((1-k)*30,0);
+   fillRR(g,x,y-20,40,40,10,pal[i%pal.length]);
+   g.font=font(64,900);const vw=cols===2?0:Math.min(lw*.5,Math.max(...vals.map(v=>g.measureText(fmt(v,2)).width))+(unit?70:0)+20);
+   text(g,r.label,x+60,y,cw-80-vw,rh-6,L.wide?64:52,th.ink,{lines:1,min:36,wt:i===best?800:700});
+   if(vw)bigNum(g,fmt(vals[i],decs(r.value)),unit,x+cw-10,y,64,i===best?th.accent:th.ink,'right',vw);
+   g.restore()});
+ }});
+
+const themes={
+ sky:{name:'空（青）',bg:['#e7f5ff','#bed0ff'],ink:'#14213d',card:'#ffffff',accent:'#1647cb',accent2:'#ff6a3d',muted:'#a9b8dc',soft:'#eaf0fb',fg:'#122144',chip:'#ffffff'},
+ night:{name:'夜（紺）',bg:['#172344','#080e24'],ink:'#f2f6ff',card:'#111b38',accent:'#4fe3a8',accent2:'#ffc94a',muted:'#4a5a86',soft:'#1d2a50',fg:'#ffffff',chip:'#0b1a2c'},
+ peach:{name:'桃（あたたか）',bg:['#fff7dc','#ffc8b1'],ink:'#34192d',card:'#ffffff',accent:'#c9412b',accent2:'#2c7a6b',muted:'#ebbcae',soft:'#fbefe9',fg:'#34192d',chip:'#ffffff'},
+ forest:{name:'森（緑）',bg:['#f2f6ea','#cde2c2'],ink:'#1c2f23',card:'#fffdf7',accent:'#1d7a4b',accent2:'#e09a12',muted:'#aecbb6',soft:'#edf4ea',fg:'#1c2f23',chip:'#ffffff'},
+ mono:{name:'白黒（黄の印）',bg:['#f3f3ef','#d9d9d2'],ink:'#111111',card:'#ffffff',accent:'#111111',accent2:'#f2b800',muted:'#c4c4bd',soft:'#f1f1ec',fg:'#111111',chip:'#ffffff'},
+ grape:{name:'ぶどう（紫）',bg:['#fbeffd','#d6c6ff'],ink:'#271543',card:'#ffffff',accent:'#6f35dc',accent2:'#ff4f8b',muted:'#c9b6ef',soft:'#f3eefd',fg:'#271543',chip:'#ffffff'},
+ ocean:{name:'海（深い青緑）',bg:['#0e4152','#05212b'],ink:'#eafcff',card:'#0f2f3b',accent:'#3fd3e6',accent2:'#ff8a5c',muted:'#2f5a68',soft:'#163e4b',fg:'#ffffff',chip:'#04262f'}
+};
+// 背景：デザインごとに形が違い、ゆっくり動く
+
+for(const id in kinds){const raw=kinds[id].draw;kinds[id].draw=function(g,a){g.save();try{const x=a.x||0,y=a.y||0;g.beginPath();rr(g,x,y,a.w,a.h,32);g.clip();g.translate(x,y);
+  raw(g,{...a,x:0,y:0,t:Math.max(0,Number(a.t)||0),dur:Math.max(.5,Number(a.dur)||4),theme:a.theme||themes.sky,data:a.data||{}})}finally{g.restore()}};
+ const rc=kinds[id].cues;kinds[id].cues=function(d,dur){try{return (rc?rc(d||{},Math.max(.5,Number(dur)||4)):[]).filter(c=>c&&Number.isFinite(c.t)&&c.t>=0&&c.t<=(dur||4)).sort((p,q)=>p.t-q.t)}catch(e){return []}}}
+root.ZUKAI={kinds,themes}
+})(window);
+
+ async function openObject(obj){
+  pages=obj.rows.map(a=>graphic(a.kind,a.data,a.caption,a.duration));idx=0
+  $('title').value=obj.title;setMask(false);refresh()
+ }
+ function composeParts(txt,title){
+ const lines=txt.trim().split(/\r?\n/).filter(v=>v.trim())
+ if(lines.length<2||lines.length>5)throw Error('項目は2〜5行で入力してください。')
+ let unit=null,total=0
+ const rows=lines.map((s,i)=>{
+  const parts=s.trim().match(/^(.+?)\s+([0-9０-９,，]+)\s*([^0-9０-９,，.\s]{0,5})$/u)
+  if(!parts)throw Error((i+1)+'行目を「説明 40分」のように、名前と数字の間を空けて入力してください。')
+  let label=parts[1].trim(),a=parts[2].normalize('NFKC'),u=parts[3].normalize('NFKC')
+  if(!label||label.length>10)throw Error('項目の名前を10文字以内にしてください。')
+  if(!/^(\d+|\d{1,3}(,\d{3})+)$/.test(a))throw Error('数字のカンマを確認してください。')
+  let value=Number(a.replaceAll(',',''))
+  if(!Number.isSafeInteger(value)||value<=0||value>99999999)throw Error('数は1〜99,999,999の整数で入力してください。')
+  if(unit!==null&&unit!==u)throw Error('全ての行の単位をそろえてください。')
+  unit=u;total+=value;return {label,value}
+ })
+ if(new Set(rows.map(x=>x.label)).size!==rows.length)throw Error('項目の名前が重なっています。まとめて入力してください。')
+ if(unit==='%'&&total!==100)throw Error('割合を表すときは合計を100%にしてください。')
+ if(!title.trim()||title.trim().length>20)throw Error('題名を20文字までで入力してください。')
+ const head=title.trim(),data={head,rows,unit}
+ const top=rows.filter(r=>r.value===Math.max(...rows.map(r=>r.value)))
+ const cap=top.length>1?'最も大きい値は'+money(top[0].value)+unit+'で、'+top.length+'項目が並びます。':top[0].label+'が'+money(top[0].value)+unit+'で、最も多くなります。'
+ return {format:'chiero-clip-v1',shape:'wide',theme:'sky',title:head,rows:[{kind:'bars',caption:'合計は'+money(total)+unit+'です。',duration:4,data,auto:true},{kind:'donut',caption:cap,duration:4,data,auto:true}]}
+}
+function quickStart(){
+ $('parts').onclick=()=>{$('partmsg').textContent='';$('memo').showModal()}
+ $('partSample').onclick=()=>{$('parttitle').value='講座の時間配分（例）';$('partdata').value='説明 40分\n演習 30分\n質問 20分'}
+ $('partBack').onclick=()=>$('memo').close()
+ $('partGo').onclick=async()=>{
+  try{
+   const obj=composeParts($('partdata').value,$('parttitle').value)
+   if(!replaceOK())return
+   const byUser=$('memo').open;await openObject(obj);dirty=byUser;$('memo').close()
+   note('棒グラフと円グラフの2場面ができました。「元の内訳を編集」で数字を変えられます。')
+  }catch(e){$('partmsg').textContent=e.message}
+ }
+}
+quickStart()
+
+
+ if(parent!==window){
  let done=false
+ const pin=new MutationObserver(records=>{if(records.some(e=>e.target.open))ping('modal')})
+ for(let d of document.querySelectorAll('dialog'))pin.observe(d,{attributes:true,attributeFilter:['open']})
+ addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin&&Number.isFinite(e.data?.maxDialog))document.documentElement.style.setProperty('--maxDialog',Math.max(210,e.data.maxDialog)+'px')})
  addEventListener('message',e=>{
- if(done||e.origin!==location.origin||e.source!==parent||!e.data||!['price','guide','empty'].includes(e.data.init))return
+ if(done||e.origin!==location.origin||e.source!==parent||!e.data||!['price','guide','empty','parts'].includes(e.data.init))return
  done=true
+ if(e.data.init==='parts'){$('partSample').click();$('partGo').click();ping('sample')}
  if(e.data.init==='guide')$('demo').click()
  if(e.data.init==='price'){
  let [a,b]=e.data.vals||[]
