@@ -485,3 +485,38 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-price-init{margin:10px 0 0;font-size:.875rem;color:#666}
 /* 12/17 スマホの最初の画面で「声だけ・9,800円・72時間以内」を見出しのすぐ下に */
 @media(max-width:900px){.ve-hero-text>.ve-hero-facts{order:3;margin-top:14px}.ve-hero-facts li{padding:8px 12px}}
+/* 12/17 申し込み（名前とメールだけ） */
+html:has(.ve-apply-easy){scroll-behavior:auto}
+#apply,#conditions,#price,#four,#flow,#faq,#for-you,#proof,#included,#making{scroll-margin-top:92px}
+.ve-apply.ve-apply-easy{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.ve-apply-lead{font-size:1.0625rem!important;font-weight:700;color:var(--ink)!important}
+.ve-opt{font-size:.875rem;font-weight:500;color:#666;margin-left:6px}
+.ve-err{margin:6px 0 0;color:#c4000f;font-size:.875rem;font-weight:700}
+.ve-form-panel input[aria-invalid]{border-color:#c4000f}
+.ve-plan-pick{margin-top:18px}
+.ve-plan-pick label{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0!important;background:#fff}
+.ve-plan-pick label:has(input:checked){border-color:var(--ink);background:#f7f6f3}
+.ve-plan-pick small{display:block;font-size:.875rem;color:#555}
+.ve-plan-pick.is-off{opacity:.45}
+.ve-chips{margin-top:18px}
+.ve-chips label{display:inline-flex;align-items:center;gap:6px;margin:4px 6px 4px 0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:.9375rem;cursor:pointer;background:#fff}
+.ve-chips label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#fff}
+.ve-chips input{width:16px;height:16px;margin:0}
+.ve-ch{margin-top:16px;border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+.ve-ch summary{cursor:pointer;font-weight:700;font-size:.9375rem}
+.ve-ch-open{font-size:.875rem;font-weight:600;text-decoration:underline;color:var(--ink)}
+.ve-final{margin:20px 0 14px;border:2px solid var(--ink);border-radius:8px;padding:14px 16px;background:#fff}
+.ve-final h3{margin:0 0 8px;font-size:1.0625rem}
+.ve-final dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr)}
+.ve-final dt,.ve-final dd{margin:0;padding:7px 0;border-top:1px solid var(--line);font-size:.875rem;line-height:1.7}
+.ve-final dt{font-weight:700;color:#555;padding-right:8px}
+.ve-terms-more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ve-terms-more summary::-webkit-details-marker{display:none}
+.ve-terms-more summary h3{margin:0!important}
+.ve-terms-more[open] summary{margin-bottom:12px}
+.ve-terms-more[open] .ve-ch-open{visibility:hidden}
+.ve-done-receipt{font-size:1.0625rem;font-weight:700}
+.ve-done-steps{padding-left:1.4em;font-size:.9375rem;line-height:1.8}
+.ve-done-rec{background:#f7f6f3;border-radius:8px;padding:12px 14px;font-weight:700}
+@media(max-width:900px){.ve-apply.ve-apply-easy{grid-template-columns:1fr}.ve-final dl{grid-template-columns:6.5em minmax(0,1fr)}}
+#apply,#conditions,#price,#four,#flow,#faq,#for-you,#proof,#included,#making,#samples .section-heading,#own-works,.ve-own-item,#sample-10s,.ve-vid,main .section-heading{scroll-margin-top:0}
