@@ -325,7 +325,7 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-proof b{font-size:clamp(2rem,3.4vw,3rem);color:#fff;font-weight:800}
 .ve-proof span{color:#d6d7e0}
 /* 形式の切り替え */
-.ve-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.ve-tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:0 0 18px}
 .ve-tabs[hidden]{display:none}
 .ve-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-align:center;min-width:0}
 .ve-tabs button b{font-size:.9375rem;line-height:1.35}
@@ -355,7 +355,7 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-incl3 .ve-incl-body p{margin:0;font-size:.875rem;line-height:1.75;padding-right:4px}
 .ve-incl-src{margin:12px 0 0;font-size:.8125rem;color:var(--sub)}
 .ve-incl-sec .ve-incl-note{margin-top:10px}
-@media(max-width:1000px){.ve-foryou,.ve-incl3{grid-template-columns:repeat(2,minmax(0,1fr))}.ve-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.ve-foryou,.ve-incl3{grid-template-columns:repeat(2,minmax(0,1fr))}.ve-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ve-tabs button:first-child{grid-column:1/-1}}
 @media(max-width:640px){
 .ve-page.fluid-mode .fluid-page-hero.ve-hero h1{font-size:clamp(26px,7.6vw,34px)}
 .ve-foryou{grid-template-columns:1fr 1fr;gap:10px}
