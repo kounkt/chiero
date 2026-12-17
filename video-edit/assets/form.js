@@ -16,7 +16,7 @@ const message=t=>{status.textContent=t;};
 const el=n=>form.querySelector('[name="'+n+'"]');
 const val=n=>{const x=el(n);return x?x.value.trim():'';};
 const checked=n=>form.querySelector('input[name="'+n+'"]:checked');
-const topic=el('topic'),chBox=document.getElementById('ve-ch-box');
+const topic=el('topic'),chBox=document.getElementById('ve-more');
 
 /* ご相談の内容の下書き（種類×プラン） */
 const KIND={undecided:['解説動画','まだ決めていません（相談したい）'],intro:['会社やサービスを紹介する動画','会社やサービスの紹介'],explain:['仕事を解説する動画','仕事の解説'],faq:['お客様のよくある質問に答える動画','お客様のよくある質問への答え']};
@@ -30,16 +30,18 @@ function draft(){
 let auto='';
 function refreshTopic(){const d=draft();if(topic.value===''||topic.value===auto){topic.value=d;}auto=d;}
 
-/* 最後の確認（選んだプランに合わせる・条件の意味は「くわしい条件」と同じ） */
-const REFUND='作り始める前の取り消しは全額をお返しします。お支払いから14日たっても素材が届かない時も全額をお返しします。作り始めた後はお返しできません。当社の都合で納められない時は、納められなかった本数の分をお返しします。';
+/* 申し込む内容（短い行・条件の意味は「くわしい条件」と同じ） */
+const CANCEL='取り消し：作り始める前は全額返金・作り始めた後は返金なし';
 const FINAL={
- trial:[['内容と本数','お試し1本（15分まで・1社1回・直し1回）。図解・字幕・効果音・BGM・題の案3つ・冒頭の見どころ・最後の案内の画面・概要欄の文'],['料金（税込）','9,800円'],['支払いの時期と方法','先払い（クレジットカード）。お返事のメールでご案内し、お支払いの確認の後に作り始めます'],['納期','声などの素材がそろってから72時間以内'],['解約と返金',REFUND]],
- single:[['内容と本数','単発1本（20分まで・直し2回。20〜40分は2本と数えます）。図解・字幕・効果音・BGM・題の案3つ・冒頭の見どころ・最後の案内の画面・概要欄の文'],['料金（税込）','14,800円'],['支払いの時期と方法','先払い（クレジットカード）。お返事のメールでご案内し、お支払いの確認の後に作り始めます'],['納期','声などの素材がそろってから、1本目は72時間以内、2本目からは48時間以内'],['解約と返金',REFUND]],
- monthly4:[['内容と本数','月4本（1本20分まで・1本につき直し2回・余りは翌月へ1本まで・5本目からは単発の扱い）。図解・字幕・効果音・BGM・題の案3つ・冒頭の見どころ・最後の案内の画面・概要欄の文'],['料金（税込）','39,800円／月（1か月ごとに同じ額）'],['支払いの時期と方法','先払い（クレジットカード）。お支払いの日から1か月ごとに、同じ額を前払いでいただきます。お支払いの確認の後に作り始めます'],['納期','声などの素材がそろってから、1本目は72時間以内、2本目からは48時間以内'],['解約と返金','最低の期間はありません。次の支払い日の3日前までにメールでお知らせいただくと、その支払い日から止まります。'+REFUND]],
- consult:[['内容と本数','ほかの形式（ショート・切り抜き・PR の縦動画など）のご相談。料金表の外です'],['料金（税込）','ご相談で決めます。お返事のメールでお知らせします'],['支払いの時期と方法','内容と値段にご同意いただいた後に、先払い（クレジットカード）'],['納期','ご相談で決めます'],['解約と返金','お申し込みの送信だけでは、お支払いは発生しません']]
+ trial:['お試し1本 9,800円（税込）・15分まで・直し1回','支払い：お返事のメールの後に、カードで先払い','納期：声などの素材がそろってから72時間以内',CANCEL],
+ single:['単発1本 14,800円（税込）・20分まで・直し2回','支払い：お返事のメールの後に、カードで先払い','納期：声などの素材がそろってから、1本目72時間以内・2本目から48時間以内',CANCEL],
+ monthly4:['月4本 39,800円／月（税込）・1本20分まで・1本につき直し2回','支払い：お返事のメールの後に、カードで先払い','納期：声などの素材がそろってから、1本目72時間以内・2本目から48時間以内',CANCEL,'解約：1か月ごとに同じ額・次の支払い日の3日前までの連絡で止まる'],
+ consult:['ほかの形式のご相談（料金表の外・値段はご相談で決めます）','支払い：内容と値段にご同意いただいた後に、カードで先払い','納期：ご相談で決めます','取り消し：送信だけでは、お支払いは発生しません']
 };
+const NOWP={trial:'お試し1本 9,800円',single:'単発1本 14,800円',monthly4:'月4本 39,800円／月'};
+const NOWK={undecided:'まだ決めていない',intro:'会社やサービスの紹介',explain:'仕事の解説',faq:'よくある質問に答える',other:'ほかの形式'};
 const planOf=()=>((checked('kind')||{}).value==='other')?'consult':((checked('plan')||{}).value||'trial');
-function refreshFinal(){const dl=document.getElementById('ve-final-dl');dl.replaceChildren();FINAL[planOf()].forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v.slice(0,-5);const nw=document.createElement('span');nw.className='ve-nw';nw.textContent=v.slice(-5);dd.append(nw);dl.append(dt,dd);});const pp=document.getElementById('ve-plan-pick');if(pp)pp.classList.toggle('is-off',planOf()==='consult');}
+function refreshFinal(){const ul=document.getElementById('ve-final-dl');ul.replaceChildren();FINAL[planOf()].forEach(v=>{const li=document.createElement('li');li.textContent=v.slice(0,-5);const nw=document.createElement('span');nw.className='ve-nw';nw.textContent=v.slice(-5);li.append(nw);ul.append(li);});const pp=document.getElementById('ve-plan-pick');if(pp)pp.classList.toggle('is-off',planOf()==='consult');const k=(checked('kind')||{}).value||'undecided',pl=(checked('plan')||{}).value||'trial';const now=document.getElementById('ve-now');if(now)now.textContent='いま：'+(k==='other'?'ほかの形式のご相談':NOWP[pl]+'・'+NOWK[k]);}
 
 /* 送る前の入力を、この端末の中だけに残す */
 function save(){try{const d={};['name','email','topic','channel_url'].forEach(n=>d[n]=el(n).value);d.plan=(checked('plan')||{}).value;d.kind=(checked('kind')||{}).value;d.auto=auto;sessionStorage.setItem(KEY,JSON.stringify(d));}catch{}}

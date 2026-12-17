@@ -3,7 +3,7 @@
 // 開いた時の印へ飛ぶ。読み込み中に上の高さが変わってもずれないよう、人が動かすまで何度か合わせ直す。
 // 12/17：このページの中の移動は全部すぐ飛ぶ（なめらかな移動を使わない）。#apply・#price・#samples・見本の印など、外から開いた時も同じ。
 document.documentElement.style.scrollBehavior='auto';
-const target=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch{return null;}if(!h)return null;const e=document.getElementById(h);if(!e||!e.closest('main'))return null;const hd=e.matches('section')&&e.querySelector(':scope>.section-heading,:scope>.wrap>.section-heading');return hd||e;};
+const target=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1));}catch{return null;}if(!h)return null;const e=document.getElementById(h);if(!e||!e.closest('main'))return null;{const d=e.closest('details');if(d&&!d.open)d.open=true;}const hd=e.matches('section')&&e.querySelector(':scope>.section-heading,:scope>.wrap>.section-heading');return hd||e;};
 let moved=false;const stop=()=>{moved=true;};['wheel','touchstart','keydown','mousedown'].forEach(t=>addEventListener(t,stop,{passive:true,once:true}));
 // サイト全体の html{scroll-behavior:smooth} のせいで、開いた時の印への移動がゆっくり動き、途中で触れたり高さが変わると先頭近くで止まっていた。ここでは瞬時に移動する。
 const go=()=>{if(moved)return;const t=target();if(t)t.scrollIntoView({block:'start',behavior:'instant'});};
