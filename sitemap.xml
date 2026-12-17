@@ -806,7 +806,7 @@
   <url><loc>https://chiero.jp/video-edit/manual/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/product/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/terms/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://chiero.jp/video-edit/guide/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/guide/hojokin-list/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/guide/hojokin-arakawa/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/guide/hojokin-nagareyama/</loc><lastmod>2026-12-17</lastmod></url>
@@ -819,6 +819,14 @@
   <url><loc>https://chiero.jp/video-edit/guide/hikitsugi/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/guide/shihoushoshi-neta/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/guide/bengoshi-neta/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/zoom-rokuga/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/seminar-rokuga/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/webinar-short/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/podcast-douga/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/kaodashinashi-koe/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/henshusha-renraku/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/youtube-saikai/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://chiero.jp/video-edit/guide/komuten-shashin/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://chiero.jp/ai/php-vulnerability/</loc><lastmod>2026-10-23</lastmod></url>
   <url><loc>https://chiero.jp/tokushoho/</loc><lastmod>2026-10-23</lastmod></url>
   <!-- fukuoka:begin この間は site/build.py が作り直す。手で足さない -->
