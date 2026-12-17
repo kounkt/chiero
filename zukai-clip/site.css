@@ -9,3 +9,20 @@ video[role=button]{cursor:pointer;display:block}video[role=button]:focus-visible
 #works{margin-top:88px;scroll-margin-top:28px}.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 19px}.examples figure{background:#f2f6ff;border:1px solid #dde6f9;padding:15px 14px;border-radius:16px;margin:0;display:flex;flex-direction:column;justify-content:flex-start}.examples h3{font-size:19px;letter-spacing:-.03em;line-height:1.5;color:#122146;margin:0 0 9px}.examples figcaption{line-height:1.62;color:#294166;font-size:15px;text-align:left;margin:0 0 15px}.examples video{aspect-ratio:16/9;width:100%;height:auto;box-shadow:none;object-fit:contain;border-radius:10px;margin:auto auto 0}.examples .vertical video{aspect-ratio:9/16;width:77%;max-width:270px}.examples .jump{margin:13px 0 0;gap:7px;justify-content:center;color:#25426c;font-size:14px;font-weight:700}.examples .jump button{min-height:42px;padding:6px 11px}
 @media(min-width:701px){.examples{display:block;columns:2;column-gap:20px}.examples figure{break-inside:avoid;display:inline-flex;vertical-align:top;width:100%;margin:0 0 20px}}
 @media(max-width:700px){.examples{grid-template-columns:1fr;gap:22px}.examples .vertical video{width:84%}.examples h3{font-size:20px}}
+
+.top .intro>p.lesson{font-size:clamp(17px,1.46vw,19px);color:#153164;line-height:1.78;margin:19px 0 0}
+.top .grid{padding:clamp(36px,4.3vw,64px) 0;gap:21px 5%}
+.top h1{font-size:clamp(36px,4.08vw,59px)}
+.top .jump button{min-height:44px}
+.top .lesson strong{font-weight:750;color:#102753}
+.top .fine{margin-top:12px}
+.routes{padding:44px 0 54px}
+.routes h2{font-size:clamp(25px,2.6vw,34px);line-height:1.45;margin:0 0 22px}
+.routes .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.paths article{padding-top:19px;border-top:2px solid #2153bd;display:flex;flex-direction:column;min-width:0}
+.paths h3{font-size:21px;line-height:1.5;letter-spacing:0;margin:0;color:#112651}
+.paths p{font-size:16px;margin:10px 0 9px;line-height:1.8}
+.paths a{margin-top:auto;align-self:flex-start;font-weight:700;color:#1045ab;text-underline-offset:4px}
+#rates,#steps,#creator{scroll-margin-top:20px}
+@media(max-width:900px){.top .grid{padding:28px 0;gap:18px}.top h1{font-size:clamp(28px,9.1vw,48px)}.top .intro>p.lesson{font-size:16px;line-height:1.72;margin:13px 0 0}.top .jump{margin-top:11px}.top figcaption{margin-top:6px}.top .ey{margin-bottom:11px}.routes .paths{grid-template-columns:1fr;gap:20px}.paths p{margin-bottom:0}.routes{padding:36px 0}.top .action .fine{margin:9px 0 0}}
+@media(max-width:370px){.top .jump button{padding:4px 9px;font-size:14px}.top .action .btn{font-size:17px}.top h1{font-size:8.8vw}}
