@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>レシートPDFの一括改名｜CHIERO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#182e35;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:22px 4% 55px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+header{padding-bottom:12px;border-bottom:1px solid #cad3ce;color:#315852;font-size:14px}header b{letter-spacing:.13em}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.35;letter-spacing:-.04em;margin:32px 0 10px}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 14px}
+section{background:white;border:1px solid #d4dbd3;border-radius:15px;padding:clamp(15px,2vw,25px);margin-top:18px;min-width:0}
+button,.pick,input,select,a{font:inherit;color:inherit;background:white;border:1px solid #96aea9;border-radius:8px;min-height:46px;padding:9px 14px;max-width:100%;cursor:pointer}
+button,.pick,a{font-weight:650;display:inline-block;text-align:center}button:hover,.pick:hover,a:hover{background:#e4f3ec}
+button:disabled{opacity:.48;cursor:default}.go,.go:hover{background:#126451;color:white;border-color:#126451}.go:hover{background:#084b40}
+small,.hint{font-size:14px;color:#44605e;display:block}.hint{margin-top:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.tag{color:#155949;background:#def1e8;border-radius:6px;font-weight:650;padding:4px 10px;font-size:14px}
+.example{background:#163e40;color:#fff;padding:20px 22px;border-radius:13px;overflow-wrap:anywhere;margin:18px 0}
+.example b{font-size:clamp(17px,3vw,24px);color:#f3db90}.example small{color:#d0e3dd}
+label{display:block;font-weight:600;margin:10px 0}input:not([type=checkbox]),select{width:100%;font-weight:400;min-width:0;display:block;margin-top:4px;cursor:text}select{cursor:pointer}
+input[type=checkbox]{min-height:0;width:20px;height:20px;vertical-align:middle;accent-color:#126451}
+iframe{width:100%;height:400px;border:0;border-radius:9px;background:#e6ebe9}#name,#target,#warn,#notice,#count{overflow-wrap:anywhere}#name{margin:10px 0}#warn,#notice{color:#933819;font-weight:600}#target{background:#e9f4ec;border-radius:9px;padding:12px;font-weight:650;color:#154e40}
+[hidden]{display:none!important}#actions{display:flex;gap:10px;flex-wrap:wrap}summary{cursor:pointer;padding:10px 0}#list{max-height:250px;overflow:auto}#list button{width:100%;display:block;margin:5px 0;text-align:left;overflow-wrap:anywhere;font-size:14px}
+#sampleSheet{background:#fffdf6;border:1px dashed #9ca59e;text-align:center;padding:42px 10px;line-height:2.2}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:0}main{padding-top:13px}iframe{height:270px}h1{margin-top:20px}#actions>*{flex:1 1 140px}#demo{flex-basis:100%}.row button{flex-grow:1}#fields{margin-top:10px}}
+</style>
+<main><header><b>CHIERO</b><span>無料　／　端末内で処理</span></header>
+<h1>レシートPDFの一括改名</h1>
+<p>日付・店名・金額を入力して、月別フォルダのままZIPで保存できます。読み取れない分は元の名前で残し、理由を一覧にまとめます。</p>
+<div class="example"><small>ファイル名の例　　scan_018.pdf　→</small><b>1210_朝市商店_1100.pdf</b></div>
+<section><h2>1　レシートを選ぶ</h2>
+<div id="actions"><button class="go" id="choose">PDFを選択</button><button id="folder">フォルダを選択</button><button id="demo">見本2件で試す</button></div>
+<input hidden type="file" multiple accept=".pdf" id="pdf"><input hidden type="file" multiple webkitdirectory id="dir">
+<small class="hint">階層を残すにはフォルダを選びます。対象はPDFのみ。最大200件、合計150MBまで。原本は変更せず、写真や入力内容を送信しません。</small>
+<div id="notice" role="alert"></div></section>
+<div id="editor" hidden><section>
+<div class="row"><span class="tag" id="mode"></span><strong id="count"></strong><button id="reset">クリア</button></div>
+<div class="row"><button id="prev">← 前へ</button><b id="idx"></b><button id="next">次へ →</button></div>
+<select aria-label="作業するPDF" id="jump"></select>
+<div class="grid"><div><div id="name"></div><div id="preview"></div><a id="open" href="#" target="_blank" rel="noopener noreferrer">原本を別タブで開く</a>
+<small>表示できないときは原本を開いてください。</small></div>
+<div id="fields"><h2>2　原本を見て入力</h2>
+<label><input id="hold" type="checkbox"> 判別できないため保留</label>
+<div id="normal"><label>月日（4桁）<input id="day" inputmode="numeric" placeholder="1210" autocomplete="off"></label>
+<label>店名・サービス名<input id="shop" placeholder="朝市商店" autocomplete="off"></label>
+<label>支払金額（円）<input id="amount" inputmode="numeric" placeholder="1,100" autocomplete="off"></label>
+<small>金額が複数あるときは指定の印を確認してください。迷う場合は保留にします。</small></div>
+<label hidden id="reasonLabel">確認が必要な理由<input id="reason" maxlength="200" placeholder="例　赤丸の金額がかすれている"></label>
+<p id="target"></p><div id="warn" role="status"></div><button id="advance">次の未確認へ</button></div></div></section>
+<section><h2>3　名前を確認して保存</h2><details><summary>処理する順番とファイル名を確認</summary><div id="list"></div></details>
+<p class="hint">ZIP内の「改名一覧.csv」に元の順番と変更内容、「要確認.csv」に保留分を記録します。展開後の表示順は端末によって変わります。</p>
+<button class="go" id="save" disabled>ZIPを保存</button> <button id="saved" hidden>ZIPの保存を確認しました</button>
+<div id="done" role="status"></div></section></div>
+<footer class="hint">PDFの読み込みとZIPの保存を確認した回数だけを集計します。ファイル名や入力内容は送りません。<br>ファイルや入力内容は画面を閉じると消えます。ZIPには店名や金額が含まれます。共有前に内容をご確認ください。</footer></main>
+<script>
+;(()=>{
+  const tools={'/free/video-revisions/':'video-revisions','/free/receipts/':'receipts'};
+  const tool=tools[location.pathname.replace(/index\.html$/,'')];
+  if(!tool||location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||
+     navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering||
+     /^(?:localhost|127\.0\.0\.1)$/.test(location.hostname))return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{ return }
+  let started=false,exported=false;
+  function count(action){
+    if(excluded()||document.visibilityState!=='visible')return;
+    if(action==='start'){if(started)return;started=true}
+    else {if(!started||exported)return;exported=true}
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+action,
+      {method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})
+  }
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),enc=new TextEncoder(),fields=['day','shop','amount','reason'];
+let rows=[],i=0,sample=false,url='',busy=false,version=0,started=false,exported=false,ready=-1;
+const clean=s=>s.normalize('NFC').toLowerCase();
+function safe(s){return s&&s===s.trim()&&enc.encode(s).length<=240&&!/[\\/<>:"|?*\x00-\x1f\u202a-\u202e]/.test(s)&&!/^\.|[. ]$|^(con|nul|prn|aux|com[1-9]|lpt[1-9])(?:\.|$)/i.test(s.normalize('NFKC'))}
+function inspect(r){
+ r.dest='';r.error='';
+ if(r.hold){if(!r.reason.trim())return r.error='保留の理由を入力してください。';r.dest=r.path;return}
+ const d=r.day.normalize('NFKC').trim(),m=+d.slice(0,2),n=+d.slice(2);
+ const a=r.amount.normalize('NFKC').trim().replace(/^[¥￥]\s*/,'').replace(/\s*円$/,'');
+ if(!/^\d{4}$/.test(d)||m<1||m>12||n<1||n>[0,31,29,31,30,31,30,31,31,30,31,30,31][m])return r.error='月日を4桁で入力してください。';
+ if(!safe(r.shop.trim()))return r.error='店名を入力し、ファイル名に使えない記号を除いてください。';
+ if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(a))return r.error='金額を整数で入力してください。';
+ const name=d+'_'+r.shop.trim()+'_'+a.replaceAll(',','').replace(/^0+(?=\d)/,'')+'.pdf';
+ if(!safe(name))return r.error='店名または金額が長すぎます。';
+ r.dest=r.path.slice(0,r.path.lastIndexOf('/')+1)+name
+}
+function render(){
+ const paths=new Map(),dirs=new Set();
+ rows.forEach(r=>{inspect(r);const bits=r.path.split('/');bits.pop();while(bits.length){dirs.add(clean(bits.join('/')));bits.pop()}});
+ rows.forEach(r=>{if(!r.dest)return;const k=clean(r.dest);if(paths.has(k)){r.error=paths.get(k).error='同じフォルダで名前が重複します。原本を確認し、区別できなければ保留にしてください。'}if(dirs.has(k))r.error='フォルダ名と重複します。';paths.set(k,r)});
+ const bad=rows.filter(r=>r.error),r=rows[i];$('save').disabled=!!bad.length||busy;
+ $('count').textContent='残り '+bad.length+' 件　／　保留 '+rows.filter(r=>r.hold).length+' 件';
+ $('warn').textContent=r.error;$('target').textContent=r.dest||'入力後に新しい名前が出ます';
+ $('normal').hidden=r.hold;$('reasonLabel').hidden=!r.hold;
+ $('jump').replaceChildren();$('list').replaceChildren();
+ rows.forEach((r,j)=>{const t=(j+1)+'　'+(r.error?'未確認':r.hold?'保留':'改名')+'　'+r.path;$('jump').add(new Option(t,j));const b=document.createElement('button');b.textContent=t+' → '+(r.error||r.dest);b.onclick=()=>show(j);$('list').append(b)});$('jump').value=i
+}
+function show(j){
+ i=j;const r=rows[i];$('idx').textContent=(i+1)+' / '+rows.length;$('prev').disabled=!i;$('next').disabled=i===rows.length-1;
+ $('name').textContent=r.path;fields.forEach(k=>$(k).value=r[k]);$('hold').checked=r.hold;
+ $('preview').replaceChildren();if(url)URL.revokeObjectURL(url);url='';$('open').hidden=sample;
+ if(sample){const el=document.createElement('div');el.id='sampleSheet';el.textContent=i?'見本 2　12月11日　金額が不鮮明':'見本 1　12月10日　朝市商店　1,100円';$('preview').append(el)}
+ else{url=URL.createObjectURL(r.file);const frame=document.createElement('iframe');frame.title='レシート原本';frame.src=url;$('open').href=url;$('preview').append(frame)}
+ render()
+}
+function invalidate(){version++;ready=-1;$('saved').hidden=true;$('done').textContent=''}
+for(const k of [...fields,'hold'])$(k).oninput=()=>{invalidate();rows[i][k]=k==='hold'?$('hold').checked:$(k).value;render()};
+$('jump').onchange=e=>show(+e.target.value);$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);
+$('advance').onclick=()=>{const j=rows.findIndex((r,j)=>j>i&&r.error);const next=j>=0?j:rows.findIndex(r=>r.error);if(next>=0)show(next);else $('save').scrollIntoView({block:'center'})};
+function demoPDF(text){
+ const stream='BT /F1 15 Tf 30 160 Td ('+text+') Tj ET';
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 360 220] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+ let s='%PDF-1.4\n',xref='xref\n0 6\n0000000000 65535 f \n';objs.forEach((o,j)=>{xref+=String(s.length).padStart(10,'0')+' 00000 n \n';s+=(j+1)+' 0 obj\n'+o+'\nendobj\n'});return s+xref+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+s.length+'\n%%EOF'
+}
+function reset(){if(url)URL.revokeObjectURL(url);url='';$('preview').replaceChildren();rows=[];$('editor').hidden=true;invalidate();$('notice').textContent=''}
+$('reset').onclick=()=>{if(confirm('作業中の内容を消去しますか？'))location.reload()};
+async function load(files,demo){
+ if(busy||!files.length||rows.length&&!confirm('今の入力を消して選び直しますか？'))return;
+ busy=true;reset();sample=demo;
+ try{
+ const pdfs=files.filter(f=>/\.pdf$/i.test(f.name)&&!f.name.startsWith('._'));
+ if(!pdfs.length||pdfs.length>200||pdfs.reduce((n,f)=>n+f.size,0)>150*1024*1024)throw Error('PDFを1〜200件、合計150MB以内で選んでください。');
+ const seen=new Set();
+ for(const f of pdfs){
+ const path=f.webkitRelativePath||f.name;
+ if(!path.split('/').every(safe)||seen.has(clean(path))||/^(改名一覧|要確認)\.csv\//i.test(path))throw Error('元の名前が重複しているか使用できません。フォルダと名前を確認してください。');
+ if(!((await f.slice(0,5).text())==='%PDF-'))throw Error('PDFの先頭を確認できません。'+path);
+ seen.add(clean(path));rows.push({path,file:f.slice(0,f.size,'application/pdf'),day:'',shop:'',amount:'',hold:false,reason:''})
+ }
+ if(demo){Object.assign(rows[0],{day:'1210',shop:'朝市商店',amount:'1,100'});Object.assign(rows[1],{hold:true,reason:'金額が不鮮明'})}
+ $('mode').textContent=demo?'見本・計測対象外':'手元のPDF';$('editor').hidden=false;show(0);
+ if(!demo&&!started){started=true;window.dispatchEvent(new Event('tool-start'))}
+ $('editor').scrollIntoView()
+ }catch(e){reset();$('notice').textContent=e.message}finally{busy=false;if(rows.length)render()}
+}
+$('demo').onclick=()=>load(['12/10 Asaichi JPY 1100','12/11 Unclear'].map((s,i)=>new File([demoPDF(s)],'scan_0'+(i+1)+'.pdf')),true);
+for(const [button,id] of [['choose','pdf'],['folder','dir']]){$(button).onclick=()=>$(id).click();$(id).onchange=e=>{const f=[...e.target.files];e.target.value='';load(f,false)}}
+const table=Array.from({length:256},(_,x)=>{for(let j=0;j<8;j++)x=(x>>>1)^((x&1)?0xedb88320:0);return x});
+function header(n,fields){let b=new Uint8Array(n),v=new DataView(b.buffer);for(const [offset,val,size] of fields)size===4?v.setUint32(offset,val,true):v.setUint16(offset,val,true);return b}
+const csv=items=>'\uFEFF'+items.map(row=>row.map(s=>'"'+String(s).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
+async function archive(){
+ let offset=0,bytes=0;const chunks=[],index=[];
+ async function add(name,blob){
+ const path=enc.encode(name),data=new Uint8Array(await blob.arrayBuffer());let sum=-1;
+ for(const x of data)sum=(sum>>>8)^table[(sum^x)&255];sum=~sum;
+ const fields=[[4,20],[6,2048],[12,33],[14,sum,4],[18,data.length,4],[22,data.length,4],[26,path.length]];
+ chunks.push(header(30,[[0,0x04034b50,4],...fields]),path,blob);
+ index.push(header(46,[[0,0x02014b50,4],[4,20],...fields.map(([p,v,w])=>[p+2,v,w]),[42,offset,4]]),path);
+ offset+=30+path.length+data.length;bytes+=46+path.length
+ }
+ const lines=[['順番','元のファイル','保存先','処理','確認理由']];
+ for(const [j,r] of rows.entries()){await add(r.dest,r.file);lines.push([j+1,r.path,r.dest,r.hold?'保留':'改名',r.hold?r.reason:''])}
+ await add('改名一覧.csv',new Blob([csv(lines)]));await add('要確認.csv',new Blob([csv(lines.filter((r,j)=>!j||r[3]==='保留'))]));
+ return new Blob([...chunks,...index,header(22,[[0,0x06054b50,4],[8,index.length/2],[10,index.length/2],[12,bytes,4],[16,offset,4]])],{type:'application/zip'})
+}
+function success(){
+ if(ready!==version)return;
+ $('saved').hidden=true;$('done').textContent='保存を確認しました。ZIPを展開し、改名一覧.csvと照合してください。';
+ if(!sample&&!exported){exported=true;window.dispatchEvent(new Event('tool-export'))}
+}
+$('saved').onclick=success;
+$('save').onclick=async()=>{
+ if(busy||rows.some(r=>r.error))return;
+ const rev=version;busy=true;$('save').disabled=true;$('saved').hidden=true;$('done').textContent='ZIPを準備しています。';
+ const name=sample?'見本.zip':'レシート.zip';
+ try{
+ const handle=window.showSaveFilePicker?await window.showSaveFilePicker({suggestedName:name,types:[{description:'ZIP',accept:{'application/zip':['.zip']}}]}):null;
+ const data=await archive();if(rev!==version)throw Error();
+ if(handle){const writer=await handle.createWritable();await writer.write(data);await writer.close();ready=rev;success()}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);ready=rev;$('done').textContent='保存できた場合だけ確認ボタンを押してください。';$('saved').hidden=false}
+ }catch(e){$('done').textContent=e.name==='AbortError'?'保存を取り消しました。':'保存できません。入力と保存先を確認してください。'}
+ finally{busy=false;render()}
+};
+</script></html>
