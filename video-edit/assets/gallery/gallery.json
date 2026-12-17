@@ -1,0 +1,102 @@
+{
+ "order": [
+  "同じ話を6つの絵柄で",
+  "しくみを見せる図",
+  "字と場面の動き",
+  "絵と立体",
+  "地図と数字"
+ ],
+ "items": [
+  {
+   "id": "cut-wa-title",
+   "name": "題の出し方（和）",
+   "desc": "手書きの字と紙ふぶきで題を出す",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-wa-runner",
+   "name": "町を走る絵",
+   "desc": "走る人と札で、扱う事を並べる",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-wa-graph",
+   "name": "前と後のグラフ",
+   "desc": "改善の前と後を線で見比べる",
+   "cat": "地図と数字",
+   "sub": true
+  },
+  {
+   "id": "cut-wa-plan",
+   "name": "間取り図と部屋",
+   "desc": "図の印に合わせて部屋の絵が替わる",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-wa-learn",
+   "name": "丸い絵の並び",
+   "desc": "丸い絵を順に置いて話を広げる",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-wa-circles",
+   "name": "にじむ丸と言葉",
+   "desc": "水彩の丸が重なり、言葉が出る",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-3d-street",
+   "name": "立体の夜の町",
+   "desc": "夜の通りを進むカメラの動き",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-3d-map",
+   "name": "点で描く地図",
+   "desc": "点が集まって地図になり数が増える",
+   "cat": "地図と数字",
+   "sub": true
+  },
+  {
+   "id": "cut-3d-count",
+   "name": "数字が増える",
+   "desc": "数字を数え上げ、量を箱で見せる",
+   "cat": "地図と数字",
+   "sub": true
+  },
+  {
+   "id": "cut-3d-icons",
+   "name": "立体の絵記号",
+   "desc": "分け方を立体の絵記号で並べる",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-3d-particle",
+   "name": "粒が字になる",
+   "desc": "光の粒が集まって字になる",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-3d-sunrise",
+   "name": "朝日の町",
+   "desc": "夜から朝へ、光で場面を終える",
+   "cat": "絵と立体",
+   "sub": true
+  },
+  {
+   "id": "cut-map-hz",
+   "name": "塗り分けの地図",
+   "desc": "地図を塗り分け、数と波で見せる",
+   "cat": "地図と数字",
+   "sub": false
+  }
+ ]
+}
