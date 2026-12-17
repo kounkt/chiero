@@ -170,3 +170,10 @@ html:has(.pitch){scroll-padding-top:102px}
  .ve-page .pitch h1{font-size:clamp(42px,4.1vw,56px);margin:12px 0}
  .pitch a.reach{margin-top:12px;padding-top:10px}
 }
+
+.pitch .alt-material{margin:15px 0 0;border-top:1px solid #ffffff40;padding-top:12px;color:#fff;order:4}
+.pitch .alt-material p{margin:0 0 7px;font-size:15px;font-weight:700;line-height:1.55}
+.alt-material div{display:flex;gap:6px}
+.pitch .alt-material a{display:flex;flex:1;align-items:center;justify-content:center;min-height:44px;color:#fff;background:#222631;border:1px solid #636876;border-radius:9px;font-size:clamp(14px,3.8vw,16px);font-weight:700;text-decoration:none}
+.pitch .alt-material a:hover,.pitch .alt-material a:focus-visible{background:#b60020}
+@media(max-width:740px){.pitch .alt-material{margin-top:4px}}
