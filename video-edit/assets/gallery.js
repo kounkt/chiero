@@ -1,18 +1,19 @@
 // 短い見本の一覧：元データは /video-edit/assets/gallery/gallery.json（1つのファイル）。
 // 動画は近づいてから読み込み、画面に入っている間だけ音なしで再生する。動きを減らす設定の人には表紙だけ。
+// 表紙（img）は動画の下にいつも見えていて、動画は最初の1コマが描かれてから見せる。
 // gallery.json の sync に入れた分類は、分類ごと画面に入った時に頭をそろえて同時に再生する。
 (()=>{const box=document.querySelector('[data-gal-src]');if(!box)return;const wrap=box.closest('.ve-gal');const dir='/video-edit/assets/gallery/';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const setSrc=v=>{if(!v.src)v.src=v.dataset.src;};
 fetch(box.dataset.galSrc).then(r=>r.json()).then(d=>{let n=0,sub=false;const solo=[],groups=[];const notes=d.notes||{},sync=d.sync||[];
-(d.order||[]).forEach(cat=>{const its=d.items.filter(i=>i.cat===cat);if(!its.length)return;const sec=el('section','ve-gal-cat');const h=el('h4',null,cat+' ');h.append(el('small',null,its.length+'本'));if(notes[cat])h.append(el('span','ve-gal-catnote',notes[cat]));sec.append(h);const ul=el('ul','ve-gal-grid');const vs=[];
-its.forEach(i=>{n++;if(i.sub)sub=true;const li=el('li','ve-gal-item');li.id='g-'+i.id;const f=el('div','ve-gal-frame');const img=el('img');img.src=dir+i.id+'.webp';img.alt='';img.width=960;img.height=540;img.loading='lazy';img.decoding='async';f.append(img);
+(d.order||[]).forEach(cat=>{const its=d.items.filter(i=>i.cat===cat);if(!its.length)return;const sec=el('section','ve-gal-cat');const h=el('h4',null,cat+' ');h.append(el('small',null,its.length+'本'));if(notes[cat])h.append(el('span','ve-gal-catnote',notes[cat]));sec.append(h);const ul=el('ul','ve-gal-grid'+(sync.includes(cat)?' is-sync':''));const vs=[];
+its.forEach(i=>{n++;if(i.sub)sub=true;const li=el('li','ve-gal-item');li.id='g-'+i.id;const f=el('div','ve-gal-frame');const img=el('img');img.src=dir+i.id+'.webp';img.alt='';img.width=960;img.height=540;img.loading=box.children.length?'lazy':'eager';img.decoding='async';f.append(img);
 if(!still){const v=el('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='none';v.setAttribute('aria-hidden','true');v.dataset.src=dir+i.id+'.mp4';f.append(v);vs.push(v);}
 li.append(f);li.append(el('b',null,i.name+(i.sub?'※':'')),el('span',null,i.desc));ul.append(li);});sec.append(ul);box.append(sec);
 if(vs.length){if(sync.includes(cat))groups.push({sec:ul,vs});else solo.push(...vs);}});
-const c=wrap.querySelector('[data-gal-count]');if(c)c.textContent='全'+n+'本';const s=wrap.querySelector('[data-gal-sub]');if(s)s.hidden=!sub;wrap.hidden=n===0;
-if(still)return;const on=v=>v.play().then(()=>v.classList.add('is-on')).catch(()=>{});
+const c=wrap.querySelector('[data-gal-count]');if(c)c.textContent='全'+n+'本';const s=wrap.querySelector('[data-gal-sub]');if(s)s.hidden=!sub;const first=[...box.querySelectorAll('.ve-gal-cat:first-child img')];Promise.race([Promise.all(first.map(i=>i.complete?0:new Promise(r=>{i.addEventListener('load',r,{once:true});i.addEventListener('error',r,{once:true});}))),new Promise(r=>setTimeout(r,3000))]).then(()=>{wrap.hidden=n===0;});
+if(still)return;const shown=v=>{if(v._shown)return;v._shown=true;const vis=()=>v.classList.add('is-on');if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(vis);else v.addEventListener('playing',()=>v.addEventListener('timeupdate',vis,{once:true}),{once:true});};const on=v=>{shown(v);v.play().catch(()=>{});};
 const load=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;(t._vs||[t]).forEach(setSrc);load.unobserve(t);}}),{rootMargin:'400px 0px'});
 const play=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){setSrc(v);on(v);}else v.pause();}),{threshold:0.5});
 solo.forEach(v=>{load.observe(v);play.observe(v);});
