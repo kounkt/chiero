@@ -464,3 +464,21 @@ a:hover .ve-play,button:hover .ve-play{transform:scale(1.08)}
 .ve-proof .ve-nw{white-space:nowrap;font-size:inherit;color:inherit}
 .ve-gal-item .ve-nw{white-space:nowrap;font-size:inherit;color:inherit}
 .ve-hero-text>.ve-hero-proof{order:2;margin:10px 0 2px}
+/* 12/17 問い合わせにつなぐ4点 */
+.ve-four{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:none}
+.ve-four-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 6px 20px #0e0e0e0f}
+.ve-four-item p{margin:0;font-size:.9375rem;line-height:1.75}
+.ve-four-n{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem!important;color:#5a5a5a}
+.ve-four-n b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#e60012;color:#fff;font-size:1rem}
+.ve-four-thing{font-size:1.25rem!important;font-weight:800;line-height:1.5!important;color:var(--ink)}
+.ve-four-ex{display:block;margin-top:6px;font-size:.875rem;color:#555}
+.ve-four-want{margin-top:auto!important;padding-top:10px;border-top:1px dashed var(--line);font-weight:700}
+.ve-four-want span{display:block;font-size:.875rem;font-weight:600;color:#666}
+.ve-four-item:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto auto 1fr;column-gap:28px;border:2px solid var(--ink)}
+.ve-four-item:last-child>p{grid-column:1}
+.ve-four-fig{grid-column:2;grid-row:1/6;margin:0}
+.ve-four-fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;box-shadow:0 10px 30px #0003}
+.ve-four-fig figcaption{font-size:.875rem;color:#555;margin-top:8px}
+.ve-four-cta{margin:24px 0 0;text-align:center}
+@media(max-width:900px){.ve-four{grid-template-columns:1fr}.ve-four-item:last-child{display:flex}.ve-four-fig{margin-top:6px}.ve-four-cta .button{width:100%;box-sizing:border-box}}
+.ve-four-item .ve-nw{white-space:nowrap}
