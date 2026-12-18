@@ -1,0 +1,77 @@
+/* 常世の資料ページ共通。作品と本文は別の領域に置く。 */
+@font-face{font-family:"Tokoyo Mincho";src:local("Hiragino Mincho ProN W6"),local("HiraMinProN-W6"),local("Yu Mincho Demibold"),local("Noto Serif CJK JP Bold");font-weight:600;font-display:swap}
+@font-face{font-family:"Tokoyo Sans";src:local("Hiragino Sans W4"),local("HiraginoSans-W4"),local("Yu Gothic Medium"),local("Noto Sans CJK JP");font-weight:400;font-display:swap}
+:root{
+  --paper:#0b0b0d;--ink:#f2f2f4;--sub:#c0c0c6;--faint:#adadb5;--line:#323238;
+  --g:"Tokoyo Sans","Hiragino Sans","Yu Gothic Medium","Noto Sans JP",sans-serif;
+  --m:"Tokoyo Mincho","Hiragino Mincho ProN","Yu Mincho",serif
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;line-break:strict}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.95 var(--g);-webkit-font-smoothing:antialiased}
+main{width:89%;max-width:1080px;margin:0 auto;padding-bottom:48px}
+a{color:inherit;text-underline-offset:.32em;text-decoration-thickness:1px}
+a:hover{color:#fff;text-decoration:underline}
+.doc-top,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 22px;font-size:14px;color:var(--sub);padding:10px 0}
+.doc-top{border-bottom:1px solid var(--line)}
+.doc-top a,footer a,.rec-src a,.more a,figcaption a{display:inline-flex;align-items:center;min-height:44px}
+.doc-top a,footer a,figcaption a{text-decoration:none}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:42px;padding:68px 0 56px}
+header>*{min-width:0}
+.eyebrow{font-size:14px;color:var(--sub);letter-spacing:.1em;margin:0 0 20px}
+h1,h2,.rec-ev{font-family:var(--m);font-weight:600}
+h1{font-size:44px;line-height:1.45;letter-spacing:.01em;margin:0 0 22px;text-wrap:balance}
+h1 span{display:block}
+h2{font-size:24px;line-height:1.5;letter-spacing:.04em;margin:0 0 20px}
+p{margin:0 0 1em;color:var(--sub);text-wrap:pretty}
+p:last-child{margin-bottom:0}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--faint);margin-top:6px;text-align:center}
+figcaption a{justify-content:center}
+.screened{display:inline-block;white-space:nowrap}
+.screened::before{content:'・'}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:60px;max-width:100%;margin-top:8px;padding:10px 24px;border:1px solid #85858e;border-radius:3px;color:var(--ink);text-decoration:none;line-height:1.6}
+.cta:hover{border-color:var(--ink)}
+section{border-top:1px solid var(--line);padding:52px 0;scroll-margin-top:12px}
+.inner{max-width:680px;margin:auto}
+.records .rec-list li{display:block;padding:22px 0}
+.records .rec-list li:last-child{border-bottom:0;padding-bottom:0}
+.records .rec-kind,.records .rec-src,.records .rec-pl{display:block;font-size:14px;letter-spacing:.02em;white-space:normal}
+.records .rec-kind{margin:6px 0;color:var(--ink)}
+.records time{font:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap}
+.festival-name{display:block;text-wrap:balance}
+.enquiry-note{font-size:14px;margin-bottom:8px}
+.example{margin:0 0 4px;font-family:var(--m);font-weight:600}
+.records .rec-ev{font-size:20px;letter-spacing:.03em}
+.records .rec-src a{border:0;text-decoration:underline}
+.records .laurel{width:116px;height:auto}
+.festival{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.contact{background:#16161a;padding:44px 32px;border:1px solid var(--line);border-radius:3px}
+.contact .cta{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.more{margin-top:24px;font-size:14px}
+footer{margin-top:52px;border-top:1px solid var(--line)}
+:lang(en) body{line-height:1.75}
+:lang(en) h1{line-height:1.22;letter-spacing:0}
+:lang(en) h2{letter-spacing:0}
+@media(max-width:1120px){h1{font-size:36px}header{gap:28px}}
+@media(max-width:940px){h1{font-size:31px}header{gap:22px}}
+@media(max-width:760px){
+  header{display:block;padding:38px 0 30px}
+  header .copy,figure{max-width:500px;margin:auto}
+  figure{margin-top:26px}
+  h1{font-size:33px;margin-bottom:16px}
+  h2{font-size:22px;margin-bottom:14px}
+  .eyebrow{margin-bottom:14px;letter-spacing:.05em}
+  section{padding:36px 0}
+  .contact{padding:28px 20px}
+  .festival{gap:10px;align-items:start}
+  .records .laurel{width:86px;margin-top:4px}
+  .records .rec-ev{font-size:18px}
+  footer{margin-top:36px;justify-content:flex-start}
+}
+@media(max-width:380px){.records .laurel{width:68px}.screened{display:block}.screened::before{content:none}.cta{padding:10px 16px}.contact{padding:24px 16px}}
+@media(min-width:761px) and (max-width:800px){h1{font-size:28px}}
+@media(max-width:380px){h1{font-size:27px}}
+h2{text-wrap:balance}
+.keep{white-space:nowrap}
