@@ -1,0 +1,157 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src blob:;style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<meta name="robots" content="noindex"><title>問い合わせ管理｜CHIERO</title><style>*{box-sizing:border-box}
+:root{--ink:#132e32;--green:#006855;--mute:#4d6666;--line:#d2dfdb;--paper:#fff;--ground:#f3f6f3;--warn:#a2321d}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white}header>div,main{width:min(1090px,92vw);margin:auto}
+header>div{display:flex;align-items:center;gap:14px;padding:16px 0;font-size:14px}
+header b{letter-spacing:.15em;font-size:17px} header span{padding-left:14px;border-left:1px solid #92aaa8}
+header small{margin-left:auto;color:#bdeedb}
+main{padding:32px 0 54px}h1{font-size:clamp(26px,4vw,39px);line-height:1.35;letter-spacing:-.035em;margin:0 0 8px}h2{font-size:20px;line-height:1.45;margin:0}
+p{margin:4px 0 12px}small,.help{font-size:14px;color:var(--mute)}.help{line-height:1.65}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,summary,select,input[type=checkbox]{cursor:pointer}
+button,input:not([type=checkbox]),select,textarea{border-radius:8px;padding:9px 12px;border:1px solid #a6bab4;background:#fff}
+input:not([type=checkbox]),select,textarea{width:100%}
+button{background:white;font-size:15px;min-height:44px;font-weight:600}
+button:hover,summary:hover{color:var(--green);background:#eef6f3}
+button.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#004f41}
+:focus-visible{outline:3px solid #d7822f;outline-offset:2px}
+.actions,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.row{justify-content:space-between}
+.card,details{background:white;border:1px solid var(--line);border-radius:14px;margin:16px 0;padding:20px}
+summary{font-weight:bold}details[open] summary{margin-bottom:12px}
+label{display:block;font-size:14px;font-weight:600}label input,label textarea,label select{display:block;margin-top:4px;font-size:16px;font-weight:400;line-height:1.45}
+textarea{resize:vertical;min-height:96px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:19px 0}
+.tile{border-radius:13px;border:1px solid var(--line);padding:14px 20px;background:white}
+.tile b{font-size:34px;display:block;line-height:1.35}.tile:first-child{background:#d8f1e4;border-color:#b7dace;color:#064e3b}
+.tag{font-size:13px;border-radius:5px;color:#315951;background:#e4f0ec;font-weight:600;padding:3px 9px;display:inline-block}
+.tag.hot{background:#ffebe3;color:var(--warn)}
+#msg{font-size:15px;font-weight:600;color:var(--green);margin:8px 0}#msg.bad{color:var(--warn)}
+footer{margin-top:24px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid>*{min-width:0}
+.entry{border-top:1px solid var(--line);padding:18px 0;break-inside:avoid}
+.entry:last-child{padding-bottom:0}
+.entry h3{margin:0;font-size:18px}
+button:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ main{padding:23px 0}.grid{grid-template-columns:1fr}.tiles{gap:6px}.tile{padding:10px 7px;font-size:13px}.tile b{font-size:26px}.card,details{padding:15px}header small{display:none}header>div{gap:10px}button{font-size:14px;padding:9px}input[type=date]{max-width:100%;width:100%}}
+@media print{body{background:white}header,.actions,button,details,#msg,.noprint{display:none!important}main{width:auto;padding:0}h1{font-size:24px}.card{padding:8px 12px}.entry{page-break-inside:avoid} .tile{padding:7px 10px}}
+.timeprint{display:none}
+@media print{#steps .actions{display:flex!important}.timeprint{display:inline}#steps button{display:none}}
+</style>
+<header><div><b>CHIERO</b><span>問い合わせ管理</span><small>オフライン版　1.0</small></div></header>
+<main><a href="./" style="color:#006855;display:inline-block;padding:12px 0">← 料金とご相談</a><h1>今日、誰がどの問い合わせに返事をする？</h1><p>期限を過ぎた案件と今日の担当を確認し、対応後の一覧をCSVで保存できます。</p>
+<div class="row"><span class="tag" id="mode"></span><label>確認日<input type="date" id="day"></label></div>
+<div class="tiles"><div class="tile">本日までに対応<b id="now"></b></div><div class="tile">うち期限超過<b id="late"></b></div><div class="tile">対応完了<b id="done"></b></div></div>
+<div class="row"><div class="actions"><button id="all">すべて</button><button id="due">本日まで</button><button id="open">未完了</button></div>
+<div class="actions"><button id="reset">例に戻す</button><button class="primary" id="export">全件をCSV保存</button></div></div>
+<div role="status" id="msg"></div>
+<details id="importer"><summary>別のCSVを貼り付けて読み込む</summary>
+<p class="help">「全件をCSV保存」で形式を確認できます。UTF-8、見出しを含めて同じ6列、最大500件。IDは半角英数字で開始し、全30文字以内。2文字目以降はハイフン・下線も使えます。期限はYYYY-MM-DD。担当や件名に氏名・連絡先を入れないでください。状態は未対応、対応中、完了のいずれかです。</p>
+<label>CSVの内容<textarea id="source" spellcheck="false" placeholder="ID,経路,件名,担当,期限,状態&#10;A01,HP,料金の確認,受付,2026-12-21,未対応"></textarea></label>
+<div class="actions"><button id="load">確認して置き換える</button></div><p id="error" role="alert" style="color:var(--warn)"></p></details>
+<section class="card"><div class="row"><h2>対応一覧</h2><span id="total" class="help"></span></div>
+<p class="help">「変更」を押すと担当・期限・状態を変更できます。期限の早い未完了案件から表示します。</p><div id="list"></div></section>
+<section class="card"><div class="row"><h2>経路別の対応状況</h2><button id="report">集計を保存</button></div>
+<p class="help">全件を集計しています。担当者名と件名は集計ファイルに入りません。</p><div id="stats"></div></section>
+
+<footer>動作見本です。架空の情報で試してください。入力内容を外部に送信しません。ページを閉じると入力は消えます。必要な結果は先に保存してください。</footer></main>
+<script>'use strict';
+const $=id=>document.getElementById(id)
+function msg(t,bad=false){ $('msg').textContent=t; $('msg').className=bad?'bad':'' }
+function el(tag,text,cls=''){const x=document.createElement(tag);x.textContent=text;x.className=cls;return x}
+function download(name,content,type){const a=el('a','');a.href=URL.createObjectURL(new Blob(['\ufeff',content],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);msg('保存先で '+name+' を確認してください。')}
+const head=['ID','経路','件名','担当','期限','状態'],states=['未対応','対応中','完了']
+const demo=[['H01','HP','料金表の送付','受付','2026-12-18','未対応'],['V02','紹介','研修動画の編集範囲を確認','制作','2026-12-19','対応中'],['H03','HP','見積書の再発行','営業','2026-12-19','未対応'],['H04','HP','体験会の日程を案内','受付','2026-12-21','対応中'],['V05','紹介','教材の形式を確認','制作','2026-12-17','完了']]
+let rows,filter='all',sample=true
+function goodDate(s){return /^\d{4}-\d\d-\d\d$/.test(s)&&s.slice(0,4)!=='0000'&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s}
+const safe=s=>s&&s.length<=100&&!/^[=+@＠＋＝－-]|[\x00-\x1f\x7f]/.test(s)
+function parse(src){
+ if(src.length>500000)throw Error('入力が大きすぎます。')
+ const lines=src.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n')
+ if(lines.length<2||lines.length>501)throw Error('見出しと1〜500件の行が必要です。')
+ const seen=new Set()
+ const data=lines.map((line,n)=>{
+ const fields=[];let s=line+','
+ const fail=t=>{throw Error((n+1)+'行目　'+t+'。読み込み前の一覧を維持しています。')}
+ while(s.length){
+ const m=/^(?:"((?:[^"]|"")*)"|([^",]*)),/.exec(s)
+ if(!m||fields.length>=6)fail('引用符か列数を確認してください')
+ fields.push((m[1]===undefined?m[2]:m[1].replace(/""/g,'"')).trim());s=s.slice(m[0].length)
+ }
+ if(fields.length!==6)fail('6列必要です')
+ if(!n){if(!head.every((x,i)=>x===fields[i]))fail('見出しの名前と順序を確認してください');return}
+ const [id,route,title,owner,day,state]=fields
+ if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,29}$/.test(id)||seen.has(id.toUpperCase()))fail('IDの形式または重複を確認してください')
+ seen.add(id.toUpperCase())
+ if(![route,title,owner].every(safe))fail('経路・件名・担当は各1〜100文字。数式や記号始まりは使えません')
+ if(!goodDate(day)||!states.includes(state))fail('期限はYYYY-MM-DD、状態は未対応・対応中・完了です')
+ return fields
+ });return data.slice(1)
+}
+const csv=data=>data.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n')
+const open=r=>r[5]!=='完了',due=r=>open(r)&&r[4]<=$('day').value,late=r=>due(r)&&r[4]<$('day').value
+function summary(){
+ const group=new Map()
+ for(const r of rows){if(!group.has(r[1]))group.set(r[1],[r[1],0,0,0,0]);const g=group.get(r[1]);g[1]++;g[2]+=Number(due(r));g[3]+=Number(late(r));g[4]+=Number(!open(r))}
+ return [...group.values()]
+}
+function render(){
+ $('mode').textContent=sample==='edited'?'架空の例を編集':sample?'架空の入力例':'取込データ'
+ $('now').textContent=rows.filter(due).length+'件'
+ $('late').textContent=rows.filter(late).length+'件'
+ $('done').textContent=rows.filter(r=>!open(r)).length+'件'
+ for(const id of ['all','due','open'])$(id).setAttribute('aria-pressed',String(filter===id))
+ const data=rows.filter(r=>filter==='all'||(filter==='due'?due(r):open(r))).sort((a,b)=>Number(open(b))-Number(open(a))||a[4].localeCompare(b[4]))
+ $('total').textContent=data.length+'件表示 / 全'+rows.length+'件'
+ const list=$('list');list.replaceChildren()
+ if(!data.length)list.append(el('p','該当する案件はありません。'))
+ for(const r of data){
+ const box=el('div','','entry'),bar=el('div','','row'),left=el('div','')
+ left.append(el('small',r[0]+'　'+r[1]),el('h3',r[2]))
+ const side=el('div','','actions'),edit=el('button','変更')
+ edit.setAttribute('aria-label',r[0]+'の担当・期限・状態を変更')
+ side.append(el('span',r[3]+'　'+r[4]),el('span',(late(r)?'期限超過　':due(r)?'本日　':'')+r[5],late(r)?'tag hot':'tag'),edit)
+ bar.append(left,side);box.append(bar);list.append(box)
+ edit.onclick=()=>{
+ if($('editing')){msg('開いている案件を反映するか、取り消してください。',true);return}
+ const panel=el('div','','card');panel.id='editing';const fields=[]
+ for(const [i,k] of ['担当','期限','状態'].entries()){
+ const label=el('label',k),field=el(i===2?'select':'input','')
+ if(i===1)field.type='date'
+ if(i===2)for(const state of states)field.append(new Option(state,state))
+ field.value=r[3+i];label.append(field);fields.push(field);panel.append(label)
+ }
+ const yes=el('button','反映','primary'),no=el('button','取り消す'),warning=el('p','')
+ warning.setAttribute('role','alert');warning.style.color='var(--warn)'
+ panel.append(warning,yes,no);box.append(panel);fields[0].focus()
+ no.onclick=()=>{panel.remove();edit.focus();msg('変更を取り消しました。')}
+ yes.onclick=()=>{
+ const [owner,day,state]=fields.map(x=>x.value.trim())
+ if(!safe(owner)||!goodDate(day)||!states.includes(state)){warning.textContent='担当と有効な期限を入力してください。';return}
+ r.splice(3,3,owner,day,state);if(sample)sample='edited';render();msg(r[0]+' を更新しました。必要なら全件を保存してください。')
+ }
+ }
+ }
+ $('stats').replaceChildren(...summary().map(([name,count,today,over,done])=>el('p',name+'　全'+count+'件 ／ 本日まで'+today+'件（超過'+over+'件） ／ 完了'+done+'件','entry')))
+}
+function ready(){if($('editing')){msg('案件の変更を反映するか、取り消してください。',true);return false}return true}
+function reset(){lastDay='2026-12-19';rows=demo.map(r=>[...r]);sample=true;filter='all';$('day').value='2026-12-19';$('source').value='';$('error').textContent='';$('importer').open=false;render();msg('')}
+$('reset').onclick=()=>{if(confirm('編集中の内容と入力欄を破棄して、架空の例に戻しますか？'))reset()}
+$('load').onclick=()=>{try{
+ if(!ready())return
+ const fresh=parse($('source').value);$('error').textContent=''
+ if(!confirm('現在の一覧を'+fresh.length+'件で置き換えますか？ 未保存の変更は失われます。'))return
+ rows=fresh;sample=false;filter='all';$('source').value='';$('importer').open=false;render();msg(rows.length+'件を読み込みました。確認日を見直してください。')
+}catch(e){$('error').textContent=e.message}}
+for(const id of ['all','due','open'])$(id).onclick=()=>{if(ready()){filter=id;render()}}
+let lastDay='2026-12-19'
+$('day').onchange=()=>{if(!ready()||!goodDate($('day').value)){ $('day').value=lastDay;msg('確認日は有効な日付を指定してください。変更中の案件があれば先に反映してください。',true);return}lastDay=$('day').value;render();msg('')}
+$('export').onclick=()=>{if(ready())download('cases-'+$('day').value+'.csv',csv([head,...rows]),'text/csv')}
+$('report').onclick=()=>{if(ready())download('summary-'+$('day').value+'.csv',csv([['経路','全件','本日まで','うち超過','完了','確認日'],...summary().map(x=>[...x,$('day').value])]),'text/csv')}
+reset()
+</script></html>

@@ -1,0 +1,149 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';media-src blob:;style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<meta name="robots" content="noindex"><title>動画から手順書へ｜CHIERO</title><style>*{box-sizing:border-box}
+:root{--ink:#132e32;--green:#006855;--mute:#4d6666;--line:#d2dfdb;--paper:#fff;--ground:#f3f6f3;--warn:#a2321d}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:white}header>div,main{width:min(1090px,92vw);margin:auto}
+header>div{display:flex;align-items:center;gap:14px;padding:16px 0;font-size:14px}
+header b{letter-spacing:.15em;font-size:17px} header span{padding-left:14px;border-left:1px solid #92aaa8}
+header small{margin-left:auto;color:#bdeedb}
+main{padding:32px 0 54px}h1{font-size:clamp(26px,4vw,39px);line-height:1.35;letter-spacing:-.035em;margin:0 0 8px}h2{font-size:20px;line-height:1.45;margin:0}
+p{margin:4px 0 12px}small,.help{font-size:14px;color:var(--mute)}.help{line-height:1.65}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,summary,select,input[type=checkbox]{cursor:pointer}
+button,input:not([type=checkbox]),select,textarea{border-radius:8px;padding:9px 12px;border:1px solid #a6bab4;background:#fff}
+input:not([type=checkbox]),select,textarea{width:100%}
+button{background:white;font-size:15px;min-height:44px;font-weight:600}
+button:hover,summary:hover{color:var(--green);background:#eef6f3}
+button.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button.primary:hover{background:#004f41}
+:focus-visible{outline:3px solid #d7822f;outline-offset:2px}
+.actions,.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.row{justify-content:space-between}
+.card,details{background:white;border:1px solid var(--line);border-radius:14px;margin:16px 0;padding:20px}
+summary{font-weight:bold}details[open] summary{margin-bottom:12px}
+label{display:block;font-size:14px;font-weight:600}label input,label textarea,label select{display:block;margin-top:4px;font-size:16px;font-weight:400;line-height:1.45}
+textarea{resize:vertical;min-height:96px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:19px 0}
+.tile{border-radius:13px;border:1px solid var(--line);padding:14px 20px;background:white}
+.tile b{font-size:34px;display:block;line-height:1.35}.tile:first-child{background:#d8f1e4;border-color:#b7dace;color:#064e3b}
+.tag{font-size:13px;border-radius:5px;color:#315951;background:#e4f0ec;font-weight:600;padding:3px 9px;display:inline-block}
+.tag.hot{background:#ffebe3;color:var(--warn)}
+#msg{font-size:15px;font-weight:600;color:var(--green);margin:8px 0}#msg.bad{color:var(--warn)}
+footer{margin-top:24px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid>*{min-width:0}
+.entry{border-top:1px solid var(--line);padding:18px 0;break-inside:avoid}
+.entry:last-child{padding-bottom:0}
+.entry h3{margin:0;font-size:18px}
+button:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ main{padding:23px 0}.grid{grid-template-columns:1fr}.tiles{gap:6px}.tile{padding:10px 7px;font-size:13px}.tile b{font-size:26px}.card,details{padding:15px}header small{display:none}header>div{gap:10px}button{font-size:14px;padding:9px}input[type=date]{max-width:100%;width:100%}}
+@media print{body{background:white}header,.actions,button,details,#msg,.noprint{display:none!important}main{width:auto;padding:0}h1{font-size:24px}.card{padding:8px 12px}.entry{page-break-inside:avoid} .tile{padding:7px 10px}}
+.timeprint{display:none}
+@media print{#steps .actions{display:flex!important}.timeprint{display:inline}#steps button{display:none}}
+</style>
+<header><div><b>CHIERO</b><span>動画から手順書へ</span><small>オフライン版　1.0</small></div></header>
+<main><a href="./" style="color:#006855;display:inline-block;padding:12px 0">← 料金とご相談</a><h1>研修動画を、作業中に使える手順書に</h1><p>見直したい時刻に戻り、作業が終わったらチェック。修正した手順はテキストで保存できます。</p>
+<section class="card"><span class="tag" id="mode">架空の研修例</span><h2 id="title" style="margin-top:8px"></h2>
+<div class="row"><b id="count" style="font-size:24px;color:var(--green)"></b><progress id="progress" style="accent-color:#006855;width:55%;height:18px"></progress></div>
+<p id="next"></p>
+<div class="actions"><button class="primary" id="save">手順書を保存</button><button id="print">印刷・PDF</button><button id="reset">例に戻す</button></div>
+<div id="msg" role="status"></div></section>
+<details id="editor"><summary>手順を編集する・別の原稿を使う</summary>
+<p class="help">例に合わせて「分:秒｜作業｜完了の目印」を1行ずつ、時刻の早い順に入力してください。最大100行。反映するとチェックは空になります。</p>
+<label>手順書名<input id="name" maxlength="90"></label>
+<label>手順の原稿<textarea rows="7" id="source" spellcheck="false"></textarea></label>
+<p id="error" role="alert" style="color:var(--warn)"></p><div class="actions"><button class="primary" id="apply">内容を反映</button><button id="cancel">編集中の原稿を取り消す</button></div></details>
+<section class="card noprint"><h2>手元の動画を見ながら確認する</h2>
+<p class="help">動画は任意です。手順に対応する動画を選ぶと、時刻ボタンでその場面へ移動できます。動画は保存ファイルに含まれません。</p>
+<label>動画ファイル<input type="file" id="file" accept="video/*"></label>
+<video id="video" controls hidden playsinline preload="metadata" style="margin-top:12px;width:100%;max-height:300px;background:#112c2d"></video>
+<p id="notice" role="status"></p></section>
+<div class="card"><div class="row"><h2>作業チェックリスト</h2><button id="clear">チェックを外す</button></div>
+<p class="help">各項目の下に、完了を確認する方法を記載しています。</p><div id="steps"></div></div>
+
+<footer>動作見本です。架空の情報で試してください。入力内容を外部に送信しません。ページを閉じると入力は消えます。必要な結果は先に保存してください。</footer></main>
+<script>'use strict';
+const $=id=>document.getElementById(id)
+function msg(t,bad=false){ $('msg').textContent=t; $('msg').className=bad?'bad':'' }
+function el(tag,text,cls=''){const x=document.createElement(tag);x.textContent=text;x.className=cls;return x}
+function download(name,content,type){const a=el('a','');a.href=URL.createObjectURL(new Blob(['\ufeff',content],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);msg('保存先で '+name+' を確認してください。')}
+const initial='問い合わせの引き継ぎ', demo='00:00｜確認日を今日に合わせる｜画面上部の確認日が今日の日付になっている\n00:18｜「本日まで」で案件を絞る｜期限が明日以降の案件と完了分が表示されていない\n00:42｜担当と期限を更新して反映する｜案件の行に担当と期限が表示されている\n01:10｜全件をCSVで保存する｜保存した表に、画面の全件数と同じ数の案件がある'
+let title,source,steps,example=true,url='',valid=false
+const video=$('video')
+function dirty(){return $('name').value!==title||$('source').value!==source}
+function read(text){
+ const lines=text.trim().split(/\r?\n/)
+ if(!text.trim()||lines.length>100)throw Error('1〜100行を入力してください。')
+ let last=-1
+ return lines.map((line,n)=>{
+ const a=line.split(/[｜|]/).map(t=>t.trim())
+ const [time,work,check]=a
+ if(a.length!==3||!/^\d{1,4}:[0-5]\d$/.test(time)||!work||!check||line.length>500)throw Error((n+1)+'行目の時刻・作業・完了の目印を確認してください。1行500文字までです。')
+ const sec=Number(time.split(':')[0])*60+Number(time.slice(-2))
+ if(sec<=last)throw Error((n+1)+'行目の時刻が重複しているか、前後が逆です。')
+ last=sec;return {time,work,check,sec,done:false}
+ })
+}
+function update(){
+ const n=steps.filter(x=>x.done).length
+ $('count').textContent=n+' / '+steps.length+' 完了';$('progress').max=steps.length;$('progress').value=n
+ const next=steps.find(x=>!x.done)
+ $('next').textContent=next?'次の作業　'+next.work:'全項目を確認しました。'
+}
+function draw(){
+ $('name').value=title;$('source').value=source;$('title').textContent=title
+ $('mode').textContent=example?'架空の研修例':'入力した手順'
+ $('error').textContent='';$('editor').open=false
+ const box=$('steps');box.replaceChildren()
+ for(const step of steps){
+  const entry=el('div','','entry'),row=el('div','','actions')
+  const when=el('button',step.time),label=el('label',''),tick=el('input','')
+  tick.type='checkbox';tick.checked=step.done;tick.style='display:inline;width:20px;height:20px;vertical-align:middle;margin:0 9px 0 0;accent-color:#006855'
+  label.style='font-size:17px;cursor:pointer'
+  label.append(tick,document.createTextNode(step.work))
+  tick.onchange=()=>{step.done=tick.checked;update()}
+  when.disabled=!valid
+  when.title=valid?'この場面へ移動':'動画を選択すると移動できます'
+  when.onclick=()=>{
+   if(!valid)return
+   if(step.sec>=video.duration){$('notice').textContent='この時刻は動画の長さを超えています。動画と手順の組み合わせを確認してください。';$('notice').scrollIntoView({block:'center'});return}
+   video.pause();video.currentTime=step.sec;video.scrollIntoView({block:'center'});$('notice').textContent=step.time+' に移動しました。再生して確認してください。'
+  }
+  row.append(when,el('span',step.time,'timeprint'),label)
+  entry.append(row,el('p','確認　'+step.check,'help'));box.append(entry)
+ }
+ update()
+}
+function availability(ok,text){valid=ok;$('notice').textContent=text;video.hidden=!ok;for(const b of $('steps').querySelectorAll('button'))b.disabled=!ok}
+function detach(){video.pause();video.removeAttribute('src');video.load();if(url)URL.revokeObjectURL(url);url='';availability(false,'')}
+$('file').onchange=()=>{
+ const file=$('file').files[0];detach()
+ if(!file)return
+ url=URL.createObjectURL(file);video.src=url
+}
+video.onloadedmetadata=video.ondurationchange=()=>{
+ if(!url||video.readyState<1)return
+ if(Number.isFinite(video.duration))availability(true,'時刻ボタンが使えます。動画と手順が対応しているか確認してください。')
+ else {availability(false,'動画の長さを取得できません。長さの情報がある動画を選んでください。');video.hidden=false}
+}
+video.onerror=()=>{if(url)availability(false,'この形式は再生できません。別の動画を選んでください。')}
+function reset(){title=initial;source=demo;steps=read(source);example=true;$('file').value='';detach();draw();msg('')}
+$('reset').onclick=()=>{if(confirm('現在の原稿とチェックを破棄し、動画を閉じて例に戻しますか？'))reset()}
+$('clear').onclick=()=>{if(steps.some(x=>x.done)&&confirm('チェックだけを外しますか？')){steps.forEach(x=>x.done=false);$('steps').querySelectorAll('input').forEach(x=>x.checked=false);update()}}
+$('cancel').onclick=()=>{if(!dirty()||confirm('未反映の原稿を取り消しますか？')){draw();msg('')}}
+$('apply').onclick=()=>{
+ try{
+ const value=$('name').value.trim()
+ if(!value)throw Error('手順書名を入力してください。')
+ const fresh=read($('source').value)
+ if(!confirm('現在の手順とチェックを置き換えますか？'))return
+ title=value;source=$('source').value.trim();steps=fresh;example=false;draw();msg('新しい手順に更新しました。')
+ }catch(e){$('error').textContent=e.message+' 現在のチェックリストは変わりません。'}
+}
+function ready(){if(!dirty())return true;$('editor').open=true;msg('編集中の原稿を反映するか取り消してから保存してください。',true);return false}
+$('save').onclick=()=>{if(ready())download('guide.txt',[title,$('mode').textContent,$('count').textContent,'',...steps.map(x=>(x.done?'[済] ':'[　] ')+x.time+'　'+x.work+'\r\n確認　'+x.check)].join('\r\n'),'text/plain')}
+$('print').onclick=()=>{if(ready())window.print()}
+reset()
+</script></html>
