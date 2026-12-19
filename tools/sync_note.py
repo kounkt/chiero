@@ -45,12 +45,15 @@ def tag(item, name):
     return m.group(1).strip() if m else ""
 
 
+# Only the corporate homepage uses this feed. Leave original note titles intact.
+AMOUNT = re.compile(r'(?:[¥￥$＄€£]|JPY|USD)\s*[0-9０-９]|[0-9０-９一二三四五六七八九十百千万億兆][0-9０-９.,，．十百千万億兆\s]*(?:円|ドル|ユーロ|yen\b|JPY\b|USD\b)|(?:年商|売上|月商|月収|時給|年収)[^、。]{0,8}[0-9０-９]+[万億兆]', re.I)
+
 def parse(xml):
     out = []
     for it in re.findall(r"<item>(.*?)</item>", xml, re.S):
         title = tag(it, "title")
         link = tag(it, "link")
-        if not title or not link:
+        if not title or not link or AMOUNT.search(html.unescape(title)):
             continue
         pub = tag(it, "pubDate")
         try:
