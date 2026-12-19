@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>見積もり帳（試作） | CHIERO</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122c48;--blue:#2c5396;--line:#d3dee9;--muted:#4c6379;--soft:#edf3f9}
+body{margin:0;font:16px/1.55 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.inner,main{max-width:1450px;margin:auto;padding:22px clamp(14px,3vw,52px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{font-size:26px;letter-spacing:.02em;display:flex;gap:12px;align-items:center}
+.brand{border-left:2px solid var(--line);color:var(--muted);padding-left:12px;font:bold 14px Arial;letter-spacing:.1em}
+.sub{font-size:15px;color:var(--muted);margin:3px 0 0}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+button,input,textarea{font:inherit;color:inherit;border-radius:7px;background:white;border:1px solid #b2c4d5;min-height:44px}
+button{cursor:pointer;font-size:14px;font-weight:bold;padding:8px 13px}
+button:hover{background:#e3ebf7;border-color:var(--blue)}
+button:disabled{opacity:.5;cursor:default}
+.primary{color:white;background:var(--blue);border-color:transparent;padding:11px 19px;font-size:16px}
+.primary:hover{background:#24447b}
+:focus-visible{outline:3px solid #599cff;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(420px, .95fr) minmax(440px, 1.05fr);gap:clamp(20px,3vw,48px);align-items:start;padding-top:28px}
+form,aside,.pair>*,.item>*{min-width:0}
+form{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(15px,2vw,28px)}
+h2{font-size:18px;display:flex;align-items:center;gap:10px}
+.step{font:bold 13px Arial;color:#2c5396;letter-spacing:.08em;background:#e3ebf7;padding:6px 7px;border-radius:6px}
+h2:not(:first-child){margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+label{display:block;font-size:14px;font-weight:bold;margin-top:15px}
+input,textarea{padding:8px 10px;width:100%;display:block;margin-top:4px;font-size:16px;font-weight:400;min-width:0}
+textarea{resize:vertical;min-height:72px}
+input::placeholder,textarea::placeholder{color:#69798b}
+.pair,.item{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.item{gap:8px;grid-template-columns:minmax(100px,1fr) 68px minmax(94px,.64fr) 46px;align-items:end}
+.item button{color:#863127;padding:0;font-size:13px}
+.item input{text-align:right;padding:8px}
+.item label:first-child input{text-align:left}
+.extra{margin:12px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.extra button{color:var(--blue)}
+.help,.hint{color:var(--muted);font-size:14px}
+.help{margin-top:8px}
+.notice{margin:0 0 20px;color:#304969;background:#f3f7fc;padding:13px 15px;border-radius:8px;font-size:14px}
+#msg{font-size:15px;font-weight:600;color:#104e45;margin-top:8px;flex-basis:100%}
+#msg:empty{display:none}
+#msg.bad{color:#922918}
+.preview{display:flex;justify-content:space-between;gap:9px;align-items:baseline;margin-bottom:12px;flex-wrap:wrap}
+#amount{font-size:22px;font-weight:bold}
+.preview b{font-size:14px;color:var(--muted);margin-right:10px}
+#frame{container-type:inline-size}
+#sheet{background:white;box-shadow:0 5px 28px #113b6420;padding:6.2cqw 7cqw;min-height:141.35cqw;overflow-wrap:anywhere;line-height:1.5;font-size:2.05cqw;color:#122c48;position:relative}
+#sheet *{min-width:0}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:3cqw;border-bottom:.55cqw solid #163955;padding-bottom:3cqw}
+h3{font-size:4.45cqw;letter-spacing:.18em;white-space:nowrap}
+.dates{text-align:right;font-size:1.9cqw}
+.parties{display:grid;grid-template-columns:1.3fr 1fr;gap:4cqw;margin:4cqw 0}
+#recipient{font-size:2.55cqw;font-weight:bold;border-bottom:.18cqw solid #8296ac;padding-bottom:1.2cqw;align-self:start}
+#issuer{white-space:pre-wrap;text-align:right}
+#job{font-size:2.35cqw;font-weight:bold}
+.offer{display:flex;align-items:center;justify-content:space-between;border-top:.17cqw solid #456280;border-bottom:.24cqw solid #456280;margin:2cqw 0 3cqw;padding:1.55cqw 2cqw;font-weight:bold;background:#f2f6fa}
+#total{font-size:3.85cqw}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:right;font-size:1.94cqw}
+th,td{padding:1.22cqw .8cqw;border-bottom:.15cqw solid #b6c6d4}
+th{background:#ebf2fa;font-size:1.82cqw;border-bottom:.25cqw solid #355575}
+th:first-child,td:first-child{text-align:left;width:39%}
+th:nth-child(2){width:10%}
+th:nth-child(3){width:23%}
+tfoot td{font-weight:bold;border-bottom:.26cqw solid #234561}
+.conditions{margin-top:4cqw;font-size:1.93cqw;white-space:pre-wrap}
+.conditions strong{display:block;margin-bottom:1cqw;border-left:.45cqw solid #1c4873;padding-left:1cqw}
+#stamp{color:#873a18;font-size:2cqw;font-weight:bold}
+#stamp:empty{display:none}
+#sheet.compact{line-height:1.36;font-size:1.93cqw}
+.compact .parties{margin:2.8cqw 0}
+.compact .conditions{margin-top:2.7cqw}
+.compact td,.compact th{padding:.68cqw .65cqw}
+.compact table{font-size:1.86cqw}
+.compact #recipient{font-size:2.2cqw}
+.compact #job{font-size:2.13cqw}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:20px}
+#instructions{font-size:14px;margin-top:14px;color:var(--muted)}
+#blocked{display:none}
+@media(min-width:1000px) and (min-height:850px){aside{position:sticky;top:12px}}
+@media(max-width:999px){main{grid-template-columns:minmax(0,1fr);max-width:720px}.inner{max-width:720px}}
+@media(max-width:530px){.item{grid-template-columns:1fr 1.45fr 50px;gap:5px}.item label:first-child{grid-column:1/-1}.item label{margin-top:6px}.item{margin-top:12px;padding-top:8px;border-top:1px dashed var(--line)}.pair{grid-template-columns:minmax(0,1fr);gap:0}.tools button{flex:1 1 42%;padding:8px 5px}.tools{width:100%}.bottom button{width:100%}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  html,body{margin:0!important;padding:0!important;background:white!important}
+  body:not(.valid) #blocked{display:block}
+  header,.proto-bar,footer.proto,form,.preview,#instructions,.bottom,body:not(.valid) main{display:none!important}
+  main,aside{position:static;display:block!important;margin:0;padding:0;width:100%;max-width:none}
+  #sheet{min-height:0;padding:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact;width:100%;zoom:var(--scale,1)}
+}
+
+.proto-bar{background:#fff7e0;color:#6b4e00;font-size:12px;text-align:center;padding:4px 8px;border-bottom:1px solid #ecd9a0}
+.lead{font-size:14px;color:var(--muted);margin:4px 0 0}
+footer.proto{max-width:1450px;margin:0 auto;padding:10px clamp(14px,3vw,52px) 40px;font-size:13px;color:var(--muted)}
+#sheet::after{content:"試作";position:absolute;left:0;right:0;top:42%;text-align:center;font-size:30cqw;font-weight:bold;color:rgba(18,44,72,.07);transform:rotate(-24deg);pointer-events:none;line-height:1}
+</style>
+</head>
+<body>
+<div class="proto-bar">試作（非公開の見本）</div>
+<header><div class="inner">
+<div><h1>見積もり帳 <span class="brand">CHIERO</span></h1>
+<p class="sub">YouTubeの10分の解説動画の編集・ビジネス系チャンネルの動画編集などの案件で、作業内容と税込単価を入力するだけで見積書を印刷・PDF保存できます。</p>
+<p class="lead">動画編集を学ぶ方向けの試作です。YouTubeの10分の解説動画の編集・ビジネス系チャンネルの動画編集などの案件を例に、最初から入力してあります。</p></div>
+<div class="tools">
+<button id="example">見本を試す</button>
+<button id="open">ファイルを開く</button>
+<button id="save">編集用に保存</button>
+<button class="primary" id="print">印刷・PDF保存</button>
+<input type="file" hidden style="display:none" id="file" accept=".json,application/json">
+</div>
+<div id="msg" role="status"></div>
+</div></header>
+<main>
+<form id="fields" autocomplete="off" novalidate>
+<p class="notice">入力内容はこの端末で処理します。後で直す場合は、閉じる前に「編集用に保存」でJSONファイルを保存してください。自動保存はありません。</p>
+<h2><span class="step">01</span>案件と宛先</h2>
+<label>宛先（敬称を含む）<input id="client" maxlength="48" required placeholder="例　株式会社サンプル 御中"></label>
+<label>件名<input id="subject" maxlength="54" required placeholder="例　YouTube 動画の編集"></label>
+<div class="pair">
+<label>発行日<input id="issue" type="date" required></label>
+<label>見積有効期限<input id="expiry" type="date" required></label>
+</div>
+<label>発行元・連絡先（4行まで）<textarea id="sender" required maxlength="105" rows="3" placeholder="氏名または屋号、住所、メールなど"></textarea></label>
+<h2><span class="step">02</span>見積明細</h2>
+<p class="help">単価は税込の円額で入力します。数量は1〜9,999の整数、単価は0〜99,999,999円です。</p>
+<div id="items"></div>
+<div class="extra"><button type="button" id="add">＋ 明細を追加</button><span class="hint" id="count"></span></div>
+<h2><span class="step">03</span>修正範囲・納品条件</h2>
+<label>見積額に含む作業、追加料金の条件など（6行まで）<textarea id="note" required maxlength="180" rows="5" placeholder="例　初稿提出後の字幕・カット修正を各動画1回まで含みます。台本の変更や追加撮影は別途お見積もりします。"></textarea></label>
+<div class="bottom"><button id="clear" type="button">入力をクリア</button><button type="button" id="save2">編集用に保存</button><button type="button" class="primary" id="print2">印刷・PDF保存</button></div>
+</form>
+<aside>
+<div class="preview"><h2>印刷プレビュー</h2><div><b>合計（税込）</b><span id="amount" aria-live="polite"></span></div></div>
+<div id="frame"><article id="sheet">
+<div class="heading"><h3>御見積書</h3><div id="stamp"></div><div class="dates"><div id="day"></div><div id="deadline"></div></div></div>
+<div class="parties"><div id="recipient"></div><div id="issuer"></div></div>
+<div id="job"></div>
+<div class="offer">お見積金額（税込）<span id="total"></span></div>
+<table><thead><tr><th>作業内容</th><th>数量</th><th>税込単価（円）</th><th>税込金額（円）</th></tr></thead>
+<tbody id="lines"></tbody>
+<tfoot><tr><td colspan="3">合計（税込）</td><td id="sum"></td></tr></tfoot></table>
+<div class="conditions"><strong>修正範囲・納品条件</strong><div id="terms"></div></div>
+</article></div>
+<p id="instructions">PC版Chromeで開き、印刷先を「PDF に保存」、用紙をA4縦、余白を既定にして、ヘッダーとフッターをオフにします。提出前に内容と改ページをご確認ください。編集用ファイルには宛先や連絡先も含まれます。お客様にはPDFをお渡しください。</p>
+</aside>
+</main>
+<footer class="proto"><p>この試作は株式会社CHIERO の AI 社員が作りました。</p><p>info@chiero.jp</p></footer>
+<p id="blocked">入力内容をご確認ください。「印刷・PDF保存」を押すと修正箇所が分かります。</p>
+<noscript>このファイルを使うにはJavaScriptを有効にしてください。</noscript>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const keys = ['client','subject','issue','expiry','sender','note'];
+const names = ['作業内容','数量','税込単価（円）'];
+const put = (id,value) => {$(id).textContent=value};
+const format = n => n.toLocaleString('ja-JP');
+const msg = (text,error=false) => {$('msg').classList.toggle('bad',error);put('msg',text)};
+const LEAD_ITEMS=[["YouTubeの10分の解説動画の編集", "1", "8000"], ["ビジネス系チャンネルの動画編集", "1", "8000"], ["追加の修正（1回）", "1", "1500"]];
+const emptyRow = () => ['','1',''];
+let dirty=false,revision=0;
+function day(offset) {
+  const d=new Date(); d.setDate(d.getDate()+offset);
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+const fresh=()=>({format:'chiero-quote-1',client:'',subject:'',issue:day(0),expiry:day(30),sender:'',note:'',items:[emptyRow()]});
+const sample=()=>({...fresh(),client:'株式会社サンプル 御中',subject:"YouTubeの10分の解説動画の編集ほか",sender:'動画編集 サンプル\n編集担当　見本 太郎',note:'初稿提出後の字幕・カット修正を各動画1回まで含みます。台本の変更や追加撮影は別途お見積もりします。\n納品形式はMP4です。',items:LEAD_ITEMS.map(r=>r.slice())});
+function row(values) {
+  const group=document.createElement('div');group.className='item';
+  values.forEach((value,i)=>{
+    const label=document.createElement('label'),input=document.createElement('input');
+    label.textContent=names[i];input.value=value;input.required=true;
+    input.maxLength=i?14:32;input.placeholder=['例　動画編集','1','25000'][i];
+    if(i)input.inputMode='numeric';
+    label.append(input);group.append(label);
+  });
+  const btn=document.createElement('button');btn.type='button';btn.textContent='削除';group.append(btn);
+  btn.onclick=()=>{
+    if($('items').childElementCount<2)return;
+    if([...group.querySelectorAll('input')].some((v,i)=>v.value!==emptyRow()[i])&&!confirm('この明細を削除しますか？'))return;
+    group.remove(); edit();$('add').focus();
+  };
+  $('items').append(group);
+}
+function read(){
+  const d=fresh();for(const k of keys)d[k]=$(k).value;
+  d.items=[...$('items').children].map(g=>[...g.querySelectorAll('input')].map(el=>el.value));
+  return d;
+}
+function populate(d,modified=false){
+  for(const k of keys)$(k).value=d[k];
+  $('items').replaceChildren();d.items.forEach(row);dirty=modified;revision++;render();msg('');
+}
+function number(s){
+  const a=s.trim().replace(/[０-９]/g,c=>String(c.charCodeAt(0)-65296)).replace(/，/g,',');
+  if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(a))return NaN;
+  return Number(a.replace(/,/g,''));
+}
+function render(){
+  const d=read();
+  let first=null, total=0, valid=true;
+  const check=(el,reason='')=>{el.setCustomValidity(reason);if(!first&&!el.validity.valid)first=el};
+  for(const k of keys)check($(k),!d[k].trim()?'この欄を入力してください。':'');
+  if(d.issue&&d.expiry&&d.expiry<d.issue)check($('expiry'),'有効期限には発行日以降の日付を指定してください。');
+  for(const k of ['issue','expiry'])if($(k).value.length>10)check($(k),'年は4桁までで入力してください。');
+  if(d.sender.split('\n').length>4)check($('sender'),'発行元は4行以内で入力してください。');
+  if(d.note.split('\n').length>6)check($('note'),'修正範囲・納品条件は6行以内で入力してください。');
+  $('sheet').classList.toggle('compact',d.items.length>5);
+  const demo=d.client.includes('株式会社サンプル')||d.sender.includes('見本 太郎')||d.sender.includes('editor@example.com');
+  put('stamp',demo?'記入見本':'');
+  put('recipient',d.client||'宛先');put('issuer',d.sender||'発行元・連絡先');
+  put('job','件名　'+(d.subject||'案件名'));
+  put('day','発行日　'+(d.issue||'—').replaceAll('-','/'));
+  put('deadline','有効期限　'+(d.expiry||'—').replaceAll('-','/'));
+  put('terms',d.note||'修正回数、納品形式など');
+  $('lines').replaceChildren();
+  d.items.forEach(([title,q,p],i)=>{
+    const g=$('items').children[i], [label,qty,price]=g.querySelectorAll('input');
+    const count=number(q), unit=number(p);
+    const cq=count>=1&&count<=9999, cp=unit>=0&&unit<=99999999;
+    check(label,title.trim()?'':'作業内容を入力してください。');
+    check(qty,cq?'':'数量は1〜9,999の整数で入力してください。');
+    check(price,cp?'':'税込単価は0〜99,999,999の整数で入力してください。');
+    if(cq&&cp)total+=count*unit;else valid=false;
+    g.querySelector('button').disabled=d.items.length===1;
+    g.querySelector('button').setAttribute('aria-label',(i+1)+'行目を削除');
+    const tr=document.createElement('tr');
+    for(const value of [title||'作業内容',cq?format(count):'—',cp?format(unit):'—',cq&&cp?format(count*unit):'—']){
+      const td=document.createElement('td');td.textContent=value;tr.append(td);
+    }
+    $('lines').append(tr);
+  });
+  const sum=valid?format(total):'—';
+  put('amount',valid?sum+' 円':sum);put('total',valid?sum+' 円':sum);put('sum',sum);
+  $('add').disabled=d.items.length>=8;put('count',d.items.length+' / 8 行');
+  document.body.classList.toggle('valid',!first);
+  return first;
+}
+function edit(){dirty=true;revision++;msg('');render()}
+$('fields').oninput=edit;
+$('fields').onsubmit=e=>e.preventDefault();
+$('add').onclick=()=>{
+  if($('items').childElementCount>=8)return;
+  row(emptyRow());edit();$('items').lastChild.querySelector('input').focus();
+};
+function replaceOK(){return !dirty||confirm('現在の未保存の入力を置き換えますか？')}
+$('example').onclick=()=>{if(replaceOK()){populate(sample(),true);msg('架空の案件です。見本の宛先と発行元をご自身の情報に書き換えると「記入見本」が消えます。')}};
+$('clear').onclick=()=>{if(replaceOK()){populate(fresh());$('client').focus()}};
+function save(){
+  const draft=read();
+  if(!validData(draft)){msg('入力内容に保存できない制御文字などがあります。貼り付けた文字を見直してください。',true);window.scrollTo(0,0);return}
+  const data=JSON.stringify(draft,null,2);
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;a.download='見積もり帳-'+day(0)+'-'+new Date().toTimeString().slice(0,8).replaceAll(':','')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  msg('編集用ファイルを保存できたら、確認ボタンを押してください。');
+  const done=document.createElement('button');done.textContent='保存を確認しました';
+  done.style.marginLeft='8px';done.onclick=()=>{dirty=false;msg('再編集するときは「ファイルを開く」を選んでください。')};
+  $('msg').append(done);
+  window.scrollTo(0,0);
+}
+$('save').onclick=$('save2').onclick=save;
+$('open').onclick=()=>$('file').click();
+function validData(d){
+  const safe=(v,len,multi=false)=>typeof v==='string'&&v.length<=len&&!/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(v)&&(multi||!v.includes('\n'));
+  if(d?.format!=='chiero-quote-1'||!Array.isArray(d.items)||!d.items.length||d.items.length>8)return false;
+  for(const k of keys){
+    const el=$(k);
+    if(el.type==='date'){
+      if(typeof d[k]!=='string'||d[k].length>10)return false;
+      const probe=document.createElement('input');probe.type='date';probe.value=d[k];if(probe.value!==d[k])return false;
+    }else if(!safe(d[k],el.maxLength,el.tagName==='TEXTAREA'))return false;
+  }
+  return d.items.every(r=>Array.isArray(r)&&r.length===3&&r.every((v,i)=>safe(v,i?14:32)));
+}
+$('file').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  const started=revision;
+  try{
+    if(file.size>32768)throw Error();
+    const d=JSON.parse(await file.text());
+    if(!validData(d))throw Error();
+    if(revision!==started){msg('読み込み中に編集がありました。もう一度ファイルを選んでください。',true);return}
+    if(replaceOK()){populate(d);msg('編集用ファイルを開きました。発行日と有効期限をご確認ください。')}
+  }catch{msg('ファイルを開けませんでした。見積もり帳で保存したJSONファイルを選んでください。',true)}
+};
+function printQuote(){
+  const first=render();
+  if(first){first.focus();first.reportValidity();return}
+  window.print();
+}
+$('print').onclick=$('print2').onclick=printQuote;
+window.addEventListener('beforeprint',()=>{render()});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+populate({...fresh(),items:LEAD_ITEMS.map(r=>r.slice())});
+</script>
+</body>
+</html>
