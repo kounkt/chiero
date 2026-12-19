@@ -14,26 +14,26 @@
 <meta property="og:image" content="https://chiero.jp/tokoyo/collect/poster.jpg">
 <meta property="og:image:alt" content="Jellyfish drawn with points of light">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../../collect/lp.css">
+<link rel="stylesheet" href="../../collect/lp.css?v=2026122005">
 <link rel="stylesheet" href="../../collect/display.css">
-</head>
-<body class="theme-night">
+<link rel="stylesheet" href="../../studio.css?v=2026122005"></head>
+<body class="theme-night edition">
 <main>
-<nav><a href="../">← All 56 works</a><a href="../../collect/" lang="ja">日本語</a></nav>
-<header>
+<nav><a href="../">← All 66 works</a><a href="../../collect/" lang="ja">日本語</a></nav>
+<div id="selected-work" hidden></div><header>
 <div class="copy"><p class="eyebrow">TOKOYO　/　CHIERO</p>
 <h1>TOKOYO for your screen</h1>
 <p>Jellyfish, Ray and Cocoon. Three works drawn with 40,000 points each, for your home or venue.</p>
 <a class="action" href="#ask">Ask about the edition ↓</a></div>
 <figure><video preload="none" width="720" height="720" playsinline controls muted poster="../../collect/poster.jpg" aria-label="A trace across a jellyfish, a ray in motion and a turning cocoon"><source src="../../collect/three.mp4" type="video/mp4"><source src="../../collect/three.webm" type="video/webm"></video>
 <figcaption>Preview all three works　/　18 seconds · silent</figcaption></figure>
-</header>
+</header><div class="edition-note"><a href="../artist/">Artist · CHIERO (Kosuke Nakata) ↗</a><a href="../exhibition/" data-other>Exhibition guide ↗</a></div>
 <section class="band"><div class="inner">
 <p class="eyebrow">01　/　VIEW</p>
 <h2>One point in a tentacle</h2>
 <p>Watch the tentacles bend as the bell contracts. Open a work below and tap the image repeatedly until one moving point remains.</p>
 <div class="prints"><a href="../001/"><img src="../../collect/../assets/stills/kurage-40000.jpg" alt="" width="840" height="700"><span>Jellyfish ↗</span></a><a href="../026/"><img src="../../collect/../assets/stills/ei-40000.jpg" alt="" width="840" height="700"><span>Ray ↗</span></a><a href="../006/"><img src="../../collect/../assets/stills/mayu-40000.jpg" alt="" width="840" height="700"><span>Cocoon ↗</span></a></div>
-<a href="../">Explore all 56 works for free ↗</a>
+<a href="../">Explore all 66 works for free ↗</a>
 </div></section>
 <section class="inner">
 <p class="eyebrow">02　/　DISPLAY EDITION</p>
@@ -43,30 +43,23 @@
 <a href="#ask">Ask about the edition ↓</a>
 </section>
 <section class="band"><div class="inner"><h2>Before you buy</h2><details><summary>What will I receive?</summary><p>A ZIP with the three works in one HTML file and a guide. Unzip it and open the file in Google Chrome on a computer. Hardware is not included. The controls and guide are in Japanese.</p></details><details><summary>Can I use a TV?</summary><p>Connect your computer to a TV and switch to full screen. A square image sits in the centre, with black space around it.</p></details><details><summary>What happens before I buy?</summary><p>CHIERO will send a quote covering where and how long you can show the work, total cost, payment, delivery, cancellations and refunds.</p></details></div></section>
-<section class="inner" id="ask">
-<p class="eyebrow">03　/　CONTACT</p>
-<h2>Ask CHIERO for a quote</h2>
-<p>Choose how you plan to display the works. The buttons open an email draft. Fill in what you know.</p>
-<div class="option"><h3>For your home</h3><p>Tell me about your computer and screen.</p>
-<a class="action" href="mailto:info@chiero.jp?subject=TOKOYO%20%7C%20Home%20edition&amp;body=Please%20send%20a%20quote%20and%20terms%20for%20the%20TOKOYO%20display%20edition.%0A%0AComputer%20and%20display%20%0AQuestions%20">Email about a home edition ↗</a></div>
-<div class="option"><h3>For a venue</h3><p>Include the venue, dates and number of screens.</p>
-<a class="action" href="mailto:info@chiero.jp?subject=TOKOYO%20%7C%20Venue%20display&amp;body=Please%20send%20a%20quote%20and%20terms%20for%20the%20TOKOYO%20display%20edition.%0A%0AVenue%20and%20location%20%0ADates%20%0AScreens%20and%20equipment%20%0AQuestions%20">Email about a venue ↗</a></div>
-<p class="small">An enquiry does not place an order.</p>
-<p>info@chiero.jp</p>
-<button type="button" id="copy" hidden>Copy email address</button>
-<div role="status" id="status"></div>
-</section>
-<section class="band"><div class="inner"><h2>Share TOKOYO</h2><p>Print a card for visitors. The QR code opens the collection of 56 works in Japanese, with an English option.</p><a href="../../collect/TOKOYO-A5.pdf" download>Download the card　PDF · A5 · Japanese ↓</a></div></section>
-<footer><a href="../artist/">About CHIERO</a><a href="../commission/">Enquire about a new work</a><a href="../exhibition/">Exhibitions and screenings ↗</a><a href="../">← TOKOYO</a></footer>
+<section class="inner contact" id="ask">
+<p class="eyebrow">CHIERO　/　CONTACT</p><h2>Request a quote</h2><p>Quotes depend on use and location. For works outside the three-piece edition, CHIERO will first check availability.</p>
+<div id="brief" hidden>
+<label>Enquiry<select id="purpose"><option>Private purchase</option><option>Venue display</option></select></label>
+<label>Work of interest<select id="work"><option value="">Offline edition of three works</option><option value="001">001 Kurage — Jellyfish</option><option value="002">002 Hana — Flower</option><option value="003">003 Kai — Shell</option><option value="004">004 Ushio — Tide</option><option value="005">005 Sazanami — Ripples</option><option value="006">006 Mayu — Cocoon</option><option value="007">007 Umiushi — Sea slug</option><option value="008">008 Umishida — Feather star</option><option value="009">009 Kingyo — Goldfish</option><option value="010">010 Tako — Octopus</option><option value="011">011 Chou — Butterfly</option><option value="012">012 Uzu — Whirl</option><option value="013">013 Obi — Sash</option><option value="014">014 Kouseki — Wake</option><option value="015">015 Tani — Valley</option><option value="016">016 Yose — Gathering</option><option value="017">017 Meguri — Circuit</option><option value="018">018 Kaname — Pivot</option><option value="019">019 Saki no Tani — The valley beyond</option><option value="020">020 Ikazuchi — Lightning</option><option value="021">021 Torii — Gate</option><option value="022">022 Ori — Fold</option><option value="023">023 Shima — Island</option><option value="024">024 Samon — Sand ripples</option><option value="025">025 Uo — Fish</option><option value="026">026 Ei — Ray</option><option value="027">027 Ika — Squid</option><option value="028">028 Same — Shark</option><option value="029">029 Mure — Flock</option><option value="030">030 Fukurou — Owl</option><option value="031">031 Ryuu — Dragon</option><option value="032">032 Hebi — Snake</option><option value="033">033 Kao — Face</option><option value="034">034 Iwashidama — Bait Ball</option><option value="035">035 Kujirazame — Whale Shark</option><option value="036">036 Ōrai — Coming and Going</option><option value="037">037 Shiome — Tide Line</option><option value="038">038 Neko — Cat</option><option value="039">039 Inu — Dog</option><option value="040">040 Watari — The Crossing</option><option value="041">041 Awai — Between</option><option value="042">042 Hida — Folds</option><option value="043">043 Futae — Two Layers</option><option value="044">044 Hodoke — Loosening</option><option value="045">045 Uraomote — Front and Back</option><option value="046">046 Hiraki — Opening</option><option value="047">047 Clione — Sea Angel</option><option value="048">048 Tatsunootoshigo — Seahorse</option><option value="049">049 Isoginchaku — Sea Anemone</option><option value="050">050 Honami — Waves of Grain</option><option value="051">051 Kazakiri — Flight Feathers</option><option value="052">052 Mabataki — Blink</option><option value="053">053 Watage — Dandelion Seeds</option><option value="054">054 Koromo — Garment</option><option value="055">055 Tomoshibi — Flame</option><option value="056">056 Mutsuhana — Snow Crystal</option><option value="057">057 Tonbo — Dragonfly</option><option value="058">058 Shimon — Fingerprint</option><option value="059">059 Obire — Tail Flukes</option><option value="060">060 Asagao — Morning Glory</option><option value="061">061 Kumo no su — Spiderweb</option><option value="062">062 Fūrin — Wind Chime</option><option value="063">063 Kujaku — Peacock</option><option value="064">064 Sunadokei — Hourglass</option><option value="065">065 Amagasa — Umbrella</option><option value="066">066 Yōmyaku — Leaf Veins</option></select></label>
+<p id="edition-help" hidden>This work is outside the three-piece edition. Please ask about availability.</p>
+<details id="extras"><summary>Add details (optional)</summary><label>Location<input data-line="Location" maxlength="65" type="text" autocomplete="off"></label><label>Screen type and number<input data-line="Screen type and number" maxlength="65" type="text" autocomplete="off"></label></details>
+<p class="small">Details stay in this page until you open your email app or copy the draft. Review the message before sending.</p>
+</div>
+<div class="methods"><a class="action" id="draft" href="mailto:info@chiero.jp?subject=TOKOYO%20collect">Open email draft ↗</a>
+<button type="button" id="copy-draft" hidden>Copy draft</button></div>
+<textarea id="manual" readonly rows="7" hidden aria-label="Enquiry draft"></textarea><div role="status" id="status"></div>
+<p class="address">info@chiero.jp　<button type="button" id="copy" hidden>Copy address</button></p>
+<p>CHIERO handles all enquiries. Your message does not place an order or confirm a booking.</p>
+<a href="/en/about/">About CHIERO ↗</a>　<a href="/privacy/">Privacy (Japanese) ↗</a></section>
+<section class="band"><div class="inner"><h2>Share TOKOYO</h2><p>Print a card for visitors. The QR code opens the collection of 66 works in Japanese, with an English option.</p><a href="../../collect/TOKOYO-A5.pdf" download>Download the card　PDF · A5 · Japanese ↓</a></div></section>
+<footer><a href="../artist/">About CHIERO</a><a href="../commission/">Enquire about a new work</a><a href="../exhibition/" data-other>Exhibitions and screenings ↗</a><a href="../">← TOKOYO</a></footer>
 </main>
-<script>
-const copy = document.getElementById('copy');
-copy.hidden=false;
-copy.onclick=async()=>{
- let result;
- try{await navigator.clipboard.writeText('info@chiero.jp');result='Email address copied.'}
- catch{result='Select and copy this address. info@chiero.jp'}
- document.getElementById('status').textContent=result
-};
-</script>
+<script src="../../exhibition.js?v=2026122005"></script>
 </body></html>

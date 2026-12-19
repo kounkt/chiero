@@ -972,5 +972,132 @@ const WORKS = [
    x=153*u+L*v*cos(b+v)+8*v*sin(9*u+a),
    y=e*L*v*sin(b+v*.55)+24*u*u*sin(3*q+2*u)+7*v*d*(1-g),
    c=.65+.3*cos(q*2),p=.26*sin(2*q),hgt=(u**2)*53*sin(a*2+3*q+.3)+12*sin(PI*u)
-  )=>[200+x*cos(a)-y*sin(a),200+c*(x*sin(a)+y*cos(a))+p*(x*cos(a)-y*sin(a))+.75*hgt] }
+  )=>[200+x*cos(a)-y*sin(a),200+c*(x*sin(a)+y*cos(a))+p*(x*cos(a)-y*sin(a))+.75*hgt] },
+
+  { slug: "057_tonbo", name: "蜻蛉", grid: false, n: 40000, ink: 0.23, trail: 0.77, loop: 2, at: 1.5,
+    f: (i,t,
+  k=i%200,l=k%4,e=l%2?1:-1,h=l>1?1:-1,
+  u=(i/200|0)/199,v=(floor(k/4)+.5)/45,q=t/2,
+  d=sin(PI*u),a=4*t+.5*h-1.8*u,
+  w=(v-.5)*d**.56*(h===1?49:36)*(1+.52*cos(PI*u)),
+  r=u*(h===1?136:156)+4+w*.16,
+  b=.69*cos(a),s=.32*sin(a)+.18*sin(t),
+  x=k<180?e*r*cos(b): (k%2?1:-1)*(3.4+5*exp(-((u-.175)**2)*145)+1.1*cos(115*u)+1.3*sin(t+u*3))*sin(PI*u)**.35*sin(k*3.41),
+  y=k<180?-48+h*(6+r*(.245+.12*sin(a)))+w*cos(1.6*b)+s*19*u-11*d:-89+228*u,
+  c=.4+.32*sin(q)
+ )=>[200+8*cos(t)+.91*(x*cos(c)-y*sin(c)),212+10*sin(t*2)+.91*(x*sin(c)+y*cos(c))] },
+
+  { slug: "058_mon", name: "指紋", grid: false, n: 40000, ink: 0.31, trail: 0.8, loop: 3, at: 4.4,
+    f: (i,t,
+  q=t/3,j=i%40,u=(i/40|0)/999,
+  a=TAU*(j+u)+q,r=3+3.48*(j+u),
+  X=r*cos(a),Y=1.09*r*sin(a),
+  d=exp(-(X*X+(Y-10)**2)/4000),
+  x=X*.84+15*d*sin(t)+11*cos(Y*.03+q)+6*sin(a*3)*r/140,
+  y=Y+24*d*cos(q+1)+10*sin(.048*X+q)+10*sin(X*.02-1.2)+18*exp(-((X-19*cos(t))**2)/1270)*sin(q+2)*d,
+  c=.26+.24*sin(2*q),f=.9+.1*sin(t)
+ )=>[200+x*cos(c)-y*sin(c),200+f*(y*cos(c)+x*sin(c))] },
+
+  { slug: "059_obi", name: "尾びれ", grid: false, n: 40000, ink: 0.3, trail: 0.83, loop: 2, at: 1.7,
+    f: (i,t,
+  j=i%200,u=(i/200|0)/199,v=(floor(j/2)+.5)/78,e=j%2?1:-1,q=t/2,
+  h=(.5+.5*cos(q-.8))**.65,
+  w=sin(PI*u),
+  x=e*(157*u+13*v**4*(1-u)**3-31*w*v+3*w*sin(v*25+t)),
+  y=246-140*h+29*(1-u)**6+13*sin(PI*u)-25*u*u+v*(115*(1-u)**4+57*w)+9*sin(t+e*u*2.4)-27*u*sin(q+e),
+  b=(u-.5)*290,
+  dy=y-236,
+  p=j<156?x:b*(.75+.23*cos(2*j)+.14*sin(q+j)),
+  z=j<156?dy:(j-155)*1.49+4*sin(b*.08+3*t+j)+4*cos(b*.02-3*t)
+ )=>[200+p+(z>0?sin(3*z+q*4)*9:0),232+(z>0?z*.75:z)+p*.07*cos(t)] },
+
+  { slug: "060_asa", name: "朝顔", grid: false, n: 40000, ink: 0.34, trail: 0.84, loop: 2, at: 4.5,
+    f: (i,t,
+  j=i%250,u=1-(1-(i/250|0)/159)**1.45,q=t/2,b=j*TAU/250+.17*sin(q),
+  d=.5+.5*sin(q-1.1*u),a=b+.184*sin(5*b)+1.3*(1-u)**2+.08*sin(3*t+u*6),
+  r=8+(39+103*d)*u**2.2*(1+.09*cos(5*a)),
+  x=r*cos(a),z=r*sin(a),y=122-201*u+u**6*(11*cos(5*a)+4*sin(17*a))+(1-d)*32*u,
+  c=.28+1.16*d,w=-.36-.12*cos(t),
+  Y=y*cos(c)+z*sin(c)
+ )=>[222+x*cos(w)-Y*sin(w),210+Y*cos(w)+x*sin(w)] },
+
+  { slug: "061_ito", name: "蜘蛛の巣", grid: false, n: 40000, ink: 0.31, trail: 0.8, loop: 3, at: 1.2,
+    f: (i,t,
+  j=i%100,u=(i/100|0)/399,q=t/3,
+  A=j<76?(u+floor(j/19))*6:(j-76),k=floor(A),v=A-k,
+  b=k*TAU/24,c=(k+1)*TAU/24,
+  a=b+.07*sin(7*b),h=c+.07*sin(7*c),
+  m=.5+.5*sin(2*q+1.7),
+  r=j<76?(.105+.862*((j%19+(u+floor(j/19))/4)/19)**1.12)*(1-(.026+.06*m)*sin(PI*v)):u,
+  R=r*(149+17*cos(3*b)+9*sin(5*b)),
+  X=R*((1-v)*cos(a)+v*cos(h)),Y=R*((1-v)*sin(a)+v*sin(h)),
+  D=hypot(X-66*cos(q),Y-54*sin(q)),
+  z=9*sin(.068*D-3*t)*exp(-D/75)
+ )=>[196+X+14*(1-r)*sin(q)+z,197+Y*.88-16*(1-r)*cos(q)+z*.67] },
+
+  { slug: "062_furin", name: "風鈴", grid: false, n: 40000, ink: 0.27, trail: 0.83, loop: 2, at: 3.1,
+    f: (i,t,
+  j=i%200,u=(i/200|0)/199,q=t/2,
+  a=j*2.399963+q,b=2.29*u,r=87*sin(b),d=.42*sin(2*t)+.4*cos(t)-.3*sin(q),
+  s=(j-142)/57,
+  x=j<120?r*cos(a):j<135?0:j<142?8*cos(a)*sin(PI*u):
+  73*d*u**1.4+24*(s-.5)*cos(8*u+3*t)+8*sin(9*u+t*4)*u,
+  y=j<120?125-84*cos(b)+.15*r*sin(a):j<135?14+208*u:j<142?175+33*u:
+  221+125*u+8*(s-.5)*sin(8*u+3*t)-19*d*d*u*u,
+  c=.16*sin(2*t-.65)+.12*cos(q*3)
+ )=>[200+x*cos(c)-(y-28)*sin(c),27+x*sin(c)+(y-28)*cos(c)] },
+
+  { slug: "063_kujaku", name: "孔雀", grid: false, n: 40000, ink: 0.42, trail: 0.83, loop: 2, at: 2.8,
+    f: (i,t,
+  j=i%100,v=(i/100|0)/399,k=j%25,h=j/25|0,
+  q=t/2,s=k/24-.5,g=.5+.5*sin(q-.3*h-.45*s),
+  a=(s+.017*(h%2-.5))*(1.18+1.32*g)+.07*cos(t-4*s),
+  l=248-39*h+6*cos(28*s)+11*sin(2*t-4*s+h),
+  u=min(1,v/.6),b=(v-.6)*TAU*7.5,
+  X=v<.6?3*sin(28*PI*u)*(1+cos(PI*u))*.5+5*u*sin(q*3+8*u+h):
+    (8-h)*cos(b)*(1.32-.7*(v-.6)/.4)*(1+.36*sin(b))+5*sin(q*3+8+h),
+  Y=v<.6?l*u:l+(13-h)*sin(b)*(1.4-.8*(v-.6)/.4),
+  c=sin(a)
+ )=>[200+(.69*Y*c+X*cos(a)),322-Y*cos(a)+X*c] },
+
+  { slug: "064_suna", name: "砂時計", grid: true, n: 40000, ink: 0.24, trail: 0.76, loop: 2, at: 0.47,
+    f: (i,t,
+  q=t/2,j=i%200,u=(i/200|0)/199,e=j%2?1:-1,a=j*2.399963+q+u*.4,
+  d=.5+.5*e*cos(q),v=u**(.68+1.5*d),
+  r=1+103*(.5-.5*cos(PI*v))*(.95+.05*cos(a*3+t)),
+  f=(i*.75487766625%1),
+  v0=(u+.132*sin(12.8*j)+sin(q)*.86+1)%1,
+  x=j>=161?(f-.5)*(2+78*(2*v0-1)**4):(j<82?r:r*sqrt(f))*cos(a)+3*sin(v*23+q*4)*sin(PI*u),
+  y=j>=161?(v0-.5)*208:e*(137*v+8*sin(PI*u)*sin(a+t))+.16*r*sin(a),
+  c=.08*sin(q)+PI*(.5-.5*cos(q))**2
+ )=>[200+x*cos(c)-y*sin(c),200+y*cos(c)+x*sin(c)] },
+
+  { slug: "065_ame", name: "雨傘", grid: true, n: 40000, ink: 0.32, trail: 0.8, loop: 2, at: 1.7,
+    f: (i,t,
+  j=i%400,v=(i/400|0)/99,q=t/2,x=334*((j*.618033989)%1-.5),b=17*sin(t),
+  h=(v+.071*sin(j*23)+3*q/TAU+1)%1,y=19+350*h,
+  a=x,d=min(1,abs(a)/124),
+  top=100+69*(1-sqrt(1-d*d))+.15*a*sin(q),
+  s=min(1,max(0,(y-top)/85)),p=d+(1-d)*s**.72,
+  g=abs(a)<124&&y>top,e=a<0?-1:1,
+  R=g?b+e*(124*p+14*s*sin(3*t+j)+8*s*s*cos(t*3+j)):x+b,
+  Y=g?100+69*(1-sqrt(max(0,1-p*p)))+.15*e*p*124*sin(q)+max(0,y-top-85):y,
+  l=(j%14)*TAU/14,tau=(1-v)*PI/2,
+  X=124*sin(tau)*cos(l+.5*t),
+  Z=176-76*cos(tau)+sin(tau)*(.15*X*sin(q)+18*sin(l+.5*t)),
+  k=min(1,v*6),m=max(0,6*v-5)*PI
+ )=>[200+(j<299?R:j<383?b+X:b-31*v*sin(q)+13*(cos(m)-1)),j<299?Y:j<383?Z:89+245*k*v-38*max(0,v*6-5)+13*sin(m)] },
+
+  { slug: "066_youmyaku", name: "葉脈", grid: false, n: 40000, ink: 0.32, trail: 0.83, loop: 3, at: 0.6,
+    f: (i,t,
+  q=t/3,j=i%200,k=j%7,e=(floor(j/7)%2)?1:-1,
+  u=(i/200|0)/199,s=(floor(j/14)+.32)/14,a=(k-3)*.63,
+  l=180-9*(k-3)**2,r=(.95+.05*cos(4*s))*sin(PI*s)**1.19,
+  v=s+.203*u*r,
+  x=j<196?l*(v*sin(a)+e*.165*r*u*cos(a)):13*sin(u*3),
+  y=j<196?-l*(v*cos(a)-e*.165*r*u*sin(a)):95*u,
+  g=.18+.9*cos(q*2-.003*x+.002*y),
+  X=x*g,Y=y+18*sin(.018*x+3*q)+11*cos(.023*y+t),
+  c=.49*sin(q)+.19*sin(3*q)
+ )=>[198+.94*(X*cos(c)-Y*sin(c)),235+.92*(Y*cos(c)+X*sin(c))] }
 ];

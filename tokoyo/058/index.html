@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常世 058 指紋 — CHIERO</title>
+<meta name="description" content="渦の中心は、どこへ移りましたか。">
+<meta property="og:title" content="常世 058 指紋">
+<meta property="og:description" content="渦の中心は、どこへ移りましたか。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://chiero.jp/tokoyo/058/">
+<meta property="og:image" content="https://chiero.jp/tokoyo/ogp/058.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="常世 058 指紋">
+<meta name="twitter:description" content="渦の中心は、どこへ移りましたか。">
+<meta name="twitter:image" content="https://chiero.jp/tokoyo/ogp/058.png">
+<link rel="canonical" href="https://chiero.jp/tokoyo/058/">
+<link rel="alternate" hreflang="ja" href="https://chiero.jp/tokoyo/058/">
+<link rel="alternate" hreflang="en" href="https://chiero.jp/tokoyo/en/058/">
+<link rel="alternate" hreflang="x-default" href="https://chiero.jp/tokoyo/058/">
+<style>
+  :root{--red:#E60012;--ink:#F2F2F4;--sub:#9A9AA0;--faint:#9A9AA0;
+    --paper:#0B0B0D;--card:#0E0E11;--line:#26262B;
+    --g:"Hiragino Sans","Yu Gothic Medium","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;
+    --m:"Hiragino Mincho ProN","Yu Mincho",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--g);
+    font-size:15.5px;line-height:2;font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:660px;margin:0 auto;padding:0 24px;position:relative}
+  .back{display:inline-block;margin:46px 0 0;font-size:12px;letter-spacing:.14em;
+    color:var(--faint);text-decoration:none}
+  .back:hover{color:var(--sub)}
+  /* 言語の切り替え。どの頁からでも、同じ作品の別の言語へ渡る */
+  .lang{position:absolute;top:46px;right:24px;margin:0;font-size:11px;letter-spacing:.18em}
+  .lang a{color:var(--faint);text-decoration:none}
+  .lang a:hover{color:var(--sub)}
+  header{padding:34px 0 30px}
+  /* 赤は落款だけ（DESIGN.md 赤一点）。画と同じ画面に赤い点を二つ置かない */
+  .no{font-size:11.5px;letter-spacing:.2em;color:var(--faint);margin:0 0 6px}
+  h1{font-family:var(--m);font-weight:600;font-size:clamp(30px,7vw,42px);
+    letter-spacing:.14em;line-height:1.2;margin:0}
+  .ch{font-size:12.5px;letter-spacing:.12em;color:var(--sub);margin:14px 0 0}
+  .ch a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .ch a:hover{color:var(--ink)}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+  figure canvas{width:100%!important;height:auto!important;display:block}
+  /* 時を握る帯。作品は時刻の関数なので、時刻を手に渡すのは説明ではなく作品そのもの */
+  .time{padding:12px 16px 13px;border-top:1px solid var(--line);
+    cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+  .rail{position:relative;height:1px;background:#2E2E34}
+  .rail::after{content:"";position:absolute;inset:-11px 0}
+  .tm{position:absolute;top:-6px;width:2px;height:13px;background:var(--ink);margin-left:-1px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:13px 16px 14px;border-top:1px solid var(--line);flex-wrap:wrap;row-gap:10px}
+  .sec{font-size:11.5px;color:var(--faint);white-space:nowrap}
+  .sec #cnt{font-variant-numeric:tabular-nums}
+  #art{cursor:pointer}
+  button.ghost{background:transparent;color:var(--sub);box-shadow:inset 0 0 0 1px var(--line);
+    font-weight:400}
+  button.ghost:hover{color:var(--ink);box-shadow:inset 0 0 0 1px #3A3A42}
+  /* 「式で遊ぶ」は頁遷移なので a。見た目は隣の札と同じに揃える */
+  a.ghost{display:inline-block;background:transparent;color:var(--sub);
+    box-shadow:inset 0 0 0 1px var(--line);font-weight:400;text-decoration:none;
+    font-size:11.5px;letter-spacing:.04em;padding:8px 13px;border-radius:999px;
+    line-height:normal;align-self:center}
+  a.ghost:hover{color:var(--ink);box-shadow:inset 0 0 0 1px #3A3A42}
+  /* 札は必ず折り返す。折り返さないと帯からはみ出して、右端の札が画面の外で切れる——
+     実機（iPhone）で「聴く」が押せず、全画面にしないと出てこなかった（2026-08-02 本人報告）。
+     横に滑らせる手もあるが、隠れた札は無いのと同じなので**全部見えるように畳む**。 */
+  .btns{display:flex;gap:8px;flex-wrap:wrap;row-gap:8px;min-width:0}
+  @media (max-width:430px){ .sec{display:none} }
+
+  /* 全画面。点は実ピクセル1個という掟があるので、拡大せず作り直して原寸で見せる */
+  #fig:fullscreen,#fig:-webkit-full-screen,#fig.full{
+    background:var(--paper);border:0;border-radius:0;
+    display:flex;flex-direction:column;justify-content:center}
+  #fig.full{position:fixed;inset:0;z-index:99;overflow:auto}
+  /* kami は canvas の属性しか触らない。原寸（1点=実ピクセル1個）は CSS 幅で決まるので、
+     全画面では作り直した大きさをそのまま指定する */
+  #fig:fullscreen canvas,#fig:-webkit-full-screen canvas,#fig.full canvas{
+    width:var(--fsw)!important;height:auto!important;margin:0 auto;display:block}
+  #fig:fullscreen .time,#fig:fullscreen .bar,
+  #fig:-webkit-full-screen .time,#fig:-webkit-full-screen .bar,
+  #fig.full .time,#fig.full .bar{width:100%;max-width:760px;margin:0 auto}
+  button{font-family:var(--g);font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    color:var(--paper);background:var(--ink);border:0;border-radius:3px;
+    padding:8px 13px;cursor:pointer;white-space:nowrap}
+  button:hover{background:var(--sub)}
+  button.done{background:transparent;color:var(--faint);box-shadow:inset 0 0 0 1px var(--line)}
+  /* 中心のつまみの説明と、音の読み替え。作品のすぐ下に置く */
+  .tsu{font-size:12.5px;line-height:2;color:var(--faint);margin:18px 0 0}
+  .tsu b{color:var(--sub);font-weight:400}
+  .obs{font-size:15px;line-height:2.2;color:var(--ink);margin:38px 0 0}
+  .obs p{margin:0 0 20px}
+  .obs p:last-child{margin-bottom:0}
+  .obs strong{font-weight:400;color:#fff}
+  .fp{margin:44px 0 0;padding:20px 20px 21px;background:var(--card);
+    border:1px solid var(--line);border-radius:5px}
+  .fp .lbl{font-size:11.5px;letter-spacing:.14em;color:var(--faint);margin:0 0 8px}
+  .fp code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:12px;line-height:1.85;
+    color:var(--sub);word-break:break-all;display:block}
+  .fp .say{font-size:13px;line-height:2.05;color:var(--faint);margin:15px 0 0}
+  .fp .how{font-size:12px;color:var(--faint);margin:13px 0 0;line-height:1.9}
+  /* 式の持ち帰り。持ち出した人の画面が、次の配布面になる */
+  .fp .take .runlink{color:var(--sub);border-bottom:1px solid var(--line);
+    text-decoration:none;padding-bottom:1px;white-space:nowrap}
+  .fp .take{font-size:13px;line-height:2;color:var(--sub);margin:18px 0 0;
+    border-top:1px solid var(--line);padding-top:16px}
+  .fp .take b{color:var(--ink);font-weight:400}
+  .fp pre{font-family:"SF Mono",Menlo,monospace;font-size:11.5px;color:var(--sub);
+    background:#08080A;border:1px solid var(--line);border-radius:3px;
+    padding:10px 12px;margin:8px 0 0;overflow-x:auto}
+  #warn{display:none;margin:12px 0 0;font-size:12.5px;color:var(--red);line-height:1.9}
+  .pn{display:flex;justify-content:space-between;gap:16px;margin:54px 0 0;
+    border-top:1px solid var(--line);padding-top:22px;font-size:13px}
+  .pn a{color:var(--sub);text-decoration:none;max-width:46%}
+  .pn a:hover{color:var(--ink)}
+  .pn .d{font-size:10.5px;letter-spacing:.16em;color:var(--faint);display:block}
+  .pn .r{text-align:right;margin-left:auto}
+  footer{margin:44px 0 0;border-top:1px solid var(--line);padding:26px 0 90px;
+    display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;font-size:13px;color:var(--faint)}
+  footer a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  footer a:hover{color:var(--ink)}
+  @media (max-width:560px){.wrap{padding:0 20px}}
+  .room{max-width:1480px;margin:0 auto;padding:0 clamp(20px,3vw,44px)}
+  .room-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:26px 0 0;
+    font-size:12px;letter-spacing:.14em}
+  .room-top a{color:var(--faint);text-decoration:none}
+  .room-top .back{margin:0}
+  .room-top a:hover{color:var(--sub)}
+  .lb-head{padding:26px 0 22px}
+  .lb-head .gloss{margin:8px 0 0;font-size:12px;letter-spacing:.14em;color:var(--faint)}
+  .room-stage figure{width:100%}
+  .lb-act{padding:22px 0 0}
+  button.lb-primary{background:transparent;color:var(--ink);border:1px solid #55555E;border-radius:999px;
+    box-shadow:none;padding:11px 24px;font-size:13.5px;font-weight:600;letter-spacing:.08em;line-height:1.5;
+    font-variant-numeric:tabular-nums;min-height:44px}
+  button.lb-primary:hover{background:transparent;border-color:var(--ink)}
+  .lb-sub{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0}
+  .lb-sub button,.lb-sub a{background:none;border:0;box-shadow:none;border-radius:0;padding:4px 0;
+    color:var(--sub);font:400 12.5px/1.6 var(--g);letter-spacing:.1em;border-bottom:1px solid #3A3A42;
+    text-decoration:none;cursor:pointer;white-space:nowrap;min-height:0}
+  .lb-sub button:hover,.lb-sub a:hover{background:none;color:var(--ink);border-bottom-color:var(--sub)}
+  .lb-act .tsu{margin:16px 0 0}
+  .lb-meta{margin:30px 0 0;border-top:1px solid var(--line)}
+  .lb-meta div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:8px 0;
+    border-bottom:1px solid var(--line);font-size:13px;line-height:1.75}
+  .lb-meta dt{color:var(--faint);letter-spacing:.16em}
+  .lb-meta dd{margin:0;color:var(--sub);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .lb-meta dd a{color:var(--sub);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .lb-meta dd a:hover{color:var(--ink)}
+  .lb-meta #cnt{color:var(--ink)}
+  .lb-meta .sha-short{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:0}
+  .lb-more .obs{margin:36px 0 0}
+  .fp #copy{margin:10px 0 0}
+  #fig.full{width:auto}
+  @media (min-width:980px){
+    .room-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,400px);
+      column-gap:clamp(36px,4.5vw,80px);align-items:start}
+    .room-stage{grid-column:1;grid-row:1 / span 5;position:sticky;top:0;height:100vh;height:100svh;
+      display:grid;place-items:center;padding:28px 0}
+    .room-stage figure{width:min(100%, calc(100vh - 110px));width:min(100%, calc(100svh - 110px))}
+    .room-top{grid-column:2;grid-row:1}
+    .lb-head{grid-column:2;grid-row:2;padding-top:clamp(28px,7vh,72px)}
+    .lb-meta{grid-column:2;grid-row:3;margin-top:4px}
+    .lb-act{grid-column:2;grid-row:4;padding-top:26px}
+    .lb-more{grid-column:2;grid-row:5;padding-bottom:10px}
+  }
+</style>
+<link rel="stylesheet" href="../ui.css?v=2026122001">
+<link rel="stylesheet" href="../folio.css?v=2026122005">
+
+<a class="skip" href="#main">本文へ</a>
+<main class="room" id="main">
+ <div class="room-body">
+  <div class="room-top">
+    <a class="back" href="../">← 常世</a>
+    <a class="lang-link" href="../en/058/">English</a>
+  </div>
+
+  <header class="lb-head">
+    <p class="no">観測 058</p>
+    <h1>指紋</h1>
+    <p class="gloss">Shimon — Fingerprint</p>
+  </header>
+
+  <div class="room-stage">
+  <figure id="fig" data-work="058_mon">
+    <div id="art" aria-describedby="description"><img src="../ogp/058.png" width="1200" height="630" alt="指紋"></div>
+    <div class="timeline">
+      <div class="time" id="track" role="slider" tabindex="0" aria-label="作品の時刻" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0"><div class="rail" id="rail"><span class="tm" id="tm"></span></div></div>
+      <span id="clock" aria-hidden="true"></span>
+    </div>
+    <div id="fs-levels"></div>
+    <div class="fs-actions">
+      <button id="fs-play">止める</button>
+      <button class="exit-full">全画面を終了</button>
+    </div>
+  </figure>
+  </div>
+
+  <div class="lb-act">
+    <div id="levels"><p>何点まで減らすと、形がわからなくなりますか。</p></div>
+    <div class="actions">
+      <button id="compare" aria-pressed="false" disabled>元の姿を重ねる</button>
+      <button id="hold">止める</button>
+      <button id="full">全画面</button>
+    </div>
+    <div class="lb-sub">
+      <button id="hear">聴く</button>
+      <a class="playlink" href="../run/#058_mon">式で遊ぶ</a>
+      <button id="share">共有</button>
+    </div>
+    <label hidden class="volume">音量 <input type="range" min="0" max="100" value="75" id="volume"></label>
+    <p class="tsu">− と ＋ で1点ずつ、長押しで続けて増減できます。動きを止めると、同じ瞬間で形を見比べられます。</p>
+  <nav class="worklinks" aria-label="この作品について"><a href="../artist/">CHIERO</a><a href="../collect/?work=058%20%E6%8C%87%E7%B4%8B">購入相談 ↗</a><a href="../exhibition/?work=058%20%E6%8C%87%E7%B4%8B">個展・展示の依頼 ↗</a></nav>
+  </div>
+  <noscript><p>動かすにはJavaScriptを有効にしてください。</p></noscript>
+  <dl class="lb-meta">
+    <div><dt>章</dt><dd><a href="../katadori/">象り</a></dd></div>
+    <div><dt>制作</dt><dd>2026</dd></div>
+    <div><dt>媒体</dt><dd>数式・ブラウザで実行</dd></div>
+    <div><dt>点</dt><dd><span id="cnt">40,000</span></dd></div>
+    <div><dt>周期</dt><dd>15秒でひと巡り</dd></div>
+    <div><dt>指紋</dt><dd class="sha-short" title="sha256:5d9f1e345b7936a09ca5b00c63ee306c65856983486f7c18731a23a0e001fe31">sha256 5d9f1e34…fe31</dd></div>
+  </dl>
+
+  <div class="lb-more">
+  <div class="obs" id="description">
+    <p>渦の中心は、どこへ移りましたか。</p>
+    <p>内側の渦が動くと、まわりの筋も押し広げられます。指を傾けたように、筋と筋のあいだが片側だけ詰まります。</p>
+  </div>
+
+  <details class="fp"><summary>式を読む・確かめる</summary>
+    <label class="plate-option"><input id="plate" type="checkbox">数式を画の中にも表示</label>
+    <pre id="formula">(i,t,
+  q=t/3,j=i%40,u=(i/40|0)/999,
+  a=TAU*(j+u)+q,r=3+3.48*(j+u),
+  X=r*cos(a),Y=1.09*r*sin(a),
+  d=exp(-(X*X+(Y-10)**2)/4000),
+  x=X*.84+15*d*sin(t)+11*cos(Y*.03+q)+6*sin(a*3)*r/140,
+  y=Y+24*d*cos(q+1)+10*sin(.048*X+q)+10*sin(X*.02-1.2)+18*exp(-((X-19*cos(t))**2)/1270)*sin(q+2)*d,
+  c=.26+.24*sin(2*q),f=.9+.1*sin(t)
+ )=&gt;[200+x*cos(c)-y*sin(c),200+f*(y*cos(c)+x*sin(c))]</pre>
+    <button id="copy" class="ghost">式をコピー</button>
+    <p class="lbl">この式の指紋</p>
+    <code id="sha">sha256:5d9f1e345b7936a09ca5b00c63ee306c65856983486f7c18731a23a0e001fe31</code>
+    <p id="warn"></p>
+    <p class="say">同じ点番号と時刻を渡すと、同じ座標が得られます。<br>残像や点の見え方は、描画設定と端末によって変わります。</p>
+    <p class="how">Macでコピーした式の指紋を確かめるには、ターミナルで次のコマンドを実行します。</p>
+    <pre>pbpaste &gt; f.txt &amp;&amp; printf %s "$(cat f.txt)" | shasum -a 256</pre>
+    <p class="take"><b>持ち帰って走らせてください。</b>式を変えると、どんな姿になるでしょう。 <a class="runlink" href="../run/#058_mon">この式を、その場で走らせて書き換える →</a></p>
+  </details>
+
+  <nav class="pn"><a class="l" href="../057/"><span class="d">前の観測　057</span>蜻蛉</a><a class="r" href="../059/"><span class="d">次の観測　059</span>尾びれ</a></nav>
+  <a class="all-link" href="../#index">全66作品から探す →</a>
+
+  <footer>
+    <a href="../collect/?work=058%20%E6%8C%87%E7%B4%8B">購入相談 ↗</a>
+    <span>常世 — CHIERO</span>
+    <a href="https://chiero.jp/">chiero.jp</a>
+    <a href="../">観測の一覧</a>
+    <a href="../run/#058_mon">式で遊ぶ</a>
+    <a href="https://note.com/kounkt/n/n06f770f68acc">常世について書いたもの</a>
+    <a href="https://chiero.jp/tokoyo/exhibition/?work=058%20%E6%8C%87%E7%B4%8B">展示・上映の相談</a>
+  </footer>
+  </div>
+ </div>
+</main>
+
+<script src="../kami.js?v=2026122001"></script>
+<script src="../koe.js?v=2026121401"></script>
+<script src="../tsumami.js?v=2026122004"></script>
+<script src="../works.js?v=2026122004"></script>
+<!-- 機械に向けた口（WebMCP）。非対応のブラウザでは何も起きない -->
+<script src="../mcp.js?v=2026122001"></script>
+<script src="../events.js?v=2026121401"></script>
+<script src="../room.js?v=2026122004"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></html>

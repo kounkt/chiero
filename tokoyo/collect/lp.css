@@ -3,7 +3,6 @@
    規則の説明は ../SKILL.md。検査は ../qc/lp_qc.mjs。
    テーマ: 既定=明るい青（登録・販売）。<body class="theme-night"> =黒と琥珀（購入後の1on1など）。 */
 
-@import url("https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap");
 
 :root {
   /* 文字 */

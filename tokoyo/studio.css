@@ -1,0 +1,92 @@
+@font-face{font-family:"Tokoyo Mincho";src:local("Hiragino Mincho ProN W6"),local("HiraMinProN-W6"),local("Yu Mincho Demibold"),local("Noto Serif CJK JP Bold");font-weight:600;font-display:swap}
+@font-face{font-family:"Tokoyo Sans";src:local("Hiragino Sans W4"),local("HiraginoSans-W4"),local("Yu Gothic Medium"),local("Noto Sans CJK JP");font-weight:400;font-display:swap}
+[hidden]{display:none!important}
+body.theme-night{--text:#efeeeb;--ink:#f2f1ee;--muted:#c2c1c6;--line:#44444a;--f-body:"Tokoyo Sans","Noto Sans JP",sans-serif;--f-head:"Tokoyo Mincho","Yu Mincho",serif;--f-num:var(--f-body);color:var(--text);background:#0b0b0d;font:400 16px/1.95 var(--f-body);letter-spacing:.025em}
+body.theme-night h1,body.theme-night h2{font:600 clamp(24px,3.1vw,39px)/1.5 var(--f-head);color:var(--ink);letter-spacing:.045em;margin:0 0 18px;text-wrap:balance}
+body.theme-night h1{font-size:clamp(27px,4.1vw,52px)}
+body.theme-night h3{font:600 clamp(19px,2vw,23px)/1.6 var(--f-head)}
+body.theme-night p{margin:0 0 16px;text-wrap:pretty;max-width:47em}
+body.theme-night .eyebrow{font:400 14px/1.6 var(--f-body);letter-spacing:.17em;color:#c5c3c2}
+body.theme-night .small,body.theme-night figcaption{font:400 14px/1.85 var(--f-body);color:var(--muted)}
+body.theme-night a{color:inherit;text-underline-offset:.32em;min-height:44px;display:inline-flex;align-items:center;line-height:1.65}
+body.theme-night :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body.theme-night .action,body.theme-night button{min-height:52px;font:400 16px/1.5 var(--f-body);color:#efeeeb;background:none;border:1px solid #858389;border-radius:1px;padding:12px 20px;margin:0;display:inline-flex;justify-content:center;align-items:center;cursor:pointer;text-decoration:none;box-shadow:none}
+body.theme-night .action{background:#ecebe7;color:#101011;border-color:#ecebe7}
+body.theme-night .action:hover,body.theme-night button:hover{opacity:.86}
+body.theme-night main{width:100%;margin:0 auto;max-width:none;padding:0}
+.venue nav,.venue footer,.edition-note,.venue .inner,#selected-work:not(.opening p){display:flex;width:min(1080px,89%);margin:auto;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 20px;padding:14px 0}
+.venue nav,.edition-note{border-bottom:1px solid var(--line)}
+.venue footer,.edition-note{border-top:1px solid var(--line)}
+.venue nav a,.venue footer a,.edition-note a,.edition nav a,.edition footer a{font:400 15px/1.6 var(--f-body);text-decoration:none}
+.venue .inner{display:block;max-width:880px;padding:68px 0}
+.venue .opening{max-width:1080px;padding-top:54px}
+.venue .opening>p:not(.eyebrow){max-width:40em}
+.methods{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:24px 0}
+.stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:42px}
+.stills a,.stills img{display:block;width:100%;height:auto}
+.stills figure{margin:0}
+.stills figcaption{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.stills b{font-weight:400}
+#formats,.band{background:#18181b}
+#formats article{display:grid;grid-template-columns:32% 1fr;gap:20px;border-top:1px solid var(--line);padding:26px 0}
+#formats article p{margin:0}
+#formats .inner>p{margin-top:16px}
+dl.spec,dl.film{margin:32px 0}
+.techsheet dl>div{display:grid;grid-template-columns:30% 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+.techsheet dt,.rec-list time{color:#c5c4c9}
+.techsheet dd{margin:0}
+.techsheet .records{margin:48px 0}
+.techsheet .rec-list{list-style:none;padding:0}
+.techsheet .rec-list li{display:grid;grid-template-columns:18% 1fr 22%;align-items:start;gap:10px 16px;padding:22px 0;border-top:1px solid var(--line)}
+.techsheet .rec-ev,.techsheet .rec-pl,.techsheet .rec-kind,.techsheet time,.techsheet .rec-src,.techsheet .rec-list a{display:block;font:400 15px/1.8 var(--f-body);overflow-wrap:anywhere}
+.techsheet .rec-list a{min-height:0}
+.techsheet .rec-ev{font-size:18px}
+.techsheet .rec-pl{color:var(--muted)}
+.techsheet .rec-src{grid-column:2/-1}
+.techsheet .rec-list img{width:100px;height:auto;max-width:100%}
+#ask{max-width:680px;width:89%;margin:auto;border-top:1px solid var(--line);padding:70px 0;scroll-margin-top:4px}
+#brief label{display:block;font-size:15px;margin:20px 0}
+#brief select,#brief input,#manual{display:block;font:400 16px/1.6 var(--f-body);margin-top:7px;padding:12px 14px;border:1px solid #67676f;background:#151518;color:#f1f1f0;max-width:100%;width:100%;min-height:50px;border-radius:1px;color-scheme:dark}
+#brief details{padding:12px 0;margin-bottom:14px;border-block:1px solid var(--line)}
+#brief summary{cursor:pointer;min-height:44px;padding:10px 0}
+#ask .address{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin:16px 0}
+#ask .address button{font-size:14px;min-height:44px}
+#selected-work{color:#e9e4dc}
+.paper{display:none}
+@media(max-width:760px){
+.venue .inner,#ask{padding:42px 0}
+.stills{grid-template-columns:1fr 1fr;gap:24px 13px;margin-top:28px}
+#formats article,.techsheet .rec-list li{display:block}
+.techsheet .rec-list li>*{margin:6px 0}
+#formats article h3{margin-bottom:10px}
+.techsheet dl>div{grid-template-columns:29% 1fr;font-size:15px;gap:12px}
+.methods{gap:10px}
+.methods .action,.methods button{flex:1 1 auto}
+body.theme-night .methods>*{font-size:15px;padding:10px}
+.edition-note{gap:0 18px}
+}
+@media print{
+@page{size:A4;margin:15mm}
+body.theme-night.venue,body.theme-night.venue *{color:#111!important;background:white!important;line-height:1.35;border-color:#ccc;letter-spacing:0}
+body.theme-night.venue{font-size:10pt}
+.venue nav,.venue .action,.venue .methods,.venue footer,.venue #ask,.venue #status,.venue .techsheet>a,.venue .rec-list .rec-src,.venue .rec-list a,.venue #selected-work,.venue .rec-list img{display:none!important}
+.venue .inner{padding:0;margin:0 auto;width:100%;max-width:100%}
+.venue .techsheet{break-before:page}
+.venue .paper{display:block;margin-top:12pt}
+.venue .stills{grid-template-columns:repeat(4,1fr);margin:5mm 0}
+.venue .stills img{print-color-adjust:exact}
+.venue .stills figcaption,.venue .techsheet .rec-list *,.venue .techsheet dl>div{font-size:10pt!important}
+.venue #formats article,.venue .techsheet dl>div,.venue .techsheet .rec-list li{display:grid;gap:6pt;padding:3pt 0;break-inside:avoid}
+body.theme-night.venue h1,body.theme-night.venue h2{font-size:18pt;margin:8pt 0}
+body.theme-night.venue h3{font-size:13pt}
+.venue .techsheet dl,.venue .techsheet .records,body.theme-night.venue p{margin:8pt 0}
+.venue .techsheet .rec-list li>*{margin:0}
+}
+
+.techsheet dd,.techsheet dt,p,h1,h2,h3{text-wrap:pretty}
+.techsheet dd{text-wrap:balance}
+.venue .techsheet .laurel{width:108px;height:auto;display:block;margin:16px auto}
+.edition .prints span{text-wrap:balance}
+html[lang=ja] .edition .prints span{white-space:nowrap;font-size:14px;letter-spacing:0}
+@media(max-width:425px){html[lang=ja] .edition .prints span{white-space:normal;word-break:keep-all}html[lang=ja] .edition .prints{gap:4px}}
+@media print{.venue .techsheet .laurel{display:none}}

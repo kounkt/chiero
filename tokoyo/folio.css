@@ -1,0 +1,24 @@
+.mast,.mast nav,.selection,.endlinks,.worklinks{display:flex;align-items:center;flex-wrap:wrap}
+.mast{padding:16px 0;border-bottom:1px solid #36363b;gap:6vw}
+.mast a,.selection a,.endlinks a,.foyer a,.worklinks a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none;color:#f1efeb;font:400 14px/1.6 var(--g);letter-spacing:.04em}
+.mast .sig{font:500 18px Georgia,serif;letter-spacing:.24em}
+.mast nav{gap:clamp(18px,3vw,56px)}
+.gallery .lang{top:16px}
+.mast a:hover,.selection a:hover,.foyer a:hover,.endlinks a:hover,.worklinks a:hover{text-decoration:underline;text-underline-offset:6px}
+.selection{justify-content:space-between;gap:12px;padding:12px 0;border-block:1px solid #404044}
+.selection a{color:#d3d1d0}
+.foyer{display:grid;grid-template-columns:1fr 1fr;gap:10%;padding:clamp(32px,6vw,90px) 0 0}
+.foyer h2,.endlinks a{font:400 clamp(22px,2vw,32px)/1.5 var(--m);letter-spacing:.07em}
+.foyer h2{margin:0}
+.foyer p{font:400 16px/2 var(--g);color:#cccbd0;margin:12px 0;text-wrap:pretty}
+.foyer a{border-bottom:1px solid #858585}
+.choices>div+div{margin-top:30px}
+.gallery .section-title small{display:block;font:13px/2 var(--g);color:#bcb9b5;letter-spacing:.18em;margin-bottom:7px}
+#new,#seven{scroll-margin-top:30px}
+.endlinks{padding:48px 0;justify-content:space-between;border-top:1px solid #353539;gap:25px}
+.worklinks{justify-content:space-between;gap:4px 10px;border-block:1px solid #39393d;padding:8px 0;margin-top:22px}
+.worklinks a{font-size:14px}
+.worklinks a:first-child{font:15px Georgia,serif;letter-spacing:.16em}
+@media(max-width:960px){.mast{gap:20px}.mast nav{gap:15px}.mast nav a{font-size:13px}.selection{gap:4px 20px}}
+@media(max-width:820px){.mast{padding:4px 0;gap:0}.mast nav{width:100%;justify-content:space-between;gap:6px}.gallery .lang{top:4px}.gallery .hero{padding-top:24px!important}.selection{display:grid;gap:0}.selection a{font-size:13px;min-height:40px}.foyer{display:block;padding-top:36px}.choices{margin-top:30px}.endlinks{display:grid;gap:16px}.hero .hero-nav{order:7}.gallery .hz{display:contents}}
+@media(max-width:380px){.worklinks a{font-size:12px}.worklinks a:first-child{font-size:13px}.mast .sig{font-size:15px}.mast nav a{font-size:12px}.gallery .lang{top:5px}}
