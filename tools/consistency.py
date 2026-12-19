@@ -83,6 +83,13 @@ def stale_share_cards():
  for lang,image in defaults.items():
   if not re.fullmatch(re.escape(prefix)+'flow/share-'+lang+r'-[0-9a-f]{12}\.png',image or ''):
    yield lang+' home share image needs a versioned URL'
+  elif lang=='ja':
+   # Old cached homepage metadata can still request either of these URLs.
+   current=ROOT/urlsplit(image).path.lstrip('/')
+   for rel in ('assets/og.png','assets/renewal/og-index-8c82a7291bf8.png'):
+    alias=ROOT/rel
+    if not current.is_file() or not alias.is_file() or alias.read_bytes()!=current.read_bytes():
+     yield rel+' must match the current Japanese homepage share image'
  for rel in tracked():
   if not rel.endswith('.html') or rel.startswith('thanks/'):continue
   head=(ROOT/rel).read_bytes().partition(b'</head>')[0].decode('utf-8','replace')
