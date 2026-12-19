@@ -293,6 +293,48 @@ const OBS = {
   "chapter": "海",
   "chapterKey": "umi",
   "body": "根元は、そこにいる。\n\n三十本の触手が、別々の遅れで揺れています。\n先端が大きく流れても、体の足元は動きません。\n全体はひとつに見え、動きは揃っていません。\n\n六百二十五点では、触手の隙間が広がります。\n一点になると、何につながっていたのかが見えなくなります。\n\n揺れているのは、この体でしょうか。\nそのまわりの、見えない何かでしょうか。"
+ },
+ "050_honami": {
+  "no": "050",
+  "chapter": "境",
+  "chapterKey": "sakai",
+  "body": "風が右へ抜けるとき、穂先も右へ行くのでしょうか。\n\n隣り合う穂が少しずつ遅れて傾くと、波が右へ進んで見えます。一点にして穂先を追うと、同じ場所で左右に揺れています。"
+ },
+ "051_kazakiri": {
+  "no": "051",
+  "chapter": "空",
+  "chapterKey": "sora",
+  "body": "両翼のあいだに、鳥の体は見えますか。\n\n左右の点が対になり、付け根から先へ順に折り返します。頭も胴も描いていません。二枚の翼は、いつ一羽になるのでしょう。"
+ },
+ "052_mabataki": {
+  "no": "052",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "こちらを見ているのは、白い点ですか。真ん中の暗がりですか。\n\n傾きの違う二百の軌道が、真ん中に暗がりを残して重なります。瞳に見えるのは、点が通らずに残ったところです。"
+ },
+ "053_watage": {
+  "no": "053",
+  "chapter": "空",
+  "chapterKey": "sora",
+  "body": "離れていくひと粒は、どこまで花の一部でしょう。\n\n一本ずつが先で細かく枝分かれし、重なると丸い綿毛に見えます。離れていく一粒の中にも、同じように点が集まっています。"
+ },
+ "054_koromo": {
+  "no": "054",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "くびれたところに、誰かいるように見えますか。\n\n下のほうへ行くほど、ねじれが遅れて届きます。裾がふくらむたびに、何も描いていない内側に体の向きまで感じられます。"
+ },
+ "055_tomoshibi": {
+  "no": "055",
+  "chapter": "名のないもの",
+  "chapterKey": "nanonai",
+  "body": "右の縁を目で追うと、何が見えてきますか。\n\n五つの束が下の一点で重なり、それぞれ違う高さでほどけます。上へ流れて見える間も、根元の点は同じ場所にいます。"
+ },
+ "056_mutsuhana": {
+  "no": "056",
+  "chapter": "空",
+  "chapterKey": "sora",
+  "body": "いま、先端はいくつ見えますか。\n\n六つの方向に伸びた点の列が、一つずつ幅を変えます。二つが重なって一本に見える間も、奥の列は動いています。"
  }
 };
 const CHAPTERS = [
@@ -310,7 +352,7 @@ const CHAPTERS = [
   "name": "空",
   "state": "later",
   "body": "水から出たものを集めています。\n\nここに置いてあるのは、そのものの姿ではありません。\nこちらへの写り方です。\n\n蝶の翅は、向こう側ではずっと平らなままです。\n短く見えるのは、こちらへ傾いているからです。\n\n航跡に見えているのも、軌道ではありません。\n通ってきた跡です。\n\nどちらも、こちらから見たときにだけ、そう見えます。",
-  "count": 7
+  "count": 10
  },
  {
   "key": "nanonai",
@@ -318,7 +360,7 @@ const CHAPTERS = [
   "name": "名のないもの",
   "state": "later",
   "body": "向こう側に、名前はありません。\n\n花・貝・繭・渦・帯という題は、\nこちら側でいちばん近いものを借りただけです。\n\n名前が付くと、見るのが終わります。\nだからここのものには、名前を付けきれません。",
-  "count": 11
+  "count": 12
  },
  {
   "key": "katadori",
@@ -326,7 +368,7 @@ const CHAPTERS = [
   "name": "象り",
   "state": "next",
   "body": "同じ環へ向かう点。ひとところに居つく二つ。\n現れては消える流れ。真ん中を空けた腕。\n\n見ているうちに、不安や恋、お金や神のことが浮かぶことがあります。\nここでは、その似て見える感じを「象り」と呼んでいます。\n\n形を確かめることから、何を思い出すでしょう。\nその名前は、見る人の側に残しておきます。",
-  "count": 7
+  "count": 9
  },
  {
   "key": "sakai",
@@ -334,7 +376,7 @@ const CHAPTERS = [
   "name": "境",
   "state": "next",
   "body": "こちら側には、ここから先は違う、と決めた線があります。\n\n鳥居。紙の折り目。島の岸。砂に引いた筋。\n\n向こう側では、その線は引かれたものではありません。\n同じ高さのところを繋ぐと、ひとりでにそうなります。\n\n引いたから線があるのではなく、\n**そこで何かが変わっているから、線に見えます。**\n\n蛇は、線に見えるものが、そのまま一つの体です。\n頭で生じた曲がりが尾へ届くあいだ、線は生き物になります。\n\n雷だけは、線を引きません。\n一度に渡ってしまいます。",
-  "count": 6
+  "count": 7
  }
 ];
 const OBS_EN = {
@@ -680,6 +722,55 @@ const OBS_EN = {
   "chapterKey": "umi",
   "body": "The base stays where it is.\n\nThirty tentacles sway with different delays.\nEven when their tips sweep far, the base remains in place.\nThe whole looks like one, though its movements do not align.\n\nAt six hundred and twenty-five points, the spaces between tentacles widen.\nAt one, you can no longer see what the point was attached to.\n\nIs this body swaying?\nOr is something invisible moving around it?",
   "gloss": "Isoginchaku — Sea Anemone"
+ },
+ "050_honami": {
+  "no": "050",
+  "chapter": "The Boundary",
+  "chapterKey": "sakai",
+  "body": "A wave travels to the right. Do the tips of the stalks go with it?\n\nEach stalk bends a little later than its neighbour. Follow a single tip and you will see it sway back and forth.",
+  "gloss": "Honami — Waves of Grain"
+ },
+ "051_kazakiri": {
+  "no": "051",
+  "chapter": "The Sky",
+  "chapterKey": "sora",
+  "body": "Can you see a body between the wings?\n\nThe points turn back in pairs, first at the roots of the wings, then at the tips. The equation draws no head or body. When do the two wings become one bird?",
+  "gloss": "Kazakiri — Flight Feathers"
+ },
+ "052_mabataki": {
+  "no": "052",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "What looks back at you, the points of light or the dark space between them?\n\nTwo hundred paths cross at different angles. The part that looks like a pupil is the space they leave untouched.",
+  "gloss": "Mabataki — Blink"
+ },
+ "053_watage": {
+  "no": "053",
+  "chapter": "The Sky",
+  "chapterKey": "sora",
+  "body": "How far can a seed drift before it ceases to be part of the flower?\n\nFine strands branch at the tips and overlap to form a globe. A single drifting seed is itself a gathering of points.",
+  "gloss": "Watage — Dandelion Seeds"
+ },
+ "054_koromo": {
+  "no": "054",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "Does someone seem to be standing inside that narrow fold?\n\nA twist travels down the folds. As the hem flares, you may sense which way an unseen body is turning.",
+  "gloss": "Koromo — Garment"
+ },
+ "055_tomoshibi": {
+  "no": "055",
+  "chapter": "The Nameless",
+  "chapterKey": "nanonai",
+  "body": "What do you see as you follow the edge on the right?\n\nFive strands meet at the base and come apart at different heights. Even as the whole shape seems to rise, the points at the base stay still.",
+  "gloss": "Tomoshibi — Flame"
+ },
+ "056_mutsuhana": {
+  "no": "056",
+  "chapter": "The Sky",
+  "chapterKey": "sora",
+  "body": "How many tips can you see now?\n\nSix fans of points widen in turn. Even when two overlap and look like one, the one behind keeps moving.",
+  "gloss": "Mutsuhana — Snow Crystal"
  }
 };
 const CHAPTERS_EN = [
@@ -697,7 +788,7 @@ const CHAPTERS_EN = [
   "name": "The Sky",
   "state": "later",
   "body": "Things that have left the water.\n\nWhat is placed here is not how the thing is.\nIt is how it falls toward us.\n\nOver there the butterfly's wing stays flat the whole time.\nIt looks short because it is tilting toward us.\n\nWhat you see in Wake is not an orbit either.\nIt is the track left behind.\n\nBoth look that way only when seen from here.",
-  "count": 7
+  "count": 10
  },
  {
   "key": "nanonai",
@@ -705,7 +796,7 @@ const CHAPTERS_EN = [
   "name": "The Nameless",
   "state": "later",
   "body": "On that side there are no names.\n\nFlower, Shell, Cocoon, Whirl, Sash —\nthese titles are only borrowed from the nearest thing on this side.\n\nOnce a name is fixed, the looking is over.\nSo the things here are not named all the way.",
-  "count": 11
+  "count": 12
  },
  {
   "key": "katadori",
@@ -713,7 +804,7 @@ const CHAPTERS_EN = [
   "name": "Likeness",
   "state": "next",
   "body": "Points approaching the same ring. Two settling in one place.\nA flow appearing and disappearing. Arms leaving the centre empty.\n\nWatching them may bring anxiety, love, money or God to mind.\nHere, that feeling of resemblance is called Likeness.\n\nWhat does looking closely at a shape bring back to you?\nThe name is left with the person looking.",
-  "count": 7
+  "count": 9
  },
  {
   "key": "sakai",
@@ -721,6 +812,6 @@ const CHAPTERS_EN = [
   "name": "The Boundary",
   "state": "next",
   "body": "On this side there are lines where we decided that beyond here it is different.\n\nA gate. A crease in paper. An island's shore. A line drawn in sand.\n\nOn that side the line was not drawn.\nJoin the places of equal height and it happens by itself.\n\nThe line is not there because it was drawn.\n**It looks like a line because something changes there.**\n\nA snake is a line that is itself one body.\nWhile a bend born at the head travels to the tail, the line becomes a living creature.\n\nLightning alone draws no line.\nIt crosses in one go.",
-  "count": 6
+  "count": 7
  }
 ];

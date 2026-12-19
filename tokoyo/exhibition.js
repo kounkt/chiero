@@ -3,7 +3,7 @@
   const selected = new URLSearchParams(location.search).get('work');
   if (!selected || !/^\d{3}\s/.test(selected)) return;
   const number = Number(selected.slice(0, 3));
-  if (number < 1 || number > 49) return;
+  if (number < 1 || number > 56) return;
   const name = selected.replace(/[\r\n]/g, ' ').slice(0, 100);
   const link = document.querySelector('.contact a[href^="mailto:"]');
   const label = document.createElement('p');

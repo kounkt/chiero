@@ -30,6 +30,7 @@
   const atEntry = Number(state.get('at'));
   if (state.get('paused') === '1') k.hold();
   if (state.has('at') && Number.isFinite(atEntry) && atEntry>=0 && atEntry<=period) k.seek(atEntry);
+  else if (Number.isFinite(w.at)) k.seek(w.at);
   else if (w.slug === '020_ikazuchi') k.seek(TAU*1.65);
   function setHold(on) {
     if (on) k.hold(); else k.release();

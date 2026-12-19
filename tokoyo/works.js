@@ -882,6 +882,95 @@ const WORKS = [
         * cos(16 * b)), z = .75 * t - a, tx = (95 + 18 * sin(z - 1.2)) * cos(a) + 14 * sin(z * 2 + a) , ty = 166 + 30 * sin(a) + 30 * sin(z - 1.8), Q = p === 0 ? [r *
         cos(b) * (1 - s + s / spread), 216 + 95 * s + 15 * v * sin(b)] : p === 1 ? [(20 + 29 * s) * cos(b), 216 + (6 + 9 * s) * sin(b)] : [49 * cos(a) * v ** 3 + 96 *
         cos(a) * 3 * v * v * s + (120 * cos(a) + 9 * sin(z)) * 3 * v * s * s + tx * s ** 3 + (3.8 - 2.8 * s) * cos(b), (216 + 15 * sin(a)) * v ** 3 + (99 + 18 * sin(a)
-        + 24 * sin(m * 2.13)) * 3 * v * v * s + (116 + 34 * sin(a) + 18 * sin(m * 2.13) + 20 * sin(z - .7)) * 3 * v * s * s + ty * s ** 3 + (3.8 - 2.8 * s) * sin(b)] ) => [200 + Q[0] * spread, Q[1]] }
+        + 24 * sin(m * 2.13)) * 3 * v * v * s + (116 + 34 * sin(a) + 18 * sin(m * 2.13) + 20 * sin(z - .7)) * 3 * v * s * s + ty * s ** 3 + (3.8 - 2.8 * s) * sin(b)] ) => [200 + Q[0] * spread, Q[1]] },
 
+  { slug: "050_honami", name: "穂波", grid: true, n: 40000, ink: 0.33, trail: 0.89, loop: 2, at: 1.5,
+    f: (i, t,
+        j = i / 80 | 0, h = i % 80, a = j * 2.39996323,
+        r = sqrt((j + .5) / 500), x = 138 * r * cos(a), z = r * sin(a),
+        s = h < 28 ? .75 * h / 28 : .75 + .25 * (h - 28) / 51,
+        p = .056 * x + 3.1 * z + 1.2 * sin(3 * z - t / 2) - 2 * t,
+        k = .16 * sin(9 * a) + .72 * sin(p + .5 * s) + .18 * sin(2 * p),
+        l = (65 + 20 * z + 10 * sin(13 * a)) * s,
+        b = h < 28 ? 0 : (h % 2 ? 1 : -1) * 2.4 * sin(4 * PI * (1 - s))
+       ) => [192 + x + l * sin(s * k) * .75 + b,
+             235 + 99 * z - l * cos(s * k) - abs(b) * 1.4] },
+
+  { slug: "051_kazakiri", name: "風切", grid: false, n: 40000, ink: 0.24, trail: 0.84, loop: 2, at: 2.25,
+    f: (i, t,
+        e = i % 2 ? 1 : -1, j = i / 2 | 0, k = j % 25,
+        u = (k + .5) / 25, s = (j / 25 | 0) / 799,
+        q = 1.5 * t + .32 * sin(1.5 * t), p = q - u * .95 - s * .85,
+        a = .54 * sin(p) + .25 * sin(p - .7) + .28,
+        h = sin(PI * s), d = (j * .618033989 % 1) * 2 - 1,
+        b = d * abs(d) * h * (3 + 4 * u),
+        x = 111 * u + (68 * u * u - 6) * s + b,
+        y = (42 + 41 * u - 53 * u * u) * s - 37 * sin(PI * u),
+        v = .12 * sin(t / 2)
+       ) => [200 + e * x * cos(.53 * a + e * v) + 7 * sin(t / 2),
+             201 + y - x * sin(a + e * v) * .84 + 14 * sin(q + .4)] },
+
+  { slug: "052_mabataki", name: "まばたき", grid: false, n: 40000, ink: 0.23, trail: 0.86, loop: 2, at: 1.6,
+    f: (i, t,
+        j = i % 200, q = t / 2,
+        a = TAU * ((i / 200 | 0) / 200 + j * .618033989) + t,
+        b = j * PI / 200 - q + .18 * sin(t + j * .12),
+        r = 39 + 7 * cos(3 * q),
+        u = 158 * cos(a), v = r * sin(a),
+        x = u * cos(b) - v * sin(b), y = u * sin(b) + v * cos(b),
+        w = cos(a) ** 2,
+        g = 33 * sin(q + .55 * sin(2 * q)),
+        lid = 1 - .985 * ((1 + cos(2 * q + .65 * sin(q))) / 2) ** 14
+       ) => [200 + x + (1 - w) * g,
+             209 - 17 * (1 - x * x / 24964) + y * (1 - w * (.42 + .46 * (x / 158) ** 2)) * lid] },
+
+  { slug: "053_watage", name: "綿毛", grid: false, n: 40000, ink: 0.3, trail: 0.87, loop: 2, at: 4.4,
+    f: (i, t,
+        j = i / 400 | 0, k = i % 400, a = 2.39996323 * j + .13 * sin(t),
+        z = (j + .5) / 50 - 1, w = sqrt(1 - z * z),
+        u = w * cos(a), v = w * sin(a),
+        q = t / 2 + 1.25 * sin(j * 41) + z,
+        p = ((1 - cos(q)) * .5) ** 3 * max(0, u - v * .4),
+        h = k < 112 ? k / 112 : 1, s = k < 112 ? 0 : (k % 16) / 15,
+        b = (k / 16 | 0) * TAU / 18, d = 24 * s * cos(b),
+        l = 10 + 72 * h + 13 * s * s + 21 * s * z * sin(b),
+        c = .7 * p, f = u * cos(c) + v * sin(c), g = v * cos(c) - u * sin(c)
+       ) => [153 + l * f - d * g + 122 * p,
+             218 + l * g + d * f - 52 * p + 12 * sin(q) * p] },
+
+  { slug: "054_koromo", name: "衣", grid: false, n: 40000, ink: 0.25, trail: 0.84, loop: 2, at: 1.9,
+    f: (i,t,
+   j=i%125, u=(i/125|0)/319, a=j*TAU/125, q=t/2,
+   d=u-.385, k=(.68+.32*sin(t-4*u)),
+   b=a+3.2*d+1.1*sin(t-4.3*u)+q,
+   r=13+pow(max(0,d),1.4)*(164+55*k)+39*sin(PI*min(1,u/.395))**1.4,
+   w=r*(1+.24*cos(7*a+8*u+.53*sin(q*3))+.09*sin(13*a-6*u)),
+   x=w*cos(b)+23*sin(t-5*u)+18*sin(q*3)*u,
+   y=57+275*u+.27*w*sin(b)+16*sin(3*a+q*3)*u**3,
+   c=.22*cos(q*3)
+  )=>[200+.89*(x*cos(c)-(y-200)*sin(c)),180+.94*(x*sin(c)+(y-200)*cos(c))] },
+
+  { slug: "055_tomoshibi", name: "灯", grid: true, n: 40000, ink: 0.26, trail: 0.84, loop: 2, at: 2.3,
+    f: (i,t,
+   j=i%100, k=j%5, s=(i/100|0)/400, a=TAU*(j*.618033989%1),
+   q=t*.5, w=4*t-11*s+.6*sin(2*t-14*s)+.49*k,
+   h=s**.9, z=sin(PI*s), R=(.47+.53*(1-s))*z**.67,
+   u=a+3.5*s+.78*sin(w*.5)+q,
+   r=(58+15*sin(2*a+w)+9*sin(7*a-w))*R,
+   x=r*cos(u)+z*(13*sin(w)+8*cos(2*w+k))+h*(24*sin(q*5-5*s)+9*sin(w+.3*k)),
+   y=338-h*(282-27*k+21*cos(q*3+k*1.3)+14*sin(w*.5))+r*.52*sin(u)
+  )=>[200+1.23*x,y] },
+
+  { slug: "056_mutsuhana", name: "六花", grid: true, n: 40000, ink: 0.26, trail: 0.82, loop: 3, at: 6.87,
+    f: (i,t,
+   j=i%6,k=i/6|0,h=k%83,s=(k/83|0)/80,
+   q=t/3, a=j*PI/3+q+.12*sin(2*q),
+   n=floor(h/2),e=h%2?1:-1,d=(floor(h/2)%2?1:-1),
+   u=(n+1)/43,g=.55+.45*cos(3*q-j*PI/3-2*u),
+   v=s*(.18+.82*g),b=PI/3+.23*sin(3*q-j*PI/3+u),
+   L=(6+55*sin(PI*u)**1.5)*(1+.17*sin(n*2.7)),
+   x=153*u+L*v*cos(b+v)+8*v*sin(9*u+a),
+   y=e*L*v*sin(b+v*.55)+24*u*u*sin(3*q+2*u)+7*v*d*(1-g),
+   c=.65+.3*cos(q*2),p=.26*sin(2*q),hgt=(u**2)*53*sin(a*2+3*q+.3)+12*sin(PI*u)
+  )=>[200+x*cos(a)-y*sin(a),200+c*(x*sin(a)+y*cos(a))+p*(x*cos(a)-y*sin(a))+.75*hgt] }
 ];

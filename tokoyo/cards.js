@@ -72,7 +72,8 @@ const TOKOYO_CARD = (() => {
       const next=fittedSize();if(next!==renderSize){renderSize=next;k.resize(next);}
     });resizeEye.observe(box);
     // 雷は暗い時刻から始まる。入口では枝が現れた時刻を示し、停止表示でも姿を見せる。
-    if (w.slug === '020_ikazuchi') k.seek(TAU * 1.65);
+    if(Number.isFinite(w.at))k.seek(w.at);
+    else if (w.slug === '020_ikazuchi') k.seek(TAU * 1.65);
     const bar = document.createElement('div'); bar.className = 'card-bar';
     const title = document.createElement('a'); title.href=root+no+'/'; title.className='card-title';
     const nm = document.createElement('span'); nm.textContent=name;
@@ -130,6 +131,8 @@ const TOKOYO_CARD = (() => {
     // 応募用短編の四作（tools/export_film.mjs CAST）。水母は上のヒーローに置く。
     const featured=['026_ei','020_ikazuchi','006_mayu'];
     for(const slug of featured)build(slug,document.getElementById('works'));
+    const additions=["050_honami","051_kazakiri","052_mabataki","053_watage","054_koromo","055_tomoshibi","056_mutsuhana"];
+    for(const slug of additions)build(slug,document.getElementById('additions'));
     const creatures=['047_clione','048_tatsunootoshigo','049_isoginchaku'];
     for(const slug of creatures)build(slug,document.getElementById('life-works'));
     const latest=['041_awai','042_hida','043_futae','044_hodoke','045_uraomote','046_hiraki'];
@@ -141,7 +144,7 @@ const TOKOYO_CARD = (() => {
       const nm=document.createElement('span');nm.className='nm';nm.textContent=c.name;
       const count=document.createElement('span');count.className='cnt';count.textContent=c.count+t('作品',' works');
       a.append(ord,nm,count);chs.append(a);}
-    const rest=WORKS.slice().sort((a,b)=>a.slug.localeCompare(b.slug)).filter(w=>w.slug!=='001_kurage'&&!featured.includes(w.slug)&&!creatures.includes(w.slug)&&!latest.includes(w.slug));
+    const rest=WORKS.slice().sort((a,b)=>a.slug.localeCompare(b.slug)).filter(w=>w.slug!=='001_kurage'&&!featured.includes(w.slug)&&!creatures.includes(w.slug)&&!additions.includes(w.slug)&&!latest.includes(w.slug));
     document.querySelector('#catalog summary').textContent=t('ほかの観測をひらく（'+rest.length+'作品）','Open the remaining observations ('+rest.length+')');
     const search = document.getElementById('find');
     if (search) {
