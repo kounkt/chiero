@@ -67,7 +67,7 @@ const TSUMAMI = (() => {
     const LOOP = (w.loop || 1) * 5;
     let generation = 0, node = null, buffer = null, wanted = false, held = false;
     const volume = document.getElementById('volume');
-    let level = null, trim = 1, cancelJob = null;
+    let level = null, trim = 1, cancelJob = null, rebuild;
     function renderAsync(pick,options) {
       return new Promise(resolve => {
         const path = new URL('sound-worker.js',script);
@@ -95,7 +95,7 @@ const TSUMAMI = (() => {
       ending.stop(now+.045);
     };
     const stop = () => {
-      generation++; wanted = false; cancelJob?.(); disconnect(); buffer = null;
+      clearTimeout(rebuild); generation++; wanted = false; cancelJob?.(); disconnect(); buffer = null;
       if (live === api) live = null;
       btn.textContent = T.hear; btn.className = 'ghost'; btn.setAttribute('aria-pressed', 'false');
       btn.dataset.soundState = 'idle'; delete btn.dataset.soundCount;
@@ -117,8 +117,8 @@ const TSUMAMI = (() => {
       const id = ++generation;
       cancelJob?.();
       disconnect(); buffer = null;
-      const pick = getK().selection?.() || {count:w.n, offset:0, stride:1};
-      const selected = {...w, n:pick.count, f:(i,t)=>w.f(pick.offset + i * pick.stride, t)};
+      const pick = getK().selection();
+      const selected = {...w, n:pick.count, f:(i,t)=>w.f(pick.indices ? pick.indices[i] : i, t)};
       btn.dataset.soundCount = String(pick.count); btn.dataset.soundState = 'preparing';
       const current = () => wanted && id === generation && live === api;
       const yieldFrame = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -153,7 +153,13 @@ const TSUMAMI = (() => {
         if (current()) { stop(); btn.textContent = EN ? 'Try listening again' : 'もう一度聴く'; }
       }
     };
-    const changed = () => { if (wanted) build(); };
+    // Do not start a new audio worker for every movement of the slider.
+    const changed = () => {
+      if (!wanted) return;
+      clearTimeout(rebuild); generation++; cancelJob?.(); disconnect(); buffer = null;
+      btn.dataset.soundState = 'preparing'; btn.textContent = T.ready(0);
+      rebuild = setTimeout(build,150);
+    };
     const api = {
       stop,
       sync(on) { held = on; if (!wanted) return;
@@ -189,7 +195,7 @@ const TSUMAMI = (() => {
     let lastSize, previousOverflow;
     const paint = () => {
       const active = on();
-      const size = active ? Math.max(128, Math.min(1100, innerWidth - 16, innerHeight - 112)) : null;
+      const size = active ? Math.max(128, Math.min(1100, innerWidth - 16, innerHeight - (fig.querySelector('#fs-levels') ? 158 : 112))) : null;
       if (size === lastSize) return;
       lastSize = size;
       btn.textContent = active ? T.back : T.full;
@@ -222,7 +228,7 @@ const TSUMAMI = (() => {
       if (!fig.classList.contains('full')) return;
       if (e.key === 'Escape') close();
       if (e.key === 'Tab') {
-        const items = [...fig.querySelectorAll('button:not([disabled]),[tabindex="0"]')].filter(x => x.offsetWidth);
+        const items = [...fig.querySelectorAll('button:not([disabled]),input,[tabindex="0"]')].filter(x => x.offsetWidth);
         const first = items[0], last = items.at(-1);
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -243,109 +249,115 @@ const TSUMAMI = (() => {
     link.addEventListener('auxclick',update);
   }
 
-  // A direct selector for the cover and the observation room. Other cards use one button.
+  // The slider gives sparse shapes more room. Buttons and arrows always move one point.
   function scale(host, ctrl, getK) {
-    const keys = [40000,625,40,1];
+    const n = ctrl.n, span = Math.log((n + 19) / 20);
     const group = document.createElement('div');
     group.className = 'density';
-    group.setAttribute('role','group');
-    group.setAttribute('aria-label', EN ? 'Number of points' : '点の数');
-    const buttons = keys.map((num, i) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      const count = num.toLocaleString('en-US');
-      button.setAttribute('aria-label',count + (EN ? (i===3 ? ' point' : ' points') : '点'));
-      const dots = document.createElement('span');
-      dots.className = 'dots'; dots.setAttribute('aria-hidden','true');
-      for (let j=0;j<(4-i)**2;j++) dots.append(document.createElement('i'));
-      button.append(dots, count);
-      button.onclick = () => ctrl.select(i);
-      group.append(button);
-      return button;
-    });
+    const label = EN ? 'Number of points' : '点の数';
+    const button = (text, name, action) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = text; b.onclick = action;
+      b.setAttribute('aria-label',name); b.title = name;
+      return b;
+    };
+    const adjust = delta => ctrl.select(ctrl.count() + delta);
+    // A tap always changes a single point. Holding sweeps slowly in either direction.
+    function fine(text, name, direction) {
+      let timer, repeated = false;
+      const b = button(text,name,e=>{
+        if (!repeated || !e.detail) adjust(direction);
+        repeated = false;
+      });
+      const stop = () => { clearTimeout(timer); };
+      b.onpointerdown = e => {
+        if (!e.isPrimary || e.button!==0) return;
+        stop(); repeated = false;
+        b.setPointerCapture(e.pointerId);
+        const start = performance.now();
+        const repeat = () => {
+          if (!b.hasPointerCapture(e.pointerId) || b.disabled || document.hidden) return;
+          repeated = true;
+          const speed = Math.min(1,Math.max(0,(performance.now()-start-700)/1200));
+          adjust(direction*Math.max(1,Math.round(ctrl.count()*speed*.035)));
+          if (!b.disabled) timer = setTimeout(repeat,50);
+        };
+        timer = setTimeout(repeat,380);
+      };
+      b.onpointerup = b.onpointercancel = b.onlostpointercapture = stop;
+      b.oncontextmenu = e=>e.preventDefault();
+      return b;
+    }
+    const less = fine('−', EN ? 'Remove one point' : '1点減らす', -1);
+    const more = fine('+', EN ? 'Add one point' : '1点増やす', 1);
+    const reset = button('', T.undo, ()=>ctrl.select(n));
+    reset.className = 'density-count';
+    const range = document.createElement('input');
+    range.type = 'range'; range.min = '0'; range.max = '1000000'; range.step = '1';
+    range.setAttribute('aria-label',label);
+    range.oninput = () => {
+      const value = Math.round(20*Math.exp(span*range.valueAsNumber/Number(range.max))-19);
+      ctrl.select(value);
+    };
+    range.onkeydown = e => {
+      const keys = {ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};
+      if (!Object.hasOwn(keys,e.key) && e.key!=='Home' && e.key!=='End') return;
+      e.preventDefault();
+      if (e.key==='Home' || e.key==='End') ctrl.select(e.key==='Home' ? 1 : n);
+      else adjust(keys[e.key]);
+    };
+    group.append(less,range,more,reset);
     host.append(group);
     function refresh() {
-      buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i === ctrl.at())));
+      const value = ctrl.count(), pos = Math.log((value+19)/20)/span;
+      const text = value.toLocaleString('en-US') + (EN ? (value===1 ? ' point' : ' points') : '点');
+      range.value = String(Math.round(pos*Number(range.max)));
+      range.style.setProperty('--fill', (pos*100)+'%');
+      range.setAttribute('aria-valuetext',text);
+      less.disabled = value===1; more.disabled = reset.disabled = value===n;
+      reset.textContent = text;
+      reset.setAttribute('aria-label',text + (value===n ? '' : ' · '+T.undo));
     }
     getK().host.addEventListener('tokoyo:pointschange',refresh);
     refresh();
   }
 
-  /* 40,000 → 625 → 40 → 1。復元は独立したボタン。
-     少数点では点幅と残像を増やし、通り道を辿れるようにする。
-     apply() は全画面などで描画を作り直した際にも使える。
-
-     cycle: true のときは**一つのボタンが巡る**（40,000 → 625 → 40 → 1 → 40,000）。
-     一覧のカードと作品の頁はこちら。操作を一つにして、いちばん明るいものを画に返すため（2026-09-28）。
-     compact: true は一覧の札の形（数・単位・動詞を分けて置く）。 */
   function thin(btn, getK, o) {
-    const n = o.n, ladder = [1, 64, 1000, n];
-    const trails = [null, null, .965, .995], dots = [1,2,3,4];
-    const cycle = !!o.cycle;
-    const restore = cycle ? null : (o.restore || document.createElement('button'));
-    if (restore && !o.restore) btn.after(restore);
-    if (restore) restore.className = 'ghost restore';
-    let rung = 0, timer = null;
-    const count = v => Number(v).toLocaleString(EN ? 'en-US' : 'ja-JP');
-    const label = () => rung === 3 ? (EN ? 'One point' : '一点を見ています')
-      : (EN ? 'Reduce to ' + count(Math.ceil(n / ladder[rung+1])) : count(Math.ceil(n / ladder[rung+1])) + '点に減らす');
-    const back = () => EN ? 'Restore ' + count(n) + ' points' : count(n) + '点に戻す';
-    const cycLabel = () => rung === 3 ? back() : label();
-    function apply(wipe = true) {
-      const k = getK(); if (!k) return;
-      if (wipe) k.clear();
-      k.setTrail(trails[rung] === null ? k.baseTrail : trails[rung]);
-      k.setDot(dots[rung]); k.setThin(ladder[rung]);
-      if (o.cnt) { o.cnt.textContent = count(k.shown()); o.cnt.setAttribute('aria-live','polite'); }
-      if (cycle) {
-        if (o.compact) {
-          const shown = count(k.shown());
-          btn.innerHTML = '<span class="n">' + shown + '</span><span class="u">' + (EN ? (k.shown() === 1 ? ' point' : ' points') : '点') + '</span>'
-            + '<span class="act">' + (rung === 3 ? (EN ? 'Restore' : '戻す') : (EN ? 'Fewer' : '減らす')) + '</span>';
-          btn.setAttribute('aria-label', rung === 3 ? back()
-            : (EN ? 'Reduce the points (now ' + shown + ')' : '点を減らす（いま' + shown + '点）'));
-        } else btn.textContent = cycLabel();
-        btn.dataset.rung = String(rung);
-      } else {
-        btn.textContent = label(); btn.className = 'thin-primary'; btn.disabled = rung === 3;
-        restore.textContent = EN ? 'Restore ' + count(n) : count(n) + '点に戻す';
-        restore.disabled = rung === 0;
+    const n = o.n;
+    let count = n;
+    const next = () => count===1 ? n : Math.ceil(count/2);
+    const format = value => value.toLocaleString('en-US');
+    function apply() {
+      const k = getK();
+      k.clear(); k.setCount(count);
+      const label = count===1 ? T.undo : (EN ? 'Reduce to '+format(next()) : format(next())+'点に減らす');
+      if (o.cnt) o.cnt.textContent = format(count);
+      if (o.art) o.art.setAttribute('aria-label', label);
+      if (btn) {
+        btn.textContent = label;
+        btn.disabled = count===1 && !!o.restore;
       }
-      if (o.art) { o.art.setAttribute('aria-label', cycle ? cycLabel() : label());
-        o.art.setAttribute('aria-disabled', String(!cycle && rung === 3)); }
+      if (o.restore) o.restore.disabled = count===n;
     }
-    const select = i => {
-      stopAuto();
-      if (i === rung || !ladder[i]) return;
-      const first = rung === 0;
-      rung = i; apply();
+    function select(value) {
+      const v = Math.max(1,Math.min(n,Math.round(value)));
+      if (!Number.isFinite(v) || v===count) return;
+      const first = count===n;
+      count = v; apply();
       if (first) window.TOKOYO_EVENTS?.record('first_reduce',o.slug);
-      if (rung === 3) window.TOKOYO_EVENTS?.record('one_point',o.slug);
-    };
-    const step = () => { if (rung < 3) select(rung+1); };
-    const stopAuto = () => { clearTimeout(timer); timer = null; };
-    const byHand = () => { if (rung < 3) step(); else if (cycle) select(0); };
-    const reset = () => { stopAuto(); rung = 0; apply(); };
-    btn.onclick = byHand; if (restore) restore.onclick = reset;
-    const clickArt = e => { if (e.target.closest('button,a')) return; byHand(); };
-    const keyArt = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); byHand(); } };
+      if (count===1) window.TOKOYO_EVENTS?.record('one_point',o.slug);
+    }
+    const step = ()=>select(next());
+    if (btn) btn.onclick = step;
+    if (o.restore) { o.restore.textContent = T.undo; o.restore.onclick = ()=>select(n); }
+    const keyArt = e => { if (e.key==='Enter' || e.key===' ') { e.preventDefault(); step(); } };
     if (o.art) {
       o.art.tabIndex = 0; o.art.setAttribute('role','button');
-      o.art.addEventListener('click',clickArt); o.art.addEventListener('keydown',keyArt);
-    }
-    // 自動巡回は呼び出し側が明示した場合のみ。操作・停止中は進めない。
-    if (o.auto && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const wait = () => { timer = setTimeout(() => {
-        const r = btn.getBoundingClientRect();
-        if (!document.hidden && !getK().isHeld() && r.bottom > 0 && r.top < innerHeight) {
-          rung = (rung+1)%4; apply();
-        }
-        wait();
-      }, o.auto[rung] || 5000); }; wait();
+      o.art.addEventListener('click',step); o.art.addEventListener('keydown',keyArt);
     }
     apply();
-    return {apply, step, select, at:()=>rung, stopAuto, restore:reset,
-      destroy() { stopAuto(); o.art?.removeEventListener('click',clickArt); o.art?.removeEventListener('keydown',keyArt); }
+    return {n, select, count:()=>count,
+      destroy() { o.art?.removeEventListener('click',step); o.art?.removeEventListener('keydown',keyArt); }
     };
   }
 

@@ -42,29 +42,27 @@
   $('fs-play').onclick = $('hold').onclick = () => setHold(!k.isHeld());
   art.addEventListener('tokoyo:holdchange',()=>setHold(k.isHeld()));
   art.addEventListener('tokoyo:play',()=>setHold(false));
-  thinner = TSUMAMI.thin($('thin'),()=>k,{n:w.n,cnt:$('cnt'),art,cycle:true,slug:w.slug});
+  thinner = TSUMAMI.thin(null,()=>k,{n:w.n,cnt:$('cnt'),art,slug:w.slug});
   TSUMAMI.scale($('levels'),thinner,()=>k);
+  TSUMAMI.scale($('fs-levels'),thinner,()=>k);
   function overlay(on) {
     k.compare(on);
     $('compare').setAttribute('aria-pressed',String(on));
     $('compare').textContent = on ? tr('重ねた姿を消す','Hide original') : tr('元の姿を重ねる','Overlay original');
   }
   function changed() {
-    const reduced = thinner.at() > 0;
+    const reduced = k.shown() < w.n;
     $('compare').disabled = !reduced;
     if (!reduced) overlay(false);
-    $('fs-thin').textContent = $('thin').textContent;
     const lang = document.querySelector('.lang-link');
     lang.search = reduced ? '?points='+k.shown() : '';
   }
-  // The event fires inside setThin. Update labels after the button has changed.
-  art.addEventListener('tokoyo:pointschange',()=>queueMicrotask(changed));
+  art.addEventListener('tokoyo:pointschange',changed);
   $('compare').onclick = () => overlay($('compare').getAttribute('aria-pressed') !== 'true');
-  $('fs-thin').onclick = () => $('thin').click();
-  const initial = ['40000','625','40','1'].indexOf(new URLSearchParams(location.search).get('points'));
-  if (initial>0) thinner.select(initial);
-  changed();
-  if (initial>0 && state.get('overlay')==='1') overlay(true);
+  const initial = Number(new URLSearchParams(location.search).get('points'));
+  if (Number.isInteger(initial) && initial>=1 && initial<w.n) thinner.select(initial);
+  else changed();
+  if (k.shown()<w.n && state.get('overlay')==='1') overlay(true);
   TSUMAMI.carry(document.querySelector('.lang-link'),()=>k,period,$('compare'));
   voice = TSUMAMI.hear($('hear'),w,()=>k);
   setHold(k.isHeld());
@@ -101,8 +99,9 @@
     if (!force && px === k.size) return;
     const t = k.now(), held = k.isHeld();
     k.destroy(); k=create(px);
-    k.setThin([1,64,1000,w.n][thinner.at()],true,false);
-    k.seek(t); thinner.apply();
+    k.setCount(thinner.count(),true,false);
+    if (held) k.hold();
+    k.seek(t);
     if ($('compare').getAttribute('aria-pressed')==='true') k.compare(true);
     setHold(held);
   }
@@ -130,7 +129,7 @@
   TSUMAMI.share($('share'),{
     title:document.title, top:document.querySelector('.no').textContent, name:w.name,
     file:'tokoyo-'+w.slug.slice(0,3),lead:read(obs[0]),tail:read(obs[obs.length-1]),
-    get url(){ return canonical+(thinner.at() ? '?points='+k.shown() : ''); }
+    get url(){ return canonical+(k.shown()<w.n ? '?points='+k.shown() : ''); }
   },()=>k);
   if (crypto.subtle) crypto.subtle.digest('SHA-256',new TextEncoder().encode(k.src)).then(buf=>{
     const hash = [...new Uint8Array(buf)].map(v=>v.toString(16).padStart(2,'0')).join('');

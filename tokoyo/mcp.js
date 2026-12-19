@@ -238,9 +238,9 @@
       name: 'thin_points',
       description:
         'Thin the creature down to fewer points and report what survives. This is the centre of '
-        + 'the work: the same equation keeps running, only points are removed, and at some rung '
+        + 'the work: the same equation keeps running, only points are removed, and at some point '
         + 'the creature stops being legible. Nothing on screen is touched — this measures a '
-        + 'fresh evaluation. The four rungs the page offers are 40000, 625, 40 and 1 points. '
+        + 'fresh evaluation. The page supports every whole count from 1 to 40000. '
         + 'Returns how many points actually survive, which fraction of the samples land inside '
         + 'the frame, the bounding box they occupy and how much of the frame they touch over a '
         + 'full turn. Read-only.',
@@ -250,9 +250,7 @@
           creature: ONE.properties.creature,
           points: {
             type: 'integer',
-            description: 'How many points to keep. The rungs used on the page are 40000, 625, '
-              + '40 and 1. Any number between 1 and the creature\'s point count is accepted; '
-              + 'it is turned into the nearest whole stride.',
+            description: 'Number of points to keep, from 1 through the full count.',
           },
         },
         required: ['creature', 'points'],
@@ -262,19 +260,15 @@
         const w = find(creature);
         if (!w) return oops('unknown creature: ' + creature, { known: known() });
         const want = Math.max(1, Math.min(w.n, Math.round(Number(points) || 0) || 1));
-        const stride = Math.max(1, Math.min(w.n, Math.round(w.n / want)));
-
-        // 画面が実際に残す点と同じ点を数える。規則は kami.pickOffset ひとつだけ
-        const off = (typeof kami === 'function' && kami.pickOffset)
-          ? kami.pickOffset(w.f, w.n, stride, w.loop || 1) : 0;
-        const shown = Math.ceil((w.n - off) / stride);
-
+        const shown = want;
+        const indices = kami.indices(w.f,w.n,shown,w.loop);
         const TS = shown > 2000 ? 6 : 24;
         const span = (w.loop || 1) * Math.PI * 2;
         let lit = 0, total = 0;
         let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
         const cells = new Set();                    // 2単位の升で「どこが灯ったか」を数える
-        for (let i = off; i < w.n; i += stride) {
+        for (let j = 0; j < shown; j++) {
+          const i = indices ? indices[j] : j;
           for (let s = 0; s < TS; s++) {
             const p = w.f(i, s * span / TS);
             const x = p[0], y = p[1];
@@ -295,12 +289,9 @@
           name_ja: w.name,
           points_requested: want,
           points_shown: shown,
-          stride,
-          start_index: off,
-          start_index_note: off
-            ? 'the first surviving index is not 0: for this creature index 0 is dead over the '
-              + 'whole turn, so the page starts from a living point instead'
-            : 'the surviving points are 0, ' + stride + ', ' + (2 * stride) + ', …',
+          stride: indices ? null : 1,
+          start_index: indices ? indices[0] : 0,
+          start_index_note: 'Reduced sets keep a stable prefix of the same point order, starting with the last remaining point.',
           samples: total,
           time_samples_per_point: TS,
           lit_fraction: total ? +(lit / total).toFixed(4) : 0,

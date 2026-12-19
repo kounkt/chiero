@@ -3,7 +3,7 @@
    一覧は見る場（2026-09-28 改装）:
      カードに置くのは 画・題・観測番号・点を減らす の四つだけ。
      止める・全画面・聴く・共有・式は作品の頁にある。一覧で同じ札を49回並べない。
-     点を減らすは一つのボタンが巡る（40,000 → 625 → 40 → 1 → 40,000。tsumami.js の cycle）。
+     画に触れると点が半分になり、つまみで1点ずつ調整できる。
 
    赤は一画面に一点（DIRECTIVE §0）:
      一覧では落款を消して作り、**いま見ている一体にだけ**付ける。
@@ -80,18 +80,17 @@ const TOKOYO_CARD = (() => {
     title.append(nm,num);
     title.setAttribute('aria-label',t(name+'の作品ページへ','Open '+name));
     bar.append(title);
-    const pts = document.createElement('button'); pts.type = 'button'; pts.className = 'card-pts';
-    bar.append(pts);
-    const thinner = TSUMAMI.thin(pts, () => k, {n:w.n, cycle:true, compact:true, art:box, slug:w.slug});
+    const thinner = TSUMAMI.thin(null, () => k, {n:w.n, art:box, slug:w.slug});
+    TSUMAMI.scale(bar,thinner,()=>k);
     box.setAttribute('aria-describedby','work-title-'+no);
     const path = title.getAttribute('href');
     const sync = () => {
-      title.href = path + (thinner.at() ? '?points='+k.shown() : '');
+      title.href = path + (k.shown()<w.n ? '?points='+k.shown() : '');
       if (o.head) {
         const compare = document.getElementById('cover-compare');
         if (compare) {
-          compare.hidden = !thinner.at();
-          if (!thinner.at()) { k.compare(false); compare.setAttribute('aria-pressed','false'); compare.textContent = t('元の姿を重ねる','Overlay original'); }
+          compare.hidden = k.shown()===w.n;
+          if (k.shown()===w.n) { k.compare(false); compare.setAttribute('aria-pressed','false'); compare.textContent = t('元の姿を重ねる','Overlay original'); }
         }
         const go = document.getElementById('enter');
         if (go) go.href = title.href;
@@ -99,12 +98,6 @@ const TOKOYO_CARD = (() => {
     };
     box.addEventListener('tokoyo:pointschange',sync);
     if (o.head) {
-      const label = document.createElement('span');
-      label.className = 'point-label';
-      label.textContent = t('点の数','Points');
-      pts.hidden = true;
-      bar.append(label);
-      TSUMAMI.scale(bar,thinner,()=>k);
       const compare = document.createElement('button');
       compare.id = 'cover-compare';
       compare.hidden = true; compare.type='button';
@@ -123,7 +116,7 @@ const TOKOYO_CARD = (() => {
     if (o.head) TSUMAMI.carry(document.getElementById('enter'),()=>k,TAU*(w.loop||1),overlay);
     fig.append(bar);
     fig.setAttribute('aria-label',t('観測 ','Observation ')+no+' '+name);
-    const titleId='work-title-'+no; title.id=titleId; pts.setAttribute('aria-describedby',titleId);
+    const titleId='work-title-'+no; title.id=titleId; bar.querySelector('input').setAttribute('aria-describedby',titleId);
     watch({fig, box, k});
     return {k, thinner};
   }
