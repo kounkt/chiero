@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<!-- 相手が理解すべき一文：当社が先に作ったあなたの事業の紹介ページは、トークに「そのまま」か「修正」と返すだけで、ご本人の内容に切り替えて公開するまで無料で受け取れる。 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あなたの事業の紹介ページの受け取り方｜株式会社CHIERO</title>
+<meta name="description" content="国税庁の公開情報をもとに当社が先に作った、非公式の紹介ページの受け取り方です。ご本人の内容に切り替えて公開するまで、費用はかかりません。">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/renewal/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fbf9f6;--bg2:#efece7;--ink:#1d1b19;--sub:#5f5952;--line:#d8d4cf;--acc:#5c5560;--accsoft:#e8e6ec;--paid:#2f4a3a;--paidsoft:#e6eee8;--jf:"Shippori Mincho","Hiragino Mincho ProN",serif;--bf:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bf);font-size:16px;line-height:1.9;letter-spacing:.02em;font-feature-settings:"palt";-webkit-font-smoothing:antialiased;line-break:strict;word-break:auto-phrase}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+p{margin:0 0 1em}
+.w{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
+.nw{white-space:nowrap}
+.hd{border-bottom:1px solid var(--line)}
+.hd .w{display:flex;align-items:center;justify-content:space-between;min-height:54px}
+.logo{font-weight:700;letter-spacing:.08em;font-size:14px;text-decoration:none}
+.hd small{font-size:14px;color:var(--sub)}
+/* 最初の画面 */
+.hero .w{padding-top:26px;padding-bottom:34px}
+.who{display:inline-block;margin:0 0 14px;font-size:14px;line-height:1.7;background:var(--accsoft);border-radius:8px;padding:6px 12px}
+h1{font-family:var(--jf);font-weight:700;font-size:clamp(1.9rem,8.6vw,3.2rem);line-height:1.35;letter-spacing:.02em;margin:0 0 14px}
+h1 .ln{display:block}
+.lead{font-size:17px;line-height:1.85;margin:0 0 20px;max-width:34em}
+.lead b{background:linear-gradient(transparent 62%,#e9dfc9 62%)}
+.acts{display:grid;gap:10px;max-width:520px}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:10px 20px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:17px;line-height:1.4}
+.btn small{display:block;font-size:14px;font-weight:500;opacity:.92}
+.btn::after{content:"";flex:0 0 auto;width:10px;height:10px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:4px}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.note{font-size:14px;color:var(--sub);line-height:1.8}
+.hero .note{margin:12px 0 0}
+section{padding:54px 0}
+section.alt{background:var(--bg2)}
+.lab{margin:0 0 6px;font-size:14px;letter-spacing:.14em;color:var(--acc);font-weight:500}
+h2{font-family:var(--jf);font-weight:700;font-size:clamp(1.5rem,6.4vw,2.2rem);line-height:1.45;margin:0 0 14px;letter-spacing:.02em}
+h2 .ln{display:inline-block}
+h3{font-size:18px;line-height:1.6;margin:0 0 8px}
+.sec-lead{margin:0 0 26px;max-width:36em}
+/* 手順の図 */
+.flow{list-style:none;margin:0;padding:0;display:grid}
+.flow li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:14px;padding:0 0 26px}
+.flow li::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:2px;background:var(--line)}
+.flow li:last-child::before{display:none}
+.flow .num{position:relative;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.flow .num svg{width:26px;height:26px}
+.flow .num b{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;line-height:24px;text-align:center;font-weight:700}
+.flow h3{margin:10px 0 4px}
+.flow p{margin:0;font-size:15.5px}
+.tag{display:inline-block;font-size:14px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--accsoft);white-space:nowrap;margin:0 0 4px}
+.say{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:2px 12px;font-weight:700;white-space:nowrap}
+.side{margin-top:6px;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.side p{margin:0}
+/* 受け取るとどうなるか */
+.mock{border:1px solid var(--line);border-radius:14px;background:#fff;padding:16px;max-width:520px}
+.mock .bar{display:flex;gap:6px;margin-bottom:10px}
+.mock .bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.mock .tt{font-family:var(--jf);font-weight:700;font-size:18px;margin:0}
+.mock .hr{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;margin-top:8px}
+.mock .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mock .row span{font-size:14px;border-radius:999px;padding:4px 12px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.mock .row span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mock .cap{margin:10px 0 0;font-size:14px;color:var(--sub)}
+.gets{display:grid;gap:22px}
+.inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inc li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;line-height:1.5;display:flex;gap:8px;align-items:center}
+.inc li svg{flex:0 0 18px;width:18px;height:18px}
+.free-band{margin-top:18px;border-left:4px solid var(--ink);background:#fff;padding:12px 16px;font-weight:700;line-height:1.7}
+/* 無料と有料 */
+.vs{display:grid;gap:14px}
+.vs .col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.vs .col.p{border:2px solid var(--paid)}
+.vs .head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.vs .head h3{margin:0}
+.vs .head span{font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
+.vs .col.p .head span{color:var(--paid)}
+.vs ul{margin:0;padding:0;list-style:none}
+.vs li{position:relative;padding:0 0 10px 28px;font-size:15.5px;line-height:1.75}
+.vs li svg{position:absolute;left:0;top:4px;width:18px;height:18px}
+.vs .foot{margin:6px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+/* 頼めること */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .scene{background:var(--paidsoft);padding:18px}
+.card .scene .k{font-size:14px;font-weight:700;color:var(--paid);letter-spacing:.06em;margin:0 0 4px}
+.card .scene p{margin:0;font-family:var(--jf);font-size:17.5px;line-height:1.8;font-weight:500}
+.card .body{padding:18px}
+.card .body h3{font-size:19px}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.price b{font-size:18px}
+.price span{font-size:14px;color:var(--sub)}
+.cond{margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--sub);line-height:1.8}
+.card .btn{margin-top:14px}
+.quote{margin-top:18px;background:#fff;border:1px dashed var(--line);border-radius:14px;padding:18px}
+.quote p{margin:0 0 10px}
+.quote p:last-child{margin:0}
+/* よくある質問 */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 10px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 44px 16px 18px;font-weight:700;position:relative;line-height:1.6;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";position:absolute;right:18px;top:15px;color:var(--acc)}
+.faq details[open] summary::after{content:"－"}
+.faq details p{margin:0;padding:0 18px 18px;font-size:15.5px}
+/* 次の一歩 */
+.next .says{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px}
+.next .says li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15.5px;line-height:1.6}
+.next .acts{max-width:none}
+footer{border-top:1px solid var(--line);padding:30px 0 48px;font-size:14px;color:var(--sub);line-height:1.85}
+footer p{margin:0 0 10px}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:760px){
+  .hero .w{padding-top:52px;padding-bottom:60px}
+  .acts{grid-template-columns:1fr 1fr;max-width:640px}
+  .flow{grid-template-columns:repeat(4,1fr);gap:18px}
+  .flow li{grid-template-columns:1fr;padding:0;align-content:start}
+  .flow li::before{left:62px;right:-18px;top:27px;bottom:auto;width:auto;height:2px}
+  .gets{grid-template-columns:1fr 1fr;align-items:start}
+  .vs{grid-template-columns:1fr 1fr}
+  .card{display:grid;grid-template-columns:1fr 1.25fr}
+  .card .scene{display:flex;flex-direction:column;justify-content:center;padding:28px}
+  .next .says{grid-template-columns:1fr 1fr}
+}
+#hp-plans p{text-wrap:pretty}
+#hp-plans h3{margin:1.5em 0 .6em;text-wrap:balance}
+#hp-plans .card h3{margin-top:0}
+#hp-plans .price b{color:var(--paid);font-size:clamp(16px,4.4vw,18px)}
+#hp-plans .terms,#hp-plans details a,.col.p a{display:inline-flex;align-items:center;min-height:44px;color:var(--paid);text-decoration:underline}
+#hp-plans table{font-size:15px;margin-bottom:16px}
+#hp-plans caption{padding:12px}
+#menu{border-top:1px solid var(--line)}
+#hp-plans .rates{width:100%;border-collapse:collapse;text-align:left}
+.rates th,.rates td{padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.rates b{white-space:nowrap;color:var(--paid)}
+#hp-monthly .price b{font-size:clamp(16px,4.4vw,18px);color:var(--paid)}
+#hp-monthly .body p+p,#hp-monthly h3,#hp-monthly .faq{margin-top:1em}
+#hp-monthly .terms{display:inline-flex;align-items:center;min-height:44px;color:var(--paid);text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="hd"><div class="w"><a class="logo" href="https://chiero.jp/">CHIERO</a><small>紹介ページの受け取り</small></div></header>
+
+<main>
+<div class="hero"><div class="w">
+  <p class="who">当社が国税庁の公開情報をもとに先に作った、あなたの事業の<b>非公式の紹介ページ</b>のご案内です。</p>
+  <h1><span class="ln">あなたの事業の</span><span class="ln">紹介ページを、</span><span class="ln">無料で受け取れます。</span></h1>
+  <p class="lead">営業時間や連絡先など<b>ご本人の内容に切り替えて、了承をいただいて公開するまで、費用はかかりません。</b>最初のご連絡のあと、このトークで見本をご確認いただきます。見本をご希望の方は<span class="say">そのまま</span>か<span class="say">修正</span>と返してください。</p>
+  <div class="acts">
+    <a class="btn" href="https://line.me/R/oaMessage/@980wypbo/?%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE" rel="nofollow"><span><small>今の掲載内容で見本をもらう</small>「そのまま」と送る</span></a>
+    <a class="btn alt" href="https://line.me/R/oaMessage/@980wypbo/?%E4%BF%AE%E6%AD%A3" rel="nofollow"><span><small>このあと直したい所を1つ伺います</small>「修正」と送る</span></a>
+  </div>
+  <p class="note">スマホで LINE が開いたら、入力された言葉を確かめて送ってください。開かない場合は、元のトークに同じ言葉を送ってください。</p>
+</div></div>
+
+<section class="alt" id="flow"><div class="w">
+  <p class="lab">STEP</p>
+  <h2><span class="ln">受け取りは、</span><span class="ln">4つの手順です。</span></h2>
+  <p class="sec-lead">最初のご連絡で受付は済んでいます。名称や所在地の再入力は不要です。このご案内は、そのあと当社から「そのまま」か「修正」とお返しくださいとお送りした方のためのものです。どの手順も、費用はかかりません。</p>
+  <ol class="flow">
+    <li><div class="num"><b>1</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 11c0-4 3.6-7 8-7s8 3 8 7-3.6 7-8 7c-1 0-2-.1-3-.4L5 20l1-3.2C4.8 15.7 4 13.5 4 11z"/></svg></div><div><h3>トークに返す</h3><span class="tag">無料</span><p><span class="say">そのまま</span>か<span class="say">修正</span>の言葉だけを送ります。</p></div></li>
+    <li><div class="num"><b>2</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 6h14v9H9l-4 3z"/><path d="M9 10h6"/></svg></div><div><h3>直す所を1つ伝える</h3><span class="tag">無料</span><p>「修正」の方には、当社から直したい所を1つ伺います。「そのまま」の方は、この手順はありません。</p></div></li>
+    <li><div class="num"><b>3</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><div><h3>見本が届く</h3><span class="tag">無料</span><p>初回の見本を、このトークにお送りします。</p></div></li>
+    <li><div class="num"><b>4</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h3>確かめて公開</h3><span class="tag">無料</span><p>公開する前に、掲載を決められる方に内容をご確認いただき、了承を得てから公開します。</p></div></li>
+  </ol>
+  <div class="side"><p>届いた案内の言葉が違う時は、その案内のとおりに返してください。</p></div>
+</div></section>
+
+<section id="gets"><div class="w">
+  <p class="lab">AFTER</p>
+  <h2><span class="ln">受け取ると、</span><span class="ln">こうなります。</span></h2>
+  <p class="sec-lead">今のページには、名称・所在地・法人番号の指定日など、公開データにある事実が載っています（公開中）。受け取ると、ご本人の確認が済んだページに切り替わり、ご本人からいただいた営業時間や写真などを、了承をいただいてから足して公開します。元のページで「公式ページに切り替わります」とご案内しているのは、この確認済みのページへの切り替えのことです。</p>
+  <div class="gets">
+    <div class="mock" aria-label="受け取った後のページのイメージ">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <p class="tt">（お店・会社の名前）</p>
+      <div class="hr"><span>営業時間</span><span>（いただいた時間）</span><span>定休日</span><span>（いただいた曜日）</span></div>
+      <div class="row"><span class="on">予約する</span><span>LINE</span><span>Instagram</span><span>地図</span></div>
+      <p class="cap">イメージです。ご本人からいただいた営業時間や写真などを掲載します。</p>
+    </div>
+    <div>
+      <ul class="inc">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>営業時間・定休日</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>電話・お問い合わせ先</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>予約のボタン</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram・LINE へのリンク</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s6-5.5 6-10a6 6 0 0 0-12 0c0 4.5 6 10 6 10z"/><circle cx="12" cy="11" r="2"/></svg>地図</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/></svg>メニュー</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>写真</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>確認済みのページ</li>
+      </ul>
+      <p class="free-band">ここまでが受け取りです。受け取りは無料です。</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt" id="free-paid"><div class="w">
+  <p class="lab">FREE / PAID</p>
+  <h2><span class="ln">無料の受け取りと、</span><span class="ln">有料で頼める事</span></h2>
+  <p class="sec-lead">紹介ページの受け取り、了承後の公開、掲載、誤記の訂正、削除は無料です。別の案内ページの制作、公開後の定期更新、動画編集は、別途注文した場合に料金がかかります。</p>
+  <div class="vs">
+    <div class="col">
+      <div class="head"><h3>無料の受け取り</h3><span>費用なし</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>初回の見本（今の内容のまま、または直したい所を1つ）</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ご本人の内容に切り替えた、確認済みのページ</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ご確認と了承のあとの公開</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>ページの削除（その日のうちに）</li>
+      </ul>
+    </div>
+    <div class="col p">
+      <div class="head"><h3>有料で頼める事</h3><span>ご注文の時だけ</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><a href="#hp-plans">案内ページの追加</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><a href="#hp-monthly">更新おまかせ（月額の保守）</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><a href="#menu">解説動画の編集（別申込）</a></li>
+      </ul>
+      <p class="foot">お見積もりまでは無料です。ご注文まで費用はかかりません。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="hp-plans" aria-labelledby="hp-plans-title"><div class="w">
+  <p class="lab">紹介ページの料金</p>
+  <h2 id="hp-plans-title"><span class="ln">紹介ページは無料です。</span><span class="ln">追加制作と更新の料金</span></h2>
+  <p class="sec-lead">紹介ページの受け取り、了承後の公開、掲載、誤記の訂正、削除は無料です。別の案内ページの制作、公開後の定期更新、動画編集は、別途注文した場合に料金がかかります。</p>
+  <table class="rates">
+    <caption>受け取り・追加制作・更新の料金（税込）</caption>
+    <tbody>
+      <tr><th scope="row">紹介ページの受け取り</th><td><b>無料</b><br>了承後の公開・掲載も無料</td></tr>
+      <tr><th scope="row">案内を1ページ追加</th><td><b>9,800円</b>（1回払い）<br>注文後にカード前払い</td></tr>
+      <tr><th scope="row">案内を2ページ追加</th><td><b>17,800円</b>（1回払い）<br>注文後にカード前払い</td></tr>
+      <tr><th scope="row">更新おまかせ<br>（月額の保守）</th><td><b>月額3,300円（税込）</b><br>初期費用0円。初回1か月、初月から解約可。以後、解約まで1か月ごとに自動更新します。<br>1契約期間に2回まで。入金済みの期間内に必要な素材がそろった時点で1回と数えます。<br>注文後にカード前払い。初回決済からサービスを開始し、以後は毎月同日（協定世界時基準、該当日がない月は末日）に自動決済します。次回決済日時は日本時間でお知らせします。<br>同じ公式LINEに「保守を解約」とお知らせください。次回決済日の3日前の23時59分（日本時間）までに届けば今期末で終了し、次回請求はありません。期限後に届いた場合は次の1か月分を決済し、次期末で終了します。<br><a href="#hp-monthly" style="text-decoration:underline">更新・解約の詳細を見る</a></td></tr>
+    </tbody>
+  </table>
+  <h3>案内ページの追加制作</h3>
+  <p class="sec-lead">紹介ページを受け取ったあと、別のURLで案内したい内容があれば、ページを追加できます。</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:16px;margin:24px 0">
+    <article class="card">
+      <div class="scene"><p class="k">使い方の例</p><p>初めての方へのご案内</p></div>
+      <div class="body"><h3>案内を1ページ追加</h3>
+        <p>持ち物と所要時間をまとめて、予約の返信にURLを添えられます。</p>
+        <div class="price"><b>9,800円（税込・1回払い）</b></div>
+        <p>初稿まで約3営業日。修正は1回まで。</p>
+        <a class="btn alt" href="/hp-uketori/sample/">初来店の案内見本を見る</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="scene"><p class="k">使い方の例</p><p>体験と通常クラスのご案内</p></div>
+      <div class="body"><h3>案内を2ページ追加</h3>
+        <p>体験用と通常クラス用に分け、参加するクラスのURLだけを送れます。</p>
+        <div class="price"><b>17,800円（税込・1回払い）</b></div>
+        <p>初稿まで約5営業日。修正は全体で2回まで。</p>
+      </div>
+    </article>
+  </div>
+  <h3>どちらにも含まれること</h3>
+  <p>LINEでいただいたメモをもとに、当社が各ページに1テーマずつ、本文800字までの文章を作ります。写真は各ページ3枚まで載せます。各ページに専用のURLが付き、紹介ページから開けます。2ページの場合は互いに行き来できます。</p>
+  <p>当社サイトでの掲載は元の紹介ページを掲載している間です。追加制作だけなら月額料金や自動更新はありません。独自ドメイン、他のサイトへの移転、撮影、予約システムなど外部システムの構築、定期更新は含みません。</p>
+  <h3>今の紹介ページを見ながら相談できます</h3>
+  <p>すでにある紹介ページを見て、別に案内したいことだけをお知らせください。見積もりから原稿の確認まで、同じLINEでやりとりできます。</p>
+  <p>たとえば「<span class="say">見積もり希望</span>　初来店の持ち物を1ページにまとめたい」とお送りください。ご注文まで費用はかかりません。</p>
+  <div class="faq" style="margin-top:24px">
+    <details><summary>ほかの作り方と費用を比べる</summary>
+      <p>表の最初の5種類はホームページを新しく作る場合です。CHIEROの欄には、案内ページの追加制作と公開後の更新代行を分けて載せています。</p>
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;overflow-wrap:anywhere;text-align:left">
+        <caption>2026年12月19日に確認した料金</caption>
+        <thead><tr><th scope="col" style="width:35%">作り方</th><th scope="col">費用と条件</th></tr></thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--line)"><th scope="row" style="padding:12px 8px;vertical-align:top">自分で作る</th><td style="padding:12px 8px"><b>月590〜1,331円相当</b><br>年払い・12か月契約。初期費用はグーペで3,630円</td></tr>
+          <tr style="border-top:1px solid var(--line)"><th scope="row" style="padding:12px 8px;vertical-align:top">月額で制作を頼む</th><td style="padding:12px 8px">初期費用はいずれも0円。出典順に、月2,980円は更新月1回（最低12か月）、月5,478円は文字・画像の修正月1回（月払い）、月12,000円は更新回数の記載なし（最低1年）です。</td></tr>
+          <tr style="border-top:1px solid var(--line)"><th scope="row" style="padding:12px 8px;vertical-align:top">低価格の制作会社・サービス</th><td style="padding:12px 8px"><b>一括22,000〜55,000円</b><br>1〜最大5ページ。維持費は契約次第</td></tr>
+          <tr style="border-top:1px solid var(--line)"><th scope="row" style="padding:12px 8px;vertical-align:top">制作会社に5ページを頼む</th><td style="padding:12px 8px">出典順に、最大5ページで330,000円、5ページで約242,000円から、5ページで385,000円から。後の2例は開始額です。</td></tr>
+          <tr style="border-top:1px solid var(--line)"><th scope="row" style="padding:12px 8px;vertical-align:top">個人に頼む</th><td style="padding:12px 8px">出典順に、6ページまで176,000円、1〜3ページ165,000円、ページ数の記載がない例は約150,000円にテンプレート購入費が別途かかります。</td></tr>
+          <tr style="border-top:1px solid var(--line)"><th scope="row" style="padding:12px 8px;vertical-align:top">CHIEROで案内を追加</th><td style="padding:12px 8px"><b>一括9,800円／17,800円</b><br>1／2ページ。追加制作だけなら月額0円</td></tr>
+          <tr style="border-top:1px solid var(--line)"><th scope="row" style="padding:12px 8px;vertical-align:top">CHIEROで公開後の更新を頼む</th><td style="padding:12px 8px"><b>月3,300円（税込）</b><br>任意。初期0円、1契約期間に2回まで。解約後も掲載可</td></tr>
+        </tbody>
+      </table>
+      <p>2026年12月19日に各社の公開料金ページで調べた表示額をもとに、作り方ごとに3件を比較しました。契約期間や制作内容などの条件は各社で違います。概算や最低料金も含み、実際の見積額はこの範囲を超えることがあります。税別と明記された金額には10％を加え、税の扱いが分からないものは表示額を使いました。</p>
+      <p><b>出典一覧</b><br>自分で作る<br><a style="text-decoration:underline" href="https://studio.design/ja/pricing">Studio</a> ／ <a style="text-decoration:underline" href="https://www.jimdo.com/jp/pricing/">ジンドゥー</a> ／ <a style="text-decoration:underline" href="https://goope.jp/service/price/">グーペ</a></p>
+      <p>月額で制作を頼む<br><a style="text-decoration:underline" href="https://uparia.com/price">uparia</a> ／ <a style="text-decoration:underline" href="https://rakusuku-web.com/plan/">ラクスク</a> ／ <a style="text-decoration:underline" href="https://gdesign.nagoya/price">ジーデザイン</a></p>
+      <p>低価格の制作会社・サービス<br><a style="text-decoration:underline" href="https://easypage.office-tokyo.com/">easy PAGE</a> ／ <a style="text-decoration:underline" href="https://all-standard.co.jp/homepage/">株式会社オールスタンダード</a> ／ <a style="text-decoration:underline" href="https://x-factory.tech/lp/site">xFactory</a></p>
+      <p>制作会社に5ページを頼む<br><a style="text-decoration:underline" href="https://falxter.co.jp/services/corporate-website/">FALXTER株式会社</a> ／ <a style="text-decoration:underline" href="https://kuuport.co.jp/price/">株式会社kuuport</a> ／ <a style="text-decoration:underline" href="https://pengi-n.co.jp/pricing/">株式会社PENGIN</a></p>
+      <p>個人に頼む<br><a style="text-decoration:underline" href="https://inori3745.com/plan">inori</a> ／ <a style="text-decoration:underline" href="https://www.valutto-design.com/service/valutto-hp/">Valutto Design</a> ／ <a style="text-decoration:underline" href="https://www.sbdesign.jp/price/">SBDESIGN</a></p>
+    </details>
+    <h3>追加制作についてよくある質問</h3>
+    <details><summary>いつ支払いますか？</summary><p>見積もりを確認し「注文します」と返信したあと、同じLINEに決済リンクをお送りします。Stripeの画面でカードで前払いをお願いします。ご注文は入金の時点で成立します。入金前の訂正・取消は決済画面を閉じ、同じトークでお知らせください。通信料やご自身で契約した予約サービス等の費用は、ご自身でお支払いください。</p></details>
+    <details><summary>いつから日数を数えますか？</summary><p>入金と素材がそろった翌営業日から数えます。土日祝日は除きます。修正点は各案を受け取ってから7日以内にまとめてお送りください。修正はご依頼の翌営業日から、公開はご了承の翌営業日から、どちらも2営業日が目安です。ご注文と異なる箇所は回数に含めず無料で直します。</p></details>
+    <details><summary>原稿と写真はどう扱いますか？</summary><p>文章とページの制作にAIを使います。公開してよい内容と、掲載する権利のある写真だけをお送りください。原稿を確認いただき、ご了承のあとに公開します。</p></details>
+    <details><summary>注文を取り消せますか？</summary><p>取消は同じトークでお知らせください。制作を始める前にLINEでご連絡します。着手前の取消は全額返金します。着手後のお客様都合の取消には返金できません。入金翌日から14日以内に素材がそろわない場合は注文を取り消し、全額返金します。当社都合で納品できない場合も全額返金します。誤請求分は返金します。</p></details>
+  </div>
+  <a class="terms" href="/tokushoho/#hp-plans">追加制作の取引条件を読む</a>
+</div></section>
+<section id="hp-monthly" aria-labelledby="hp-monthly-title"><div class="w">
+  <p class="lab">公開後の更新代行（任意）</p>
+  <h2 id="hp-monthly-title"><span class="ln">来月の休みと写真を</span><span class="ln">LINEで送って更新</span></h2>
+  <p class="sec-lead">紹介ページの受け取りも、ご了承後の公開も、そのまま掲載を続けるのも無料です。</p>
+  <article class="card">
+    <div class="scene"><p class="k">月2回の使い方</p><p>月末に翌月の休みを載せ、月の途中で新商品の写真を差し替えます。店頭のQRコードはそのまま使えます。</p></div>
+    <div class="body">
+      <h3>更新おまかせ（月額の保守）</h3>
+      <div class="price"><b style="white-space:nowrap">月額3,300円（税込）</b></div>
+      <p>初期費用0円。初回1か月、初月から解約可。以後、解約まで1か月ごとに自動更新します。1契約期間に2回まで。入金済みの期間内に必要な素材がそろった時点で1回と数えます。ご依頼のない月も同額で、残りの回数は繰り越せません。</p>
+      <p>紹介ページの受け取り、了承後の公開、掲載、誤記の訂正、削除は無料です。別の案内ページの制作、公開後の定期更新、動画編集は、別途注文した場合に料金がかかります。</p>
+      <p>紹介ページと購入済みの案内ページ（最大2ページ）から、1回につき1ページを選べます。文章は計300字、写真は2枚までです。素材がそろった翌営業日から約3営業日で確認用の案をお送りします。ご了承の翌営業日から約2営業日で同じURLに公開します。土日祝日は除きます。</p>
+      <p>追加制作の1回払いとは別の契約です。注文後にカード前払い。初回決済からサービスを開始し、以後は毎月同日（協定世界時基準、該当日がない月は末日）に自動決済します。次回決済日時は日本時間でお知らせします。</p>
+      <p>同じ公式LINEに「保守を解約」とお知らせください。次回決済日の3日前の23時59分（日本時間）までに届けば今期末で終了し、次回請求はありません。期限後に届いた場合は次の1か月分を決済し、次期末で終了します。</p>
+      <p>解約料はありません。お客様都合の途中解約は日割り返金を行いません。当社都合で当期のサービスを提供できない場合は当期分を全額返金し、以後の請求を止めます。誤請求分は返金します。</p>
+    </div>
+  </article>
+  <h3>更新を頼むには</h3>
+  <p>紹介ページを受け取った公式LINEに「<span class="say">見積もり希望</span>　毎月の休みを更新したい」とお送りください。見積もりは無料です。条件を確認し「注文します」と返信したあと、カードでお支払いください。ご注文は入金の時点で成立します。入金前の訂正・取消は決済画面を閉じ、同じトークでお知らせください。</p>
+  <p>更新作業にはAIを使います。公開してよい文章と、掲載する権利のある写真だけをお送りください。別のページの変更や、ご了承後の追加変更は別の1回として数えます。告知を後日取り下げる作業も1回分です。</p>
+  <p>誤記の訂正、当社の作業ミスの修正、ページの削除は無料で、回数に含めません。新しいページの制作、原稿の書き起こし、撮影、構成の変更、独自ドメイン、外部サービスの設定変更、即日対応は含みません。</p>
+  <p>契約期間中に素材がそろった分は、期間終了後も追加料金なしで対応します。解約後も紹介ページは無料で掲載を続けます。追加ページの掲載は元の紹介ページの掲載中に限ります。元ページの削除は無料で当日中に行い、追加ページも非公開にします。削除時は当日中に保守を即時解約し、次回以降の請求はありません。未公開の変更は反映しません。</p>
+  <div class="faq">
+    <details><summary>解約後もページは残りますか？</summary><p>紹介ページは引き続き無料で掲載します。追加した案内ページも、元の紹介ページを掲載している間は残ります。契約期間中に素材がそろったご依頼には、期間終了後も追加料金なしで対応します。元の紹介ページを削除すると、追加ページも非公開になり、未公開の変更は反映しません。</p></details>
+  </div>
+  <a class="terms" href="/tokushoho/#hp-monthly">更新おまかせの取引条件を読む</a>
+</div></section>
+<section id="menu"><div class="w">
+  <p class="lab">別のお申し込み</p>
+  <h2>動画編集を頼みたい方へ</h2>
+  <article class="card">
+    <div class="scene"><p class="k">届いたあとの使い方の例</p><p>届いた動画を YouTube に載せ、事業の説明を、話した声と図で見てもらえる形にできます。</p></div>
+    <div class="body">
+      <h3>解説動画の編集</h3>
+      <p>ご用意いただいた声（録音）から、図解・字幕・効果音・BGM を付けて、横長の解説動画に仕上げます。</p>
+      <div class="price"><b>お試し 9,800円</b><span>税込・1本・15分まで・1社1回</span></div>
+      <ul class="cond">
+        <li>単発 14,800円（1本）／月4本 39,800円（1か月ごと）。料金は、サービス開始時の初期価格です。今後変わることがあります。</li>
+        <li>お申し込みは動画編集のページから。お返事はメールで、お支払いは作り始める前（前払い）です。</li>
+      </ul>
+      <a class="btn alt" href="https://chiero.jp/video-edit/"><span><small>見本と条件を見る</small>動画編集のページへ</span></a>
+    </div>
+  </article>
+</div></section>
+
+<section class="alt" id="faq"><div class="w faq">
+  <p class="lab">FAQ</p>
+  <h2>よくある質問</h2>
+  <details><summary>「非公式の紹介ページ」とは何ですか？</summary><p>当社（株式会社CHIERO）が先に作った紹介ページで、その会社やお店の公式サイトではありません。ページ自体にも、そのことを書いています。</p></details>
+  <details><summary>載っている情報は、どこから来ていますか？</summary><p>国税庁の法人番号公表サイトの公開情報をもとにしています。名称・所在地・法人番号の指定日など、公開データにある事実です。</p></details>
+  <details><summary>費用は、いつかかりますか？</summary><p>紹介ページの受け取り、了承後の公開、掲載、誤記の訂正、削除は無料です。別の案内ページの制作、公開後の定期更新、動画編集は、別途注文した場合に料金がかかります。</p></details>
+  <details><summary>公開される前に、内容を確かめられますか？</summary><p>現在の公表情報は掲載中です。変更分は、掲載を決められる方に見本をご確認いただき、了承を得てから公開します。</p></details>
+  <details><summary>ページの番号はどこで分かりますか？</summary><p>紹介ページの URL の最後にある、英数字4字です（chiero.jp/hp/都道府県/〈4字〉/ の〈4字〉）。</p></details>
+  <details><summary>ページを削除したい時は？</summary><p>当社からの案内に書いてある「削除 〈4字の番号〉」を、このトークにお送りください。その日のうちに削除します。</p></details>
+  <details><summary>送った内容は、何に使われますか？</summary><p>無料受付でいただく情報はページの作成と返信にだけ使います。有料注文の内容やお支払いの記録は、制作・更新とご連絡のほか、契約・請求・返金の管理に使います。</p></details>
+  <details><summary>電話がかかってきたりしますか？</summary><p>当社から事業者への電話連絡は行いません。紹介ページのやりとりは、このトークで行います。</p></details>
+</div></section>
+
+<section class="next" id="next"><div class="w">
+  <p class="lab">NEXT</p>
+  <h2>受け取り・見積もり・削除・解約の返信例</h2>
+  <ul class="says">
+    <li><span class="say">そのまま</span><span>今の掲載内容で、初回の見本を受け取る（無料）</span></li>
+    <li><span class="say">修正</span><span>このあと直したい所を1つ伺い、初回の見本を受け取る（無料）</span></li>
+    <li><span class="say">見積もり希望</span><span>頼みたい事を1つ添えて送ると、同じトークにお見積もりが届く（ご注文まで費用なし）</span></li>
+    <li><span class="say">削除 〈4字の番号〉</span><span>ページを、その日のうちに削除する</span></li>
+    <li><span class="say">保守を解約</span><span>更新おまかせを終了する（<a href="#hp-monthly">解約期限を確認する</a>）</span></li>
+  </ul>
+  <div class="acts">
+    <a class="btn" href="https://line.me/R/oaMessage/@980wypbo/?%E3%81%9D%E3%81%AE%E3%81%BE%E3%81%BE" rel="nofollow"><span><small>今の掲載内容で見本をもらう</small>「そのまま」と送る</span></a>
+    <a class="btn alt" href="https://line.me/R/oaMessage/@980wypbo/?%E4%BF%AE%E6%AD%A3" rel="nofollow"><span><small>このあと直したい所を1つ伺います</small>「修正」と送る</span></a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <p>このページで案内している紹介ページは、国税庁 法人番号公表サイトの公開情報をもとに株式会社CHIEROが作成した非公式のページで、各事業者の公式サイトではありません。</p>
+  <p>運営：株式会社CHIERO ／ 掲載内容の削除・訂正：<a href="mailto:chiero@chiero.jp">chiero@chiero.jp</a></p>
+  <nav><a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a><a href="https://chiero.jp/privacy/">個人情報の取り扱い</a><a href="https://chiero.jp/hp/">全国の新しい事業者</a></nav>
+</div></footer>
+</body>
+</html>
