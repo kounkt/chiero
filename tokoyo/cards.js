@@ -1,8 +1,8 @@
 /* 共通カード。画面外では式と操作状態だけを持ち、描画は kami.lazy に任せる。
 
    一覧は見る場（2026-09-28 改装）:
-     カードに置くのは 画・題・観測番号・点を減らす の四つだけ。
-     止める・全画面・聴く・共有・式は作品の頁にある。一覧で同じ札を49回並べない。
+     カードに置くのは 画・題・観測番号・点の操作と共有。
+     止める・全画面・聴く・式は作品の頁にある。一覧で同じ札を49回並べない。
      画に触れると点が半分になり、つまみで1点ずつ調整できる。
 
    赤は一画面に一点（DIRECTIVE §0）:
@@ -129,6 +129,17 @@ const TOKOYO_CARD = (() => {
     const overlay = o.head ? fig.querySelector('#cover-compare') : null;
     TSUMAMI.carry(title,()=>k,TAU*(w.loop||1),overlay);
     if (o.head && document.getElementById('enter')) TSUMAMI.carry(document.getElementById('enter'),()=>k,TAU*(w.loop||1),overlay);
+    if (window.TOKOYO_SHARE) {
+      const button = (o.head && document.getElementById('shore-share')) || document.createElement('button');
+      if (o.head) {
+        button.id = 'shore-share';
+        document.getElementById('shore-audio').after(button);
+      } else {
+        button.className = 'piece-share';
+        bar.append(button);
+      }
+      TOKOYO_SHARE.bind(button,w,name,()=>k,overlay,!o.head);
+    }
     fig.append(bar);
     fig.setAttribute('aria-label',t('観測 ','Observation ')+no+' '+name);
     const titleId=o.shore?'shore-title':'work-title-'+no; title.id=titleId; bar.querySelector('input').setAttribute('aria-describedby',titleId);

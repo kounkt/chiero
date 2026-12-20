@@ -26,7 +26,7 @@
   }
   art.replaceChildren();
   k = create(size());
-  const state = new URLSearchParams(location.hash.slice(1));
+  const state = new URLSearchParams(location.hash.includes("at=") ? location.hash.slice(1) : location.search);
   const atEntry = Number(state.get('at'));
   if (state.get('paused') === '1') k.hold();
   if (state.has('at') && Number.isFinite(atEntry) && atEntry>=0 && atEntry<=period) k.seek(atEntry);
@@ -124,14 +124,24 @@
     }
     setTimeout(()=>$('copy').textContent=tr('式をコピー','Copy the equation'),2400);
   };
-  const obs = document.querySelectorAll('.obs p');
-  const read = p => p.innerText.trim().replace(/\n/g,en?' ':'');
-  const canonical = document.querySelector('[rel=canonical]').href;
-  TSUMAMI.share($('share'),{
-    title:document.title, top:document.querySelector('.no').textContent, name:w.name,
-    file:'tokoyo-'+w.slug.slice(0,3),lead:read(obs[0]),tail:read(obs[obs.length-1]),
-    get url(){ return canonical+(k.shown()<w.n ? '?points='+k.shown() : ''); }
-  },()=>k);
+  if (window.TOKOYO_SHARE) {
+    const name = en ? document.querySelector('.gloss').textContent.split(' — ').pop() : w.name;
+    const top = document.createElement('button');
+    top.id = 'room-share';
+    document.querySelector('.room-top').insertBefore(top,document.querySelector('.lang-link'));
+    TOKOYO_SHARE.bind(top,w,name,()=>k,$('compare'));
+    TOKOYO_SHARE.bind($('share'),w,name,()=>k,$('compare'));
+    const prompt = () => {
+      const n = k.shown().toLocaleString('en-US');
+      $('share').lastChild.textContent = k.shown() < w.n
+        ? tr(n+'点をシェア','Share '+n+(k.shown()===1?' point':' points'))
+        : tr('この瞬間をシェア','Share this moment');
+    };
+    art.addEventListener('tokoyo:pointschange',prompt);
+    prompt();
+  } else {
+    $('share').onclick = () => navigator.clipboard?.writeText(location.href);
+  }
   if (crypto.subtle) crypto.subtle.digest('SHA-256',new TextEncoder().encode(k.src)).then(buf=>{
     const hash = [...new Uint8Array(buf)].map(v=>v.toString(16).padStart(2,'0')).join('');
     if ($('sha').textContent.trim() !== 'sha256:'+hash)
