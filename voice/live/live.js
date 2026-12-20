@@ -3,6 +3,7 @@ import {desks,turn,fresh} from './desk.js'
 import {detector} from './vad.js'
 const $=id=>document.getElementById(id), meter=document.querySelector('.meter div'), btns=[...document.querySelectorAll('[data-name]')];
 let name='チエロくん',worker=null,ctx=null,stream=null,audioInput,source,player,active=false,ready=false,listen=false,micWanted=false,busy=false,gen=0,token=0,idle,timeout,local=fresh(),key='',drafted=false,loaded=false;
+let lastAudio=null,answerPending=false;
 const status=s=>$('status').textContent=s;
 function note(s){$('message').textContent=s}
 function bubble(label,text,mine=false){
@@ -10,7 +11,7 @@ function bubble(label,text,mine=false){
  b.textContent=label;p.append(b,document.createTextNode(text));if(mine)p.className='mine';
  const log=$('scroll');log.append(p);if(log.children.length>14)log.firstChild.remove();log.scrollTop=log.scrollHeight;
 }
-function block(v){busy=v;btns.forEach(b=>b.disabled=v);$('ask').disabled=v;$('skip').hidden=!v}
+function block(v){busy=v;btns.forEach(b=>b.disabled=v);$('ask').disabled=v;$('skip').hidden=!player;$('replay').hidden=v||!lastAudio}
 function listenOff(){
  clearTimeout(idle);listen=false;
  audioInput?.port.postMessage(false);
@@ -25,7 +26,7 @@ function closeMic(){
  $('mic').textContent='マイクを使う';
 }
 function resetSound(){
- clearTimeout(timeout);listenOff();++token;
+ clearTimeout(timeout);listenOff();++token;answerPending=false;
  if(player){player.onended=null;try{player.stop()}catch{}player.disconnect();player=null}
  block(false);
 }
@@ -89,7 +90,7 @@ function handoff(r){
  $('handoff').append($('gift'))
 }
  $('text').blur()
- if($('handoff').getBoundingClientRect().top>innerHeight*.64)$('scroll').scrollIntoView({block:'start'})
+ if($('handoff').getBoundingClientRect().top>innerHeight*.64||$('status').getBoundingClientRect().top<0)$('status').scrollIntoView({block:'start'})
 }
 async function copyRoute(){
  try{await navigator.clipboard.writeText($('direct').href);$('feedback').textContent='相談先のURLをコピーしました。'}
@@ -105,7 +106,7 @@ $('share').onclick=async()=>{
 function say(text,initial=false){
  if(!active||!text.trim())return;
  resetSound();block(true);note('');
- if(!initial){bubble('あなた',text,true);$('text').value=''}
+ if(!initial){lastAudio=null;bubble('あなた',text,true);$('text').value=''}
  const id=token;status('お答えを考えています…');
  if(!worker||!ready){
  const r=turn(local,text,name);bubble(name,r.answer);handoff(r);standby();return
@@ -117,22 +118,61 @@ function receive(d){
  if(d.failed){resetSound();closeMic();note('うまく処理できませんでした。文字でご相談ください。');standby();return}
  if('recognized' in d){
  const text=d.recognized.trim();
- if(!text){closeMic();note('うまく聞き取れませんでした。文字でも相談でき、総合窓口に直接ご連絡いただけます。');if(!key)handoff({key:'other',done:true,notes:[],topic:'ai'});standby();return}
+ if(!text){
+  closeMic();if(!key)handoff({key:'other',done:true,notes:[],topic:'ai'});
+  say('うまく聞き取れませんでした。文字でのご相談や、下の窓口もご利用いただけます。',true);return
+ }
  if(/^(終了|会話を終わります|通話を終了|終わりにします|通話を終了して)[。！!？?]*$/.test(text)){end();return}
  say(text);return
  }
- if(d.result){bubble(name,d.result.answer);handoff(d.result);return}
+ if(d.result){
+  bubble(name,d.result.answer);handoff(d.result);
+  answerPending=!!ctx&&!!d.result.key;
+  if(answerPending){status('返答を読み上げます…');watch(token)}
+  return
+ }
  if(d.silent){standby();return}
  if(!d.audio||!ctx){standby();return}
  clearTimeout(timeout);
  try{
  const data=ctx.createBuffer(1,d.audio.length,d.sampleRate);data.copyToChannel(d.audio,0);
- player=ctx.createBufferSource();player.buffer=data;player.connect(ctx.destination);
- const id=token;
- player.onended=()=>{if(id!==token)return;player=null;setTimeout(()=>{if(token===id)standby()},300)};
- player.start();status(name+'がお話ししています');$('skip').textContent='声を止める';
- }catch{closeMic();note('音声を再生できませんでした。文字でお答えします。');standby()}
+ if(answerPending)lastAudio={data,name};
+ answerPending=false;
+ playVoice(data,name);
+ }catch{recoverPlayback(token)}
 }
+function recoverPlayback(id){
+ if(id!==token||!active)return;
+ resetSound();closeMic();standby();
+ note(lastAudio?'音声を再生できませんでした。「返答をもう一度聴く」を押してください。':'音声を再生できませんでした。字幕でご確認ください。')
+}
+async function playVoice(data,speaker){
+ const id=token;
+ block(true);
+ try{
+  // The audio output can be suspended while the microphone is closing.
+  if(ctx.state!=='running'){
+   timeout=setTimeout(()=>recoverPlayback(id),3000);
+   await ctx.resume();
+   if(!active||id!==token)return;
+   clearTimeout(timeout);
+   if(ctx.state!=='running')throw Error('suspended')
+  }
+  const node=ctx.createBufferSource();player=node;node.buffer=data;node.connect(ctx.destination);
+  node.onended=()=>{
+   if(id!==token)return;
+   clearTimeout(timeout);node.disconnect();player=null;
+   $('skip').hidden=true;
+   setTimeout(()=>{if(token===id)standby()},300)
+  };
+  node.start();status(speaker+'がお話ししています');$('skip').hidden=false;
+  timeout=setTimeout(()=>recoverPlayback(id),Math.ceil(data.duration*1000)+3500);
+ }catch{recoverPlayback(id)}
+}
+$('replay').onclick=()=>{
+ if(!lastAudio||!active||busy)return;
+ resetSound();closeMic();note('');playVoice(lastAudio.data,lastAudio.name)
+};
 async function openMic(){
  const id=gen;if(!active||!ready)return;
  if(!navigator.mediaDevices?.getUserMedia||!window.AudioWorkletNode)throw Error('support');
@@ -185,7 +225,7 @@ async function begin(audio){
  }catch{fallback()}
 }
 function end(){
- active=false;gen++;resetSound();closeMic();
+ active=false;gen++;lastAudio=null;resetSound();closeMic();
  worker?.terminate();worker=null;if(ctx){ctx.close().catch(()=>{});ctx=null}
  $('gift').hidden=false;document.querySelector('.guide').before($('gift'));clean();$('direct').href='/contact/';$('route').textContent='総合お問い合わせ';$('direct').textContent='詳しい案内を見る';$('address').textContent='';
  edits.clear();key='';drafted=ready=loaded=false;local=fresh();
