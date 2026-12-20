@@ -50,3 +50,4 @@
 #session .write{margin:12px auto}
 #session #actions{margin:8px auto}
 .studio .people{margin-bottom:12px}
+#ask:disabled,#send:disabled,.people button:disabled{opacity:.65;cursor:wait}

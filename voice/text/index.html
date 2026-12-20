@@ -9,7 +9,13 @@
 <link rel="canonical" href="https://chiero.jp/voice/text/"><link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="文字で相談する｜CHIEROのAI受付">
 <meta property="og:url" content="https://chiero.jp/voice/text/"><meta property="og:image" content="https://chiero.jp/voice/text/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="text.css"><link rel="stylesheet" href="../mail.css?v=1220a"><script type="module" src="text.js?v=1220a"></script>
+<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="text.css?v=1220b"><link rel="stylesheet" href="../mail.css?v=1220a"><script type="module" src="text.js?v=1220b"></script>
+<link rel="modulepreload" href="../mail.js?v=1220a">
+<link rel="modulepreload" href="lead.js">
+<link rel="modulepreload" href="guides.js">
+<link rel="modulepreload" href="desk.js?v=1220talk">
+<link rel="modulepreload" href="examples.js?v=1220talk">
+<link rel="modulepreload" href="consult.js?v=1220talk">
 </head>
 <body id="text-yumi">
 <header><div class="wide"><a class="logo" href="/">CHIERO<span>.</span></a><a href="#install">自社サイトに導入する ↓</a></div></header>
@@ -19,14 +25,14 @@
 <h1>今、何にお困りですか？</h1>
 <p class="lead">ひと言で大丈夫です。<wbr>お悩みに合う無料ガイドと相談先をご案内します。</p>
 <div class="people" role="group" aria-label="受付を選ぶ">
-<button data-name="チエロくん" aria-pressed="true"><img src="../chiero.webp" alt="" width="128" height="128">チエロくん</button>
-<button data-name="ゆみ" aria-pressed="false"><img src="../yumi.webp" alt="" width="128" height="128">ゆみ</button>
+<button disabled data-name="チエロくん" aria-pressed="true"><img src="../chiero.webp" alt="" width="128" height="128">チエロくん</button>
+<button disabled data-name="ゆみ" aria-pressed="false"><img src="../yumi.webp" alt="" width="128" height="128">ゆみ</button>
 </div>
 <div id="session">
-<div class="status" role="status" id="status">ご相談を入力してください。</div>
+<div class="status" role="status" id="status">準備中です。先にご相談を入力できます。</div>
 <div id="scroll" role="log" aria-label="文字でのご相談"></div>
 <div id="composer">
-<div class="write"><input id="text" type="text" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="200" aria-label="相談内容" placeholder="ご相談を入力"><button id="ask">相談する</button></div>
+<div class="write"><input id="text" type="text" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="200" aria-label="相談内容" placeholder="ご相談を入力"><button id="ask" disabled>相談する</button></div>
 <p class="small">相談欄には個人情報を入れないでください。</p>
 <div id="actions"><button type="button" id="end">相談内容を消す</button></div>
 <a class="light" href="#gift">無料ガイドを選ぶ ↓</a>
@@ -56,7 +62,7 @@
 <form id="request" method="post">
 <label for="topic">無料ガイドを選ぶ</label><select id="topic" required></select>
 <label for="mail">メールアドレス</label>
-<div class="send"><input id="mail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="例　you@example.com"><button class="red" id="send">無料で受け取る</button></div>
+<div class="send"><input id="mail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="例　you@example.com"><button class="red" id="send" disabled>無料で受け取る</button></div>
 <input type="text" id="trap" aria-hidden="true" tabindex="-1" autocomplete="off" hidden>
 <label class="opt"><input id="want" type="checkbox"><span>チエロの活用事例やサービスの案内もメールで受け取る（任意・いつでも停止可）</span></label>
 <p class="small">会話の内容は登録先に送りません。案内を希望する方は届いたメールでご確認ください。<a href="/privacy/#voice-guide" target="_blank" rel="noreferrer">個人情報の取り扱い ↗</a></p>

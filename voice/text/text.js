@@ -92,3 +92,6 @@ $('ask').onclick=()=>{
 }
 $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('ask').click()}
 window.addEventListener('pagehide',clear)
+
+$('status').textContent='ご相談を入力してください。'
+for(const control of [...btns,$('ask'),$('send')])control.disabled=false
