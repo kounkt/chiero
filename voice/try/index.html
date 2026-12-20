@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://chiero-voice-live.nkt1214.workers.dev wss://chiero-voice-live.nkt1214.workers.dev; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>18業種のAI受付と声で話す｜株式会社CHIERO</title>
+<meta name="description" content="税理士事務所や美容室など、18業種から選べる音声AI受付。お客様役で質問すると、ゆみとチエロくんがリアルタイムに声と字幕で答えます。無料・登録不要。">
+<link rel="canonical" href="https://chiero.jp/voice/try/"><link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="あなたの業種で、AI受付と話してみる｜CHIERO">
+<meta property="og:url" content="https://chiero.jp/voice/try/"><meta property="og:image" content="https://chiero.jp/voice/business/cover.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../mail.css?v=1220a"><link rel="stylesheet" href="try.css?v=1">
+<script type="module" src="try.js?v=1"></script>
+</head><body>
+<header><a class="brand" href="/">CHIERO<i>.</i></a><a href="#contact" class="toplink">導入を相談する ↓</a></header>
+<main>
+<div id="setup">
+<h1>あなたの業種で、<br><em>AI受付と話してみる。</em></h1>
+<p class="lead">お客様になったつもりで、自由に話しかけてください。<wbr>AIが声と字幕でお答えします。</p>
+<noscript>体験にはJavaScriptが必要です。<a href="../business/#inquiry">導入のお問い合わせはこちら</a></noscript>
+<div class="grid">
+<div class="picker"><label for="industry"><b>01</b>業種を選ぶ（全18業種）</label>
+<select id="industry" autocomplete="off" disabled><option>税理士</option></select>
+<div class="label" id="topic"><b>02</b>質問の例を選ぶ</div>
+<nav aria-labelledby="topic"><button>領収書の整理</button><button>一度だけ相談</button><button>担当の変更</button></nav>
+<div class="bubble" id="worry" aria-live="polite">事業用と家のレシートが混ざったままで…。こんな状態で相談したら、呆れられませんか？</div>
+<a class="minor" href="#sample">声を出さずに、文字の例を見る ↓</a></div>
+<div class="connect">
+<div id="faces" role="group" aria-label="AI受付を選ぶ"><button data-voice="yumi" aria-pressed="true"><img src="../yumi.webp" alt="" width="50" height="50">ゆみ</button><button data-voice="chiero" aria-pressed="false"><img src="../chiero.webp" alt="" width="50" height="50">チエロくん</button></div>
+<label class="consent"><input type="checkbox" id="agree" autocomplete="off" disabled><span>選んだ業種と通話中の音声をCloudflare経由でOpenAIに送り、AIが応答することに同意します。</span></label>
+<button id="start" class="primary" disabled>ゆみと通話を始める</button>
+<small>無料・登録不要　／　1回最長5分</small>
+<small>個人情報や機密は話さないでください。<br>架空の受付です。予約や専門的な判断は行いません。</small>
+<a class="minor" href="/privacy/#voice-live">音声の取り扱い ↗</a>
+</div></div></div>
+<div id="active" hidden>
+<div class="row"><div class="who"><img id="avatar" src="../yumi.webp" alt="" width="52" height="52"><strong id="calling"></strong></div><time id="clock"></time></div>
+<div id="state" role="status"></div>
+<div id="controls"><button id="mute" disabled>マイクを切る</button><button id="end" class="primary">通話を終える</button></div>
+<button id="resume" hidden>音声を再開する</button>
+<div id="log" role="log" aria-label="会話の字幕"></div>
+<div id="after" hidden><a href="#contact" id="next" class="primary">自社への導入を相談する ↓</a><button id="reset">会話を消して別の業種を試す</button></div>
+</div>
+<div id="message" role="alert"></div>
+<section id="contact" class="paper"><div class="grid">
+<div><div class="tag">FOR YOUR BUSINESS</div><h2>お客様から、よく聞かれる<br>質問はありますか？</h2>
+<p id="pitch"></p>
+<p>今のサイトに設置できるか、AIが答える範囲と担当者に引き継ぐ場面を確認し、制作費と運用費をお見積もりします。</p>
+<a href="../business/" class="minor">導入事例と他の受付方法を比較する ↗</a></div>
+<div class="leadbox">
+<div class="label" id="leadTitle">導入相談の下書き</div>
+<small>業種と選んだ質問のテーマだけを反映します。音声・字幕やお客様役での下書きは含めません。</small>
+<details id="edit"><summary>相談文を確認・編集する</summary>
+<textarea id="inquiry" aria-label="CHIEROへの導入相談" rows="7" autocomplete="off" maxlength="1000"></textarea></details>
+<div class="row"><a href="mailto:info@chiero.jp" class="primary" id="mail" target="_top" rel="noreferrer">メールで相談</a><button class="line" id="linePrep" aria-expanded="false" aria-controls="lineBox">LINEで相談</button></div>
+<div id="lineBox" hidden>
+<strong>株式会社CHIEROの公式LINEへ</strong>
+<small>導入相談の文をコピーし、LINEに貼り付けて内容を確認してからお送りください。</small>
+<button id="copyLead">導入相談の文をコピー</button><small id="feedback" role="status"></small>
+<a class="minor" href="https://lin.ee/YCCoRsBu" target="_blank" rel="noopener noreferrer" id="line">CHIERO公式LINEを開く ↗</a></div>
+<div id="mail-help" hidden>
+<strong>メールアプリが開かないときは</strong>
+宛先と本文をコピーし、お使いのメールで送信してください。
+<input id="mail-to" readonly aria-label="メールの宛先" value="info@chiero.jp">
+<div><button type="button" id="mail-address-copy">宛先をコピー</button><button type="button" id="mail-text-copy">本文をコピー</button></div>
+<span id="mail-notice" role="status"></span></div>
+
+<small>ご自身で送信するまでお問い合わせは届きません。</small></div>
+</div></section>
+<section id="sample">
+<div class="tag">MESSAGE PREVIEW</div>
+<h2>聞きたいことだけを、<br>担当者に伝えるなら。</h2>
+<p id="sampleIntro">選んだ質問から、伝える事情を自分で決める体験です。実際には送信されません。</p>
+<div class="grid">
+<div><div class="mine" id="ask"></div><div class="bubble"><strong id="speaker">ゆみの返答例</strong><div id="answer"></div></div>
+<p class="sub">架空の会話例です。通話時の返事は話した内容に応じて変わります。</p></div>
+<div class="paper">
+<div id="draftBox"><label class="label" id="draftLabel" for="draft"></label>
+<textarea id="draft" rows="4" maxlength="500" autocomplete="off" placeholder="担当者に聞きたいこと"></textarea>
+<label class="consent"><input id="why" type="checkbox" autocomplete="off"><span>この事情も添える（任意）<br><span id="reason"></span></span></label>
+<button id="preview" class="primary">相手の画面で見てみる</button></div>
+<div id="view" hidden><h3 id="dest" tabindex="-1"></h3><p id="note"></p><button id="copy">文面をコピー</button><button id="back">編集に戻る</button><small id="status" role="status"></small></div></div>
+</div></section>
+<div id="faq">
+<details><summary>マイクが使えないときは？</summary><p>ブラウザでマイクの使用を許可してください。声を出せない場所では、このページの文字の例をお試しいただけます。</p></details>
+<details><summary>通話にはどんな制限がありますか？</summary><p>同時に通話できるのは1組です。1回最長5分で、会話が45秒間途切れた場合やページを離れた場合も終了します。全体の利用が増えると同じ回線からの通話は直近24時間に2回までとなり、利用枠に達すると休止します。</p></details>
+<details><summary>本物の事務所やお店につながりますか？</summary><p>架空の受付で、AIの回答には誤りが含まれる場合があります。実際の予約、依頼、個別の法律・税務相談はできません。導入のご相談は株式会社CHIEROがお受けします。</p></details></div>
+<footer><a class="minor" href="#contact">導入を相談する ↑</a><button class="minor" id="clear">入力を消して最初に戻る</button><a class="minor" href="../gpt/">CHIEROの受付と話す ↗</a></footer></main></body></html>

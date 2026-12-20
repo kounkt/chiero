@@ -1,0 +1,100 @@
+@font-face{font-family:Chiero;src:url(/assets/flow/brand.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 76% 700px at 75% 5%,#421927,transparent 87%),#0d0d12;color:#faf7f5;font:500 16px/1.73 Chiero,"Hiragino Kaku Gothic ProN",sans-serif;font-feature-settings:"palt";line-break:strict;overflow-wrap:anywhere}
+header,main{width:min(1050px,91%);margin:auto}
+header,footer,.row,#faces,#controls,.who{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{border-bottom:1px solid #ffffff26;padding:12px 0}
+a{color:inherit;text-underline-offset:4px}
+header a,.minor,.primary,.line{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.brand{font:bold 21px Chiero,sans-serif;letter-spacing:.17em;text-decoration:none}
+em,i,.label b,.tag{font-style:normal;color:#ffa0b3}
+h1,h2,h3{letter-spacing:0;line-height:1.35;font-weight:800;margin:0;text-wrap:balance}
+h1{margin:28px 0 10px;font-size:clamp(34px,4vw,49px)}
+h2{font-size:clamp(24px,3vw,32px);margin:8px 0 18px}
+p{margin:12px 0;text-wrap:pretty}
+.toplink,.minor{font-size:15px;text-decoration:underline;font-weight:650}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button,select,.primary,.line{border:1px solid #8b7882;background:transparent;border-radius:30px;min-height:46px;font-size:15px;padding:9px 16px;line-height:1.5}
+select{width:100%;font-weight:700;border-color:#df839c;color:white;background:#2a202b;font-size:18px;padding:12px 20px;margin:8px 0 23px}
+button:hover:not(:disabled),select:hover{border-color:#f388a1}
+:focus-visible{outline:3px solid #df516e;outline-offset:3px}
+button:disabled{cursor:default}
+.grid{display:grid;grid-template-columns:1.09fr 1fr;align-items:start;gap:5%}
+.grid>div{min-width:0}
+#setup .grid{margin:25px 0 40px}
+.picker{padding-top:12px}
+.label,.picker label,.tag{font-weight:700}
+.label b,.picker label b{color:#ff96a7;font:700 14px Chiero,sans-serif;letter-spacing:.1em;margin-right:10px}
+nav{display:flex;gap:8px;margin:10px 0 20px;flex-wrap:wrap}
+nav button[aria-pressed=true]{background:#fff5ef;color:#26141a;font-weight:750}
+.bubble,.mine{background:#2b2731;border-radius:6px 20px 20px;padding:17px 20px}
+#worry,.mine{background:#472332;border-radius:22px 5px 22px 22px;font-size:18px}
+.mine{margin-bottom:18px}
+#answer{margin-top:6px}
+.minor,.toplink{color:#ffd1da}
+.connect{padding:22px 26px;background:#1c1920;border:1px solid #64444e;border-radius:24px;text-align:center}
+#faces button{display:flex;justify-content:center;align-items:center;gap:9px;flex:1;padding:6px;font-size:16px;border-radius:50px}
+#faces button[aria-pressed=true]{border:2px solid #ff748e;background:#42202c;font-weight:700}
+img{display:block;border-radius:50%}
+.consent{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:18px 0;cursor:pointer}
+.consent input{width:21px;height:21px;flex-shrink:0;accent-color:#c71339;margin:3px 0}
+.primary,.line{border:0;background:#bb123d;color:white;font-weight:750;font-size:16px;text-decoration:none;text-align:center;padding:13px 12px;width:100%;min-height:52px}
+.primary:disabled{background:#5a4552;color:#fff}
+.primary:hover:not(:disabled){background:#a30d32}
+#start{font-size:18px}
+small,.sub{font-size:14px;line-height:1.65;display:block;margin:9px 0;color:#d8cfd5}
+small:empty,#message:empty{display:none}
+.paper{background:#fff9f0;color:#211d23;border-radius:18px;padding:clamp(20px,3.4vw,42px)}
+.paper .tag,.paper .minor{color:#a31035}
+.paper small{color:#51434a}
+.tag{letter-spacing:.13em;font:bold 14px/1.6 Chiero,sans-serif}
+.line{background:#086847}
+#contact,#sample{scroll-margin-top:15px;margin:32px 0 44px}
+#contact .row{margin:14px 0;gap:8px}
+#contact .label{font-size:20px}
+summary{min-height:48px;padding:12px 0;font-weight:700}
+details{border-top:1px solid #8f7c805e}
+textarea{display:block;font-size:16px;line-height:1.65;resize:vertical;width:100%;background:#fff;border:1px solid #ab9894;border-radius:10px;margin:10px 0;padding:12px;color:#211d23}
+#copyLead{width:100%}
+#sample .grid{margin-top:24px}
+#sample .paper{padding:24px}
+#speaker,.assistant strong{color:#ffb5c4}
+#note{white-space:pre-wrap}
+#copy,#back{margin:4px}
+footer{flex-wrap:wrap;padding:14px 0 38px;border-top:1px solid #574953}
+#clear{background:none;border:0;padding:0}
+#active{max-width:660px;margin:22px auto}
+#controls button{flex:1;min-height:52px}
+#log{overflow:auto;max-height:44vh;max-height:44dvh;padding:0 4px;overscroll-behavior:contain}
+#log p{border-radius:6px 18px 18px;background:#2b2731;padding:12px 16px;width:94%;white-space:pre-wrap}
+#log strong{display:block;font-size:14px}
+#log p.user{margin-left:auto;background:#fff9f0;color:#211d23;border-radius:18px 6px 18px 18px}
+#state{color:#ffcdda;margin:8px 0 14px}
+#resume,#reset{margin-top:12px;width:100%}
+#message{padding:14px 20px;border-radius:12px;color:#ffd3da;background:#34232b;margin:20px auto;max-width:660px}
+@media(max-width:830px){
+.grid{grid-template-columns:1fr;gap:18px}
+main,header{max-width:580px}
+header{padding:6px 0}
+h1{font-size:clamp(25px,7.5vw,37px);margin:20px 0 9px}
+.lead{margin:7px 0 13px}
+#setup .grid{margin:15px 0 25px;gap:7px}
+.picker{padding:0}
+select{font-size:17px;padding:8px 14px;margin:5px 0 12px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 12px}
+nav button{font-size:14px;padding:6px 4px;line-height:1.35;text-wrap:balance}
+#worry,.mine,.bubble{font-size:16px;padding:12px 14px}
+.connect{padding:14px 16px 8px}
+#faces button{padding:4px 2px;font-size:15px;gap:5px}#faces img{width:37px;height:37px}
+.consent{margin:14px 0;line-height:1.55}
+#contact .row>*{padding:10px 4px;font-size:15px}
+#contact,#sample{margin:21px 0 32px}
+footer{gap:3px;flex-direction:column}
+#active{margin:15px auto}
+}
+@media(max-width:365px){.brand{font-size:16px}.toplink{font-size:14px}.connect,#contact,#sample .paper{padding:13px}.consent{font-size:15px}#faces{gap:6px}#faces img{width:30px;height:30px}#faces button{font-size:14px}#controls button{font-size:15px;padding-inline:5px}}
+#lineBox{margin:12px 0;padding:16px;background:#f5ece3;border-radius:14px}
+#lineBox .minor{color:#075941}
+#active #log:empty:after{content:"接続すると、ここに会話の字幕が表示されます。";display:block;padding:20px 0;color:#e4d7dc}
