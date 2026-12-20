@@ -17,7 +17,7 @@
 #gift input[type=checkbox]{flex-shrink:0;width:19px;height:19px;margin:3px 0;accent-color:#b60822}
 #gift select,#mail{color:#14141a;border:1px solid #898990;border-radius:10px;padding:12px;background:white;font:inherit;font-size:16px;width:100%;min-width:0}
 .send,.dest,.modes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dest{justify-content:space-between;gap:4px}
-.send #mail{flex:1}.send button,.modes>*{border-radius:12px;padding:11px 17px;font-weight:700;justify-content:center;min-height:54px}
+#gift .opt{cursor:pointer}#gift .send{margin-top:16px}#gift .send button{width:100%}#gift #opt-note{margin-top:6px;font-size:14px}.send button,.modes>*{border-radius:12px;padding:11px 17px;font-weight:700;justify-content:center;min-height:54px}
 .modes>*{flex:1;text-align:center}#gift .red,#email{color:white;background:#cf0022}#gift button:disabled{background:#666}#handoff .line{color:#fff;background:#087845}
 #handoff .small,#gift .small{color:#52525a;line-height:1.65;margin-top:9px}
 #handoff #copy,#copylink,#share{background:none;border:0;padding:0;text-decoration:underline;font-size:15px;font-weight:600}
@@ -51,3 +51,4 @@
 #session #actions{margin:8px auto}
 .studio .people{margin-bottom:12px}
 #ask:disabled,#send:disabled,.people button:disabled{opacity:.65;cursor:wait}
+#giftTitle span{white-space:nowrap}

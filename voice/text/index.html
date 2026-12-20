@@ -9,9 +9,9 @@
 <link rel="canonical" href="https://chiero.jp/voice/text/"><link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="文字で相談する｜CHIEROのAI受付">
 <meta property="og:url" content="https://chiero.jp/voice/text/"><meta property="og:image" content="https://chiero.jp/voice/text/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="text.css?v=1220b"><link rel="stylesheet" href="../mail.css?v=1220a"><script type="module" src="text.js?v=1220b"></script>
+<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="text.css?v=1220opt"><link rel="stylesheet" href="../mail.css?v=1220a"><script type="module" src="text.js?v=1220opt"></script>
 <link rel="modulepreload" href="../mail.js?v=1220a">
-<link rel="modulepreload" href="lead.js">
+<link rel="modulepreload" href="lead.js?v=1220opt">
 <link rel="modulepreload" href="guides.js">
 <link rel="modulepreload" href="desk.js?v=1220talk">
 <link rel="modulepreload" href="examples.js?v=1220talk">
@@ -57,15 +57,17 @@
 <noscript>会話にはJavaScriptが必要です。下の窓口から直接お問い合わせいただけます。</noscript>
 </section>
 <section id="gift" aria-labelledby="giftTitle">
-<div class="label">FREE GUIDE</div><h2 id="giftTitle">仕事に役立つ無料ガイドをメールで。</h2>
+<div class="label">FREE GUIDE</div><h2 id="giftTitle">仕事に役立つ無料ガイドを<wbr><span>メールで。</span></h2>
 <p id="example">メールアドレスだけで受け取れます。</p>
 <form id="request" method="post">
 <label for="topic">無料ガイドを選ぶ</label><select id="topic" required></select>
 <label for="mail">メールアドレス</label>
-<div class="send"><input id="mail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="例　you@example.com"><button class="red" id="send" disabled>無料で受け取る</button></div>
+<input id="mail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="例　you@example.com">
 <input type="text" id="trap" aria-hidden="true" tabindex="-1" autocomplete="off" hidden>
-<label class="opt"><input id="want" type="checkbox"><span>チエロの活用事例やサービスの案内もメールで受け取る（任意・いつでも停止可）</span></label>
-<p class="small">会話の内容は登録先に送りません。案内を希望する方は届いたメールでご確認ください。<a href="/privacy/#voice-guide" target="_blank" rel="noreferrer">個人情報の取り扱い ↗</a></p>
+<label class="opt"><input id="want" type="checkbox" checked aria-describedby="opt-note"><span>チエロの活用事例やサービスの案内もメールで受け取る（任意・いつでも停止可）</span></label>
+<p id="opt-note" class="small">ガイドだけをご希望の方はチェックを外してください。案内は、届いたメールから登録を確定した方にお送りします。</p>
+<div class="send"><button class="red" id="send" disabled>無料で受け取る</button></div>
+<p class="small">会話の内容は登録先に送りません。<a href="/privacy/#voice-guide" target="_blank" rel="noreferrer">個人情報の取り扱い ↗</a></p>
 </form>
 <p id="report" role="status" tabindex="-1"></p><details id="read" hidden><summary>ガイドをこの画面で読む</summary><div id="tips"></div></details>
 <noscript>メールでの受け取りにはJavaScriptを有効にしてください。</noscript></section>

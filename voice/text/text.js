@@ -1,5 +1,5 @@
 import {compose} from '../mail.js?v=1220a'
-import {suggest,clean} from './lead.js'
+import {suggest,clean} from './lead.js?v=1220opt'
 import {desks,turn,fresh} from './desk.js?v=1220talk'
 const $=id=>document.getElementById(id), btns=[...document.querySelectorAll('[data-name]')]
 let name=location.hash==='#text-yumi'?'ゆみ':'チエロくん',local=fresh(),key='',drafted=false

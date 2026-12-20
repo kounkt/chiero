@@ -12,9 +12,15 @@ function show(k){
 export function suggest(k){
  if(!edited&&!submitting&&!$('request').hidden)show(k)
 }
+// Keep the visitor's choice when clearing a conversation or starting another request.
+function resetFields(form){
+ const wanted=$('want').checked
+ form.reset()
+ $('want').checked=wanted
+}
 export function clean(){
- if(submitting){$('mail').value='';$('want').checked=false;return}
- edited=false;$('request').reset();$('request').hidden=false;$('report').textContent='';$('read').hidden=true;$('read').open=false;show('ai')
+ if(submitting){$('mail').value='';return}
+ edited=false;resetFields($('request'));$('request').hidden=false;$('report').textContent='';$('read').hidden=true;$('read').open=false;show('ai')
 }
 show('ai')
 $('topic').onchange=()=>{edited=true;show($('topic').value)}
@@ -22,8 +28,8 @@ $('request').onsubmit=async e=>{
  e.preventDefault()
  if(submitting||$('trap').value)return
  submitting=true
- const form=e.currentTarget,selected=$('topic').value
- const body=JSON.stringify({email:$('mail').value.trim(),topic:$('topic').value,wanted:$('want').checked,website:$('trap').value,source:$('handoff').hidden?'start':'desk'})
+ const form=e.currentTarget,selected=$('topic').value,wanted=$('want').checked
+ const body=JSON.stringify({email:$('mail').value.trim(),topic:$('topic').value,wanted,website:$('trap').value,source:$('handoff').hidden?'start':'desk'})
  for(const x of form.elements)x.disabled=true
  $('report').textContent='送信しています…'
  try{
@@ -32,8 +38,8 @@ $('request').onsubmit=async e=>{
    if(r.status===400){$('report').textContent='メールアドレスの形式をご確認ください。';return}
    throw Error()
   }
-  form.reset();form.hidden=true;show(selected);$('example').textContent=guides[selected][0];$('read').open=true
-  $('report').textContent='ガイドを下に表示しました。メールが届かない場合も、ここでお読みいただけます。同じ資料の再送は24時間お休みします。'
+  resetFields(form);form.hidden=true;show(selected);$('example').textContent=guides[selected][0];$('read').open=true
+  $('report').textContent='ガイドを下に表示しました。'+(wanted?'案内メールの配信を希望する方は、届いたメールのリンク先で、7日以内に「案内を受け取る」を押してください。':'')+'同じ資料の再送は24時間お休みします。'
  }catch{
   $('read').open=true;
   $('report').textContent='メールの受付を確認できません。こちらでガイドをお読みいただけます。届かない場合は info@chiero.jp へご連絡ください。'
