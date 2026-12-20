@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://chiero-voice-live.nkt1214.workers.dev wss://chiero-voice-live.nkt1214.workers.dev; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AI受付と声で話す｜株式会社CHIERO</title>
+<meta name="description" content="AI導入、動画制作、経営のご相談にチエロくんとゆみが声と字幕でお答えします。最長5分、無料でお試しいただけます。">
+<link rel="canonical" href="https://chiero.jp/voice/gpt/"><link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="AI受付と声で話す｜株式会社CHIERO">
+<meta property="og:url" content="https://chiero.jp/voice/gpt/"><meta property="og:image" content="https://chiero.jp/voice/live/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="call.css"><script type="module" src="call.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/">CHIERO<span>.</span></a><a href="../live/#install">AI受付を導入したい方へ ↗</a></header>
+<main>
+<section id="desk">
+<div class="label">CHIERO VOICE DESK</div>
+<h1>AI受付と声で話す</h1>
+<p class="lead">AI導入・動画制作・経営のご相談に、<br>声と字幕でお答えします。</p>
+<div id="faces" role="group" aria-label="話したいAI受付を選択">
+<button data-voice="chiero" aria-pressed="true"><img src="../chiero.webp" alt="" width="128" height="128">チエロくん</button>
+<button data-voice="yumi" aria-pressed="false"><img src="../yumi.webp" alt="" width="128" height="128">ゆみ</button>
+</div>
+<div id="before">
+<p class="example">「毎日のメール返信、どこまで任せられますか？」</p>
+<p>マイクは一度オンにするだけで、続けて話せます。</p>
+<div class="consent">
+<label><input type="checkbox" id="agree" autocomplete="off"><span>通話中の音声をCloudflare経由でOpenAIに送り、AIが応答することに同意します。</span></label>
+<p>個人情報や機密情報は話さないでください。<a href="/privacy/#voice-live">音声の取り扱い</a></p>
+</div>
+<button id="start" class="primary" disabled>通話を始める</button>
+<p class="note">無料・登録不要｜1回最長5分｜24時間に2回まで</p>
+</div>
+<div id="active" hidden>
+<div class="timer"><i></i><span id="state"></span><time id="clock">5:00</time></div>
+<div id="log" role="log" aria-label="会話の字幕"></div>
+<div class="row" id="controls">
+<button id="mute" disabled>マイクを切る</button><button id="end" class="primary">通話を終える</button>
+</div>
+<button id="resume" hidden>音声を再開する</button>
+<button id="reset" hidden>字幕と下書きを消して戻る</button>
+</div>
+<p id="message" role="status"></p>
+<a href="../live/" class="local">音声を外部に送らず、端末内の受付を使う →</a>
+</section>
+<section class="card">
+<div class="label">CONTACT</div>
+<h2 id="topic">総合お問い合わせ</h2>
+<div class="row links"><a href="/contact/" id="link">総合窓口を見る ↗</a><button id="share">リンクを共有</button></div>
+<details id="edit"><summary>メールの下書きを確認・編集する</summary>
+<textarea id="draft" rows="7" aria-label="メールの下書き" maxlength="1250" autocomplete="off"></textarea>
+<button id="copy">下書きをコピー</button></details>
+<div class="row"><button id="mail" class="primary">メールで相談する</button><a class="line" href="https://lin.ee/YCCoRsBu" target="_blank" rel="noreferrer">LINEで相談する</a></div>
+<p>メールの下書きは送信前にご確認ください。LINEにはコピーして貼り付けられます。</p>
+<p role="status" id="feedback"></p>
+</section>
+<section class="help">
+<a href="../live/#gift">仕事をAIに任せる無料ガイドを受け取る →</a>
+<details><summary>どんなことを話せますか？</summary><p>たとえば「講座の録画から短い動画を作りたい」と伝え、続けて「素材は何が必要？」と聞いてみてください。具体的な費用は、お問い合わせ後にお見積もりします。</p></details>
+<details><summary>通話はいつ終わりますか？</summary><p>「通話を終える」を押すか、ページを離れると終了します。最長5分で、会話が45秒途切れた場合も終了します。試用枠は同じ回線を使う方で共有します。混雑時や枠を使い切ったときは端末内の受付をご利用ください。</p></details>
+<details><summary>担当者に相談は届きますか？</summary><p>通話だけでお申し込みや送信は行いません。GPT-Live 1.2が生成する声と字幕には誤りが含まれる場合があります。正式なご依頼や確認にはメールかLINEをお使いください。</p></details>
+</section>
+</main>
+<footer><a href="/">株式会社CHIERO</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></footer>
+</body></html>
