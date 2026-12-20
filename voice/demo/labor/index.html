@@ -1,0 +1,84 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://chiero-voice-live.nkt1214.workers.dev wss://chiero-voice-live.nkt1214.workers.dev; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>社労士のAI受付と話す｜株式会社CHIERO</title>
+<meta name="description" content="初めて人を雇います。何から相談すればいいですか？ 業種に合わせた声と字幕の会話をお試しください。">
+<link rel="canonical" href="https://chiero.jp/voice/demo/labor/"><link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="社労士のAI受付と話す｜CHIERO"><meta property="og:description" content="初めて人を雇います。何から相談すればいいですか？ 業種に合わせた声と字幕の会話をお試しください。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://chiero.jp/voice/demo/labor/">
+<meta property="og:image" content="https://chiero.jp/voice/business/cover.png">
+<link href="/voice/demo/desk.css?v=1221a" rel="stylesheet">
+
+<script type="module" src="../live.js?v=1221a"></script><script type="module" src="../sample.js?v=1221a"></script>
+</head><body data-sector="labor"><header><a href="/" class="logo">CHIERO</a><a href="../">業種を選ぶ</a><a href="/voice/business/#inquiry">導入を相談する ↗</a></header><main>
+<section id="desk"><div class="lead"><div class="tag">AI受付の体験版　／　架空の相談例</div>
+<h1>社労士の<wbr>AI受付と話す</h1>
+</div><div id="faces" role="group" aria-label="話したいAI受付を選択">
+<button disabled data-voice="chiero" aria-pressed="false"><img src="/voice/chiero.webp" alt="" width="128" height="128">チエロくん</button>
+<button disabled data-voice="yumi" aria-pressed="true"><img src="/voice/yumi.webp" alt="" width="128" height="128">ゆみ</button>
+</div>
+<div id="before">
+<p class="example">「初めて人を雇います。何から相談すればいいですか？」</p>
+<p>お客様になって、自由に話しかけてください。</p>
+<div class="consent">
+<label><input type="checkbox" id="agree" disabled autocomplete="off"><span>通話中の音声をCloudflare経由でOpenAIに送り、AIが応答することに同意します。</span></label>
+<p>個人情報や機密情報は話さないでください。<a href="/privacy/#voice-live">音声の取り扱い</a></p>
+</div>
+<button id="start" class="primary" disabled>声で話してみる</button>
+<p class="note">無料・登録不要｜1回最長5分</p>
+</div>
+<div id="active" hidden>
+<div class="timer"><i></i><span id="state"></span><time id="clock">5:00</time></div>
+<div id="log" role="log" aria-label="会話の字幕"></div>
+<div class="row" id="controls">
+<button id="mute" disabled>マイクを切る</button><button id="end" class="primary">通話を終える</button>
+</div>
+<button id="resume" hidden>音声を再開する</button>
+<button id="reset" hidden>字幕を消して戻る</button>
+</div>
+<p id="message" role="status"></p>
+
+<noscript>体験にはJavaScriptを有効にしてください。</noscript>
+<div class="links"><a href="#try">文字で試す ↓</a><button class="plain" id="share">この業種のURLをコピー</button></div>
+<div class="small" id="url" role="status"></div>
+<div class="small">通話は声と字幕で進みます。予約・依頼の受付や専門的な判断は行いません。</div>
+</section>
+<section id="try"><div class="intro"><h2>お客様の答えで、<wbr>担当者へのメモが変わります</h2>
+<p>下の選択肢からお客様の希望を選んでください。通話と切り離した文字の見本です。</p></div>
+<div class="namebox"><label for="brand">架空の屋号で試す</label><input id="brand" maxlength="26" placeholder="例　こもれび" autocomplete="off" spellcheck="false"><button id="clear" class="plain">入力を消す</button></div>
+<div class="grid">
+<section class="panel" aria-label="お客様の体験">
+<div class="hero"><div><div class="tag" id="caption"></div><h2 id="shop"></h2></div><svg id="art" role="img" viewBox="0 0 120 84"></svg></div>
+<div class="in">
+<p class="visitor" id="question"></p>
+<div class="by"><img id="avatar" src="/voice/yumi.webp" alt="" width="40" height="40"><strong id="person">AI受付　ゆみ</strong></div>
+<p class="answer" id="answer"></p>
+<div class="choices" id="choices" aria-label="お客様の答え"></div>
+<div class="bar"><button id="other" class="plain">別の相談を試す</button><button class="primary" id="jump">担当者のメモを見る ↓</button></div>
+<div class="entry">
+<label for="free">別の質問を入力（個人情報は入れないでください）</label>
+<div class="row"><input id="free" type="text" maxlength="120" autocomplete="off" spellcheck="false"><button id="ask">質問する</button></div>
+
+<p id="notice" role="status"></p>
+<p>架空の会話例です。入力に近い質問を選びます。送信や予約は行いません。</p>
+</div></div></section>
+<aside class="panel" id="handoff" tabindex="-1">
+<div class="tag"><span class="marker"></span>担当者の画面・見本</div><h2 id="task"></h2>
+<p class="muted" id="context"></p>
+<div aria-live="polite"><div class="memo"><h3>最初のご相談</h3><p id="wish"></p></div>
+<div class="todo"><h3 id="next"></h3><strong id="action"></strong></div></div>
+<label for="reply">お客様への返信案を直してみる</label><textarea id="reply" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><p class="muted">未送信の下書きです。</p><button class="copy" id="copy">返信案をコピー</button></div>
+<p class="hint" role="status" id="copied"></p>
+<button class="plain" id="back">お客様の答えを選び直す ↑</button>
+</aside></div>
+</section>
+<section class="outro"><h2>自社の受付に導入するには</h2>
+<p>普段よく聞かれる質問と、担当者に任せたい判断を教えてください。現在の予約方法やお問い合わせ先に合わせて設計し、個別にお見積もりします。</p>
+<a class="primary cta" href="/voice/business/#inquiry">導入を相談する ↗</a>
+<a class="cta" href="../">別の業種を試す</a></section>
+<details><summary>通話と文字の見本はどう違いますか？</summary><p>通話ではAIが返答と字幕を生成します。誤りを含む場合があります。文字の見本はこの画面で質問例と返信案を選びます。どちらも実際の担当者には送信されません。コピーした内容は端末のクリップボードに残ります。</p></details>
+<details><summary>通話はいつ終わりますか？</summary><p>「通話を終える」を押すか、ページを離れると終了します。最長5分で、会話が45秒途切れた場合も終了します。</p></details>
+<details><summary>何回まで使えますか？</summary><p>通常は1日の回数制限がありません。全体の利用が増えると、同じ回線からの通話は直近24時間に2回までになります。通話中や全体の利用枠に達したときは、文字でご相談ください。</p></details>
+</main><footer><a href="/voice/business/">導入の流れと費用</a><a href="/privacy/#voice-live">音声の取り扱い</a><a href="/contact/">お問い合わせ</a></footer></body></html>
