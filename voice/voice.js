@@ -62,7 +62,7 @@ function render(id){
  $('choices').replaceChildren();
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
  if(final){
- $('draft').value=memo[id]??(options[id][2]+'\n\n作業範囲と費用、納期の目安を教えてください。');
+ $('draft').value=memo[id]??('株式会社CHIERO ご担当者様\n\n'+options[id][2]+'\n\n作業範囲と費用、納期の目安を教えてください。\nこのメールへのご返信をお願いいたします。');
  }else topics[topic].slice(1).forEach(k=>{
  const b=document.createElement('button');b.textContent=options[k][0];b.onclick=()=>choose(k);$('choices').append(b);
  });

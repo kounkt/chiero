@@ -1,3 +1,4 @@
+import {suggest,clean} from './lead.js'
 import {desks,turn,fresh} from './desk.js'
 import {detector} from './vad.js'
 const $=id=>document.getElementById(id), meter=document.querySelector('.meter div'), btns=[...document.querySelectorAll('[data-name]')];
@@ -31,7 +32,7 @@ function resetSound(){
 function standby(){
  if(!active)return;
  clearTimeout(timeout);block(false);
- if(!micWanted||!stream||!audioInput){status('文字でご相談ください');return}
+ if(!micWanted||!stream||!audioInput){status(key?'相談先と下書きをご用意しました。':'文字でご相談ください');return}
  if(ctx.state!=='running'){closeMic();status('マイクをもう一度オンにしてください。');return}
  const detect=detector();listen=true;status('お話しください。話し終えるとお答えします。');
  stream.getAudioTracks().forEach(t=>t.enabled=true);
@@ -47,16 +48,59 @@ function standby(){
  clearTimeout(idle);idle=setTimeout(()=>{if(listen){closeMic();standby();note('しばらく音声がなかったためマイクを切りました。もう一度オンにできます。')}},60000);
 }
 function watch(id){clearTimeout(timeout);timeout=setTimeout(()=>{if(id===token&&active){resetSound();closeMic();note('応答に時間がかかっています。文字での案内に切り替えました。');worker?.terminate();worker=null;ready=false;$('mic').hidden=true;standby()}},22000)}
+const edits=new Map()
+const closeByKey={
+ voice:'自社サイトでの導入方法と、準備するもの、費用や納期の目安を教えていただけますか。',
+ ai:'この仕事のどこをAIに任せられるか、導入の流れと費用の目安を教えていただけますか。',
+ video:'手持ちの素材でどこまで制作できるか、必要な素材とお見積もり、納期の目安を教えていただけますか。',
+ web:'今の環境を生かして改善できる範囲と、作業にかかる費用や日数の目安を教えていただけますか。',
+ press:'取材や出演について、対応の可否と、お送りすべき企画資料をお知らせいただけますか。',
+ art:'作品を利用する際の条件と、確認に必要な資料を教えていただけますか。',
+ support:'状況の確認と、必要な手続きについてご案内をお願いいたします。',
+ coaching:'代表に相談できる内容や進め方、費用の目安を教えていただけますか。',
+ belief:'御社の考え方に関心があります。どのような形で相談できるか教えていただけますか。',
+ company:'サービスの内容と、依頼までの流れを教えていただけますか。',
+ other:'担当の方から、対応できる内容と次の手順を教えていただけますか。'
+}
+function draft(r){
+ const notes=r.notes.filter(x=>!/^([はハ]い|よろしく|お願いします|ありがとう|見積もりをお願いします|料金はいくらですか|メールで相談したい)[。？！!?]*$/.test(x)).map(x=>x.replace(/^.*(?:じゃなくて|じゃなく|ではなく|やっぱり)/,'').trim()).filter(Boolean)
+ const context=notes.length?'\n\n相談内容\n'+notes.map(t=>'・'+t).join('\n'):''
+ const first=r.key==='other'?'公式サイトのAI受付からお問い合わせします。':desks[r.key][0]+'についてご連絡しました。'
+ return '株式会社CHIERO '+(r.key==='press'?'広報ご担当者':'ご担当者')+'様\n\n'+first+context+'\n\n'+closeByKey[r.key]+'\nこのメールにご返信いただけると助かります。\nよろしくお願いいたします。'
+}
 function handoff(r){
- if(!r.notes?.length)return;
+ if(!r.done)return
+ closeMic()
  const target=desks[r.key],to=r.key==='press'?'press@chiero.jp':'info@chiero.jp';
- if(key!==r.key){drafted=false;$('edit').open=false}
+ if(key!==r.key){
+  drafted=edits.has(r.key)
+  if(drafted)$('letter').value=edits.get(r.key)
+  $('edit').open=false
+ }
  key=r.key;$('handoff').hidden=false;$('route').textContent=target[0];
  $('direct').href=target[1];$('direct').textContent=target[2]+' ↗';
  $('address').textContent='宛先　'+to;
- if(!drafted)$('letter').value=target[0]+'について相談したいです。\n\n'+r.notes.join('\n')+'\n\n対応できる内容と、次の手順を教えてください。';
+ if(!drafted)$('letter').value=draft(r)
  $('feedback').textContent=drafted?'編集中の文面を残しています。':'';
- if(r.done)$('edit').open=true;
+ const unrelated=['press','art','support'].includes(key)
+ $('gift').hidden=unrelated;$('jump').hidden=unrelated
+ if(!unrelated){
+ suggest(r.topic)
+ $('handoff').append($('gift'))
+}
+ $('text').blur()
+ if($('handoff').getBoundingClientRect().top>innerHeight*.64)$('scroll').scrollIntoView({block:'start'})
+}
+async function copyRoute(){
+ try{await navigator.clipboard.writeText($('direct').href);$('feedback').textContent='相談先のURLをコピーしました。'}
+ catch{$('feedback').textContent=$('direct').href}
+}
+$('copylink').onclick=copyRoute
+$('share').onclick=async()=>{
+ const url=$('direct').href
+ if(!navigator.share)return copyRoute()
+ try{await navigator.share({title:'株式会社CHIERO　'+desks[key][0],url})}
+ catch(e){if(e.name!=='AbortError')await copyRoute()}
 }
 function say(text,initial=false){
  if(!active||!text.trim())return;
@@ -73,7 +117,7 @@ function receive(d){
  if(d.failed){resetSound();closeMic();note('うまく処理できませんでした。文字でご相談ください。');standby();return}
  if('recognized' in d){
  const text=d.recognized.trim();
- if(!text){note('聞き取れませんでした。もう一度お話しください。');standby();return}
+ if(!text){closeMic();note('うまく聞き取れませんでした。文字でも相談でき、総合窓口に直接ご連絡いただけます。');if(!key)handoff({key:'other',done:true,notes:[],topic:'ai'});standby();return}
  if(/^(終了|会話を終わります|通話を終了|終わりにします|通話を終了して)[。！!？?]*$/.test(text)){end();return}
  say(text);return
  }
@@ -106,6 +150,11 @@ async function begin(audio){
  if(active)return;
  active=true;const id=++gen;micWanted=audio;note('');local=fresh();
  $('intro').hidden=true;$('session').hidden=false;document.querySelector('.studio').classList.add('active');
+ if(!audio){
+ $('composer').hidden=false;$('mic').hidden=true;
+ bubble(name,'こんにちは。'+name+'です。お困りのことをひと言どうぞ。')
+ standby();$('text').focus();return
+ }
  status('この端末で使うモデルを準備しています…');$('end').focus({preventScroll:true});
  if(audio){try{ctx=new AudioContext();await ctx.resume()}catch{micWanted=false;ctx=null}}
  if(!active||id!==gen)return;
@@ -127,7 +176,7 @@ async function begin(audio){
  if(id!==gen||!active)return;
  $('composer').hidden=false;$('mic').hidden=false;$('mic').textContent=stream?'マイクを切る':'マイクを使う';
  if(!stream)$('text').focus({preventScroll:true});
- say('こんにちは。チエロの受付、'+name+'です。今、どんなことでお困りですか？',true);
+ say('こんにちは、'+name+'です。お困りのことをひと言どうぞ。',true);
  if(audio&&!stream)note('マイクが使えない場合は文字でお話しください。');return
  }
  receive(d)
@@ -138,7 +187,8 @@ async function begin(audio){
 function end(){
  active=false;gen++;resetSound();closeMic();
  worker?.terminate();worker=null;if(ctx){ctx.close().catch(()=>{});ctx=null}
- key='';drafted=ready=loaded=false;local=fresh();
+ $('gift').hidden=false;document.querySelector('.guide').before($('gift'));clean();$('direct').href='/contact/';$('route').textContent='総合お問い合わせ';$('direct').textContent='詳しい案内を見る';$('address').textContent='';
+ edits.clear();key='';drafted=ready=loaded=false;local=fresh();
  for(const i of ['session','handoff','composer','mic','skip'])$(i).hidden=true;
  $('edit').open=false;$('intro').hidden=false;$('scroll').replaceChildren();$('letter').value=$('text').value='';$('feedback').textContent='';
  document.querySelector('.studio').classList.remove('active');note('会話を終了し、履歴を消しました。')
@@ -158,11 +208,12 @@ $('skip').onclick=()=>{resetSound();standby()};
 $('text').oninput=()=>{if(listen&&$('text').value){closeMic();standby()}};
 $('ask').onclick=()=>{if(!busy&&$('text').value.trim())say($('text').value.trim())};
 $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('ask').click()};
-$('letter').oninput=()=>{drafted=true;$('feedback').textContent=''};
+$('gift').addEventListener('focusin',()=>{if(micWanted){closeMic();if(!busy)standby()}});
+$('letter').oninput=()=>{drafted=true;edits.set(key,$('letter').value);$('feedback').textContent=''};
 $('edit').addEventListener('toggle',()=>{if($('edit').open&&micWanted){closeMic();if(!busy)standby()}});
-function letter(){const s=$('letter').value.trim();if(!s)$('feedback').textContent='送る内容を入力してください。';return s}
+function letter(){const s=$('letter').value.trim();if(!s){$('edit').open=true;$('feedback').textContent='送る内容を入力してください。';}return s}
 $('email').onclick=()=>{const s=letter();if(!s)return;closeMic();if(!busy)standby();location.href='mailto:'+(key==='press'?'press':'info')+'@chiero.jp?subject='+encodeURIComponent('AI受付からの相談　'+desks[key][0])+'&body='+encodeURIComponent(s.replace(/\n/g,'\r\n'))};
-$('copy').onclick=async()=>{const s=letter();if(!s)return;try{await navigator.clipboard.writeText(s);$('feedback').textContent='コピーしました。'}catch{$('letter').select();$('feedback').textContent='選択した文章をコピーしてください。'}};
+$('copy').onclick=async()=>{const s=letter();if(!s)return;try{await navigator.clipboard.writeText(s);$('feedback').textContent='コピーしました。'}catch{$('edit').open=true;$('letter').select();$('feedback').textContent='選択した文章をコピーしてください。'}};
 $('clear').onclick=async()=>{if(active){$('cleared').textContent='会話を終了してからお試しください。';return}
  try{await caches.delete('chiero-voice-models-1');$('cleared').textContent='この受付が管理するモデルの保存領域を消去しました。'}catch{$('cleared').textContent='ブラウザのサイトデータ設定から削除してください。'}};
 window.addEventListener('pagehide',end);

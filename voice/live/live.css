@@ -11,3 +11,24 @@
 .people [aria-pressed=true]:after{font-size:14px}.people [aria-pressed=false]:after{height:14px}
 
 .guide li{text-wrap:balance}
+#gift{background:#fafafa;color:#17171b;max-width:680px;margin:0 auto 40px;padding:32px;border-radius:20px;text-align:left;scroll-margin-top:12px}
+#gift h2{font-size:clamp(22px,4vw,30px);margin:10px 0}#gift .label,#gift a,#share,#copylink,#handoff #copy{color:#ad0620}#gift a{display:inline;text-decoration:underline}
+#gift label{display:block;font-weight:650;margin:16px 0 5px}#gift .opt{display:flex;align-items:flex-start;gap:9px;font-weight:400;font-size:15px;line-height:1.65}
+#gift input[type=checkbox]{flex-shrink:0;width:19px;height:19px;margin:3px 0;accent-color:#b60822}
+#gift select,#mail{color:#14141a;border:1px solid #898990;border-radius:10px;padding:12px;background:white;font:inherit;font-size:16px;width:100%;min-width:0}
+.send,.dest,.modes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dest{justify-content:space-between;gap:4px}
+.send #mail{flex:1}.send button,.modes>*{border-radius:12px;padding:11px 17px;font-weight:700;justify-content:center;min-height:54px}
+.modes>*{flex:1;text-align:center}#gift .red,#email{color:white;background:#cf0022}#gift button:disabled{background:#666}#handoff .line{color:#fff;background:#087845}
+#handoff .small,#gift .small{color:#52525a;line-height:1.65;margin-top:9px}
+#handoff #copy,#copylink,#share{background:none;border:0;padding:0;text-decoration:underline;font-size:15px;font-weight:600}
+#handoff{margin-top:10px}#handoff .modes{margin:8px 0}
+#handoff #feedback,#report{font-weight:650;overflow-wrap:anywhere;color:#701226}#tips p{padding-bottom:10px}
+#edit textarea{font-size:16px;line-height:1.6}#gift summary{text-align:left}
+.studio:has(+ #gift){min-height:0;padding-bottom:26px}.studio .light{display:inline-flex;font-size:15px}
+#gift.tracking{margin-top:0}.write button{white-space:nowrap}
+@media(max-width:700px){#gift{width:92%;padding:21px;margin-bottom:24px}#gift select{font-size:16px;padding:11px 6px}#gift .send>*{flex:1 1 100%}.modes>*{padding:10px 8px;font-size:15px}.modes{gap:7px}.studio .light{display:flex;justify-content:center}.active #scroll{max-height:24vh}.dest button{font-size:14px}}
+@media(max-width:420px){.modes>*{flex:1 1 100%}.studio .light{font-size:14px}}
+#jump{margin:4px 0 8px;font-weight:700;color:#ad0620;text-decoration:underline}#handoff #gift{width:100%;margin:15px auto 0;padding:20px 0 0;border-top:1px solid #ddd;background:white;border-radius:0}#handoff #gift h2{margin:8px 0 12px}
+#jump{display:flex;background:#fff1f2;border-radius:10px;justify-content:center;padding:8px 12px;font-size:16px;line-height:1.55;min-height:52px}
+#intro .light{margin:6px 10px 0}#scroll{scroll-margin-top:16px}
+#topic{white-space:normal}#report:not(:empty){margin-top:1em}
