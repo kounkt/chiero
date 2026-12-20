@@ -164,22 +164,35 @@
 <link rel="stylesheet" href="./ui.css?v=2026122001">
 <link rel="stylesheet" href="./folio.css?v=2026122005">
 
+<link rel="stylesheet" href="./higan.css?v=2026122013">
+<noscript><style>@media(max-width:820px){.shore-top #shore-links{display:flex;position:absolute;top:calc(100% + 4px);width:100%;justify-content:space-between;gap:0;font-size:13px}.shore .inscription{top:19%}.shore #question{display:none}}</style></noscript>
 <a class="skip" href="#main">本文へ</a>
-<main class="wrap gallery" id="main">
-<div class="mast"><a class="sig" href="artist/">CHIERO</a><nav><a href="#index">作品一覧</a><a href="artist/">作家</a><a href="collect/">購入</a><a href="exhibition/">個展・展示</a></nav></div>
-  <p class="lang"><button type="button" id="pause-gallery" hidden></button><span class="on">日本語</span> <span>/</span> <a href="./en/">EN</a></p>
-
-  <header class="hero">
-    <div class="hz">
-      <h1>常世</h1>
-      <p class="yomi">TOKOYO　／　数式による連作</p>
-      <p class="hlede">4万の点を減らすと、<br>どこまで水母に見えますか。</p>
-      <p class="hint">つまみを左に動かして、<br>最後の一点を追ってみてください。</p>
-      <a id="enter" href="./001/">水母の動きと音を楽しむ <span>→</span></a>
-      <nav class="hero-nav"><a href="#new">新作十作</a><a href="#index">全66作品</a><a href="#records">上映・選出歴</a></nav>
-    </div>
-    <!-- STATIC:hero:START --><figure id="hero" class="tokoyo-card" data-work="001_kurage"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/001.png" alt="水母" width="1200" height="630" loading="lazy"></noscript></div><div class="card-bar"><a class="card-title" href="./001/"><span>水母</span><small>観測 001</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure><!-- STATIC:hero:END -->
-  </header><div class="selection"><a href="#records">短編『TOKOYO』</a><a href="videoformes/">VIDEOFORMES 2027　公式選出 ↗</a><a href="https://o-fest.art/en/pages/films/va-02-03">O-FEST 2026　公式選出・上映 ↗</a></div><section class="foyer"><div><h2>作家と常世</h2><p>点をひとつずつ見ても、水母の姿はどこにもありません。点と点の距離や動く時間が重なると、そこに一匹の水母が見えてきます。</p><p>福岡を拠点に活動する作家CHIERO（Kosuke Nakata）は、こうして関係の中に姿が現れることを、仏教の「空」という考えから見つめています。</p><a href="artist/">CHIEROの略歴と制作について ↗</a></div><div class="choices"><div><h2>作品の購入</h2><p>ご自宅の画面で、作品だけを静かに流せる専用版をご案内します。</p><a href="collect/">専用版の内容と見積相談 →</a></div><div><h2>個展・展示のご依頼</h2><p>企画展や個展、ホテルでの展示、短編の上映に必要な機材と作品資料をご覧いただけます。</p><a href="exhibition/">展示資料とご依頼の窓口 →</a></div></div></section>
+<main id="main">
+<header class="shore" data-scene="001">
+  <div class="tide" aria-hidden="true"></div>
+  <div class="shore-top">
+    <a class="signature" href="artist/">CHIERO</a>
+    <nav id="shore-links" aria-label="主なページ"><a href="#index">作品一覧</a><a href="artist/">作家</a><a href="collect/">購入</a><a href="exhibition/">個展・展示</a></nav>
+    <button type="button" id="pause-gallery" hidden></button>
+    <div class="languages"><span lang="ja">JA</span>　/　<a href="./en/" hreflang="en" lang="en">EN</a></div>
+    <button type="button" id="menu-toggle" aria-label="メニュー" aria-expanded="false" aria-controls="shore-links" hidden><i></i></button>
+  </div>
+  <div class="inscription">
+    <h1 lang="ja">常世</h1><p lang="en">TOKOYO</p>
+    <div id="question">何点まで水母に見えますか</div>
+  </div>
+  <div class="folio-no" aria-hidden="true">OBSERVATION<b>001</b><span>066</span></div>
+  <!-- STATIC:hero:START --><figure id="hero" class="tokoyo-card" data-work="001_kurage"><div class="art-box art-loading"><img src="./assets/higan-still.webp" alt="水母" width="720" height="800"></div><div class="card-bar"><a class="card-title" href="./001/"><span>水母</span><small>観測 001</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure><!-- STATIC:hero:END -->
+  <button class="step prev" aria-label="前の作品" type="button" hidden></button>
+  <button class="step next" aria-label="次の作品" type="button" hidden></button>
+  <div class="shore-foot">
+    <button type="button" id="shore-audio" hidden>音を聴く</button>
+    <a href="#index">作品一覧<i aria-hidden="true"></i></a>
+  </div>
+</header>
+<div class="wrap gallery">
+  <nav class="shore-guide"><a href="#new">新作十作 ↓</a><a href="#index">全66作品 ↓</a><a href="#records">上映・選出歴 ↓</a></nav>
+  <div class="selection"><a href="#records">短編『TOKOYO』</a><a href="videoformes/">VIDEOFORMES 2027　公式選出 ↗</a><a href="https://o-fest.art/en/pages/films/va-02-03">O-FEST 2026　公式選出・上映 ↗</a></div><section class="foyer"><div><h2>作家と常世</h2><p>点をひとつずつ見ても、水母の姿はどこにもありません。点と点の距離や動く時間が重なると、そこに一匹の水母が見えてきます。</p><p>福岡を拠点に活動する作家CHIERO（Kosuke Nakata）は、こうして関係の中に姿が現れることを、仏教の「空」という考えから見つめています。</p><a href="artist/">CHIEROの略歴と制作について ↗</a></div><div class="choices"><div><h2>作品の購入</h2><p>ご自宅の画面で、作品だけを静かに流せる専用版をご案内します。</p><a href="collect/">専用版の内容と見積相談 →</a></div><div><h2>個展・展示のご依頼</h2><p>企画展や個展、ホテルでの展示、短編の上映に必要な機材と作品資料をご覧いただけます。</p><a href="exhibition/">展示資料とご依頼の窓口 →</a></div></div></section>
 
   <h2 class="section-title" id="new"><small>057 — 066</small>新作十作</h2><p class="guide">絵に触れると点が半分になります。題名を開くと、点の並びを音でも聴けます。</p><div class="works" id="third"><figure id="work-057" class="tokoyo-card" data-work="057_tonbo"><a class="pic" href="./057/" aria-label="蜻蛉"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/057.png" alt="蜻蛉" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./057/"><span>蜻蛉</span><small>観測 057</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
 <figure id="work-058" class="tokoyo-card" data-work="058_mon"><a class="pic" href="./058/" aria-label="指紋"><div class="art-box art-loading"><span>作品を準備しています…</span><noscript><img src="./ogp/058.png" alt="指紋" width="1200" height="630" loading="lazy"></noscript></div></a><div class="card-bar"><a class="card-title" href="./058/"><span>指紋</span><small>観測 058</small></a><button type="button" class="card-pts" disabled><span class="n">40,000</span><span class="u">点</span><span class="act">減らす</span></button></div></figure>
@@ -304,7 +317,7 @@
     <a href="https://note.com/kounkt/n/n06f770f68acc">常世について書いたもの</a>
     <a href="./en/">English</a>
   </footer>
-</main>
+</div></main>
 
 <script src="./kami.js?v=2026122001"></script>
 
@@ -315,6 +328,7 @@
      人が見る面はここより上で完結しており、この一行は見た目に触れない -->
 <script src="./mcp.js?v=2026122001"></script>
 <script src="./events.js?v=2026121401"></script>
-<script src="./cards.js?v=2026122004"></script>
-<script>TOKOYO_CARD.home();</script>
+<script src="./cards.js?v=2026122013"></script>
+<script src="./koe.js?v=2026121401"></script>
+<script src="./higan.js?v=2026122013"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script></html>

@@ -18,11 +18,15 @@ const TOKOYO_CARD = (() => {
   let paused = motion.matches;
   function setPaused(value) {
     paused = value;
-    for (const {k} of cards) paused ? k.hold() : k.release();
+    for (const {k, voice} of cards) {
+      paused ? k.hold() : k.release();
+      voice?.sync(paused);
+    }
     if (pause) {
       pause.hidden = false;
       pause.textContent = paused ? t('すべて動かす','Play all') : t('すべて止める','Pause all');
       pause.setAttribute('aria-pressed',String(paused));
+      pause.title = pause.textContent;
     }
   }
   if (pause) pause.onclick = () => setPaused(!paused);
@@ -32,7 +36,10 @@ const TOKOYO_CARD = (() => {
   const setCurrent = c => {
     if (c === current) return;
     current = c;
-    for (const x of cards) x.k.setSeal(x === c);
+    for (const x of cards) {
+      if (x.shore) x.shore.classList.toggle('signed', x === c);
+      else x.k.setSeal(x === c);
+    }
   };
   const nearest = () => {
     const cx = innerWidth / 2, cy = innerHeight / 2;
@@ -56,6 +63,12 @@ const TOKOYO_CARD = (() => {
     entry.fig.addEventListener('pointerleave', () => { if (hover === entry) { hover = null; queue(); } });
     entry.fig.addEventListener('focusin', () => setCurrent(entry));
     queue();
+    return () => {
+      cards.delete(entry);
+      if (current === entry) current = null;
+      if (hover === entry) hover = null;
+      queue();
+    };
   }
 
   function mount(w, fig, o={}) {
@@ -67,12 +80,13 @@ const TOKOYO_CARD = (() => {
     fig.append(box);
     const fittedSize=()=>Math.max(160,Math.min(o.size||500,Math.round(box.getBoundingClientRect().width)||(o.size||500)));
     let renderSize=fittedSize();
-    const k = kami.lazy({...STYLE,...w,mount:box,size:renderSize,step:TAU/300,formulaBand:false,seal:false});
+    const k = kami.lazy({...STYLE,...w,mount:box,size:renderSize,step:TAU/300,formulaBand:false,seal:false,onFrame:o.onFrame});
     const resizeEye=new ResizeObserver(()=>{
       const next=fittedSize();if(next!==renderSize){renderSize=next;k.resize(next);}
     });resizeEye.observe(box);
     // 雷は暗い時刻から始まる。入口では枝が現れた時刻を示し、停止表示でも姿を見せる。
-    if(Number.isFinite(w.at))k.seek(w.at);
+    if(o.at != null)k.seek(o.at);
+    else if(Number.isFinite(w.at))k.seek(w.at);
     else if (w.slug === '020_ikazuchi') k.seek(TAU * 1.65);
     const bar = document.createElement('div'); bar.className = 'card-bar';
     const title = document.createElement('a'); title.href=root+no+'/'; title.className='card-title';
@@ -83,7 +97,7 @@ const TOKOYO_CARD = (() => {
     bar.append(title);
     const thinner = TSUMAMI.thin(null, () => k, {n:w.n, art:box, slug:w.slug});
     TSUMAMI.scale(bar,thinner,()=>k);
-    box.setAttribute('aria-describedby','work-title-'+no);
+    box.setAttribute('aria-describedby',o.shore?'shore-title':'work-title-'+no);
     const path = title.getAttribute('href');
     const sync = () => {
       title.href = path + (k.shown()<w.n ? '?points='+k.shown() : '');
@@ -114,20 +128,24 @@ const TOKOYO_CARD = (() => {
     }
     const overlay = o.head ? fig.querySelector('#cover-compare') : null;
     TSUMAMI.carry(title,()=>k,TAU*(w.loop||1),overlay);
-    if (o.head) TSUMAMI.carry(document.getElementById('enter'),()=>k,TAU*(w.loop||1),overlay);
+    if (o.head && document.getElementById('enter')) TSUMAMI.carry(document.getElementById('enter'),()=>k,TAU*(w.loop||1),overlay);
     fig.append(bar);
     fig.setAttribute('aria-label',t('観測 ','Observation ')+no+' '+name);
-    const titleId='work-title-'+no; title.id=titleId; bar.querySelector('input').setAttribute('aria-describedby',titleId);
-    watch({fig, box, k});
-    return {k, thinner};
+    const titleId=o.shore?'shore-title':'work-title-'+no; title.id=titleId; bar.querySelector('input').setAttribute('aria-describedby',titleId);
+    const entry={fig, box, k, shore:o.shore};
+    const unwatch = watch(entry);
+    return {k, thinner, entry, destroy() {
+      unwatch(); resizeEye.disconnect(); entry.voice?.destroy(); k.destroy();
+    }};
   }
 
-  function home() {
+  function home(cover) {
     const observations=EN?OBS_EN:OBS, chapters=EN?CHAPTERS_EN:CHAPTERS;
     const build=(slug,host,head=false)=>{const w=WORKS.find(w=>w.slug===slug);if(!w)return;
       const fig=head?host:(document.getElementById('work-'+slug.slice(0,3))||document.createElement('figure'));if(!head){fig.id='work-'+slug.slice(0,3);if(!fig.parentNode)host.append(fig);}
       mount(w,fig,{obs:observations[slug],head,size:head?640:500});};
-    build('001_kurage',document.getElementById('hero'),true);
+    if (cover) cover();
+    else build('001_kurage',document.getElementById('hero'),true);
     // 応募用短編の四作（tools/export_film.mjs CAST）。水母は上のヒーローに置く。
     const featured=['026_ei','020_ikazuchi','006_mayu'];
     for(const slug of featured)build(slug,document.getElementById('works'));
@@ -167,5 +185,5 @@ const TOKOYO_CARD = (() => {
       if(e.target.open&&!built){built=true;for(const w of rest)build(w.slug,document.getElementById('all-works'));}
     });
   }
-  return {mount,home};
+  return {mount,home,setPaused};
 })();
