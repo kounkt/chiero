@@ -1,0 +1,60 @@
+/* Use the homepage's drawing and hit area. Keep the copy clear of its right-hand orbit. */
+#fluid-hero.page-cocoon {touch-action:pan-y pinch-zoom}
+#fluid-hero.page-cocoon .fluid-surface {
+  background:radial-gradient(ellipse 39% 72% at 77% 48%,#1c202a 0%,#11131a 51%,#090a0e 100%);
+}
+#fluid-hero.page-cocoon .fluid-page-copy {
+  display:block;
+  margin:0;
+  padding:0;
+  max-width:54%;
+}
+#fluid-hero.page-cocoon .silk-touch {
+  position:absolute;
+  z-index:1;
+  border:0;
+  background:transparent;
+  padding:0;
+  border-radius:50%;
+  user-select:none;
+  touch-action:pan-y pinch-zoom;
+  cursor:grab;
+}
+#fluid-hero.page-cocoon .silk-touch:active {cursor:grabbing}
+#fluid-hero.page-cocoon button:focus-visible {outline:2px solid white;outline-offset:3px}
+#fluid-hero.page-cocoon .hero-bottom {
+  margin-top:auto;
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:20px;
+  color:#e1e2e7;
+  padding:8px 0 0;
+  border:0;
+  font-size:14px;
+  line-height:1.65;
+  letter-spacing:0;
+}
+.page-cocoon .motion-button {color:white;min-height:44px;font:inherit;border-color:#ffffff60;border-radius:24px;cursor:pointer}
+.page-cocoon .motion-button:hover {border-color:white}
+.page-cocoon .workno {letter-spacing:.08em}
+@media(min-width:761px) {
+  html[lang=ja] body[data-fluid-page=about] #fluid-hero.page-cocoon h1 {font-size:min(3.65vw,55px)}
+  html[lang=ja] body #fluid-hero.page-cocoon:not(.about-hero) h1 {font-size:min(4.4vw,64px)}
+}
+@media(max-width:760px) {
+  #fluid-hero.page-cocoon .fluid-surface {background:radial-gradient(ellipse 75% 33% at 50% 69%,#1b202a 0%,#11131a 50%,#090a0e 100%)}
+  #fluid-hero.page-cocoon .fluid-page-copy {max-width:100%;margin-bottom:min(85vw,420px)}
+  #fluid-hero.page-cocoon .hero-bottom {justify-content:center;gap:10px;flex-wrap:wrap}
+  .page-cocoon .workno {display:none}
+  #fluid-hero.page-cocoon.about-hero {padding-top:30px!important}
+  #fluid-hero.page-cocoon.about-hero .fluid-page-copy {margin-bottom:min(80vw,420px)}
+}
+@media(max-width:370px) {
+  #fluid-hero.page-cocoon .hero-bottom {gap:4px;font-size:14px}
+  .page-cocoon .motion-button {padding-inline:8px}
+}
+@media print {
+  #fluid-hero.page-cocoon .hero-bottom,#fluid-hero.page-cocoon .silk-touch {display:none}
+  #fluid-hero.page-cocoon .fluid-page-copy {max-width:none;margin:0}
+}
