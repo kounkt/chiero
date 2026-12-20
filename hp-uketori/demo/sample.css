@@ -1,0 +1,81 @@
+body{background:white;color:var(--ink);--tone:#074a5d;--mist:#e4f5f6;--mid:#a9d9dc;--signal:#ffe280}
+body.kitchen{--tone:#623629;--mist:#fcf1de;--mid:#efd3a7;--signal:#ffda78}
+.box{width:min(89%,990px);margin-inline:auto}
+.banner{background:var(--tone);color:white;text-align:center;font-weight:600;font-size:14px;padding:8px 12px}
+nav,.company{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav{padding:12px 0;color:var(--tone);font-weight:700}
+nav a{font-size:14px;color:var(--tone);text-decoration:underline;text-underline-offset:4px}
+a,button,summary{min-height:46px;display:inline-flex;align-items:center;font-weight:700;line-height:1.55}
+button,summary{font-family:inherit;font-size:16px;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #b8501b;outline-offset:4px}
+.cover{background:var(--mist);color:var(--tone)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cover .split{padding:42px 0}
+.ink,.ink h1,.ink h2,summary{color:var(--tone)}
+.ink h1{font-size:clamp(29px,4vw,48px);line-height:1.38}
+.sub{font-weight:700;letter-spacing:.06em;font-size:14px;margin:0 0 14px}
+.ink p{margin:15px 0 19px;max-width:28em}
+.art svg{width:100%;height:auto;display:block}
+.cta{padding:13px 23px;gap:20px;background:var(--tone);border-radius:8px;color:white;text-decoration:none;min-height:52px}
+.cta:hover,button:hover{filter:brightness(1.14)}
+.group{padding:52px 0}
+h2{font-size:clamp(22px,2.6vw,29px);line-height:1.53}
+h2+p{margin-top:14px}
+#choose{scroll-margin-top:15px}
+details{border-bottom:1px solid var(--mid)}
+details:first-of-type{border-top:1px solid var(--mid)}
+summary{padding:15px 0;justify-content:space-between;display:flex;gap:10px;min-height:62px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';font:700 22px/1 var(--f-head)}
+details[open] summary:after{content:'－'}
+details p{margin:0 4px 20px 0}
+.sheet{background:var(--mist);border-radius:20px;padding:28px 30px}
+.sheet p{margin:12px 0 0}
+.fine{font-size:14px;line-height:1.8;color:var(--muted)}
+.marker{display:inline-block;background:var(--signal);color:var(--tone);border-radius:5px;padding:4px 12px;font-weight:700;font-size:14px;margin-bottom:12px}
+#notice{color:var(--tone);font-size:19px;font-weight:700;margin:0 0 14px}
+.sheet a{color:var(--tone)}
+.out{border-block:1px solid var(--line);background:var(--bg-soft)}
+.company{color:var(--navy);font-family:var(--f-num);margin-bottom:25px;font-weight:700}
+.company a{font-family:var(--f-body);font-size:14px}
+.short{max-width:685px}
+.switcher{background:white;padding:20px 23px;border:1px solid var(--line);border-radius:14px}
+.switcher button{border:none;border-radius:8px;background:var(--blue);color:white;justify-content:center;padding:10px 16px}
+#edited{margin:0 0 13px;font-weight:700}
+.side{align-items:start}
+.cost{background:var(--navy);border-radius:18px;color:white;padding:28px}
+.cost h3,.cost p,.cost label{color:white}
+.cost p{margin:14px 0 0;font-size:14px}
+.cost label{display:block;font-size:15px;font-weight:600;margin-top:16px}
+.cost input{color:var(--navy);background:white;border:2px solid #bbd7f8;font-size:18px;letter-spacing:.04em;min-height:48px;border-radius:6px;padding:9px 12px;width:100%;margin-top:5px}
+.cost output{display:block;font-size:18px;font-weight:700;color:var(--signal);line-height:1.65;margin:20px 0 0}
+.cost button{font-size:14px;color:white;background:transparent;text-decoration:underline;text-underline-offset:5px;border:none;padding:3px 0}
+strong{color:var(--ink)}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:3px 22px}
+.links a{font-size:15px}
+footer{border-top:1px solid var(--line);padding:26px 0 34px}
+footer p{font-size:14px;margin:0}
+a:hover{text-decoration-thickness:2px}
+@media(max-width:740px){
+ .split{grid-template-columns:minmax(0,1fr);gap:24px}
+ .cover .split{padding:30px 0 22px;gap:17px}
+ .art svg{max-height:210px}
+ .group{padding:35px 0}
+ .banner{font-size:14px}
+ .sheet,.cost{padding:22px}
+ .sub{margin-bottom:10px}
+ .company{margin:0 0 20px}
+ nav{padding:7px 0}
+ .ink p{margin:12px 0 17px}
+ .ink h1{font-size:clamp(26px,7.7vw,34px)}
+ nav a,.company a{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:374px){
+ nav,.company{flex-wrap:wrap;gap:0 8px}
+ nav b,.company span{font-size:14px}
+ .cost h3{font-size:17px}
+ .sheet,.cost,.switcher{padding:16px}
+ .switcher button{padding:10px}
+}
