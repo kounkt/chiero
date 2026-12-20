@@ -1,8 +1,8 @@
 import {compose} from '../mail.js?v=1220a'
-import {desks,turn,fresh} from '../live/desk.js?v=1220talk'
+import {desks,turn,fresh} from '../text/desk.js?v=1220text'
 const $=id=>document.getElementById(id),host='chiero-voice-live.nkt1214.workers.dev'
 const names={chiero:'チエロくん',yumi:'ゆみ'}
-const failure={today:'現在は利用が多いため、同じ回線からの通話は直近24時間に2回までです。',busy:'ただいま通話中です。少し待ってからもう一度お試しください。',full:'現在、音声の受付は利用枠に達しました。',offline:'ただいま音声通話を利用できません。',network:'接続が途切れました。',error:'通話を開始できませんでした。',mic:'マイクを使えません。ブラウザの設定でマイクを許可してください。',audio:'音声を再生できません。端末内の受付でもご相談いただけます。',idle:'会話が45秒間途切れたため、通話を終了しました。',limit:'5分間の通話を終了しました。',end:'通話を終了しました。'}
+const failure={today:'現在は利用が多いため、同じ回線からの通話は直近24時間に2回までです。',busy:'ただいま通話中です。少し待ってからもう一度お試しください。',full:'現在、音声の受付は利用枠に達しました。',offline:'ただいま音声通話を利用できません。',network:'接続が途切れました。',error:'通話を開始できませんでした。',mic:'マイクを使えません。ブラウザの設定でマイクを許可してください。',audio:'音声を再生できません。文字でご相談いただけます。',idle:'会話が45秒間途切れたため、通話を終了しました。',limit:'5分間の通話を終了しました。',end:'通話を終了しました。'}
 let voice='chiero',call=null,topic='other',edited=false,lines=[]
 const note=text=>{$('message').textContent=text}
 function draft(){
