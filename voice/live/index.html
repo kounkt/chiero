@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://chiero.jp/voice/live/"><link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="チエロくん・ゆみと話す｜CHIEROのリアルタイムAI受付">
 <meta property="og:url" content="https://chiero.jp/voice/live/"><meta property="og:image" content="https://chiero.jp/voice/live/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="live.css"><script type="module" src="live.js?v=1220welcome"></script>
+<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="live.css"><link rel="stylesheet" href="../mail.css?v=1220a"><script type="module" src="live.js?v=1220mail"></script>
 </head>
 <body id="text-yumi">
 <header><div class="wide"><a class="logo" href="/">CHIERO<span>.</span></a><a href="#install">自社サイトに導入する ↓</a></div></header>
@@ -42,8 +42,14 @@
 <div id="handoff" hidden>
 <div class="label">CONTACT</div><h2 id="route">総合お問い合わせ</h2>
 <div class="dest"><a id="direct" class="go" href="/contact/">詳しい案内を見る</a><button id="share">リンクを共有</button></div>
-<a id="jump" href="#gift">無料ガイドをメールで受け取る ↓</a><div class="modes"><button class="red" id="email">メールで相談する ↗</button><a class="line" href="https://lin.ee/YCCoRsBu" target="_blank" rel="noreferrer">LINEで相談 ↗</a></div>
-<p class="small">メールは宛先と相談文が入った状態で開きます。LINEでは下書きをコピーしてお使いください。</p>
+<a id="jump" href="#gift">無料ガイドをメールで受け取る ↓</a><div class="modes"><a href="mailto:info@chiero.jp" target="_top" rel="noreferrer" class="red" id="email">メールで相談する ↗</a><a class="line" href="https://lin.ee/YCCoRsBu" target="_blank" rel="noreferrer">LINEで相談 ↗</a></div>
+<div id="mail-help" hidden>
+<strong>メールアプリが開かないときは</strong>
+宛先と本文をコピーし、お使いのメールで送信してください。
+<input id="mail-to" readonly aria-label="メールの宛先" value="info@chiero.jp">
+<div><button type="button" id="mail-address-copy">宛先をコピー</button><button type="button" id="mail-text-copy">本文をコピー</button></div>
+<span id="mail-notice" role="status"></span></div>
+<p class="small">メールの下書きは送信前にご確認ください。LINEでは下書きをコピーしてお使いください。</p>
 <details id="edit"><summary>相談文を確認・編集する</summary>
 <label for="letter">メール・LINE用の下書き</label><textarea id="letter" rows="8" maxlength="900"></textarea>
 <p class="small" id="address"></p></details>

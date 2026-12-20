@@ -1,3 +1,4 @@
+import {compose} from '../mail.js?v=1220a'
 import {pipeline,join} from './stream.js?v=1220talk'
 import {useMedia,mediaOutput,route} from './output.js'
 import {suggest,clean} from './lead.js'
@@ -140,6 +141,7 @@ function handoff(r){
  $('direct').href=target[1];$('direct').textContent=target[2]+' ↗';
  $('address').textContent='宛先　'+to;
  if(!drafted)$('letter').value=draft(r)
+ resetMail()
  $('feedback').textContent=drafted?'編集中の文面を残しています。':'';
  const unrelated=['press','art','support'].includes(key)
  $('gift').hidden=unrelated;$('jump').hidden=unrelated
@@ -348,7 +350,7 @@ function end(){
  $('gift').hidden=false;document.querySelector('.guide').before($('gift'));clean();$('direct').href='/contact/';$('route').textContent='総合お問い合わせ';$('direct').textContent='詳しい案内を見る';$('address').textContent='';
  edits.clear();key='';drafted=ready=loaded=false;local=fresh();
  for(const i of ['session','handoff','composer','mic','skip'])$(i).hidden=true;
- $('edit').open=false;$('intro').hidden=false;$('scroll').replaceChildren();$('letter').value=$('text').value='';$('feedback').textContent='';
+ $('edit').open=false;$('intro').hidden=false;$('scroll').replaceChildren();$('letter').value=$('text').value='';resetMail();$('feedback').textContent='';
  document.querySelector('.studio').classList.remove('active');note('会話を終了し、履歴を消しました。')
 }
 btns.forEach(b=>b.onclick=()=>{
@@ -371,7 +373,7 @@ $('gift').addEventListener('focusin',()=>{if(micWanted){closeMic();if(!busy)stan
 $('letter').oninput=()=>{drafted=true;edits.set(key,$('letter').value);$('feedback').textContent=''};
 $('edit').addEventListener('toggle',()=>{if($('edit').open&&micWanted){closeMic();if(!busy)standby()}});
 function letter(){const s=$('letter').value.trim();if(!s){$('edit').open=true;$('feedback').textContent='送る内容を入力してください。';}return s}
-$('email').onclick=()=>{const s=letter();if(!s)return;closeMic();if(!busy)standby();location.href='mailto:'+(key==='press'?'press':'info')+'@chiero.jp?subject='+encodeURIComponent('AI受付からの相談　'+desks[key][0])+'&body='+encodeURIComponent(s.replace(/\n/g,'\r\n'))};
+const resetMail=compose($('email'),$('letter'),()=>key==='press'?'press@chiero.jp':'info@chiero.jp',()=>'AI受付からの相談　'+(desks[key]||desks.other)[0],()=>{closeMic();if(!busy)standby()})
 $('copy').onclick=async()=>{const s=letter();if(!s)return;try{await navigator.clipboard.writeText(s);$('feedback').textContent='コピーしました。'}catch{$('edit').open=true;$('letter').select();$('feedback').textContent='選択した文章をコピーしてください。'}};
 $('clear').onclick=async()=>{if(active){$('cleared').textContent='会話を終了してからお試しください。';return}
  try{await caches.delete('chiero-voice-models-1');$('cleared').textContent='この受付が管理するモデルの保存領域を消去しました。'}catch{$('cleared').textContent='ブラウザのサイトデータ設定から削除してください。'}};

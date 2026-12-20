@@ -1,3 +1,4 @@
+import {compose} from '../mail.js?v=1220a'
 import {desks,turn,fresh} from '../live/desk.js?v=1220talk'
 const $=id=>document.getElementById(id),host='chiero-voice-live.nkt1214.workers.dev'
 const names={chiero:'チエロくん',yumi:'ゆみ'}
@@ -15,6 +16,7 @@ function route(){
  const [title,path,text]=desks[topic]
  $('topic').textContent=title;$('link').href=path;$('link').textContent=text+' ↗'
  draft()
+ resetMail()
 }
 function caption({role,text,time}){
  let last=lines.at(-1),prior=lines.at(-2)
@@ -146,10 +148,7 @@ document.querySelectorAll('[data-voice]').forEach(btn=>btn.onclick=()=>{
  voice=btn.dataset.voice;document.querySelectorAll('[data-voice]').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)))
 })
 $('draft').oninput=()=>edited=true
-$('mail').onclick=()=>{
- finish('end')
- location.href='mailto:'+(topic==='press'?'press':'info')+'@chiero.jp?subject='+encodeURIComponent('AI受付からの相談　'+desks[topic][0])+'&body='+encodeURIComponent($('draft').value.replace(/\n/g,'\r\n'))
-}
+const resetMail=compose($('mail'),$('draft'),()=>topic==='press'?'press@chiero.jp':'info@chiero.jp',()=>'AI受付からの相談　'+(desks[topic]||desks.other)[0],()=>{finish('end')})
 async function copy(text){
  try{await navigator.clipboard.writeText(text);$('feedback').textContent='コピーしました。'}
  catch{$('feedback').textContent='コピーできませんでした。文字を選択してコピーしてください。'}

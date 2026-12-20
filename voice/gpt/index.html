@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://chiero.jp/voice/gpt/"><link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="AI受付と声で話す｜株式会社CHIERO">
 <meta property="og:url" content="https://chiero.jp/voice/gpt/"><meta property="og:image" content="https://chiero.jp/voice/live/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="call.css?v=1220welcome"><script type="module" src="call.js?v=1220usage"></script>
+<link rel="stylesheet" href="call.css?v=1220welcome"><link rel="stylesheet" href="../mail.css?v=1220a"><script type="module" src="call.js?v=1220mail"></script>
 </head>
 <body id="yumi">
 <header><a class="logo" href="/">CHIERO<span>.</span></a><a href="../business/">AI受付を導入したい方へ ↗</a></header>
@@ -51,7 +51,13 @@
 <details id="edit"><summary>メールの下書きを確認・編集する</summary>
 <textarea id="draft" rows="7" aria-label="メールの下書き" maxlength="1250" autocomplete="off"></textarea>
 <button id="copy">下書きをコピー</button></details>
-<div class="row"><button id="mail" class="primary">メールで相談する</button><a class="line" href="https://lin.ee/YCCoRsBu" target="_blank" rel="noreferrer">LINEで相談する</a></div>
+<div class="row"><a href="mailto:info@chiero.jp" target="_top" rel="noreferrer" id="mail" class="primary">メールで相談する</a><a class="line" href="https://lin.ee/YCCoRsBu" target="_blank" rel="noreferrer">LINEで相談する</a></div>
+<div id="mail-help" hidden>
+<strong>メールアプリが開かないときは</strong>
+宛先と本文をコピーし、お使いのメールで送信してください。
+<input id="mail-to" readonly aria-label="メールの宛先" value="info@chiero.jp">
+<div><button type="button" id="mail-address-copy">宛先をコピー</button><button type="button" id="mail-text-copy">本文をコピー</button></div>
+<span id="mail-notice" role="status"></span></div>
 <p>メールの下書きは送信前にご確認ください。LINEにはコピーして貼り付けられます。</p>
 <p role="status" id="feedback"></p>
 </section>
