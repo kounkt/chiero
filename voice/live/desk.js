@@ -1,4 +1,5 @@
-import {refine,plan} from './consult.js?v=1220gen'
+import {followup} from './examples.js?v=1220talk'
+import {refine,plan} from './consult.js?v=1220talk'
 /* CHIERO 受付の会話データ。更新時は各リンク先の本文と突合する。 */
 export const desks={
  belief:['チエロの考え方','/#about','代表の想いを読む','チエロが大切にしているのは、あなたの大切な人の幸せは、あなたの幸せからできている、という考えです。','費用はお問い合わせの後にお見積もりします。'],
@@ -55,6 +56,13 @@ export function turn(state,input,name,generate,emit){
  if(key!=='support'&&/(何を|何が|どんな)(ことが|ことを)?相談/.test(q)&&!/(動画|編集|経営|導入)/.test(q))key='company'
  if(/どんな話をして|覚えてますか|覚えていますか/.test(q))key=last
  if(/(担当者|相談先|窓口)のメール|メールアドレス/.test(q)&&!found)key=last
+ const everyday=/集中でき|集中したい|気が散|作業に集中|後回し|先延ばし|仕事に追われ|優先順位|何から手を|時間が足り|時間が取れ|忙しくて|忙しすぎ|予定が多|予定がいっぱい|仕事が多|やることが多|片付か|片づか|仕事が終わら|時間の使い方|仕事と家族|家族との時間|仕事と育児|子育てと仕事|仕事と子育て|アイデアが出|頭の中|気分転換/.test(q)&&!/(費用|いくら|契約|期限|返金|金額|請求|予約|見積|動画|ホームページ|返信|自動化|メール|相談先|会社|役所|病気|薬|投資|損失|税金|借金|死|自殺|暴力|病院)/.test(q)
+ if(everyday&&['other','coaching','ai','company'].includes(key))key='coaching'
+ const prev=state.example
+ const carry=prev&&!/具体|もっと|それ以外|別件|やっぱり|他の|違う|ほかの/.test(q)&&(!found||key==='company')&&/^(それ|その|これ|今の|どうやって|お願い|依頼|いくら|料金|費用|メール|相談先|見積|準備|何を用意)/.test(q)
+ if(carry)key=prev.target
+ const extra=followup(state,key,q,/いくら|料金|費用|金額|値段|価格|納期|期限|取材|返金|担当者|契約|送信|無料|ガイド|見積も?り?(?!書)|個人情報|実績|何日|何時|代表者|名前|なぜ|どうして|文例|例文|何て返|予約の変更|依頼したい|ログイン/.test(q))
+ if(extra)key=extra.root
  const db=desks[key],contact=/見積(?!も?り?書)|みつもり(?!しょ)|連絡先|メールで|メールしたい|窓口|依頼したい|お願いしたい|申し込|申込|問い合わせたい|人と話|担当者|相談先|ラインで|lineで|リンク|url/.test(q);
  const price=/いくら|値段|料金|価格|費用|金額|有償|予算|コスト|無料|有料|何円/.test(q);
  if(key!==last){state.key=key;state.notes=[];state.n=0;state.history=[];state.details=state.details.vertical&&!/別件|やっぱり|別の会社|話を変/.test(q)?{vertical:state.details.vertical}:{}}
@@ -62,12 +70,16 @@ export function turn(state,input,name,generate,emit){
  const repeat=/^(?:(?:すみません|ごめん|今のを|さっきのを)?(?:もう一度|もう一回|繰り返して))(?:お願いします|聞かせて|言って|教えて|再生して|ください|いいですか|お願いできますか)*$/.test(q);
  const guide=/無料ガイド|ガイドが|文例集|手引き/.test(q)||(/資料(を|が|ください|希望)/.test(q)&&key!=='video'&&!/動画|編集|作り|作成/.test(q));
  const action=/^(メール|ライン|line|見積も?り?|料金|価格|いくら|相談先|リンク|url|連絡先|窓口|担当者|問い合わせたい|お願い|はい、|教えて|お願いします)/.test(q)&&!found;
- if(!hello&&!repeat&&!action&&!guide&&state.notes.at(-1)!==say)state.notes.push(say);
+ if(carry&&!extra&&!state.notes.includes(prev.label))state.notes.push(prev.label)
+ if(!hello&&!repeat&&!action&&!guide&&!extra&&state.notes.at(-1)!==say)state.notes.push(say);
+ if(extra)state.example=extra
+ else if(!hello&&!repeat&&!action&&!price)state.example=null
  state.notes=state.notes.slice(-3);
  const point=state.notes.join(' ');
  const topic=key==='ai'&&/予約|空き/.test(point)?'reserve':key==='belief'?'coaching':['voice','web','coaching','video','ai'].includes(key)?key:'ai';
  let options;
- if(repeat&&state.last)options=[state.last];
+ if(extra)options=[extra.answer];
+ else if(repeat&&state.last)options=[state.last];
  else if(hello)options=[q.startsWith('ありがとう')?'こちらこそ、ありがとうございます。':'はい、チエロの'+name+'です。ひと言で大丈夫ですよ。'];
  else if(/あなたの名前|お名前|誰ですか|誰と話/.test(q))options=['CHIEROのAI受付、'+name+'です。'];
  else if(/外部に|録音され|保存され|通信料|どこで動|個人情報は/.test(q))options=['音声と会話はこの端末の中で処理します。資料の申し込みにも、会話の内容は送りません。'];
@@ -96,14 +108,20 @@ export function turn(state,input,name,generate,emit){
  const protect=hello||repeat||guide||/何日|納期|いつ届|いつまでに|明日まで|いつまで|あなたの名前|お名前|誰ですか|誰と話|外部に|録音され|保存され|通信料|どこで動|個人情報は|ラインで|lineで|この(通話|体験|会話)|話すだけ|ためす|試す/.test(q)
   ||(key==='coaching'&&/なぜ|どうして|必要|理由/.test(q))||(key==='voice'&&/仕組みを教|動いて|どうやって|できてる|電話/.test(q))
   ||(key==='ai'&&/使いこな|社内|自社で|自分たちで|実際.*(エーアイ|ai)|どんなふうに|どのように.*使|活用事例/.test(q)&&!/(返信|予約|請求書|見積書|自動化|転記|メール)/.test(q))
- const grammar=plan(state,key,q,{found,contact,price,hello,repeat,protected:protect})
- const info={key,topic,done,contact,notes:state.notes.slice(),label:db[0]}
+ const personal=everyday&&key==='coaching'&&!extra&&!protect&&!contact&&!price
+ const grammar=personal?[
+  [/予定が|優先順位|何から手を/.test(q)?'今日やらないと誰かが困る仕事にだけ、まず印を付けてみませんか。':/後回し/.test(q)?'後回しにしている仕事を、最初の五分だけでできる作業に分けてみませんか。':/集中|気が散/.test(q)?'集中したい仕事を一つ選んで、その間だけ通知を切る方法があります。':/子育て|家族|育児/.test(q)?'まず家族と過ごしたい時間を決めて、その前に残る仕事を一緒に整理できます。':/アイデア|頭の中/.test(q)?'今、頭に浮かんでいることを順番を気にせず書き出してみませんか。':'今日の仕事を、ご自身の判断が必要なものと、誰かに任せられるものに分けてみませんか。']
+ ]:!extra&&plan(state,key,q,{found,contact,price,hello,repeat,protected:protect})
+ const example=extra||(repeat&&prev&&prev.root===key?prev:null)
+ const route=example?.target||key
+ const info={key:route,topic:example?(example.id==='reserve'||example.id==='dates'?'reserve':route):topic,done,contact,notes:example?[example.label]:state.notes.slice(),label:desks[route][0]}
  const lines=grammar||[...options[0].matchAll(/[^。！？]+[。！？]?/g)].map(m=>[m[0]])
  if(lines.length>1&&lines[0][0].length<6&&!grammar)lines.splice(0,2,[lines[0][0]+lines[1][0]])
  let answer=''
  for(const [i,line] of lines.entries()){
   const flat=line.map(x=>Array.isArray(x)?x[0]:x).join('')
-  const text=grammar&&generate?generate({line,history,name,previous:answer,details:state.details,key,flat,last:state.last,i}):flat
+  const exact=repeat||hello||price||protect||guide||contact||['support','belief','art','press'].includes(key)||(!extra&&key==='company')
+  const text=generate&&!exact?generate({line,history,name,previous:answer,details:state.details,key:route,flat,last:state.last,i,exact,extra:!!extra,personal}):flat
   answer+=text
   emit?.({text,index:i,total:lines.length,info:i?undefined:info})
  }

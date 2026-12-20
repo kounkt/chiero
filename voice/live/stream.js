@@ -8,7 +8,7 @@ export function pipeline(){
   postMessage(d,transfer){
    if(d.boot){
     for(const k of ['tts','asr','llm']){
-     const lane=lanes[k]=new Worker('engine.js?v=1220gen',{name:'voice-'+k})
+     const lane=lanes[k]=new Worker('engine.js?v=1220talk',{name:'voice-'+k})
      lane.onerror=e=>{if(!closed)api.onerror?.(e)}
      lane.onmessage=({data:r})=>{
       if(closed)return
