@@ -378,3 +378,5 @@ $('clear').onclick=async()=>{if(active){$('cleared').textContent='会話を終�
 window.addEventListener('pagehide',end);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){stopMedia();closeMic();route('auto');if(ready){resetSound();standby();note('画面が切り替わったため、マイクを切りました。')}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)end()});
+
+if(location.hash==='#text-yumi'){document.querySelector('[data-name="ゆみ"]').click();begin(false)}

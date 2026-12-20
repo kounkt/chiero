@@ -9,3 +9,9 @@ body.session .lead,body.session h1,body.session #faces [aria-pressed=false],body
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>*{flex:1;padding:12px 6px}.row.links>*{padding:5px 0;flex:0 1 auto}#resume{margin:8px auto}.card{background:#fff;color:#18181e;border-radius:22px;padding:clamp(16px,4vw,28px);margin:22px auto 24px;color-scheme:light}.card .label,.links,#copy,.help>a{color:#ac1531;font-weight:700}h2{margin:4px 0 0;font-size:24px}.links button,#copy{border:none;text-decoration:underline;text-underline-offset:4px}.line{background:#08734c}.card p{color:#53535a;margin:11px 0 0}.help{margin:28px auto 42px}.help>a{color:#ffb6c1;display:block;text-align:center;margin-bottom:20px}details{border-top:1px solid #8886;padding:14px 0}summary{cursor:pointer;font-weight:600}textarea{padding:12px;border-radius:10px;width:100%;margin-top:10px}#edit{margin:4px 0 10px}.help p{color:#dfdfe4}footer{flex-wrap:wrap;border-top:1px solid #ffffff21;padding-block:28px}
 @media(max-width:500px){main{padding-top:8px}.lead{font-size:15px}.consent{padding:14px 14px}.consent label{font-size:15px}.example{font-size:14px!important}.row>*{font-size:14px}#before .note{font-size:14px}.card p{font-size:14px}header{font-size:14px}}
 @media(max-width:370px){.row{flex-wrap:wrap}.row>*{min-width:126px}.card .row>*{min-width:100%}.local{font-size:14px}}
+.embedded header,.embedded footer{display:none}
+.embedded main{padding-top:12px}
+.embedded #faces{margin:10px auto}
+.embedded #faces img{width:78px}
+.embedded .consent{margin:10px auto}
+.embedded h1{font-size:26px}

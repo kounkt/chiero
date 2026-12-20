@@ -164,3 +164,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)finish('end
 document.addEventListener('click',e=>{if(e.target.closest('a'))finish('end')},true)
 window.addEventListener('pagehide',reset)
 reset()
+
+if(window.self!==window.top){
+ document.documentElement.classList.add('embedded')
+ document.querySelectorAll('a:not([target])').forEach(a=>a.target='_top')
+ window.addEventListener('chiero:end',reset)
+ window.addEventListener('keydown',e=>{if(e.key==='Escape')parent.postMessage('voice-exit',location.origin)})
+}
+if(location.hash==='#yumi')document.querySelector('[data-voice="yumi"]').click()

@@ -1,0 +1,27 @@
+#desk-invite{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(var(--lift,0px) + 20px + env(safe-area-inset-bottom));z-index:8;color:#15161a;line-height:1.5;letter-spacing:0;max-width:calc(100vw - 32px)}
+#desk-invite [hidden],body:has(#nav.show,dialog[open]) #desk-invite{display:none}
+#welcome-card,#welcome-tab{background:#fff;border:1px solid #15161a20;box-shadow:0 7px 30px #080b1829,0 2px 6px #080b1812;animation:deskIn .3s ease-out both}
+#welcome-card{position:relative;width:min(324px,100%);padding:16px;border-radius:22px 22px 5px 22px}
+#welcome-card .desk-head,#welcome-card .desk-pick,#welcome-tab{display:flex;align-items:center;gap:10px}
+#desk-invite img{border-radius:50%;background:#19181c;flex-shrink:0}
+#welcome-card .desk-head{font-size:15px;font-weight:700;padding-right:32px}
+#desk-invite p{margin:8px 0 13px;font-size:16px;line-height:1.55;letter-spacing:0}
+#welcome-card .desk-pick a{display:flex;justify-content:center;align-items:center;gap:5px;min-height:44px;background:#f1f1f4;border-radius:30px;font-size:15px;font-weight:650;flex:1}
+#welcome-card .desk-pick a:first-child{background:#c40926;color:#fff}
+#welcome-card .desk-pick a:hover{background:#26272c;color:white}
+#desk-invite .ic{width:18px;height:18px}
+#welcome-close{position:absolute;right:4px;top:5px;width:44px;height:44px;display:grid;place-items:center;color:#555863}
+#welcome-tab{border-radius:30px;min-height:50px;padding:5px 16px 5px 5px;font-size:15px;font-weight:700;gap:8px}
+#desk-invite a:focus-visible,#desk-invite button:focus-visible{outline-offset:1px}
+@keyframes deskIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:650px){#desk-invite{right:max(12px,env(safe-area-inset-right));bottom:calc(var(--lift,0px) + 12px + env(safe-area-inset-bottom))}#welcome-card{width:min(292px,100%);padding:12px 14px}#desk-invite p{font-size:15px;margin:7px 0 10px}#welcome-tab{padding-right:12px}}
+@media(prefers-reduced-motion:reduce){#desk-invite *{animation:none!important;transition:none!important}}
+.motion-off #desk-invite *{animation:none}
+#voice-window{inset:auto max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) auto;width:min(440px,100%);height:min(860px,94dvh);border-radius:22px;background:#0b0c10;color:white;box-shadow:0 15px 48px #0005;overflow:hidden}
+#voice-window::backdrop{background:#06070b55}
+#voice-window iframe{width:100%;height:calc(100% - 50px);display:block;border:none}
+.voice-bar{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #ffffff27}
+.voice-bar button,.voice-bar a{font-size:14px;min-height:44px;display:flex;align-items:center}
+.voice-bar a{color:#ffbdc6}
+@media(max-width:510px){#voice-window{inset:auto 0 0;width:100%;height:95dvh;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+@media(max-height:429px){#desk-invite{--lift:0px!important}#welcome-card{max-height:80dvh;overflow:auto}}
