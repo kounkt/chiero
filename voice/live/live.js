@@ -1,10 +1,11 @@
+import {pipeline,join} from './stream.js?v=1220gen'
 import {useMedia,mediaOutput,route} from './output.js'
 import {suggest,clean} from './lead.js'
-import {desks,turn,fresh} from './desk.js?v=1220s'
+import {desks,turn,fresh} from './desk.js?v=1220gen'
 import {detector} from './vad.js'
 const $=id=>document.getElementById(id), meter=document.querySelector('.meter div'), btns=[...document.querySelectorAll('[data-name]')];
 let name='チエロくん',worker=null,ctx=null,stream=null,audioInput,source,player,active=false,ready=false,listen=false,micWanted=false,busy=false,gen=0,token=0,idle,timeout,local=fresh(),key='',drafted=false,loaded=false;
-let lastAudio=null,answerPending=false,mediaPlaying=false,opening=null,releaseOpening=null;
+let lastAudio=null,batch=null,mediaPlaying=false,opening=null,releaseOpening=null;
 const media=mediaOutput($('output'));
 function wakeMic(context){
  if(context.state==='running')return Promise.resolve();
@@ -38,7 +39,7 @@ function note(s){$('message').textContent=s}
 function bubble(label,text,mine=false){
  const p=document.createElement('p'),b=document.createElement('b');
  b.textContent=label;p.append(b,document.createTextNode(text));if(mine)p.className='mine';
- const log=$('scroll');log.append(p);if(log.children.length>14)log.firstChild.remove();log.scrollTop=log.scrollHeight;
+ const log=$('scroll');log.append(p);if(log.children.length>14)log.firstChild.remove();log.scrollTop=log.scrollHeight;return p;
 }
 function block(v){busy=v;btns.forEach(b=>b.disabled=v);$('ask').disabled=v;$('skip').hidden=!player&&!mediaPlaying;$('replay').hidden=v||!lastAudio}
 function listenOff(){
@@ -55,7 +56,7 @@ function closeMic(){
  $('mic').textContent='マイクを使う';
 }
 function resetSound(){
- clearTimeout(timeout);listenOff();++token;answerPending=false;stopMedia();$('hear').hidden=true;
+ clearTimeout(timeout);listenOff();++token;batch=null;worker?.cancel();stopMedia();$('hear').hidden=true;
  if(player){player.onended=null;try{player.stop()}catch{}player.disconnect();player=null}
  block(false);
 }
@@ -137,18 +138,19 @@ $('share').onclick=async()=>{
 function say(text,initial=false){
  if(!active||!text.trim())return;
  resetSound();block(true);note('');
- if(!initial){lastAudio=null;bubble('あなた',text,true);$('text').value=''}
+ lastAudio=null;if(!initial){bubble('あなた',text,true);$('text').value=''}
  const id=token;status('お答えを考えています…');
  if(!worker||!ready){
  const r=turn(local,text,name);bubble(name,r.answer);handoff(r);standby();return
  }
- worker.postMessage({id,name,mute:!ctx,...(initial?{say:text}:{text})});watch(id)
+ worker.postMessage({id,name,...(initial?{say:text}:{text})});watch(id)
 }
 function receive(d){
  if(!active||d.id!==token)return;
  if(d.failed){resetSound();closeMic();note('うまく処理できませんでした。文字でご相談ください。');standby();return}
  if('recognized' in d){
- const text=d.recognized.trim();
+ // Restrict sound-alike correction to unambiguous correspondence phrases.
+ const text=d.recognized.trim().replace(/(予約|問[い]?合わせ|問合せ|メール|メッセージ|ライン|LINE)(の|への|に対する)変身(?=が|を|に|で|は|し|[。？！]|$)/g,'$1$2返信');
  if(!text){
   closeMic();if(!key)handoff({key:'other',done:true,notes:[],topic:'ai'});
   say('うまく聞き取れませんでした。文字でのご相談や、下の窓口もご利用いただけます。',true);return
@@ -156,24 +158,50 @@ function receive(d){
  if(/^(終了|会話を終わります|通話を終了|終わりにします|通話を終了して)[。！!？?]*$/.test(text)){end();return}
  say(text);return
  }
- if(d.result){
-  bubble(name,d.result.answer);handoff(d.result);
-  answerPending=!!ctx&&!!d.result.key;
-  if(answerPending){status('返答を読み上げます…');watch(token)}
+ if(d.part){
+  const {info,index,total,text}=d.part;
+  if(!index){
+   batch={caption:bubble(name,text),total,parts:[],index:0,playing:false,reply:!!info};
+   if(info)handoff(info);
+   status('返答を読み上げます…');watch(token);
+  }else if(batch){
+   batch.caption.lastChild.appendData(text);
+   const log=$('scroll');log.scrollTop=log.scrollHeight;
+  }
   return
  }
- if(d.silent){standby();return}
- if(!d.audio||!ctx){standby();return}
- clearTimeout(timeout);
+ if(!d.audio||!ctx||!batch)return;
  try{
- const data=ctx.createBuffer(1,d.audio.length,d.sampleRate);data.copyToChannel(d.audio,0);
- if(answerPending)lastAudio={data,name};
- answerPending=false;
- playVoice(data,name);
+  if(d.index!==batch.parts.length||!d.audio.length)throw Error('audio')
+  const data=ctx.createBuffer(1,d.audio.length,d.sampleRate);data.copyToChannel(d.audio,0);
+  batch.parts.push(data)
+  if(batch.reply&&batch.parts.length===batch.total){
+   lastAudio={data:join(ctx,batch.parts),name};
+   if(batch.failed){recoverPlayback(token);return}
+   if(batch.playing&&useMedia&&mediaPlaying){$('hear').textContent='タップで聴き直す';$('hear').hidden=false}
+  }
+  advance()
  }catch{recoverPlayback(token)}
+}
+function advance(){
+ if(!batch||batch.playing)return
+ if(batch.index===batch.total){batch=null;standby();return}
+ const part=batch.parts[batch.index]
+ if(!part){status('続きの音声を準備しています…');watch(token);return}
+ clearTimeout(timeout);batch.index++;batch.playing=true;
+ playVoice(part,name)
+}
+function played(){
+ $('skip').hidden=true
+ if(!batch){standby();return}
+ batch.playing=false;advance()
 }
 function recoverPlayback(id){
  if(id!==token||!active)return;
+ if(batch?.reply&&batch.parts.length<batch.total){
+  batch.failed=true;mediaPlaying=false;$('skip').hidden=true;
+  status('聞き直せるように音声を準備しています…');watch(id);return
+ }
  resetSound();closeMic();standby();
  if(lastAudio){
   $('replay').hidden=true;$('hear').hidden=false;
@@ -192,7 +220,7 @@ async function playVoice(data,speaker,manual=false){
     status(speaker+'がお話ししています');$('skip').hidden=false;
     if(lastAudio&&!manual){$('hear').textContent='タップで聴き直す';$('hear').hidden=false}
    },
-   ended:()=>{if(id===token){mediaPlaying=false;$('hear').hidden=true;standby()}},
+   ended:()=>{if(id===token){mediaPlaying=false;$('hear').hidden=true;played()}},
    failed:()=>{if(id===token){$('hear').textContent='音声を再生する';recoverPlayback(id)}}
   });
   return
@@ -213,7 +241,7 @@ async function playVoice(data,speaker,manual=false){
    if(id!==token)return;
    clearTimeout(timeout);node.disconnect();player=null;
    $('skip').hidden=true;
-   setTimeout(()=>{if(token===id)standby()},300)
+   setTimeout(()=>{if(token===id)played()},batch&&batch.index<batch.total?110:300)
   };
   const before=ctx.currentTime;
   node.start();status('音声を準備しています…');$('skip').hidden=false;
@@ -263,7 +291,7 @@ async function begin(audio){
  note('この端末では音声の準備ができませんでした。文字での簡易案内をお使いください。');standby();
  };
  try{
- worker=new Worker('engine.js?v=1220s');worker.onerror=fallback;
+ worker=pipeline();worker.onerror=fallback;
  timeout=setTimeout(fallback,120000);
  worker.onmessage=async({data:d})=>{
  if(id!==gen||!active)return;
