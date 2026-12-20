@@ -1,9 +1,38 @@
+import {useMedia,mediaOutput,route} from './output.js'
 import {suggest,clean} from './lead.js'
-import {desks,turn,fresh} from './desk.js'
+import {desks,turn,fresh} from './desk.js?v=1220s'
 import {detector} from './vad.js'
 const $=id=>document.getElementById(id), meter=document.querySelector('.meter div'), btns=[...document.querySelectorAll('[data-name]')];
 let name='チエロくん',worker=null,ctx=null,stream=null,audioInput,source,player,active=false,ready=false,listen=false,micWanted=false,busy=false,gen=0,token=0,idle,timeout,local=fresh(),key='',drafted=false,loaded=false;
-let lastAudio=null,answerPending=false;
+let lastAudio=null,answerPending=false,mediaPlaying=false,opening=null,releaseOpening=null;
+const media=mediaOutput($('output'));
+function wakeMic(context){
+ if(context.state==='running')return Promise.resolve();
+ let timer;
+ return Promise.race([
+  context.resume(),
+  new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('audio paused')),3500)})
+ ]).finally(()=>clearTimeout(timer))
+}
+function stopMedia(){
+ media.stop();mediaPlaying=false;
+ if(releaseOpening){releaseOpening();releaseOpening=null}
+}
+function startWelcome(){
+ const welcome='こんにちは、'+name+'です。音声の準備ができたら、お困りのことをひと言どうぞ。';
+ bubble(name,welcome);
+ opening=new Promise(resolve=>{releaseOpening=resolve});
+ const finish=()=>{
+  mediaPlaying=false;$('skip').hidden=true;
+  releaseOpening?.();releaseOpening=null;
+ };
+ mediaPlaying=true;block(true);
+ media.play(name==='ゆみ'?'hello-yumi.mp3':'hello-chiero.mp3',{
+  started:()=>{$('skip').hidden=false},
+  ended:finish,failed:()=>{finish();note('最初の音声を再生できませんでした。返答の音声は字幕と一緒にご案内します。')}
+ })
+}
+
 const status=s=>$('status').textContent=s;
 function note(s){$('message').textContent=s}
 function bubble(label,text,mine=false){
@@ -11,7 +40,7 @@ function bubble(label,text,mine=false){
  b.textContent=label;p.append(b,document.createTextNode(text));if(mine)p.className='mine';
  const log=$('scroll');log.append(p);if(log.children.length>14)log.firstChild.remove();log.scrollTop=log.scrollHeight;
 }
-function block(v){busy=v;btns.forEach(b=>b.disabled=v);$('ask').disabled=v;$('skip').hidden=!player;$('replay').hidden=v||!lastAudio}
+function block(v){busy=v;btns.forEach(b=>b.disabled=v);$('ask').disabled=v;$('skip').hidden=!player&&!mediaPlaying;$('replay').hidden=v||!lastAudio}
 function listenOff(){
  clearTimeout(idle);listen=false;
  audioInput?.port.postMessage(false);
@@ -26,7 +55,7 @@ function closeMic(){
  $('mic').textContent='マイクを使う';
 }
 function resetSound(){
- clearTimeout(timeout);listenOff();++token;answerPending=false;
+ clearTimeout(timeout);listenOff();++token;answerPending=false;stopMedia();$('hear').hidden=true;
  if(player){player.onended=null;try{player.stop()}catch{}player.disconnect();player=null}
  block(false);
 }
@@ -41,7 +70,9 @@ function standby(){
  if(!listen||!active||busy)return;
  const {level,samples}=detect(e.data);meter.style.width=Math.min(100,level*1000)+'%';
  if(samples){
- listenOff();block(true);status('聞き取っています…');
+ if(useMedia){closeMic();route('playback');ctx?.suspend().catch(()=>{})}
+ else listenOff();
+ block(true);status('聞き取っています…');
  const id=++token;worker.postMessage({id,samples},[samples.buffer]);watch(id)
  }
  };
@@ -144,10 +175,29 @@ function receive(d){
 function recoverPlayback(id){
  if(id!==token||!active)return;
  resetSound();closeMic();standby();
- note(lastAudio?'音声を再生できませんでした。「返答をもう一度聴く」を押してください。':'音声を再生できませんでした。字幕でご確認ください。')
+ if(lastAudio){
+  $('replay').hidden=true;$('hear').hidden=false;
+  $('hear').textContent='音声を再生する';status('音声の再生が止まりました。');
+  note('「音声を再生する」を押すと、字幕と同じ内容を聴けます。')
+ }else note('音声を再生できませんでした。字幕でご確認ください。')
 }
-async function playVoice(data,speaker){
+async function playVoice(data,speaker,manual=false){
  const id=token;
+ if(useMedia){
+  mediaPlaying=true;block(true);
+  $('skip').hidden=true;status('音声を準備しています…');
+  media.play(data,{
+   started:()=>{
+    if(id!==token)return;
+    status(speaker+'がお話ししています');$('skip').hidden=false;
+    if(lastAudio&&!manual){$('hear').textContent='タップで聴き直す';$('hear').hidden=false}
+   },
+   ended:()=>{if(id===token){mediaPlaying=false;$('hear').hidden=true;standby()}},
+   failed:()=>{if(id===token){$('hear').textContent='音声を再生する';recoverPlayback(id)}}
+  });
+  return
+ }
+
  block(true);
  try{
   // The audio output can be suspended while the microphone is closing.
@@ -165,10 +215,16 @@ async function playVoice(data,speaker){
    $('skip').hidden=true;
    setTimeout(()=>{if(token===id)standby()},300)
   };
-  node.start();status(speaker+'がお話ししています');$('skip').hidden=false;
+  const before=ctx.currentTime;
+  node.start();status('音声を準備しています…');$('skip').hidden=false;
+  setTimeout(()=>{if(id===token&&player===node&&ctx.currentTime>before)status(speaker+'がお話ししています')},140);
   timeout=setTimeout(()=>recoverPlayback(id),Math.ceil(data.duration*1000)+3500);
  }catch{recoverPlayback(id)}
 }
+$('hear').onclick=()=>{
+ if(!lastAudio||!active)return;
+ resetSound();closeMic();note('');playVoice(lastAudio.data,lastAudio.name,true)
+};
 $('replay').onclick=()=>{
  if(!lastAudio||!active||busy)return;
  resetSound();closeMic();note('');playVoice(lastAudio.data,lastAudio.name)
@@ -176,8 +232,10 @@ $('replay').onclick=()=>{
 async function openMic(){
  const id=gen;if(!active||!ready)return;
  if(!navigator.mediaDevices?.getUserMedia||!window.AudioWorkletNode)throw Error('support');
+ route('auto');
  if(!ctx)ctx=new AudioContext();
- await ctx.resume();
+ await wakeMic(ctx);
+ if(id!==gen||!active||!micWanted)return;
  if(!loaded){await ctx.audioWorklet.addModule('./mic.js');loaded=true}
  if(id!==gen||!active)return;
  const s=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
@@ -196,7 +254,8 @@ async function begin(audio){
  standby();$('text').focus();return
  }
  status('この端末で使うモデルを準備しています…');$('end').focus({preventScroll:true});
- if(audio){try{ctx=new AudioContext();await ctx.resume()}catch{micWanted=false;ctx=null}}
+ if(useMedia)startWelcome();
+ if(audio){try{ctx=new AudioContext();await wakeMic(ctx)}catch{if(id===gen){micWanted=false;ctx?.close().catch(()=>{});ctx=null}}}
  if(!active||id!==gen)return;
  const fallback=()=>{
  if(!active||id!==gen)return;
@@ -204,19 +263,22 @@ async function begin(audio){
  note('この端末では音声の準備ができませんでした。文字での簡易案内をお使いください。');standby();
  };
  try{
- worker=new Worker('engine.js');worker.onerror=fallback;
+ worker=new Worker('engine.js?v=1220s');worker.onerror=fallback;
  timeout=setTimeout(fallback,120000);
  worker.onmessage=async({data:d})=>{
  if(id!==gen||!active)return;
  if(d.progress){meter.style.width=Math.min(100,d.progress/831514.46)+'%';status('端末内で準備中　'+Math.round(d.progress/1000000)+' / 83 MB');return}
  if(d.failed==='load'){fallback();return}
  if(d.ready){
- clearTimeout(timeout);ready=true;
+ clearTimeout(timeout);
+ if(opening){await opening;if(!active||id!==gen)return;opening=null}
+ ready=true;
  if(micWanted){status('マイクの使用を許可してください');try{await openMic()}catch{closeMic();note('マイクを使えないため、文字でご相談ください。')}}
  if(id!==gen||!active)return;
  $('composer').hidden=false;$('mic').hidden=false;$('mic').textContent=stream?'マイクを切る':'マイクを使う';
  if(!stream)$('text').focus({preventScroll:true});
- say('こんにちは、'+name+'です。お困りのことをひと言どうぞ。',true);
+ if(useMedia)standby();
+ else say('こんにちは、'+name+'です。お困りのことをひと言どうぞ。',true);
  if(audio&&!stream)note('マイクが使えない場合は文字でお話しください。');return
  }
  receive(d)
@@ -225,7 +287,7 @@ async function begin(audio){
  }catch{fallback()}
 }
 function end(){
- active=false;gen++;lastAudio=null;resetSound();closeMic();
+ active=false;gen++;lastAudio=null;resetSound();closeMic();opening=null;route('auto');
  worker?.terminate();worker=null;if(ctx){ctx.close().catch(()=>{});ctx=null}
  $('gift').hidden=false;document.querySelector('.guide').before($('gift'));clean();$('direct').href='/contact/';$('route').textContent='総合お問い合わせ';$('direct').textContent='詳しい案内を見る';$('address').textContent='';
  edits.clear();key='';drafted=ready=loaded=false;local=fresh();
@@ -240,11 +302,12 @@ btns.forEach(b=>b.onclick=()=>{
 $('call').onclick=()=>begin(true);$('type').onclick=()=>begin(false);$('end').onclick=end;
 $('mic').onclick=async()=>{
  if(micWanted){closeMic();if(!busy)standby();return}
+ if(useMedia&&busy){if(!mediaPlaying)return;resetSound()}
  const id=gen;micWanted=true;$('mic').disabled=true;
  try{await openMic()}catch{closeMic();note('マイクの許可と端末の設定をご確認ください。')}
  finally{$('mic').disabled=false;if(active&&gen===id&&!busy)standby()}
 };
-$('skip').onclick=()=>{resetSound();standby()};
+$('skip').onclick=()=>{if(opening&&!ready){stopMedia();$('skip').hidden=true;return}resetSound();standby()};
 $('text').oninput=()=>{if(listen&&$('text').value){closeMic();standby()}};
 $('ask').onclick=()=>{if(!busy&&$('text').value.trim())say($('text').value.trim())};
 $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229)$('ask').click()};
@@ -257,5 +320,5 @@ $('copy').onclick=async()=>{const s=letter();if(!s)return;try{await navigator.cl
 $('clear').onclick=async()=>{if(active){$('cleared').textContent='会話を終了してからお試しください。';return}
  try{await caches.delete('chiero-voice-models-1');$('cleared').textContent='この受付が管理するモデルの保存領域を消去しました。'}catch{$('cleared').textContent='ブラウザのサイトデータ設定から削除してください。'}};
 window.addEventListener('pagehide',end);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){closeMic();if(ready){resetSound();standby();note('画面が切り替わったため、マイクを切りました。')}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){stopMedia();closeMic();route('auto');if(ready){resetSound();standby();note('画面が切り替わったため、マイクを切りました。')}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)end()});

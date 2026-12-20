@@ -39,3 +39,8 @@
  #scroll p{line-height:1.65;padding:9px 14px}
  #actions button{padding:6px 9px}
 }
+#actions #hear{background:white;color:#131318;font-weight:700;border-color:white}
+@media(max-width:550px){
+ #actions:has(#hear:not([hidden])):has(#skip:not([hidden])){display:grid;grid-template-columns:1fr 1fr;max-width:372px;margin:10px auto}
+ #actions #hear{font-weight:700}
+}

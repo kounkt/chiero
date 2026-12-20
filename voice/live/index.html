@@ -2,14 +2,14 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://chiero-voice-guides.nkt1214.workers.dev; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' blob:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://chiero-voice-guides.nkt1214.workers.dev; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>リアルタイムAI受付｜チエロくん・ゆみと話す｜株式会社CHIERO</title>
 <meta name="description" content="仕事の困りごとを、声や文字でそのままお話しください。チエロくんとゆみが、できることと相談先をご案内します。音声と会話はお使いの端末で処理します。">
 <link rel="canonical" href="https://chiero.jp/voice/live/"><link rel="icon" href="/favicon.svg">
 <meta property="og:type" content="website"><meta property="og:title" content="チエロくん・ゆみと話す｜CHIEROのリアルタイムAI受付">
 <meta property="og:url" content="https://chiero.jp/voice/live/"><meta property="og:image" content="https://chiero.jp/voice/live/share.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="live.css"><script type="module" src="live.js"></script>
+<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="live.css"><script type="module" src="live.js?v=1220s"></script>
 </head>
 <body>
 <header><div class="wide"><a class="logo" href="/">CHIERO<span>.</span></a><a href="#install">自社サイトに導入する ↓</a></div></header>
@@ -29,9 +29,10 @@
 <a class="light" href="#gift">話さずに無料ガイドを選ぶ ↓</a><a class="light" href="../">声を聴き比べる →</a>
 </div>
 <div id="session" hidden>
+<audio id="output" playsinline preload="none" hidden></audio>
 <div class="meter" aria-hidden="true"><div></div></div>
 <div class="status" role="status" id="status">準備しています</div>
-<div id="actions"><button id="mic" hidden>マイクを切る</button><button id="skip" hidden>声を止める</button><button id="replay" hidden>返答をもう一度聴く</button><button id="end">終了して消す</button></div>
+<div id="actions"><button id="mic" hidden>マイクを切る</button><button id="skip" hidden>声を止める</button><button id="hear" hidden>音声を再生する</button><button id="replay" hidden>返答をもう一度聴く</button><button id="end">終了して消す</button></div>
 <div id="scroll" role="log" aria-label="この端末だけの会話"></div>
 <div id="composer" hidden>
 <div class="write"><input id="text" type="text" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="200" aria-label="相談内容" placeholder="ご相談を入力"><button id="ask">相談する</button></div>
