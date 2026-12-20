@@ -26,11 +26,10 @@ const options={
  open:['営業時間の案内',/時間|じかん|営業|祝日/,'自社のホームページに、営業時間と祝日などの例外を声と文字で案内する受付を設置したいです。'],
  book:['予約方法の案内',/予約|よやく|キャンセル/,'自社のホームページに、予約方法を声と文字で案内する受付を設置したいです。新規の予約と変更・キャンセルを別の窓口へ案内したいです。']
 };
-let topic='hours', step=topic, selected='', playing=null, mic=null;
+let topic='hours', step=topic, selected='', playing=null;
 const memo={}, baseNote=$('player').textContent;
 const voices=[...document.querySelectorAll('[data-voice]')];
 const tabs=[...document.querySelectorAll('[data-topic]')];
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const css=document.querySelector('.orbit');
 css.innerHTML='<svg viewBox="0 0 1440 150" preserveAspectRatio="none" fill="none" aria-hidden="true">'+Array.from({length:32},(_,i)=>{
 const a=i*2.6,b=145-a;
@@ -42,12 +41,8 @@ function stop(note=baseNote){
  $('player').textContent=note;
  voices.forEach(b=>{b.classList.remove('talk');b.querySelector('.play').textContent='声を聴く';b.setAttribute('aria-label',people[b.dataset.voice]+'の声を聴く')});
 }
-function cancelMic(){
- if(mic){const old=mic;mic=null;old.abort()}
- $('listen').textContent='同意して録音を始める';
-}
 function play(name){
- cancelMic();stop();selected=name;
+ stop();selected=name;
  const audio=new Audio(name+'-'+step+'.mp3');playing=audio;
  const b=voices.find(v=>v.dataset.voice===name);
  $('again').textContent='再生を止める';b.classList.add('talk');b.querySelector('.play').textContent='停止';b.setAttribute('aria-label',people[name]+'の声を停止');
@@ -58,13 +53,12 @@ function play(name){
 }
 voices.forEach(b=>b.onclick=()=>playing&&selected===b.dataset.voice?stop():play(b.dataset.voice));
 function render(id){
- stop();cancelMic();step=id;
+ stop();step=id;$('message').textContent='';
  const final=!!options[id];
  $('who').textContent=people[selected]||'AI受付';
  $('query').textContent=topics[topic][0]+(final?'　→ '+options[id][0]:'');
  $('reply').textContent=lines[id];
- $('mic').open=false;$('heard').textContent='';$('message').textContent='';
- $('audioIn').hidden=final||!SR;$('finish').hidden=!final;
+ $('finish').hidden=!final;
  $('choices').replaceChildren();
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===topic)));
  if(final){
@@ -98,28 +92,7 @@ $('mail').onclick=()=>{
  const subject={desk:'音声受付の導入相談',hours:'営業時間のお知らせの相談',video:'動画制作の相談'}[topic];
  location.href='mailto:info@chiero.jp?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(s.replace(/\n/g,'\r\n'));
 };
-$('mic').ontoggle=()=>{if(!$('mic').open)cancelMic()};
-$('listen').onclick=()=>{
- stop();
- if(mic){cancelMic();$('heard').textContent='録音を止めました。';return}
- const failure='音声を確認できませんでした。上のボタンでお選びください。';
- try{
- const r=new SR();mic=r;r.lang='ja-JP';r.continuous=false;r.interimResults=false;
- $('heard').textContent='選択肢を一つお話しください。';$('listen').textContent='録音を止める';
- r.onresult=e=>{
- if(r!==mic)return;
- const phrase=e.results[0][0].transcript;
- const matches=topics[topic].slice(1).filter(k=>options[k][1].test(phrase));
- cancelMic();
- if(matches.length!==1||/しない|違う|いらない|不要|ません|ではなく/.test(phrase)){$('heard').textContent=failure;return}
- choose(matches[0]);
- };
- r.onerror=r.onend=()=>{if(r===mic){mic=null;$('listen').textContent='同意して録音を始める';$('heard').textContent=failure}};
- r.start();
- setTimeout(()=>{if(mic===r){cancelMic();$('heard').textContent=failure}},12500);
- }catch{cancelMic();$('heard').textContent=failure}
-};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();cancelMic()}});
-window.addEventListener('pagehide',()=>{stop();cancelMic()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){stop();cancelMic();$('heard').textContent=''}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop()}});
+window.addEventListener('pagehide',()=>{stop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){stop();}});
 render(topic);

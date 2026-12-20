@@ -21,3 +21,6 @@ header{border-bottom:1px solid #27282e}header .wide{height:68px;justify-content:
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 @media(max-width:560px){.intro wbr{display:none}.intro p span{display:block}}
+
+.live-link{border-bottom:1px solid #ff6c78;margin-top:8px;font-size:16px;font-weight:650}
+.live-info{font-size:15px;text-decoration:underline;text-underline-offset:4px;margin:10px 0;color:#a6071c}

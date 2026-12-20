@@ -23,6 +23,7 @@
 <h1 id="title">声で試す、AI受付。</h1>
 <p>声を選んで質問に答えると、<span>依頼の下書きができます。</span></p>
 </div>
+<a class="live-link" href="live/">自分の言葉でAI受付と話す →</a>
 <div class="actors">
 <button data-voice="chiero" aria-label="チエロくんの声を聴く"><span class="face"><img src="chiero.webp" width="640" height="640" alt=""></span><strong>チエロくん</strong><span class="play">声を聴く</span></button>
 <button data-voice="yumi" aria-label="ゆみの声を聴く"><span class="face"><img src="yumi.webp" width="640" height="640" alt=""></span><strong>ゆみ</strong><span class="play">声を聴く</span></button>
@@ -36,12 +37,7 @@
 <div class="turn"><b>相談例</b><p id="query">今のホームページは残したいです。営業時間が変わるたびに、Instagramとホームページを両方直すのが大変です。</p></div>
 <div class="turn answer"><b id="who">AI受付</b><p id="reply" aria-live="polite">今のホームページは残したいんですね。お知らせの文章を用意すれば足りますか？ それとも、掲載作業まで相談したいですか？</p></div>
 <div id="choices"></div>
-<div id="audioIn" hidden>
-<details id="mic"><summary>マイクで選択肢を答える</summary>
-<p class="small">録音ボタンを押すと、お使いのブラウザが音声を文字に変えます。音声はブラウザ提供元のサーバーに送られる場合があります。個人情報は話さず、選択肢を一つだけお読みください。チエロは音声や認識結果を保存しません。</p>
-<button class="outline" id="listen">同意して録音を始める</button><p id="heard" role="status"></p>
-</details>
-</div>
+<a class="live-info" href="live/">マイクで相談する →</a>
 <div id="finish" hidden>
 <div class="tools"><button id="back">← 選び直す</button><button id="again">返答を聴く</button></div>
 <label for="draft">依頼の下書き</label>
@@ -53,9 +49,9 @@
 </div>
 </div>
 </section>
-<p class="fine">体験無料・登録不要。事前に合成した音声を、選択に合わせて再生します。<wbr>自由な会話や予約の確定には対応していません。<br>キャラクターはイメージです（AI生成イラスト）。音声合成には <a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> を使っています。</p>
+<p class="fine">体験無料・登録不要。事前に合成した音声を、選択に合わせて再生します。<wbr>この選択式の見本では予約を確定できません。<br>キャラクターはイメージです（AI生成イラスト）。音声合成には <a href="https://github.com/simulacra-inc/chibi-tts">chibi-tts</a> を使っています。</p>
 <section id="install"><div class="wrap">
-<div class="label">FOR BUSINESS</div>
+<div class="label">FOR BUSINESS</div><a class="live-info" href="live/#install">リアルタイムAI受付の制作・設置も相談する →</a>
 <h2>お店や会社のサイトに、<br>声で答える受付を。</h2>
 <p>「初めてでも予約できますか？」と聞かれたら、初回の持ち物を伝えて予約ページへ。予約の変更なら、担当者に連絡する窓口へ。よくある質問を一つ、お聞かせください。</p>
 <dl>

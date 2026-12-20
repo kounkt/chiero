@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>リアルタイムAI受付｜チエロくん・ゆみと話す｜株式会社CHIERO</title>
+<meta name="description" content="仕事の困りごとを、声や文字でそのままお話しください。チエロくんとゆみが、できることと相談先をご案内します。音声と会話はお使いの端末で処理します。">
+<link rel="canonical" href="https://chiero.jp/voice/live/"><link rel="icon" href="/favicon.svg">
+<meta property="og:type" content="website"><meta property="og:title" content="チエロくん・ゆみと話す｜CHIEROのリアルタイムAI受付">
+<meta property="og:url" content="https://chiero.jp/voice/live/"><meta property="og:image" content="https://chiero.jp/voice/live/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../voice.css"><link rel="stylesheet" href="live.css"><script type="module" src="live.js"></script>
+</head>
+<body>
+<header><div class="wide"><a class="logo" href="/">CHIERO<span>.</span></a><a href="#install">自社サイトに導入する ↓</a></div></header>
+<main>
+<section class="studio">
+<div class="label">CHIERO VOICE DESK</div>
+<h1>今、何にお困りですか？</h1>
+<p class="lead">AI受付が声でお話を伺い、<wbr>お手伝いできることをご案内します。</p>
+<div class="people" role="group" aria-label="受付の声を選ぶ">
+<button data-name="チエロくん" aria-pressed="true"><img src="../chiero.webp" alt="" width="128" height="128">チエロくん</button>
+<button data-name="ゆみ" aria-pressed="false"><img src="../yumi.webp" alt="" width="128" height="128">ゆみ</button>
+</div>
+<div id="intro">
+<div class="begin"><button class="start red" id="call">声で話す</button><button id="type">文字で相談する</button></div>
+<p class="notice">無料・登録不要。初回は約83MBのAIモデルを読み込みます。<br>音声と会話は端末内で処理し、当社や外部AIには送りません。</p>
+<p class="notice">マイクを使うのは「声で話す」または「マイクを使う」を選んだときだけです。<br>お名前、連絡先、機密情報はお話しにならないでください。</p>
+<a class="light" href="../">ダウンロードの少ない選択式を試す →</a>
+</div>
+<div id="session" hidden>
+<div class="meter" aria-hidden="true"><div></div></div>
+<div class="status" role="status" id="status">準備しています</div>
+<div id="actions"><button id="mic" hidden>マイクを切る</button><button id="skip" hidden>声を止める</button><button id="end">終了して消す</button></div>
+<div id="scroll" role="log" aria-label="この端末だけの会話"></div>
+<div id="composer" hidden>
+<div class="write"><input id="text" type="text" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="200" aria-label="相談内容" placeholder="ご相談を入力"><button id="ask">話す</button></div>
+<p class="small">個人情報は入力しないでください。回答や聞き取りに誤りがある場合は、文字で言い直せます。</p>
+<div id="handoff" hidden>
+<div class="label">CONTACT</div><h2 id="route">総合お問い合わせ</h2>
+<a id="direct" class="go" href="/contact/">詳しい案内を見る</a>
+<details id="edit"><summary>問い合わせの下書きを確認する</summary>
+<label for="letter">相談内容を編集</label><textarea id="letter" rows="6" maxlength="700"></textarea>
+<p class="small" id="address"></p><div class="pair"><button id="copy">コピーする</button><button id="email" class="red">メールを開く ↗</button></div>
+<p class="small" id="feedback" role="status"></p>
+<p class="small">メールアプリで内容を確認し、ご自身で送信してください。料金はお問い合わせ後にお見積もりします。</p>
+</details></div></div></div>
+<p class="small" id="message" role="status"></p>
+<noscript>会話にはJavaScriptが必要です。下の窓口から直接お問い合わせいただけます。</noscript>
+</section>
+<section class="guide"><div class="wrap">
+<div class="label">TRY ASKING</div><h2>こんなふうに、話しかけてください。</h2>
+<ul><li>予約の問い合わせが多くて、毎日返信に追われています。</li><li>このお店の紹介動画を作りたい。録音だけでも頼めますか？</li><li>チエロは、なぜAIとコーチングの両方をやっているの？</li></ul>
+<p>人に直接伝えたいことや、お急ぎのご相談は、<a href="/contact/">お問い合わせ窓口</a>からどうぞ。</p>
+</div></section>
+<section id="install"><div class="wrap">
+<div class="label">FOR BUSINESS</div>
+<h2>あなたの会社にも、<br>声で話せるAI受付を。</h2>
+<p>たとえば「初めてでも予約できますか？」と聞かれたとき。予約方法をご案内し、変更のご相談なら担当者の窓口を表示します。いまお試しいただいた受付を、お店や会社の仕事に合わせて作ります。</p>
+<dl><div><dt>最初のご相談</dt><dd>お客様からよく聞かれる質問を一つと、今はどうお答えしているかをお聞かせください。</dd></div>
+<div><dt>制作と設置</dt><dd>会社の考え方やサービス、案内先を整理し、質問に合わせた返答と聞き返しを設計します。試作で内容を確認いただき、掲載できる環境に設置します。</dd></div>
+<div><dt>料金と納期</dt><dd>お問い合わせ後に、設置先と対応する内容を確認してお見積もりします。制作は条件の合意後に始めます。</dd></div></dl>
+<a class="cta" href="mailto:info@chiero.jp?subject=リアルタイムAI受付の導入相談&amp;body=自社サイトへのリアルタイムAI受付の導入を相談したいです。%0D%0Aよくある質問：%0D%0A現在の回答：%0D%0A設置先（任意）：">導入の相談メールを開く ↗</a><p class="small">info@chiero.jp　送信前に内容を編集できます。</p>
+<details><summary>どんなことに答えられますか？</summary><p>会社や代表の考え方、サービス、困りごとに合う仕事の頼み方をご案内します。小型の会話AIが、会社の情報と用意した回答の中から話に合う内容を選びます。契約、日程の確定、他社のサービスの操作は担当者が確認します。</p></details>
+<details><summary>音声や会話はどこに残りますか？</summary><p>音声の認識と合成、回答の選択はお使いの端末で行います。このページは会話の内容をサーバーに送らず、終了時に画面から消します。外部リンクを開くと移動先のサイトに接続します。メールやコピーはご自身の操作で行い、端末やご利用のアプリに残る場合があります。</p></details>
+<details><summary>ダウンロードしたモデルについて</summary><p>モデルはブラウザに保存できる場合、次回も使います。空き容量やブラウザの設定によっては再取得が必要です。通信料は利用者のご負担です。動かない場合は<a href="../">選択式の受付</a>も使えます。</p><button id="clear">保存したモデルを削除する</button><p id="cleared" role="status"></p></details>
+<p class="small credit">キャラクターはAI生成イラストです。音声は合成音声で、代表本人の声は使っていません。<a href="credits.txt">使用モデル</a>　<a href="LICENSE.txt">ライセンス</a></p>
+</div></section>
+</main>
+<footer class="wide"><a href="/">株式会社CHIERO</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></footer>
+</body></html>

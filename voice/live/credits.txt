@@ -1,0 +1,45 @@
+CHIERO 音声受付 — Simulacra, Inc. の chibi-runtime 0.2.0 をブラウザ向けに結合・圧縮。公開モデルの重みは変更せず、CHIEROの会話用データと選択処理を追加。各ソフトウェアおよびモデルは Apache License 2.0。LICENSE.txt を参照。
+https://github.com/simulacra-inc/chibi-runtime
+https://huggingface.co/simulacra-inc/chibi-asr
+https://huggingface.co/simulacra-inc/chibi-llm
+https://huggingface.co/simulacra-inc/chibi-tts
+https://huggingface.co/simulacra-inc/chibi-yomi
+chibi-llm is based on llm-jp/llm-jp-3-150m-instruct3 (LLM-jp project, Apache-2.0).
+{
+  "asr.wasm": [
+    297719,
+    "1d26396492ca4a35ce8c27e3b14d56b2b1fb6322bc6bdebb156f543a8839c1e8"
+  ],
+  "chibi-asr-int8.gguf": [
+    30045184,
+    "bdf20f38572f970f72bda717acc3f0024db5cf0cf1217483dd848fe472cd50f1"
+  ],
+  "chibi-llm-int4.gguf": [
+    42135584,
+    "5730963c97b7448e2505051c3c75bed2f5f8b15f4cb02eafaa01571d5c45ac31"
+  ],
+  "chibi-tts-int4.gguf": [
+    3100096,
+    "1679d028b8a70e3fe5838b1b96be94ec3f97dd375dfd7122b038b9cdd1004fe2"
+  ],
+  "chibi-yomi-int4.gguf": [
+    6764960,
+    "a3257c28c7c8666c9918bcd59e9865098d94382af58bb515198816bade85a873"
+  ],
+  "llm.wasm": [
+    203651,
+    "980be99a5571b390e1f538c51bdabfa6fe88662b931b6062c57970e169afcbee"
+  ],
+  "tts.wasm": [
+    181105,
+    "b167491f258bf1a12493842a919d1a2ff9a46ab7334948e08bce759f34867327"
+  ],
+  "words.tsv": [
+    193974,
+    "81fe65501b38d1428b8b23b721163d4cd80a2add9789f30fa1b66f799c0e5c3e"
+  ],
+  "yomi.wasm": [
+    229173,
+    "45e7af793182cd15bff2228f68c7072bb25a28f70096d4963dc4af5996d0585f"
+  ]
+}
