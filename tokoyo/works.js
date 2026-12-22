@@ -1292,5 +1292,103 @@ const WORKS = [
    x=L*(.45-.79*p);y=side*(5+7*sin(2*u)+3*sin(t*3+k)*u+2*(m%4>1?u:0))+(7*sin(3*t-5*p-k*.83)+11*sin(a*2)*shift)*p**1.5;
  }
  return [X+x*cos(A)-y*sin(A),Y+x*sin(A)+y*cos(A)];
+ } },
+
+  { slug: "073_hinoutsuwa", name: "火の器", grid: false, n: 40000, ink: 0.46, trail: 0.8, loop: 4, at: 0.8,
+    f: (i,t)=>{
+ const q=t/4,u=i%200/199,j=floor(i/200),a=.57*sin(q)+.12,
+ tilt=.18+.09*sin(2*q), b=sin(PI*u);
+ let X,Y,Z;
+ if(j<78){
+   const h=j%2?1:-1,l=floor(j/2),w=l*TAU/39,
+   A=w+.048*h+.135*sin(7*u+2*w-3*q)*u+.52*u**3*sin(3*w+q)+a,
+   r=44+29*u+43*u**5+4*cos(15*u+3*w-q)*u+3*b*sin(39*u-2*t+w);
+   X=r*cos(A);Z=r*sin(A);Y=349-191*u-5*u*sin(3*A+q);
+ }else if(j<106){
+   const v=(j-78)/27,A=TAU*u+a,r=111+9*sin(v*PI)+3*sin(18*A+q);
+   X=r*cos(A);Z=r*sin(A);Y=162-30*v-5*sin(6*A-2*q)-7*v*v*sin(21*A+q);
+ }else if(j<154){
+   const k=floor((j-106)/6),v=(j-106)%6/5-.5,w=k*PI/4+a,
+   A=TAU*(u*1.45+.1)+.45*sin(q*2+k),r=3+35*u+8*v*b,
+   R=90+17*sin(A)*r/35+8*v;
+   X=R*cos(w)-r*cos(A)*sin(w);Z=R*sin(w)+r*cos(A)*cos(w);Y=186-r*sin(A)*.94;
+ }else{
+   const k=(j-154)%4,v=floor((j-154)/4)/11-.5,w=k*PI/2+a+.17,
+   d=q*2-1.57*k,heat=(.5+.5*sin(d))**3,
+   A=w+v*(.45-.29*u)+.21*sin(6*u-d)*u+.45*heat*u*u,
+   r=112+25*b-16*u-11*u*sin(7*u+4*v)+13*heat*sin(9*u-d)*u,
+   roll=16*u*u*(1-heat),c=10*u+4*v;
+   X=r*cos(A)-roll*sin(c)*sin(A);Z=r*sin(A)+roll*sin(c)*cos(A);
+   Y=145-u*(72+35*heat)+roll*cos(c)+6*b*sin(11*u+v*5-d)+10*u*v;
+ }
+ return [200+X+Z*.04, Y+tilt*Z];
+ } },
+
+  { slug: "074_kane", name: "鳴りやんだ鐘", grid: false, n: 40000, ink: 0.41, trail: 0.8, loop: 4, at: 4.53,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=i%200/199,A=TAU*u,
+ beat=2*q,p=(.5+.5*cos(beat-.44))**11,
+ sway=sin(beat*3-.8)*p*.102;
+ let x,y;
+ if(j<58){
+   const v=j/57,a=A+.18*sin(3*PI*v)+.16*sin(q),
+   r=63+22*v+9*v**9-17*(1-v)**16+3*sin(3*a+q)*sin(PI*v),
+   z=sin(a)*r;
+   x=r*cos(a);y=91+167*v+.24*z;
+   x+=v*v*p*9*cos(5*a+12*t);y+=v*v*4*p*cos(4*a+8*t);
+ }else if(j<70){
+   const h=j-58,k=floor(u*8),a=k*PI/4+.12*sin(q),v=u*8-k,
+   b=TAU*1.35*v+h*.03, r=25*v+2.3*sin(h*3)+3*cos(5*b+q)*v,
+   z=cos(a)*r*sin(b)+sin(a)*84;
+   x=84*cos(a)-sin(a)*r*sin(b);
+   y=193+r*cos(b)+z*.24+4*sin(3*a+q);
+ }else if(j<98){
+   const k=j-70,a=k*TAU/28,r=63+22*u+9*u**9-17*(1-u)**16;
+   x=r*cos(a)+9*p*u*u*cos(5*a+12*t);y=91+167*u+.24*r*sin(a)+u*u*4*p*cos(4*a+8*t);
+ }else if(j<114){
+   const v=(j-98)/15,r=13+11*v;
+   x=r*cos(A)+8*sin(3*A+v)*sin(A);y=68+(16+6*v)*sin(A)+9*v+3*cos(6*A);
+ }else if(j<140){
+   const v=(j-114)/25,r=90+4*v;
+   x=r*cos(A)+p*9*cos(5*A+12*t);y=255+10*v+.24*r*sin(A)+4*p*cos(4*A+8*t);
+ }else{
+   const v=(j-140)/59,d=beat-v*2.6+.43*sin(v*17),
+   reach=.5-.5*cos(d),r=47+118*reach+13*v+2*cos(4*A+q),
+   w=sin(A*3-3*d)*(.5+.5*cos(d-.4))**6,
+   rise=sin(d)*10;
+   return [200+r*cos(A)+8*w,281+(r*.37)*sin(A)+rise+19*v+6*w+4*sin(2*A+q)];
+ }
+ return [200+x*cos(sway)-(y-55)*sin(sway),55+(y-55)*cos(sway)+x*sin(sway)];
+ } },
+
+  { slug: "075_mainoato", name: "舞のあと", grid: false, n: 40000, ink: 0.38, trail: 0.83, loop: 4, at: 3.45,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/250),u=i%250/249,
+ h=j%2?1:-1,b=sin(PI*u);
+ let x,y,z;
+ if(j<96){
+   const v=floor(j/2)/47-.5,
+   a=2*q-5*u+h*.84,w=PI*(u-.22)+.56*sin(a)+h*.53,
+   width=(28+55*b)*v, tw=1.5*a+2.7*v+1.2*h,
+   R=15+130*u+32*b*sin(a+.26),
+   F=cos(a)*b;
+   x=h*(R*cos(w)+width*sin(tw)+25*b)+30*sin(q-2*u)+17*F;
+   z=R*sin(w)+width*cos(tw);
+   y=106+209*u-56*sin(PI*2*u+h*.74+q*2)*b+width*cos(tw)*.69
+     +15*sin(3*a+v)*b+12*sin(2*q+h);
+ }else if(j<144){
+   const v=(j-96)/47-.5,a=TAU*(u*1.25+.12)+.7*sin(q),
+   R=11+128*u+v*64*b,w=3*q-8*u;
+   x=R*cos(a)+26*sin(w)*b+24*sin(q);
+   z=R*sin(a);
+   y=101+183*u-26*b*sin(w+v)+8*cos(a)+v*33*sin(a+q);
+ }else{
+   const v=(j-144)/15-.5,a=TAU*u+q,r=48+2*cos(3*a+q)+v*6;
+   const bend=.5+.5*cos(2*q-2);
+   x=26*sin(q)+r*cos(a)*(.64+.36*bend)+28*sin(q*2)*sin(a);
+   y=84+r*sin(a)+6*sin(q*2)+13*(1-bend)*cos(a);z=14*cos(a);
+ }
+ const g=.82+.055*cos(q)+z*.00085;
+ return [200+x*g+.16*z,210+(y-202)*.91+.2*z];
  } }
 ];

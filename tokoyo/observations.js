@@ -431,6 +431,24 @@ const OBS = {
   "chapter": "海",
   "chapterKey": "umi",
   "body": "最初に向きを変えた魚を追えますか。\n\n水面に輪がひとつ広がります。近くの一匹が身を返すと、離れた魚の尾が順にしなります。"
+ },
+ "073_hinoutsuwa": {
+  "no": "073",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "炎の先が、いつ器の縁になりましたか。\n\n器の底から筋が立ち上がります。ひとつが渦を巻いて止まると、その隣でまた火が起こります。"
+ },
+ "074_kane": {
+  "no": "074",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "鐘が止まったあと、どの輪まで見えますか。\n\n縁の震えはすぐに収まります。遠くへ行った輪がひとつ、遅れて手前を横切ります。"
+ },
+ "075_mainoato": {
+  "no": "075",
+  "chapter": "空",
+  "chapterKey": "sora",
+  "body": "誰かが、今ここを通りましたか。\n\n上のひとすじが身をひるがえします。裾のひだまで、その動きが届くのを待ってみてください。"
  }
 };
 const CHAPTERS = [
@@ -448,7 +466,7 @@ const CHAPTERS = [
   "name": "空",
   "state": "later",
   "body": "水から出たものを集めています。\n\nここに置いてあるのは、そのものの姿ではありません。\nこちらへの写り方です。\n\n蝶の翅は、向こう側ではずっと平らなままです。\n短く見えるのは、こちらへ傾いているからです。\n\n航跡に見えているのも、軌道ではありません。\n通ってきた跡です。\n\nどちらも、こちらから見たときにだけ、そう見えます。",
-  "count": 14
+  "count": 15
  },
  {
   "key": "nanonai",
@@ -464,7 +482,7 @@ const CHAPTERS = [
   "name": "象り",
   "state": "next",
   "body": "同じ環へ向かう点。ひとところに居つく二つ。\n現れては消える流れ。真ん中を空けた腕。\n\n見ているうちに、不安や恋、お金や神のことが浮かぶことがあります。\nここでは、その似て見える感じを「象り」と呼んでいます。\n\n形を確かめることから、何を思い出すでしょう。\nその名前は、見る人の側に残しておきます。",
-  "count": 14
+  "count": 16
  },
  {
   "key": "sakai",
@@ -979,6 +997,27 @@ const OBS_EN = {
   "chapterKey": "umi",
   "body": "Can you follow the first fish to turn?\n\nA ring spreads across the water. One fish turns near it. Farther out, the tails of the others bend in turn.",
   "gloss": "Ippikime — The First Fish"
+ },
+ "073_hinoutsuwa": {
+  "no": "073",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "When did the tips of the flames become the rim of a vessel?\n\nFine lines climb from the base. As one curls into a spiral and settles, another flame rises beside it.",
+  "gloss": "Hi no Utsuwa — Vessel of Fire"
+ },
+ "074_kane": {
+  "no": "074",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "How many rings can you follow after the bell stops moving?\n\nThe rim soon stops trembling. Farther out, one last ring sweeps past you.",
+  "gloss": "Nariyanda Kane — After the Bell Falls Silent"
+ },
+ "075_mainoato": {
+  "no": "075",
+  "chapter": "The Sky",
+  "chapterKey": "sora",
+  "body": "Did someone just pass this way?\n\nA thread turns high in the air. Wait for the folds at the hem to catch up.",
+  "gloss": "Mai no Ato — After the Dance"
  }
 };
 const CHAPTERS_EN = [
@@ -996,7 +1035,7 @@ const CHAPTERS_EN = [
   "name": "The Sky",
   "state": "later",
   "body": "Things that have left the water.\n\nWhat is placed here is not how the thing is.\nIt is how it falls toward us.\n\nOver there the butterfly's wing stays flat the whole time.\nIt looks short because it is tilting toward us.\n\nWhat you see in Wake is not an orbit either.\nIt is the track left behind.\n\nBoth look that way only when seen from here.",
-  "count": 14
+  "count": 15
  },
  {
   "key": "nanonai",
@@ -1012,7 +1051,7 @@ const CHAPTERS_EN = [
   "name": "Likeness",
   "state": "next",
   "body": "Points approaching the same ring. Two settling in one place.\nA flow appearing and disappearing. Arms leaving the centre empty.\n\nWatching them may bring anxiety, love, money or God to mind.\nHere, that feeling of resemblance is called Likeness.\n\nWhat does looking closely at a shape bring back to you?\nThe name is left with the person looking.",
-  "count": 14
+  "count": 16
  },
  {
   "key": "sakai",
