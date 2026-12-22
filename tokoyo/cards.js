@@ -160,6 +160,8 @@ const TOKOYO_CARD = (() => {
     // 応募用短編の四作（tools/export_film.mjs CAST）。水母は上のヒーローに置く。
     const featured=['026_ei','020_ikazuchi','006_mayu'];
     for(const slug of featured)build(slug,document.getElementById('works'));
+    const presence=["070_takinoiki","071_kazenotsunahiki","072_ippikime"];
+    for(const slug of presence)build(slug,document.getElementById('presence'));
     const screens=["067_yukishizuri","068_uzunowatashi","069_hananokodama"];
     for(const slug of screens)build(slug,document.getElementById('screens'));
     const third=["057_tonbo","058_mon","059_obi","060_asa","061_ito","062_furin","063_kujaku","064_suna","065_ame","066_youmyaku"];
@@ -177,7 +179,7 @@ const TOKOYO_CARD = (() => {
       const nm=document.createElement('span');nm.className='nm';nm.textContent=c.name;
       const count=document.createElement('span');count.className='cnt';count.textContent=c.count+t('作品',' works');
       a.append(ord,nm,count);chs.append(a);}
-    const rest=WORKS.slice().sort((a,b)=>a.slug.localeCompare(b.slug)).filter(w=>w.slug!=='001_kurage'&&!featured.includes(w.slug)&&!creatures.includes(w.slug)&&!screens.includes(w.slug)&&!third.includes(w.slug)&&!additions.includes(w.slug)&&!latest.includes(w.slug));
+    const rest=WORKS.slice().sort((a,b)=>a.slug.localeCompare(b.slug)).filter(w=>w.slug!=='001_kurage'&&!featured.includes(w.slug)&&!creatures.includes(w.slug)&&!presence.includes(w.slug)&&!screens.includes(w.slug)&&!third.includes(w.slug)&&!additions.includes(w.slug)&&!latest.includes(w.slug));
     document.querySelector('#catalog summary').textContent=t('ほかの観測をひらく（'+rest.length+'作品）','Open the remaining observations ('+rest.length+')');
     const search = document.getElementById('find');
     if (search) {

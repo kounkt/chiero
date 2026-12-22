@@ -413,6 +413,24 @@ const OBS = {
   "chapter": "象り",
   "chapterKey": "katadori",
   "body": "花がひらく順番を追ってみてください。\n\n一輪がひらくと、次の一輪が少し遅れて同じ動きをします。水に届くころには、花の形がほどけています。"
+ },
+ "070_takinoiki": {
+  "no": "070",
+  "chapter": "海",
+  "chapterKey": "umi",
+  "body": "水が落ちきったあと、何が上がってきますか。\n\n白い筋を下へ追うと、途中から目が上へ戻されます。滝の両側で、いちばん細かな飛沫がゆっくり昇ります。"
+ },
+ "071_kazenotsunahiki": {
+  "no": "071",
+  "chapter": "空",
+  "chapterKey": "sora",
+  "body": "二つの渦を結ぶ筋が、いちばん張るのはいつですか。\n\n渦が離れると、間の筋がぴんと伸びます。ふたつが寄ったとたん、たるんだ筋が細かく震えます。"
+ },
+ "072_ippikime": {
+  "no": "072",
+  "chapter": "海",
+  "chapterKey": "umi",
+  "body": "最初に向きを変えた魚を追えますか。\n\n水面に輪がひとつ広がります。近くの一匹が身を返すと、離れた魚の尾が順にしなります。"
  }
 };
 const CHAPTERS = [
@@ -422,7 +440,7 @@ const CHAPTERS = [
   "name": "海",
   "state": "open",
   "body": "水の中にいるものと、水そのものを集めています。\n\n体を、波が渡っていきます。\n先に動くところと、遅れて動くところがあります。\n遅れているから、生きて見えます。\n同時に動かすと、どれも機械の伸縮になります。\n\n漣と潮には、体がありません。\n渡っていく波だけが残っています。\n\n烏賊と鮫が来て、いちど閉じました。",
-  "count": 20
+  "count": 22
  },
  {
   "key": "sora",
@@ -430,7 +448,7 @@ const CHAPTERS = [
   "name": "空",
   "state": "later",
   "body": "水から出たものを集めています。\n\nここに置いてあるのは、そのものの姿ではありません。\nこちらへの写り方です。\n\n蝶の翅は、向こう側ではずっと平らなままです。\n短く見えるのは、こちらへ傾いているからです。\n\n航跡に見えているのも、軌道ではありません。\n通ってきた跡です。\n\nどちらも、こちらから見たときにだけ、そう見えます。",
-  "count": 13
+  "count": 14
  },
  {
   "key": "nanonai",
@@ -940,6 +958,27 @@ const OBS_EN = {
   "chapterKey": "katadori",
   "body": "In what order do the flowers open?\n\nA flower opens. Its neighbour repeats the gesture a moment later. By the time it reaches the water, the shape of the flower has come undone.",
   "gloss": "Hana no Kodama — Echo of a Flower"
+ },
+ "070_takinoiki": {
+  "no": "070",
+  "chapter": "The Sea",
+  "chapterKey": "umi",
+  "body": "What rises after the water falls?\n\nFollow a white thread down. The finest spray rises slowly on either side, drawing your gaze back up.",
+  "gloss": "Taki no Iki — Breath of a Waterfall"
+ },
+ "071_kazenotsunahiki": {
+  "no": "071",
+  "chapter": "The Sky",
+  "chapterKey": "sora",
+  "body": "When is the thread between the two eddies tautest?\n\nAs the eddies pull apart, the thread stretches tight. As soon as they draw together, it goes slack and trembles.",
+  "gloss": "Kaze no Tsunahiki — A Tug of Wind"
+ },
+ "072_ippikime": {
+  "no": "072",
+  "chapter": "The Sea",
+  "chapterKey": "umi",
+  "body": "Can you follow the first fish to turn?\n\nA ring spreads across the water. One fish turns near it. Farther out, the tails of the others bend in turn.",
+  "gloss": "Ippikime — The First Fish"
  }
 };
 const CHAPTERS_EN = [
@@ -949,7 +988,7 @@ const CHAPTERS_EN = [
   "name": "The Sea",
   "state": "open",
   "body": "Things that are in the water, and the water itself.\n\nA wave crosses the body.\nThere are parts that move first and parts that move late.\nIt is the lag that makes them look alive.\nMove them together and every one becomes a machine opening and closing.\n\nRipples and Tide have no body.\nOnly the wave that crosses is left.\n\nSquid and Shark arrived, and it closed once.",
-  "count": 20
+  "count": 22
  },
  {
   "key": "sora",
@@ -957,7 +996,7 @@ const CHAPTERS_EN = [
   "name": "The Sky",
   "state": "later",
   "body": "Things that have left the water.\n\nWhat is placed here is not how the thing is.\nIt is how it falls toward us.\n\nOver there the butterfly's wing stays flat the whole time.\nIt looks short because it is tilting toward us.\n\nWhat you see in Wake is not an orbit either.\nIt is the track left behind.\n\nBoth look that way only when seen from here.",
-  "count": 13
+  "count": 14
  },
  {
   "key": "nanonai",

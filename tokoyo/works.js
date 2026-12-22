@@ -1192,5 +1192,105 @@ const WORKS = [
    dy=-u*(49-6*o)-8*s+5*w+6*u*b+u*B*15;
  }
  return [X+z*(dx*cos(c)-dy*sin(c)),Y+z*(dx*sin(c)+dy*cos(c))];
-} }
+} },
+
+  { slug: "070_takinoiki", name: "滝の息", grid: false, n: 40000, ink: 0.46, trail: 0.77, loop: 4, at: 0,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=i%200/199,a=q*3;
+ if(j<85){
+   const k=j%3,v=floor(j/3)/28-.5,b=k-1,
+   T=u+.034*sin(u*21-6*t+j*.08)*sin(u*PI),r=.28*T+.72*T*T,
+   drift=sin(19*T-6*t+3*v+k), mist=cos(42*T-10*t+j*.14),
+   surge=sin(11*T-3*t+j*.18),
+   w=5+13*r+3*cos(a-7*T)+3*drift+4*r*mist,
+   dx=b*(8+13*r+3*sin(9*T-a))+(4+w)*v,
+   x=190+dx-6*sin(PI*u)+8*cos(a-5*u)*u+r*r*(7*drift+7*mist+4*surge)+5*r*sin(j*19)+r*5*sin(13*j),
+   y=36+258*r+6*v+5*b+3*sin(q*2+v*3)*u+4*surge+4*r*mist+4*cos(j*2.86);
+   return [x,y];
+ }
+ if(j<150){
+   const b=j%2?1:-1, r=(i%100)/99,
+   id=(j-85)*2+floor(i%200/100),f=.5+.5*sin(id*56.23),
+   p=(.5-.5*cos(q*(2+id%4)+id*.17-1.6*r))**1.2,
+   rise=(.5+.5*cos(a-3.1-.9*r+.3*b))*p,
+   L=33+95*f, h=18+66*f*f+143*rise,
+   d=r*(.43+.57*p),
+   x=188+b*((18+14*sin(id*4.52))*r+L*d+9*cos(id*2+r*6)*d)+10*sin(a-5*r)+5*sin(112*r+3*q)*r,
+   y=294+17*d-4*h*d*(1-d)-54*d*rise+9*sin(11*r+id*3+q)*r+8*sin(71*r+q*4)*d;
+   return [x,y];
+ }
+ const g=j-150,v=g/49,theta=TAU*u+g*.61+q,
+ r=(v+.075*sin(q*3-8*v)+.012*cos(3*theta+a)),
+ x=195+(25+137*r)*cos(theta),
+ y=302+45*r*sin(theta)+20*v+3*sin(3*theta+q+8*v)+2*sin(25*theta+32*v-2*q);
+ return [x,y];
+ } },
+
+  { slug: "071_kazenotsunahiki", name: "風の綱引き", grid: false, n: 40000, ink: 0.405, trail: 0.815, loop: 4, at: 2.65,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/400),u=i%400/399,
+ side=j%2?1:-1,h=floor(j/2),a=2*q,
+ push=(.5+.5*cos(a-.15))**4,
+ shock=(.5+.5*cos(a-1.2))**6;
+ if(h>=43){
+   const v=(h-46)/3,d=u-.5,
+   hit=exp(-d*d*22)*push,tail=sin(PI*u),
+   x=200+side*(v*13*tail+90*d+14*sin(8*u+q)*tail),
+   y=201+side*(115*d+12*cos(9*u+q*2)*tail+9*tail*v),
+   bow=sin(PI*u)*(cos(TAU*u+a+side*.3)*46*(1-push)+12*shock*cos(25*u-a*3)),
+   z=hit*(26*sin(39*u+q*10)+10*sin(104*u-13*q)+8*sin(201*u+q*4));
+   return [x+z+bow,y-z*.64-bow*.7+v*14*hit];
+ }
+ const v=h/42,b=sin(PI*u),
+ R=4+78*u+29*(v-.5)*(1+.61*cos(15*u-a+v))*u**.55+
+  7*sin(8*u+v*4+side*q)*b+9*shock*cos(16*u-3*a)*b,
+ T=TAU*(2.13*u-.24)+.55*(v-.5)+.56*sin(a+side*u*3)+
+  .51*sin(7*u-1.2+3*v+side*q)*b,
+ p=R*cos(T),r=R*sin(T),
+ x=200+side*(92-34*push+p*.91+8*b*sin(T*2+a+side*v*2)),
+ y=200+side*(65-19*push+r*1.07+6*sin(12*v+T*3-3*q)*b);
+ return [x+3*sin(T*4+2*q)*b,y+side*9*shock*cos(25*u-6*a)*b];
+ } },
+
+  { slug: "072_ippikime", name: "一匹目", grid: false, n: 40000, ink: 0.48, trail: 0.77, loop: 4, at: 0,
+    f: (i,t)=>{
+ const q=t/4, u=i%100/99, j=floor(i/100);
+ if(j>=280&&j<372){
+   const k=j>=326?1:0, l=(j-280)%46,
+   theta=TAU*(k ? .56 : .01)+5.88*(l<36?l/35:u),
+   a=theta+.12*sin(2*u+q+theta*2)*(l<36?sin(PI*u):0),
+   R=(k?68:78)*(1+.09*sin(5*theta+q)+.035*sin(11*theta+q*2)),
+   r=l<36?u:.88+.012*(l-36)+.009*sin(63*u+q);
+   return [(k?311:103)+R*r*cos(a)+7*sin(q+2*k),
+    (k?322:82)+.66*R*r*sin(a)+9*r*r*sin(4*a+q)+4*sin(q*2)];
+ }
+ if(j>=372){
+   const l=j-372,a=2*q-.47-.013*l,theta=TAU*u+q+.3*l,
+   r=13+l*.65+(.5-.5*cos(a))**2*(78+15*cos(l*1.78));
+   return [150+r*cos(theta),151+r*.68*sin(theta)+1.6*sin(4*theta+q)];
+ }
+ const k=floor(j/40),m=j%40,
+ [cx,cy,L]=[[107,200,78],[210,97,78],[203,179,76],[288,139,93],[109,265,78],[207,250,107],[160,318,74]][k],
+ a=q*2-.45*k-2.39,shift=2.69*(.5+.5*cos(a))**5,
+ A=-.47+shift+.19*sin(q*3+k)+.12*cos(k*2),
+ X=cx+21*sin(q*2-k*.45)+6*cos(q+k)-8*shift-19*sin(a)*shift,Y=cy+10*sin(2*q+k*.4)+7*shift,
+ w=u**.75,
+ flap=sin(3*t-5*u-k*.83),flex=(7*flap+11*sin(a*2)*shift)*w*w;
+ let x,y;
+ if(m<28){
+   const theta=TAU*m/28+t*.5-.6*u,
+   W=sin(PI*u)**.54*(1-.73*u);
+   x=L*(.45-.79*u)+2*cos(theta)*W;
+   y=12*sin(theta)*W+flex;
+ }else if(m<36){
+   const side=m%2?1:-1,f=floor((m-28)/2)/3;
+   x=-L*(.34+u*(.135+.13*f));
+   y=7*sin(3*t-5-k*.83)+11*sin(a*2)*shift+side*(1+u*(4+9*f))+u*10*sin(3*t-5-1.3*u-k*.83);
+ }else{
+   const side=m%2?1:-1;
+   const p=.27+.28*u;
+   x=L*(.45-.79*p);y=side*(5+7*sin(2*u)+3*sin(t*3+k)*u+2*(m%4>1?u:0))+(7*sin(3*t-5*p-k*.83)+11*sin(a*2)*shift)*p**1.5;
+ }
+ return [X+x*cos(A)-y*sin(A),Y+x*sin(A)+y*cos(A)];
+ } }
 ];
