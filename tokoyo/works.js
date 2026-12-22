@@ -1099,5 +1099,98 @@ const WORKS = [
   g=.18+.9*cos(q*2-.003*x+.002*y),
   X=x*g,Y=y+18*sin(.018*x+3*q)+11*cos(.023*y+t),
   c=.49*sin(q)+.19*sin(3*q)
- )=>[198+.94*(X*cos(c)-Y*sin(c)),235+.92*(Y*cos(c)+X*sin(c))] }
+ )=>[198+.94*(X*cos(c)-Y*sin(c)),235+.92*(Y*cos(c)+X*sin(c))] },
+
+  { slug: "067_yukishizuri", name: "雪しずり", grid: false, n: 40000, ink: 0.44, trail: 0.83, loop: 4, at: 0,
+    f: (i,t)=>{
+ const q=t/4, r=i%100/99, j=floor(i/100), s=sin(PI*r);
+ if(j<100){
+   const u=(i%250)/249,v=floor(i/250)/39-.5,a=PI*u,
+   b=sin(2*a),z=v*(43*(1-u)**1.2+5)*(1+.22*sin(5*a+.4)),
+   x=74+183*u-28*sin(2*a)+27*sin(3*a)+z+sin(41*u+4*v)*2.6+4*u*sin(q),
+   y=359-291*u-28*sin(a)-20*sin(2*a)+14*sin(4*a)+z*.61+6*u*sin(q*2+.5);
+   return [x+3*sin(2*a+17*v)*sin(a),y+3*sin(23*u+14*v)*sin(a)];
+ }
+ const k=floor((j-100)/50),m=(j-100)%50,
+ [bx,by,ex,ey,w,h]=[[111,244,60,204,36,28],[158,192,253,218,68,38],
+ [188,187,100,112,64,33],[245,155,318,145,47,34],[274,89,231,61,68,32],[231,209,310,267,49,33]][k],
+ a=q-.28*k-.5, fall=(1-cos(a))*.5, release=fall**5,
+ snap=13*release+5*sin(10*a)*release**2, sway=6*sin(2*q+k)*sin(q+.3*k),
+ X=ex+sway,Y=ey-snap+3*sin(q+k);
+ if(m<7){
+   const v=m/6-.5;
+   return [bx+(X-bx)*r-10*s+v*(9-7*r)+7*s*sin(10*r+k),
+   by+(Y-by)*r-18*s+4*sin(12*r)*s+v*(16-13*r)+4*sin(q)*s];
+ }
+ if(m<38){
+   const g=m-7,u=(i%25)/24,b=(4*g+floor(i%100/25))/123,
+   a=b*PI*2+sin(57*b)*.16, side=cos(a),edge=sin(a),
+   d=.54+.43*(.5+.5*sin(97*a+4*k))+.05*sin(53*a),
+   spread=.72+.24*u+.13*release, f=sin(PI*u),
+   x=w*(.33*side+u*d*side*spread),y=h*(.12*edge+u*d*edge*.9+.25*u*u);
+   return [X+x+4*f*sin(a*4+q)+3*u*sin(q+a*6),Y+y-7*f+u*3*sin(5*a+q)-.21*x*sin(k)];
+ }
+ const b=(m-38+r)/12,A=2*b-1,B=sqrt(max(0,1-A*A)),v=sin(1123*b)*.5+.5,
+ x=X+w*A*.97,y=Y-B*(h*(.75+.32*v)+5*sin(11*b)+4*sin(21*b))+3*sin(74*b),
+ u=(.5-.5*cos(a+.47*sin(739*b)+.22*A))**6,
+ dest=333+15*sin(17*b)+14*v;
+ return [x+u*(6+9*sin(61*b+2*q)+9*cos(103*b))+12*sin(a*2+4*b)*u,
+ y+(dest-y)*u+12*sin(28*b+q)*u];
+} },
+
+  { slug: "068_uzunowatashi", name: "渦の渡し", grid: false, n: 40000, ink: 0.38, trail: 0.81, loop: 4, at: 0,
+    f: (i,t)=>{
+ const q=t/4, j=floor(i/800),u=i%800/799, v=j/49,
+ w=v*2-1, a=q-.9, h=sin(PI*u), L=26+80*u,
+ d=TAU*(u*1.44+.018*sin(q*2)-.076),
+ C=202+63*sin(d)+19*cos(3*d+q)*h,
+ b=w+.03*sin(5*d+3*v+2*q)+.012*cos(107*v+q),
+ bank=cos(d)*b;
+ let x=C+b*L, y=34+334*u-15*bank+4*sin(7*v+q*3+5*u);
+ for(let k=0;k<4;k++){
+   const p=[.185,.44,.655,.82][k], e=TAU*(p*1.44+.018*sin(q*2)-.076),
+   X=202+63*sin(e)+19*cos(3*e+q)*sin(PI*p)+16*sin(a+k*2),
+   Y=34+334*p+8*sin(a*2+k),
+   dx=x-X,dy=(y-Y)*1.37,d2=dx*dx+dy*dy,R=[29,37,44,46][k],
+   f=(k%2?1:-1)*(7.2+4.75*sin(a*2-k*1.42))*exp(-d2/(R*R)),
+   c=cos(f),b=sin(f);
+   x=X+c*dx-b*dy;y=Y+(b*dx+c*dy)/1.37;
+ }
+ return [x, y];
+} },
+
+  { slug: "069_hananokodama", name: "花のこだま", grid: false, n: 40000, ink: 0.45, trail: 0.8, loop: 4, at: 0,
+    f: (i,t)=>{
+ const k=floor(i/8000),j=floor(i%8000/100),u=i%100/99,s=sin(PI*u),
+ [x,y,h,z]=[[78,210,123,.8],[137,120,155,1.04],[196,189,164,1.24],[268,96,194,.96],[322,150,159,.76]][k],
+ q=t/4,a=q-.5*k+.68,
+ B=(.5+.5*cos(a))**1.7,wind=sin(2*q-.6*k),c=.18*wind-.34*cos(2*k),
+ X=x+13*wind,Y=y+8*sin(a*2)+8*B;
+ if(j<27){
+   const m=floor(j/3)-4,v=j%3-1,L=1+.32*cos(13*k+3*m)-.024*m*m,
+   b=m*(11+3*cos(6*k))*u*u,vx=v*(m?3.6:.9)*s,
+   cx=X-x;
+   return [x+b+cx*u+vx-7*sin(3*k+2*m)*s+4*wind*s,
+   y+h-u*(m?L*h:y+h-Y)+m*u*sin(q+k)+vx*.6];
+ }
+ if(j>=72){
+   const v=(j-72)/8,a=TAU*(u+v),d=.24+.74*v+.13*sin(q*3-5*v+k)+.07*sin(a*2+q);
+   return [x+57*d*cos(a)+4*sin(4*q+k),y+h+6+12*d*sin(a)+1.8*sin(a*3+q*3)];
+ }
+ const m=floor((j-27)/9),v=(j-27)%9/8-.5,L=s**.68,
+ side=m%2?1:-1,b=sin(5*u+7*v+a),o=.17+.83*B,
+ w=L*v*(1+.16*b+.15*cos(7*u+q*2));
+ let dx,dy;
+ if(m<2){
+   dx=side*(u*(10+41*o)+8*s+13*w);
+   dy=-31*s-23*u+u*u*(12+35*o)+39*w+9*u*b;
+ }else if(m<4){
+   dx=side*(u*(6+19*o)+24*w+9*s);
+   dy=-u*(57-19*o)-9*s+9*w+4*u*b;
+ }else{
+   dx=32*w+8*s*sin(a+4*v);
+   dy=-u*(49-6*o)-8*s+5*w+6*u*b+u*B*15;
+ }
+ return [X+z*(dx*cos(c)-dy*sin(c)),Y+z*(dx*sin(c)+dy*cos(c))];
+} }
 ];

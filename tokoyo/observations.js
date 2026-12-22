@@ -395,6 +395,24 @@ const OBS = {
   "chapter": "象り",
   "chapterKey": "katadori",
   "body": "葉の表と裏が入れ替わるのはいつですか。\n\n一本の軸が七本に分かれ、そこから細い列が斜めに伸びます。両端が先に返ると、一枚の葉に見えていたものが細い筋に戻ります。"
+ },
+ "067_yukishizuri": {
+  "no": "067",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "どの枝から、雪が離れましたか。\n\nいちばん低い枝の下を見ていると、雪の落ちたあとに、もう一度だけ枝先が揺れます。"
+ },
+ "068_uzunowatashi": {
+  "no": "068",
+  "chapter": "海",
+  "chapterKey": "umi",
+  "body": "川のどこで流れが逆さになりますか。\n\n片方の岸を離れた筋が、川の途中で輪を描きます。ひとまわりすると、対岸の筋と入れ替わります。"
+ },
+ "069_hananokodama": {
+  "no": "069",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "花がひらく順番を追ってみてください。\n\n一輪がひらくと、次の一輪が少し遅れて同じ動きをします。水に届くころには、花の形がほどけています。"
  }
 };
 const CHAPTERS = [
@@ -404,7 +422,7 @@ const CHAPTERS = [
   "name": "海",
   "state": "open",
   "body": "水の中にいるものと、水そのものを集めています。\n\n体を、波が渡っていきます。\n先に動くところと、遅れて動くところがあります。\n遅れているから、生きて見えます。\n同時に動かすと、どれも機械の伸縮になります。\n\n漣と潮には、体がありません。\n渡っていく波だけが残っています。\n\n烏賊と鮫が来て、いちど閉じました。",
-  "count": 19
+  "count": 20
  },
  {
   "key": "sora",
@@ -428,7 +446,7 @@ const CHAPTERS = [
   "name": "象り",
   "state": "next",
   "body": "同じ環へ向かう点。ひとところに居つく二つ。\n現れては消える流れ。真ん中を空けた腕。\n\n見ているうちに、不安や恋、お金や神のことが浮かぶことがあります。\nここでは、その似て見える感じを「象り」と呼んでいます。\n\n形を確かめることから、何を思い出すでしょう。\nその名前は、見る人の側に残しておきます。",
-  "count": 12
+  "count": 14
  },
  {
   "key": "sakai",
@@ -901,6 +919,27 @@ const OBS_EN = {
   "chapterKey": "katadori",
   "body": "When does the underside of the leaf come into view?\n\nA stem forks into seven veins with fine rows branching off them. As the edges turn, a leaf becomes a handful of lines again.",
   "gloss": "Yōmyaku — Leaf Veins"
+ },
+ "067_yukishizuri": {
+  "no": "067",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "Which branch lets go of its snow first?\n\nWatch the lowest branch. After the snow falls, the tip quivers once more.",
+  "gloss": "Yukishizuri — Snow Slipping from a Branch"
+ },
+ "068_uzunowatashi": {
+  "no": "068",
+  "chapter": "The Sea",
+  "chapterKey": "umi",
+  "body": "Where does the river run backwards?\n\nA thread of water leaves one bank, turns in a circle and trades places with a thread from the other side.",
+  "gloss": "Uzu no Watashi — Eddy Crossing"
+ },
+ "069_hananokodama": {
+  "no": "069",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "In what order do the flowers open?\n\nA flower opens. Its neighbour repeats the gesture a moment later. By the time it reaches the water, the shape of the flower has come undone.",
+  "gloss": "Hana no Kodama — Echo of a Flower"
  }
 };
 const CHAPTERS_EN = [
@@ -910,7 +949,7 @@ const CHAPTERS_EN = [
   "name": "The Sea",
   "state": "open",
   "body": "Things that are in the water, and the water itself.\n\nA wave crosses the body.\nThere are parts that move first and parts that move late.\nIt is the lag that makes them look alive.\nMove them together and every one becomes a machine opening and closing.\n\nRipples and Tide have no body.\nOnly the wave that crosses is left.\n\nSquid and Shark arrived, and it closed once.",
-  "count": 19
+  "count": 20
  },
  {
   "key": "sora",
@@ -934,7 +973,7 @@ const CHAPTERS_EN = [
   "name": "Likeness",
   "state": "next",
   "body": "Points approaching the same ring. Two settling in one place.\nA flow appearing and disappearing. Arms leaving the centre empty.\n\nWatching them may bring anxiety, love, money or God to mind.\nHere, that feeling of resemblance is called Likeness.\n\nWhat does looking closely at a shape bring back to you?\nThe name is left with the person looking.",
-  "count": 12
+  "count": 14
  },
  {
   "key": "sakai",
