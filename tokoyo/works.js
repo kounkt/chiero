@@ -1390,5 +1390,333 @@ const WORKS = [
  }
  const g=.82+.055*cos(q)+z*.00085;
  return [200+x*g+.16*z,210+(y-202)*.91+.2*z];
- } }
+ } },
+
+  { slug: "076_utatane", name: "うたた寝", grid: false, n: 40000, ink: 0.53, trail: 0.795, loop: 4, at: 2,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+ const B=(r,s,t,w,x=u)=>r*(1-x)**3+3*x*(1-x)*(s*(1-x)+t*x)+w*x**3;
+
+ const breath=sin(2*q), drop=7*breath, tip=.24+.055*sin(q);
+ let x,y;
+ if(j<62){
+   const r=1-.28*v**2+.006*z,w=a+.16*sin(q+2*a);
+   x=113*r*cos(w); y=111*r*sin(w);
+   x*=1+.09*sin(w)+.07*breath*max(0,sin(w))**3;y+=drop;
+   if(y>68)y=68+36*Math.tanh((y-68)/36);
+ }else if(j<122){
+   const r=1+.22*v+.018*sin(14*a+j+q);
+   const w=B(2.59-.48*v,3.2,4.75,6.85-.6*v)+.12*sin(q-3*u);
+   x=114*r*cos(w)+10;y=114*r*sin(w)+drop+10;
+   y+=16*b*sin(6*w+q+4*v);
+ }else if(j<137){
+   const w=9*u+1.2*sin(2*q-1.3),r=2+47*u**2+h*10*b;
+   x=-26+r*cos(w);y=-70+.86*r*sin(w)+drop;
+ }else if(j<159){
+   const s=j%2?1:-1,w=(u-.5)*2;
+   const open=(.5+.5*cos(2*q+1.25))**5;
+   x=s*45+21*w-15;
+   y=13+drop+(1-w*w)*(8-v*open*6)+h*4*b-3*s*w;
+ }else if(j<170){
+   const s=j%2?1:-1,r=2+v*19;
+   x=-16+s*65+r*cos(a);y=43+drop+.36*r*sin(a+.2*sin(3*q));
+ }else{
+   x=148*cos(a+.023*z)*(1+.106*v+.027*breath);
+   y=131+sin(a+.023*z)*(28+21*v)+4*sin(4*a+q+v)+6*breath*b;
+   const tilt=tip-.19;x+=y*tilt-7;y-=x*tilt;
+ }
+ return [220+x*cos(tip)-y*sin(tip),183+x*sin(tip)+y*cos(tip)]
+} },
+
+  { slug: "077_kazemachi", name: "風待ちの松", grid: false, n: 40000, ink: 0.88, trail: 0.795, loop: 4, at: 4,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+ const B=(r,s,t,w,x=u)=>r*(1-x)**3+3*x*(1-x)*(s*(1-x)+t*x)+w*x**3;
+
+ const wind=sin(2*q-3*u),g=sin(q);
+ if(j<45){
+   const r=(1-u)*(21+7*sin(7*u))+2,
+   w=11*u+TAU*v+.36*sin(2*q+6*u);
+   return [172+56*u+49*sin(2.48*PI*u)*(1-.42*u)+r*cos(w)+7*u*wind+39*h*(1-u)**17,
+    309-213*u+8*sin(w)*(1-u)+12*sin(5*u)*g*u+6*z*(1-u)]
+ }
+ if(j<63){
+   const w=TAU*u;
+   return [192+(101-17*v)*cos(w),313+27*v+10*sin(w)+6*b*sin(q)*v]
+ }
+ const k=j%7,
+ X=[100,272,160,303,120,211,250][k],Y=[204,215,142,158,101,81,115][k],
+ R=[67,64,53,49,46,66,51][k],lag=2*q-X/76-Y/147,
+ gust=sin(lag)+.43*sin(2*lag),cx=X+12*gust,cy=Y+7*cos(lag);
+ if(j<91){
+   const start=[244,244,150,157,154,111,123][k],p=(309-start)/213,
+   root=172+56*p+49*sin(2.48*PI*p)*(1-.42*p)+7*p*sin(2*q-3*p);
+   return [B(root,root+24*(k%2?1:-1),cx-23,cx)+h*11*(1-u),
+    B(start+12*sin(5*p)*g*p,start-27,cy+37,cy)+7*h+3*sin(10*u+v)*b]
+ }
+ const n=floor(i/8),m=(i%8)/7,
+ w=TAU*(n*.618033989%1),r=sqrt(n*.41421356%1),
+ d=sin(79*n)*1.38+.69*gust,l=m*(8+12*(.5+.5*cos(n*5.8)));
+ return [cx+R*r*cos(w)+l*sin(d),cy+R*.4*r*sin(w)-l*cos(d)-6*cos(3*w)*r]
+} },
+
+  { slug: "078_asafuji", name: "朝富士", grid: false, n: 40000, ink: 0.62, trail: 0.795, loop: 4, at: 6,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+
+ const sun=118+45*cos(q),x0=294-13*sin(q);
+ if(j<34){
+   const w=a+.3*sin(q+2*a),r=34*sqrt(1-v*v)+1.5*z;
+   return [x0+r*cos(w),sun+r*sin(w)]
+ }
+ if(j<135){
+   const side=j%2?1:-1,k=v**1.4,w=sin(6*v+q+4*u),
+   L=(side<0?97:193),r=u*(.1+.9*k),d=2*sin(17*v+q);
+   return [135+side*(17*k+L*r)+8*b*w+15*u**4*sin(q+v)+3*z*b,
+   126+d+116*u**.73-8*r+7*b*sin(24*v+6*u+q)+u*14*z+17*(1-k)*u+1.4*sin(a*6+j)]
+ }
+ if(j<178){
+   const d=sin(q*2+v*5),w=.5+.5*sin(a+q+7*v),
+   x=202+156*cos(a+.7*sin(q+9*v))+14*d;
+   return [x,220+52*v+.88*z+4*w+3*cos(x/51+q)]
+ }
+ const r=(j-178)/22;
+ return [x0+(39+13*sin(4*q+13*r))*cos(a)+12*z,
+ 267+58*r+7*sin(q)*r+3*sin(4*a-4*q+9*r)+z*2]
+} },
+
+  { slug: "079_mejiro", name: "柿と目白", grid: false, n: 40000, ink: 0.66, trail: 0.795, loop: 4, at: 1,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+ const B=(r,s,t,w,x=u)=>r*(1-x)**3+3*x*(1-x)*(s*(1-x)+t*x)+w*x**3;
+
+ const sway=sin(q*2), stem=250+13*sway;
+ if(j<29){
+   if(j<13)return [B(374,311,265,126)+h*4*b,B(110,44,41,94)+h*(11-10*u)+2*z*b+4*sway*u]
+   if(j<18)return [B(241,238,stem,stem)+h*4,B(57,79,78,94)+h*2]
+   const s=j%2?1:-1;
+   return [stem+s*51*u,96-23*u-17*b*v+6*sin(q+3*u)*b]
+ }
+ if(j<62){
+   const w=a+.12*sin(3*a+q),r=1-.86*v*v;
+   return [stem+42*r*cos(w),122+34*r*sin(w)-6*r*cos(2*w)+z*2]
+ }
+ if(j<83)return [24+343*u+1.3*z,345-71*u-10*b+10*(1-u)*h+2*z+2*b*sin(2*q-.7)]
+ const s=j%2?1:-1,rise=(.5+.5*sin(2*q-s*.85))**3,
+ X=157+s*(44+6*rise),Y=254-9*s-9*rise,
+ tilt=.51+.16*rise+.11*s;
+ let x,y;
+ if(j<151){
+   const w=a+.12*sin(3*a+q-j),r=1-.57*v**2;
+   x=r*51*cos(w)*(1+.11*sin(w))+2*z;
+   y=r*(52+8*rise)*sin(w)+2*z;
+   if(hypot(x-14,y+21)<10){
+    const k=atan2(y+21,x-14);x=14+(10+z)*cos(k);y=-21+(8+2*rise+z)*sin(k)
+   }
+ }else if(j<171){
+   const r=8+2*v+z*(1+4*(1-rise)*max(0,sin(a)));
+   x=14+r*cos(a);y=-21+(.69+.31*rise)*r*sin(a);
+   if(j<155){x=16+3*rise+1.8*v*cos(a);y=-23-2*rise+1.8*v*sin(a)}
+ }else if(j<178){
+   x=34+26*u;y=-28-13*u+h*15*(1-u)
+ }else if(j<194){
+   x=-1-52*u+12*h*b;y=5+29*u+22*h*b+3*sin(14*u+v+2*q)*b
+ }else{
+   x=-30-44*u;y=26+27*u+h*11+6*u*sin(2*q+s)
+ }
+ return [X+x*cos(tilt)+y*sin(tilt),Y+y*cos(tilt)-x*sin(tilt)]
+} },
+
+  { slug: "080_kakitsubata", name: "かきつばた", grid: false, n: 40000, ink: 0.78, trail: 0.795, loop: 4, at: 3,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+ const B=(r,s,t,w,x=u)=>r*(1-x)**3+3*x*(1-x)*(s*(1-x)+t*x)+w*x**3;
+
+ const k=j%3,w=k*TAU/3+.52+.13*sin(q),
+ fold=.5+.5*sin(2*q-.82*k),cx=182+10*sin(q),cy=131+6*cos(2*q);
+ let x,y;
+ if(j<55){
+   const l=j%7,L=[-124,-82,104,141,71,-6,0][l],
+   H=[131,193,160,129,94,107,155][l];
+   x=176+L*u**1.5+h*25*b+9*u*u*sin(q-2*l)+z*1.4;
+   y=300-H*u+3*b*sin(a);
+   if(l===6){x=B(176,136,199,cx)+h*6;y=300+(cy-300)*u}
+   if(l===5){x+=71;y-=13}
+ }else if(j<77){
+   const wave=.5+.5*sin(2*q-1.7),r=21+v*143;
+   return [197+r*cos(a),294+(.18*sin(a)+.28)*r+z*(1+wave*4)+2*sin(9*a-4*q)]
+ }else if(j<102){
+   const side=k-1;
+   x=cx+side*(32*u+12*b)+h*29*b+7*b*sin(7*u+k+q)+z;
+   y=cy-u*(89-23*abs(side))+11*b*fold+6*h*cos(a)+z
+ }else{
+   const length=131*(.85+.15*fold),wide=sin(PI*u**1.54)**.64,
+   lip=44*wide*(1+.16*sin(13*u+q)+.07*z)*2*h,
+   range=length*(sin(1.76*u)+.04*sin(7*u)*b);
+   x=cx+cos(w)*range-sin(w)*lip+1.7*z;
+   y=cy+range*sin(w)*.47+69*u*u-49*b+34*u*fold+
+   lip*(.62*cos(w)+.32*sin(4*u+w))+7*b*cos(7*h+2*u)+6*sin(17*u+w)*u+z
+ }
+ if(j>=176){
+   const depth=294-y;
+   y=294+depth*.38+3*sin(2*q+depth*.37);
+   x+=sin(depth*.69-4*q)*(6+16*(.5+.5*sin(2*q-1.7)))+5*z
+ }
+ return [x,y]
+} },
+
+  { slug: "081_umetotsubaki", name: "梅と椿", grid: false, n: 40000, ink: 0.7, trail: 0.795, loop: 4, at: 5,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+ const B=(r,s,t,w,x=u)=>r*(1-x)**3+3*x*(1-x)*(s*(1-x)+t*x)+w*x**3;
+
+ const sway=sin(q),dx=8*sway;
+ if(j<46){
+   const branch=j%3,r=(1-u)**1.8,
+   x=branch===0?B(349,156,163,80):branch===1?B(259,194,304,285):B(241,198,130,43),
+   y=branch===0?B(367,289,244,35):branch===1?B(321,211,215,75):B(296,241,288,205);
+   return [x+dx*u*u+(h+.13*z)*(2+24*r)+2*b*sin(21*u),y+(1+5*r)*z+2*b*sin(26*u+q)*u]
+ }
+ if(j<119){
+   const n=j%10,l=[.39,.62,.76,.91,.57,.37,.85,.65,.81,.46][n],
+   x=n<4?B(349,156,163,80,l):n<7?B(259,194,304,285,l):B(241,198,130,43,l),
+   y=n<4?B(367,289,244,35,l):n<7?B(321,211,215,75,l):B(296,241,288,205,l),
+   m=floor(i/40)%5,w=m*TAU/5+n+.16*sway,
+   open=(.5+.5*sin(2*q-6*l-.19*m+n))**1.5,
+   radius=(n%3?22:30)*(.47+.53*open),A=5*a,
+   r=radius*(.53+.43*cos(A))*(1-.46*v),
+   s=radius*.46*sin(A)*(.42+v*.66);
+   return [x+dx*l*l+r*cos(w)-s*sin(w)+z,y+r*sin(w)+s*cos(w)+z]
+ }
+ if(j<180){
+   const r=18+(28+6*sin(q-2*v))*v**.62,w=a+.32*sin(q)+v*1.64,
+   edge=r*(1+.102*cos(6*w-5*v)+.06*sin(3*w+q))+z;
+   if(j<124)return [265+13*v*cos(5*a+q),284+12*v*sin(5*a+q)]
+   return [265+edge*cos(w),284+edge*sin(w)*.95]
+ }
+ if(j<195){
+   const m=j%3,w=m*2.32+.63+.11*sin(q),d=39+48*u,r=37*b*h;
+   return [265+d*cos(w)-r*sin(w)+z,284+d*sin(w)+r*cos(w)+b*6*cos(v*6)+z]
+ }
+ const d=.5-.5*cos(q);
+ return [122+142*d+32*sin(3*q)+7*v*cos(a),92+244*d+9*sin(a)*v*cos(5*q)]
+} },
+
+  { slug: "082_jarejishi", name: "じゃれ獅子", grid: false, n: 40000, ink: 0.67, trail: 0.795, loop: 4, at: 1,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+
+ const s=j%2?1:-1,l=floor(j/2),beat=sin(2*q),
+ reach=(.5+.5*s*beat)**3,roll=cos(q),
+ X=200-s*(87-21*reach),Y=194-s*43+16*s*reach,
+ tilt=.42*s-.34+.18*sin(q+s);
+ let x,y;
+ if(l<9){
+   const t=a+.07*sin(2*q),r=(1-.64*v*v)*(20+2*sin(4*t))+2*z,
+   k=(l%2?1:-1);
+   return [X+s*(16+20*k+r*cos(t)+17*reach*(k+1)*.5),Y+59+11*s+8*k+.77*r*sin(t)-k*9*reach]
+ }else if(l<45){
+   const n=l%9,w=1.25+n*.53,
+   phase=sin(2*q-.15*n-s*.8),t=a*2.2+n+.8*phase,
+   R=(18+n%3*3)*u*(1+.16*phase)+4*h+z,
+   r=68+6*cos(n*3)+4*phase;
+   x=r*cos(w)+R*cos(t);
+   y=r*sin(w)+R*sin(t)
+ }else if(l<61){
+   const w=a+.34*sin(2*q),r=57+6*sin(5*w+q)+15*h+2*z;
+   x=6+r*cos(w);y=r*sin(w)*.94
+ }else if(l<73){
+   const sign=l%2?1:-1,r=10+v*4+1.6*sin(a+q);
+   const gaze=sin(q+s),fluff=z*max(0,sin(a))*(1+5*reach);
+   x=19+sign*23+(r+fluff)*cos(a);y=-9+sign*3+(.74+.31*reach)*r*sin(a)+fluff;
+   if(l<65){x=20+5*reach+sign*23+v*4*cos(a);y=-9+4*gaze+sign*3+v*4*sin(a)}
+ }else if(l<80){
+   const sign=l%2?1:-1;
+   x=18+sign*(3+44*u);
+   y=-21-15*b+4*h+5*sign-7*u-3*reach
+ }else if(l<94){
+   const sign=l%2?1:-1,r=16+7*h+1.3*z;
+   x=29+sign*14+r*cos(a);y=24+r*.76*sin(a);x+=reach*7*b;
+   if(l<85){x=30+v*10*cos(a);y=12+v*6*sin(a)}
+ }else if(l<98){
+   const w=a*2+q,r=21*u;
+   x=20+r*cos(w);y=56+r*sin(w)
+ }else{
+   const r=17*sqrt(1-v*v)+1.6*sin(a*5+q);
+   return [200+3*beat+r*cos(a+q),194+12*roll+r*sin(a+q)]
+ }
+ if(l>=45){
+   const air=(.5-.5*cos(q+.6*s))**4,
+   turn=air*(1.25+.94*sin(3*a+5*v)+.26*z),R=hypot(x,y);
+   const angle=atan2(y,x)+turn;
+   x=R*cos(angle)+air*9*sin(a+6*v);
+   y=R*sin(angle)+air*8*cos(2*a+3*v)
+ }
+ return [X+s*(x*cos(tilt)-y*sin(tilt)),Y+x*sin(tilt)+y*cos(tilt)]
+} },
+
+  { slug: "083_nemuritora", name: "眠り虎", grid: false, n: 40000, ink: 0.74, trail: 0.795, loop: 4, at: 3,
+    f: (i,t)=>{
+ const q=t/4,j=floor(i/200),u=(i%200+.5)/200,
+ b=sin(PI*u),a=TAU*u,v=(j*.618033989)%1,h=v-.5,
+ z=sin(71*i+q)*sin(i*31.07-q);
+
+ const breath=sin(2*q),tail=sin(q-1),s=j%2?1:-1;
+ let x,y;
+ if(j<41){
+   const w=-2.1+3.65*u,r=1-.7*v*v,
+   X=236+115*r*cos(w),Y=224+(84+6*breath)*r*sin(w),
+   stripe=(X-8*sin(Y*.092+q)+.32*Y)/24;
+   if(X<212||abs(stripe-round(stripe))>.17+.12*cos(w))
+    return [X+z*3,Y+3*z]
+   return [237+115*cos(w)+2*z,224+(84+6*breath)*sin(w)+2*z]
+ }
+ if(j<63){
+   const w=1.13-5.67*u+.46*tail*u,r=78-53*u+14*h+1.3*z;
+   const knot=sin(33*u+3*v);
+   return [292+r*cos(w)+9*b*tail,141+r*sin(w)-16*u+2*knot+18*tail*u]
+ }
+ if(j<82){
+   const w=a+.14*sin(5*a+q),r=1-v*.66;
+   return [131+s*64+r*52*cos(w),302+r*22*sin(w)+z*3]
+ }
+ if(j<102){
+   const r=19+7*h+z*2;
+   x=s*(63+r*cos(a));y=-60+r*sin(a)+4*sin(3*q+s)
+ }else if(j<140){
+   const r=1-.25*v**2,w=a+.15*sin(3*a+q);
+   x=91*r*cos(w)+3*z;y=79*r*sin(w)+4*z;
+   if(j<119){
+     const m=floor((j-102)/2);
+     if(m<4){x=s*(5+40*u)+h*8*b;y=-73+m*12-7*b+v*5}
+     else{x=s*(82-34*u)+2*z;y=-28+12*(m-4)+b*8+11*h*(1-u)}
+   }
+ }else if(j<157){
+   const w=2*u-1,blink=(.5+.5*cos(q))**8;
+   x=s*(34+17*w);y=-2+8*b-3*w-11*v*b*blink+5*h*b
+ }else if(j<177){
+   const r=21+4*h;
+   x=s*(18+r*cos(a));y=35+r*.73*sin(a);
+   if(j<165){x=13*cos(a)*v;y=19+8*sin(a)*v-3*cos(2*a)*v}
+ }else{
+   const m=floor((j-177)/2);
+   x=s*(25+u*(70+12*sin(m*2))+1.6*z);
+   y=30+3*m+(m-6)*u*6-16*b+u*u*7*sin((3+m%3)*q+.7*m+s)+z
+ }
+ return [133+x+.1*y,230+y-.1*x+4*breath]
+} }
 ];

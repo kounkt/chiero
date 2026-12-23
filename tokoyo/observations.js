@@ -449,6 +449,54 @@ const OBS = {
   "chapter": "空",
   "chapterKey": "sora",
   "body": "誰かが、今ここを通りましたか。\n\n上のひとすじが身をひるがえします。裾のひだまで、その動きが届くのを待ってみてください。"
+ },
+ "076_utatane": {
+  "no": "076",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "ほっぺたが沈むと、どこがふくらむでしょう。\n\n頬の下で袖のひだが左右に広がります。額のひと巻きが、少し遅れてほどけます。"
+ },
+ "077_kazemachi": {
+  "no": "077",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "どの枝が先に風を受けますか。\n\n細い葉が一房ずつ傾きます。幹を巻く白い筋は、根元でほどけていきます。"
+ },
+ "078_asafuji": {
+  "no": "078",
+  "chapter": "空",
+  "chapterKey": "sora",
+  "body": "山の裾はどこまで続いていますか。\n\n斜面を下る筋が霞に紛れます。日が昇るにつれて、水面の光は細くなったり広がったりします。"
+ },
+ "079_mejiro": {
+  "no": "079",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "柿が揺れると、先に顔を上げるのはどちらでしょう。\n\n枝の上で二羽の背が触れ合います。一羽が伸び上がると、二羽の背が重なるところが細くなります。"
+ },
+ "080_kakitsubata": {
+  "no": "080",
+  "chapter": "境",
+  "chapterKey": "sakai",
+  "body": "水面にいちばん近づくのは、どの花びらでしょう。\n\n花びらの先が垂れるたび、下に映った花が幾重にもほどけます。"
+ },
+ "081_umetotsubaki": {
+  "no": "081",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "枝先で、次に開くのはどのつぼみですか。\n\n枝をたどると、五枚の花びらが順に丸くなります。ひとひらが下の椿をかすめます。"
+ },
+ "082_jarejishi": {
+  "no": "082",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "玉が揺れるたび、二頭はどこを見ていますか。\n\n二頭が交互に鼻先を寄せます。たてがみの渦が目元まで巻き込むと、顔が一瞬、雲のようにほどけます。"
+ },
+ "083_nemuritora": {
+  "no": "083",
+  "chapter": "象り",
+  "chapterKey": "katadori",
+  "body": "眠っている虎の、どこがまだ起きていますか。\n\n背中がふくらむ間も、しっぽの先はくるりと巻きます。ひげが少しずつずれて揺れます。"
  }
 };
 const CHAPTERS = [
@@ -466,7 +514,7 @@ const CHAPTERS = [
   "name": "空",
   "state": "later",
   "body": "水から出たものを集めています。\n\nここに置いてあるのは、そのものの姿ではありません。\nこちらへの写り方です。\n\n蝶の翅は、向こう側ではずっと平らなままです。\n短く見えるのは、こちらへ傾いているからです。\n\n航跡に見えているのも、軌道ではありません。\n通ってきた跡です。\n\nどちらも、こちらから見たときにだけ、そう見えます。",
-  "count": 15
+  "count": 16
  },
  {
   "key": "nanonai",
@@ -482,7 +530,7 @@ const CHAPTERS = [
   "name": "象り",
   "state": "next",
   "body": "同じ環へ向かう点。ひとところに居つく二つ。\n現れては消える流れ。真ん中を空けた腕。\n\n見ているうちに、不安や恋、お金や神のことが浮かぶことがあります。\nここでは、その似て見える感じを「象り」と呼んでいます。\n\n形を確かめることから、何を思い出すでしょう。\nその名前は、見る人の側に残しておきます。",
-  "count": 16
+  "count": 22
  },
  {
   "key": "sakai",
@@ -490,7 +538,7 @@ const CHAPTERS = [
   "name": "境",
   "state": "next",
   "body": "こちら側には、ここから先は違う、と決めた線があります。\n\n鳥居。紙の折り目。島の岸。砂に引いた筋。\n\n向こう側では、その線は引かれたものではありません。\n同じ高さのところを繋ぐと、ひとりでにそうなります。\n\n引いたから線があるのではなく、\n**そこで何かが変わっているから、線に見えます。**\n\n蛇は、線に見えるものが、そのまま一つの体です。\n頭で生じた曲がりが尾へ届くあいだ、線は生き物になります。\n\n雷だけは、線を引きません。\n一度に渡ってしまいます。",
-  "count": 9
+  "count": 10
  }
 ];
 const OBS_EN = {
@@ -1018,6 +1066,62 @@ const OBS_EN = {
   "chapterKey": "sora",
   "body": "Did someone just pass this way?\n\nA thread turns high in the air. Wait for the folds at the hem to catch up.",
   "gloss": "Mai no Ato — After the Dance"
+ },
+ "076_utatane": {
+  "no": "076",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "What swells as the cheek sinks?\n\nThe folds of a sleeve spread to either side. A moment later, a curl loosens on the forehead.",
+  "gloss": "Utatane — Dozing Off"
+ },
+ "077_kazemachi": {
+  "no": "077",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "Which branch feels the breeze first?\n\nTufts of needles lean one by one. A white strand winds around the trunk and fans out at the roots.",
+  "gloss": "Kazemachi no Matsu — Pine in a Breeze"
+ },
+ "078_asafuji": {
+  "no": "078",
+  "chapter": "The Sky",
+  "chapterKey": "sora",
+  "body": "Where does the foot of the mountain end?\n\nRidges fade into bands of mist. As the sun rises, its reflection narrows and widens on the water.",
+  "gloss": "Asafuji — Fuji at Dawn"
+ },
+ "079_mejiro": {
+  "no": "079",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "Which bird looks up first when the fruit sways?\n\nTwo birds lean against each other on a branch. As one stretches up, the strip of light where their backs meet grows thinner.",
+  "gloss": "Kaki to Mejiro — White-eyes and Persimmon"
+ },
+ "080_kakitsubata": {
+  "no": "080",
+  "chapter": "The Boundary",
+  "chapterKey": "sakai",
+  "body": "Which petal comes closest to the water?\n\nEach time a petal dips, the flower below breaks into ripples.",
+  "gloss": "Kakitsubata — Iris"
+ },
+ "081_umetotsubaki": {
+  "no": "081",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "Which bud will open next?\n\nFive petals round out in turn along the twig. A single petal drifts past a camellia below.",
+  "gloss": "Ume to Tsubaki — Plum and Camellia"
+ },
+ "082_jarejishi": {
+  "no": "082",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "Where are the cubs looking as the ball sways?\n\nThe cubs take turns leaning in. The curls reach the eyes, and for a moment each face dissolves into a cloud.",
+  "gloss": "Jarejishi — Lion Cubs at Play"
+ },
+ "083_nemuritora": {
+  "no": "083",
+  "chapter": "Likeness",
+  "chapterKey": "katadori",
+  "body": "Which part of the sleeping tiger is still awake?\n\nIts back rises with each breath. The tip of the tail curls, and the whiskers tremble slightly out of step.",
+  "gloss": "Nemuritora — Sleeping Tiger"
  }
 };
 const CHAPTERS_EN = [
@@ -1035,7 +1139,7 @@ const CHAPTERS_EN = [
   "name": "The Sky",
   "state": "later",
   "body": "Things that have left the water.\n\nWhat is placed here is not how the thing is.\nIt is how it falls toward us.\n\nOver there the butterfly's wing stays flat the whole time.\nIt looks short because it is tilting toward us.\n\nWhat you see in Wake is not an orbit either.\nIt is the track left behind.\n\nBoth look that way only when seen from here.",
-  "count": 15
+  "count": 16
  },
  {
   "key": "nanonai",
@@ -1051,7 +1155,7 @@ const CHAPTERS_EN = [
   "name": "Likeness",
   "state": "next",
   "body": "Points approaching the same ring. Two settling in one place.\nA flow appearing and disappearing. Arms leaving the centre empty.\n\nWatching them may bring anxiety, love, money or God to mind.\nHere, that feeling of resemblance is called Likeness.\n\nWhat does looking closely at a shape bring back to you?\nThe name is left with the person looking.",
-  "count": 16
+  "count": 22
  },
  {
   "key": "sakai",
@@ -1059,6 +1163,6 @@ const CHAPTERS_EN = [
   "name": "The Boundary",
   "state": "next",
   "body": "On this side there are lines where we decided that beyond here it is different.\n\nA gate. A crease in paper. An island's shore. A line drawn in sand.\n\nOn that side the line was not drawn.\nJoin the places of equal height and it happens by itself.\n\nThe line is not there because it was drawn.\n**It looks like a line because something changes there.**\n\nA snake is a line that is itself one body.\nWhile a bend born at the head travels to the tail, the line becomes a living creature.\n\nLightning alone draws no line.\nIt crosses in one go.",
-  "count": 9
+  "count": 10
  }
 ];
