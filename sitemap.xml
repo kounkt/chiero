@@ -858,7 +858,9 @@
   <url><loc>https://chiero.jp/video-edit/guide/henshusha-renraku/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/guide/youtube-saikai/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://chiero.jp/video-edit/guide/komuten-shashin/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://chiero.jp/ai/php-vulnerability/</loc><lastmod>2026-10-23</lastmod></url>
+  <url><loc>https://chiero.jp/ai/php-vulnerability/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://chiero.jp/ai/php82-eol/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://chiero.jp/kaisha-hp/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://chiero.jp/tokushoho/</loc><lastmod>2026-10-23</lastmod></url>
   <!-- fukuoka:begin この間は site/build.py が作り直す。手で足さない -->
   <url><loc>https://chiero.jp/fukuoka/</loc><lastmod>2026-12-21</lastmod></url>
