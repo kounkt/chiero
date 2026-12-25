@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>修了証・受講証明書をまとめて作る（無料）名簿を貼るだけ｜CHIERO</title>
+<meta name="description" content="講座や研修の修了証・受講証明書・参加証を、名簿からまとめて作れます。名前を1行に1人ずつ貼ると、連番つきで人数分のA4ができます。和暦と西暦、縦と横を選べます。無料・登録不要。名前は外へ送りません。">
+<link rel="canonical" href="https://chiero.jp/free/certificate/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="修了証・受講証明書をまとめて作る（無料）名簿を貼るだけ">
+<meta property="og:description" content="名前を貼ると、人数分の修了証ができます。番号は連番。A4の印刷とPDFに。">
+<meta property="og:url" content="https://chiero.jp/free/certificate/">
+<meta property="og:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:secure_url" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="修了証・受講証明書をまとめて作る（無料）名簿を貼るだけ">
+<meta name="twitter:description" content="名前を貼ると、人数分の修了証ができます。番号は連番。A4の印刷とPDFに。">
+<meta name="twitter:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta name="twitter:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],input[type=time],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;min-width:44px;text-align:center;border:1px solid #9fb2ca;border-radius:9px;padding:8px 12px;line-height:1.6;background:#fff}
+.pick input:checked+span{background:#16385e;border-color:#16385e;color:#fff;font-weight:700}
+#cand button[aria-pressed=true]{background:#16385e;border-color:#16385e;color:#fff}.pick input:focus-visible+span{outline:3px solid #276bcb;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:10px -6px 0}
+#days b{text-align:center;font-size:14px;color:#475c74}
+#days button{min-height:60px;padding:4px 1px;font-size:14px;line-height:1.4;font-weight:400;border-color:#c0ccdb}
+#days button strong{display:block;font-size:16px;white-space:nowrap}#days button strong.m{font-size:13px;line-height:22px;letter-spacing:-.03em}
+#days .off{background:#dfe5ed}#days .short{background:#fff1ca}#days .online{background:#ddf0fb}#days .move{background:#dff5e6}
+#days .hol strong{color:#b3261e}
+#view{display:block;width:100%;height:auto;border:1px solid #d6dfe9;border-radius:10px;background:#fff}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#err,#err2{color:#952b15;font-weight:700;margin:12px 0 0;background:#fdeeea;border-radius:9px;padding:12px}#msg{color:#0b614c;margin:12px 0 0;font-weight:700}#err:empty,#err2:empty,#msg:empty{display:none}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.jump{display:none;margin:4px 0 0}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}@media(max-width:800px){.jump{display:block}}
+#care:empty,#care2:empty{display:none}#care,#care2{color:#6b4700;background:#fff4d6;border-radius:9px;padding:9px 12px}
+#paper{display:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.tool{grid-template-columns:1fr;gap:0}.preview{position:static}}
+#names{display:block;width:100%;min-height:150px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:10px 12px;font:inherit;font-weight:400;color:inherit;margin-top:4px;resize:vertical}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.nav b{text-align:center}
+#err3,#err4{color:#952b15;font-weight:700;margin:8px 0 14px;background:#fdeeea;border-radius:9px;padding:12px}#err3:empty,#err4:empty{display:none}
+#sampleMsg{color:#16385e;background:#edf4ff;border-radius:9px;padding:9px 12px;margin:0 0 10px}
+@media print{html,body{background:#fff;margin:0}body>*:not(#paper){display:none!important}#paper{display:block}#paper svg{display:block;break-after:page}#paper svg:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main>
+<h1><span>名簿を貼るだけで、</span><span>修了証を人数分。</span></h1>
+<p>講座や研修の修了証・受講証明書・参加証を、まとめて作ります。名前を1行に1人ずつ貼ると、番号つきのA4が人数分できます。無料・登録不要です。名前は外へ送りません。</p>
+
+<div class="tool">
+<section class="card" aria-labelledby="t1">
+<h2 id="t1">証書の中身</h2>
+<fieldset><legend>種類</legend><div class="pick">
+<label><input type="radio" name="kind" value="end" checked autocomplete="off"><span>修了証</span></label>
+<label><input type="radio" name="kind" value="proof" autocomplete="off"><span>受講証明書</span></label>
+<label><input type="radio" name="kind" value="join" autocomplete="off"><span>参加証</span></label></div></fieldset>
+<label class="f">受け取る人の名前　<small>1行に1人・100人まで</small><textarea id="names" placeholder="山田 花子&#10;佐藤 一郎" autocomplete="off" spellcheck="false"></textarea></label>
+<p id="err2"></p><p class="hint" id="care"></p><p class="jump"><a href="#t2">できあがりを見る ↓</a></p>
+<fieldset><legend>名前のあと</legend><div class="pick">
+<label><input type="radio" name="hon" value="様" checked autocomplete="off"><span>様</span></label>
+<label><input type="radio" name="hon" value="殿" autocomplete="off"><span>殿</span></label>
+<label><input type="radio" name="hon" value="" autocomplete="off"><span>付けない</span></label></div></fieldset>
+<label class="f">講座の名前　<small>40字まで</small><input type="text" id="course" maxlength="40" placeholder="例　はじめての写真講座" autocomplete="off"></label>
+<label class="f">回数・時間　<small>なくても作れます</small><input type="text" id="hours" maxlength="24" placeholder="例　全6回・12時間" autocomplete="off"></label>
+<fieldset><legend>講座の日</legend><div class="two">
+<label>最初の日<input type="date" id="from" autocomplete="off"></label>
+<label>最後の日<input type="date" id="to" autocomplete="off"></label></div><p class="hint">1日だけの講座は、同じ日にします。</p></fieldset>
+<label class="f">発行する日<input type="date" id="issue" autocomplete="off"></label><p id="err3"></p>
+<fieldset><legend>年の書き方</legend><div class="pick">
+<label><input type="radio" name="era" value="w" checked autocomplete="off"><span>2026年</span></label>
+<label><input type="radio" name="era" value="r" autocomplete="off"><span>令和8年</span></label></div></fieldset>
+<label class="f">発行する団体・教室の名前<input type="text" id="org" maxlength="30" placeholder="例　みなと写真教室" autocomplete="off"></label>
+<label class="f">発行する人　<small>なくても作れます</small><input type="text" id="person" maxlength="24" placeholder="例　代表　港 太郎" autocomplete="off"></label>
+<fieldset><legend>番号と印</legend>
+<label class="check"><input type="checkbox" id="numOn" checked autocomplete="off"><span>番号を入れる（1人ずつ増えます）</span></label>
+<div class="two" id="numBox"><label>番号の頭<input type="text" id="prefix" maxlength="12" placeholder="例　2026-" autocomplete="off"></label><label>始まりの番号<input type="text" id="start" inputmode="numeric" maxlength="6" value="1" autocomplete="off"></label></div><p id="err4"></p>
+<label class="check"><input type="checkbox" id="seal" checked autocomplete="off"><span>印を押す場所を入れる</span></label></fieldset>
+<fieldset><legend>紙の向き</legend><div class="pick">
+<label><input type="radio" name="dir" value="l" checked autocomplete="off"><span>横</span></label>
+<label><input type="radio" name="dir" value="p" autocomplete="off"><span>縦</span></label></div></fieldset>
+<fieldset><legend>枠</legend><div class="pick">
+<label><input type="radio" name="frame" value="double" checked autocomplete="off"><span>二重線</span></label>
+<label><input type="radio" name="frame" value="corner" autocomplete="off"><span>角の飾り</span></label>
+<label><input type="radio" name="frame" value="none" autocomplete="off"><span>なし</span></label></div></fieldset>
+<fieldset style="margin-bottom:0"><legend>色</legend><div class="pick">
+<label><input type="radio" name="color" value="gold" checked autocomplete="off"><span>金茶</span></label>
+<label><input type="radio" name="color" value="navy" autocomplete="off"><span>紺</span></label>
+<label><input type="radio" name="color" value="green" autocomplete="off"><span>松</span></label>
+<label><input type="radio" name="color" value="ink" autocomplete="off"><span>墨</span></label></div></fieldset>
+</section>
+
+<section class="card preview" aria-labelledby="t2">
+<h2 id="t2">できあがり</h2>
+<p id="sampleMsg">下は見本です。名前と講座の名前を入れると、あなたの証書に変わります。</p>
+<div class="nav" id="nav" hidden><button id="prev" type="button">← 前の人</button><b id="who" role="status"></b><button id="next" type="button">次の人 →</button></div>
+<img id="view" alt="">
+<p id="err" role="alert"></p>
+<div class="acts"><button class="main" id="print" type="button">全員分を印刷する・PDFにする</button><button id="save" type="button">この1人を画像で保存</button><button id="share" type="button" hidden>この1人を送る</button></div>
+<p id="msg" role="status"></p>
+<p class="hint" id="hold" style="margin-top:10px">印刷の画面で「PDFに保存」を選ぶと、全員分が1つのPDFになります。余白の設定があれば「なし」にしてください。渡す前に、名前の字をもう一度確かめてください。</p>
+</section>
+</div>
+
+<aside class="card offer" aria-labelledby="t3">
+<h2 id="t3"><span>名簿から証書を作り、送るまでを</span><span>まとめる道具を作ります</span></h2>
+<p>この証書の道具は、CHIEROが作りました。申し込みの一覧から、出席した人だけの証書を作って、それぞれのメールに付ける。そんな専用の道具を、ご相談のうえで作ります。</p>
+<p>メールには「何を入れると、何が出てほしいか」を1行書いてください。</p>
+<a class="go" href="mailto:info@chiero.jp?subject=%E5%B0%82%E7%94%A8%E3%81%AE%E9%81%93%E5%85%B7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する（info@chiero.jp）</a><br><a class="go" href="/go/t004/">ほかに作った物を見る →</a>
+</aside>
+
+<section class="card">
+<h2>使い方</h2>
+<ol>
+<li>修了証・受講証明書・参加証から選びます。</li>
+<li>名前を、1行に1人ずつ貼ります。表計算ソフトの名前の列を、そのまま貼れます。</li>
+<li>講座の名前と日付、発行する団体の名前を入れます。</li>
+<li>「次の人」を押して、名前の字と番号を確かめます。</li>
+<li>「全員分を印刷する・PDFにする」を押します。1人1枚で出ます。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>証書を作る時に、抜けやすいところ</h2>
+<h3>名前の字は、本人が書いた字に合わせる</h3>
+<p>「髙」と「高」、「﨑」と「崎」のように、似た字があります。申し込みの時に書いてもらった字を貼ると、打ち間違いが減ります。</p>
+<h3>番号の控えを残す</h3>
+<p>後から「もう一度出してほしい」と言われる事があります。番号と名前の一覧を手元に残しておくと、同じ物を出せます。この頁には残りません。</p>
+<h3>提出先の様式を先に見る</h3>
+<p>勤め先や役所に出す証明書は、書く項目や様式が決まっている事があります。その時は、決まった様式を使ってください。</p>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>貼った名前は、どこかに送られますか？</h3>
+<p>送りません。証書は、お使いの端末の中で作ります。画面を閉じると入力は消えます。</p>
+<h3>これで資格の証明になりますか？</h3>
+<p>なりません。講座を開いた人が「受けた事」を書く紙です。国や団体の資格を示す物ではありません。</p>
+<h3>厚い紙に印刷できますか？</h3>
+<p>家のプリンターが対応していれば使えます。店で刷る時は、PDFに保存して持っていきます。</p>
+<h3>仕事で使ってもいいですか？</h3>
+<p>はい。CHIEROの名前を書く必要はありません。</p>
+</section>
+
+<section class="card">
+<h2>次に使う道具</h2>
+<ul class="next">
+<li><a href="/free/trial-class/">体験レッスンの案内を作る</a></li>
+<li><a href="/free/closed-notice/">急な休講の張り紙を作る</a></li>
+<li><a href="/free/holiday-calendar/">年末年始の営業カレンダーを画像で作る</a></li>
+</ul>
+</section>
+</main>
+<footer>入力した内容は送信しません。道具を使い始めた事と、保存・印刷・共有のどれかをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、Cloudflareの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='certificate';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),DAY=864e5,MAX=100;
+const KIND={end:['修了証','あなたは、上記の講座を修了されました。','ここに、これを証します。'],proof:['受講証明書','上記の講座を受講したことを、','ここに証明します。'],join:['参加証','あなたは、上記の講座に参加されました。','ここに、これを証します。']};
+const COLORS={gold:'#8a6420',navy:'#16385e',green:'#1f5a45',ink:'#2b2b2b'};
+const SAMPLE={names:['山田 花子'],course:'はじめての写真講座',org:'みなと写真教室'};
+const FONT='"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif';
+const ts=s=>Date.parse(s+'T00:00:00Z'),pick=n=>document.querySelector('input[name='+n+']:checked').value;
+// 画像を作れない見えない文字を除く
+const safe=s=>[...s.replace(/[\u000b\u000c]/g,' ').replace(/[\u0000-\u0008\u000e-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\ufeff\ufffe\uffff]/g,'')].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join('').trim(),val=id=>safe($(id).value);
+const now=new Date(),TODAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+{const y=now.getFullYear(),L=document.querySelectorAll('input[name=era]+span');L[0].textContent=y+'年';L[1].textContent='令和'+(y-2018)+'年'}
+$('from').value=$('to').value=$('issue').value=TODAY;
+let state=null,at=0,toTouched=false,issueTouched=false;
+const jd=(t,era)=>{const d=new Date(t),y=d.getUTCFullYear();return (era==='r'?'令和'+(y-2018===1?'元':y-2018)+'年':y+'年')+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日'};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const mc=document.createElement('canvas').getContext('2d');
+const width=(s,px,w)=>{mc.font=w+' '+px+'px '+FONT;return mc.measureText(s).width};
+const fit=(s,px,w,max,min=13)=>{while(px>min&&width(s,px,w)>max)px-=.5;return px};
+// 1行に入らない講座名は、2行に分ける
+function two(s,px,w,max){if(width(s,px,w)<=max)return [s];const n=[...s];let best=Math.ceil(n.length/2);
+  for(let i=best;i<Math.min(n.length-1,best+6);i++)if(/[\s　・／、]/.test(n[i-1])){best=i;break}
+  return [n.slice(0,best).join('').trim(),n.slice(best).join('').trim()]}
+const clean=s=>safe(s).replace(/[\t　 ]+/g,' ').trim();
+function calc(){
+  const names=$('names').value.split(/\r?\n/).map(clean).filter(Boolean),from=ts($('from').value),to=ts($('to').value),issue=ts($('issue').value),st=$('start').value.normalize('NFKC').trim();
+  const s={kind:pick('kind'),names,hon:pick('hon'),course:val('course'),hours:val('hours'),from,to,issue,era:pick('era'),org:val('org'),person:val('person'),num:$('numOn').checked,prefix:val('prefix'),start:+st,wide:st.length,seal:$('seal').checked,land:pick('dir')==='l',frame:pick('frame'),color:COLORS[pick('color')],err:'',care:'',sample:false};
+  const T=ts(TODAY),LO=ts('2019-05-01');
+  if(!Number.isFinite(from)||!Number.isFinite(to))s.err='講座の、最初の日と最後の日を入れてください。';
+  else if(!Number.isFinite(issue))s.err='発行する日を入れてください。';
+  else if(from<LO)s.err='講座の日は、2019年5月1日からの日付で作れます。「年」を確かめてください。';
+  else if(to<from)s.err='講座の最後の日が、最初の日より前になっています。';
+  else if(to-from>1100*DAY)s.err='講座の期間が3年を超えています。「年」を確かめてください。';
+  else if(issue<to)s.err='発行する日が、講座の最後の日より前になっています。';
+  else if(issue>T+366*DAY)s.err='発行する日が1年以上先です。「年」を確かめてください。';
+  else if(s.num&&!/^\d{1,6}$/.test(st))s.err='始まりの番号は、数字だけで入れてください。';
+  else if(names.length>MAX)s.err='名前が'+names.length+'人分あります。1回に作れるのは'+MAX+'人までです。分けて作ってください。';
+  else{const i=names.findIndex(n=>[...n].length>30);if(i>=0)s.err=(i+1)+'人目の名前が30字を超えています。1行に1人ずつ入れてください。'}
+  if(s.err)return s;
+  if(!names.length&&!s.course&&!s.org){s.sample=true;Object.assign(s,SAMPLE);return s}
+  if(!names.length)s.err='受け取る人の名前を入れてください。';
+  else if(!s.course)s.err='講座の名前を入れてください。';
+  else if(!s.org)s.err='発行する団体・教室の名前を入れてください。';
+  if(s.err)return s;
+  const C=[],dup=[...new Set(names.filter((n,i)=>names.indexOf(n)!==i))];
+  if(dup.length)C.push('同じ名前が2回あります：'+dup.slice(0,3).join('、')+(dup.length>3?' ほか':'')+'。');
+  const mix=names.filter(n=>/[,、，;；／]/.test(n));if(mix.length)C.push('1行に2人以上入っているかもしれません：「'+mix[0]+'」。');
+  const h=s.hon&&names.filter(n=>/(様|殿|さん)$/.test(n));if(h&&h.length)C.push('「'+h[0]+'」のあとに、もう一度「'+s.hon+'」が付きます。');
+  const odd=names.find(n=>/@|＠|https?:/.test(n)||/^(氏名|名前|お名前|姓名|受講者|参加者|name)$/i.test(n));if(odd)C.push('「'+odd+'」の行は、名前ではないかもしれません。この行も1枚になります。');
+  if(T-to>184*DAY)C.push('講座の最後の日が、半年以上前です。「年」を確かめてください。');
+  if(Math.abs(issue-T)>184*DAY)C.push('発行する日が、今日から半年以上離れています。');
+  s.care=C.join('');return s;
+}
+const no=(s,i)=>'第'+s.prefix+String(s.start+i).padStart(s.wide,'0')+'号';
+const span=s=>s.from===s.to?jd(s.from,s.era):jd(s.from,s.era)+'〜'+jd(s.to,s.era);
+const honor=s=>s.hon?'　'+s.hon:'';
+function svg(s,i){
+  const L=s.land,W=L?1123:794,H=L?794:1123,M=W/2,K=KIND[s.kind],o=[],INK='#1d1d1d';
+  const t=(str,x,y,px,w=400,o2={})=>{const a=o2.a||'middle',max=o2.max||W-200,f=fit(str,px,w,max-(o2.ls||0)*[...str].length);
+    o.push('<text x="'+(x+(a==='middle'?(o2.ls||0)/2:0))+'" y="'+y+'" font-size="'+f+'" font-weight="'+w+'" text-anchor="'+a+'" fill="'+(o2.c||INK)+'"'+(o2.ls?' letter-spacing="'+o2.ls+'"':'')+' xml:space="preserve">'+esc(str)+'</text>');return f};
+  const rect=(d,w)=>o.push('<rect x="'+d+'" y="'+d+'" width="'+(W-2*d)+'" height="'+(H-2*d)+'" fill="none" stroke="'+s.color+'" stroke-width="'+w+'"/>');
+  if(s.frame==='double'){rect(36,5);rect(47,1.4)}
+  if(s.frame==='corner'){rect(46,1.4);for(const [x,y,a,b] of [[36,36,1,1],[W-36,36,-1,1],[36,H-36,1,-1],[W-36,H-36,-1,-1]])
+    o.push('<path d="M'+x+' '+(y+b*92)+'V'+y+'H'+(x+a*92)+'" fill="none" stroke="'+s.color+'" stroke-width="6"/><path d="M'+(x+a*24)+' '+(y+b*52)+'V'+(y+b*24)+'H'+(x+a*52)+'" fill="none" stroke="'+s.color+'" stroke-width="2"/>')}
+  const y=L?{no:92,ti:176,na:282,co:372,su:434,b1:500,is:604,or:648,pe:686}:{no:104,ti:236,na:384,co:512,su:592,b1:690,is:880,or:944,pe:988};
+  if(s.num)t(no(s,i),W-84,y.no,17,400,{a:'end',max:400});
+  t(K[0],M,y.ti,L?62:60,700,{c:s.color,ls:s.kind==='proof'?10:22});
+  const nm=s.names[i]+honor(s),nw=W-(L?320:200);t(nm,M,y.na,46,600,{max:nw});
+  o.push('<line x1="'+(M-nw/2)+'" x2="'+(M+nw/2)+'" y1="'+(y.na+20)+'" y2="'+(y.na+20)+'" stroke="'+s.color+'" stroke-width="1.4"/>');
+  const cl=two('「'+s.course+'」',30,600,W-210),cy=cl.length>1?y.co-16:y.co;cl.forEach((l,k)=>t(l,M,cy+k*40,30,600,{max:W-210}));
+  t(span(s)+(s.hours?'　'+s.hours:''),M,y.su,20,400,{max:W-210});
+  t(K[1],M,y.b1,22);t(K[2],M,y.b1+36,22);
+  const sx=W-100,sw=62,rx=s.seal?sx-sw-18:sx;
+  t(jd(s.issue,s.era),L?120:100,y.is,20,400,{a:'start'});
+  t(s.org,rx,y.or,26,600,{a:'end',max:rx-(L?330:110)});if(s.person)t(s.person,rx,y.pe,22,400,{a:'end',max:rx-(L?330:110)});
+  if(s.seal){const sy=(s.person?y.pe:y.or)-sw+12;o.push('<rect x="'+(sx-sw)+'" y="'+sy+'" width="'+sw+'" height="'+sw+'" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="4 3"/>');t('印',sx-sw/2,sy+sw/2+7,18,400,{c:'#9a9a9a'})}
+  if(s.sample)o.push('<text x="'+M+'" y="'+(H/2+80)+'" font-size="240" font-weight="700" text-anchor="middle" fill="#a83225" opacity=".14" transform="rotate(-24 '+M+' '+H/2+')">見本</text>');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family=\''+FONT+'\'><rect width="'+W+'" height="'+H+'" fill="#fff"/>'+o.join('')+'</svg>';
+}
+function png(i,z){return new Promise((ok,ng)=>{const s=state,u=URL.createObjectURL(new Blob([svg(s,i)],{type:'image/svg+xml'})),m=new Image();
+  m.onload=()=>{const c=document.createElement('canvas');c.width=Math.round(m.width*z);c.height=Math.round(m.height*z);c.getContext('2d').drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(ok,'image/png')};
+  m.onerror=()=>{URL.revokeObjectURL(u);ng(new Error('image'))};m.src=u})}
+const pageCss=document.createElement('style');document.head.append(pageCss);
+let url='',timer=0,seq=0;
+function render(){
+  if(!toTouched)$('to').value=$('from').value;if(!issueTouched)$('issue').value=$('to').value>TODAY?$('to').value:TODAY;
+  $('numBox').hidden=!$('numOn').checked;
+  state=calc();const s=state,bad=!!s.err,off=bad||s.sample,n=s.names.length;at=Math.max(0,Math.min(at,n-1));
+  $('err').textContent=s.err;{const f=!s.err?'':/^発行する日/.test(s.err)?'err3':/^始まりの番号/.test(s.err)?'err4':'err2';for(const i of ['err2','err3','err4'])$(i).textContent=i===f?s.err:''}$('care').textContent=s.care;$('msg').textContent='';
+  for(const id of ['save','print','share'])$(id).disabled=off;
+  $('sampleMsg').hidden=!s.sample;$('hold').hidden=off;$('nav').hidden=off;$('view').hidden=bad;
+  $('who').textContent=off?'':(at+1)+'人目／'+n+'人';$('prev').disabled=at<=0;$('next').disabled=at>=n-1;
+  $('print').textContent=off||n<2?'印刷する・PDFにする':n+'人分を印刷する・PDFにする';
+  $('view').alt=s.sample?'見本の画像。修了証。':bad?'':KIND[s.kind][0]+'。'+(s.num?no(s,at)+'。':'')+s.names[at]+honor(s)+'。「'+s.course+'」'+span(s)+'。'+jd(s.issue,s.era)+'、'+s.org+(s.person?'、'+s.person:'')+'。';
+  pageCss.textContent='@media print{@page{size:A4 '+(s.land?'landscape':'portrait')+';margin:0}#paper svg{width:'+(s.land?'297mm':'210mm')+';height:'+(s.land?'209.5mm':'296.5mm')+'}}';
+  clearTimeout(timer);const mine=++seq;if(bad)return;
+  timer=setTimeout(async()=>{let b=null;try{b=await png(at,1.6)}catch{}if(mine!==seq)return;
+    if(!b){$('view').hidden=true;$('save').disabled=$('share').disabled=true;$('err').textContent='画像を作れませんでした。貼った文字を消して、打ち直してください。';return}const old=url;url=URL.createObjectURL(b);$('view').src=url;if(old)setTimeout(()=>URL.revokeObjectURL(old),3000)},120);
+}
+// ブラウザの印刷メニューから刷っても、いまの内容が人数分出る
+function fillPaper(){const s=state,p=$('paper');if(s.err||s.sample){p.textContent=s.err?'入力を直してから印刷してください。':'名前と講座の名前を入れてから印刷してください。';return}
+  p.innerHTML=s.names.map((_,i)=>svg(s,i)).join('')}
+addEventListener('beforeprint',fillPaper);
+let begun=false;function touched(){if(!begun){begun=true;dispatchEvent(new Event('tool-start'))}}
+function exported(){touched();dispatchEvent(new Event('tool-export'))}
+const fname=()=>KIND[state.kind][0]+'_'+String(at+1).padStart(3,'0')+'.png';
+document.querySelector('.tool').addEventListener('input',e=>{touched();if(e.target.id==='to')toTouched=true;if(e.target.id==='issue')issueTouched=true;render()});
+$('prev').onclick=()=>{at--;render();if($('prev').disabled)$('next').focus()};$('next').onclick=()=>{at++;render();if($('next').disabled)$('prev').focus()};
+$('print').onclick=()=>{fillPaper();exported();window.print()};
+$('save').onclick=async()=>{const name=fname(),b=await png(at,3),a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);exported();$('msg').textContent='画像を保存しました。見つからない時は、ダウンロードの場所を見てください。'};
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})&&matchMedia('(pointer:coarse)').matches)$('share').hidden=false}catch{}
+$('share').onclick=async()=>{try{await navigator.share({files:[new File([await png(at,3)],fname(),{type:'image/png'})]});exported()}catch(e){if(e.name!=='AbortError')$('msg').textContent='この端末では送れませんでした。「この1人を画像で保存」をお使いください。'}};
+render();
+addEventListener('pageshow',()=>setTimeout(render,0));
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>

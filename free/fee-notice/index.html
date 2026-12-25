@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>月謝の値上げのお知らせを作る（無料）新旧の月謝表つきA4とLINEの文｜CHIERO</title>
+<meta name="description" content="教室の月謝・レッスン料を改定する時のお知らせを、その場で作れます。いままでとこれからの月謝を入れると、差額の表と、新しい月謝を最初に払う日が入ります。A4の配布紙、確認票、LINEで送る文まで。無料・登録不要。">
+<link rel="canonical" href="https://chiero.jp/free/fee-notice/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="月謝の値上げのお知らせを作る（無料）新旧の月謝表つき">
+<meta property="og:description" content="新旧の月謝表と、最初に払う日が入ったA4のお知らせ。確認票とLINEで送る文も。">
+<meta property="og:url" content="https://chiero.jp/free/fee-notice/">
+<meta property="og:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:secure_url" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="月謝の値上げのお知らせを作る（無料）新旧の月謝表つき">
+<meta name="twitter:description" content="新旧の月謝表と、最初に払う日が入ったA4のお知らせ。確認票とLINEで送る文も。">
+<meta name="twitter:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta name="twitter:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],input[type=time],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;min-width:44px;text-align:center;border:1px solid #9fb2ca;border-radius:9px;padding:8px 12px;line-height:1.6;background:#fff}
+.pick input:checked+span{background:#16385e;border-color:#16385e;color:#fff;font-weight:700}
+#cand button[aria-pressed=true]{background:#16385e;border-color:#16385e;color:#fff}.pick input:focus-visible+span{outline:3px solid #276bcb;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:10px -6px 0}
+#days b{text-align:center;font-size:14px;color:#475c74}
+#days button{min-height:60px;padding:4px 1px;font-size:14px;line-height:1.4;font-weight:400;border-color:#c0ccdb}
+#days button strong{display:block;font-size:16px;white-space:nowrap}#days button strong.m{font-size:13px;line-height:22px;letter-spacing:-.03em}
+#days .off{background:#dfe5ed}#days .short{background:#fff1ca}#days .online{background:#ddf0fb}#days .move{background:#dff5e6}
+#days .hol strong{color:#b3261e}
+#view{display:block;width:100%;height:auto;border:1px solid #d6dfe9;border-radius:10px;background:#fff}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#err,#err2{color:#952b15;font-weight:700;margin:12px 0 0;background:#fdeeea;border-radius:9px;padding:12px}#msg{color:#0b614c;margin:12px 0 0;font-weight:700}#err:empty,#err2:empty,#msg:empty{display:none}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.jump{display:none;margin:4px 0 0}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}@media(max-width:800px){.jump{display:block}}
+#care:empty,#care2:empty{display:none}#care,#care2{color:#6b4700;background:#fff4d6;border-radius:9px;padding:9px 12px}
+#paper{display:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.tool{grid-template-columns:1fr;gap:0}.preview{position:static}}
+@media print{@page{size:A4 portrait;margin:0}html,body{background:#fff;margin:0}body>*:not(#paper){display:none!important}#paper{display:block;width:210mm;height:296mm}}
+.row{border:1px solid #d6dfe9;border-radius:12px;padding:12px;margin-bottom:10px}.row .two{margin-top:8px}.row .del{margin-top:8px;font-weight:400}
+#plan{margin:0;padding:0;list-style:none}#plan li{padding:9px 0;border-bottom:1px solid #d6dfe9}#plan b{display:block}
+#err3,#err4{color:#952b15;font-weight:700;margin:8px 0 14px;background:#fdeeea;border-radius:9px;padding:12px}#err3:empty,#err4:empty{display:none}#sampleMsg{color:#16385e;background:#edf4ff;border-radius:9px;padding:9px 12px;margin:0 0 10px}
+@media print{main,header,footer{display:none!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main>
+<h1><span>月謝の値上げのお知らせを、</span><span>1枚の紙に。</span></h1>
+<p>いままでとこれからの月謝を入れると、差額の表と、新しい月謝を最初に払う日が入ったお知らせができます。A4の配布紙と確認票、LINEで送る文に使えます。無料・登録不要です。</p>
+
+<div class="tool">
+<section class="card" aria-labelledby="t1">
+<h2 id="t1">お知らせの中身</h2>
+<fieldset><legend>呼び方</legend><div class="pick">
+<label><input type="radio" name="kind" value="月謝" checked autocomplete="off"><span>月謝</span></label>
+<label><input type="radio" name="kind" value="レッスン料" autocomplete="off"><span>レッスン料</span></label>
+<label><input type="radio" name="kind" value="受講料" autocomplete="off"><span>受講料</span></label>
+<label><input type="radio" name="kind" value="会費" autocomplete="off"><span>会費</span></label></div></fieldset>
+<fieldset><legend>コースと金額（1か月）</legend><div id="rows"></div>
+<p id="err2"></p><p class="hint" id="care"></p>
+<button id="add" type="button">コースを足す</button><p class="jump"><a href="#t2">できあがりを見る ↓</a></p></fieldset>
+<fieldset><legend>税の書き方</legend><div class="pick">
+<label><input type="radio" name="tax" value="" checked autocomplete="off"><span>書かない</span></label>
+<label><input type="radio" name="tax" value="税込" autocomplete="off"><span>税込</span></label>
+<label><input type="radio" name="tax" value="税抜" autocomplete="off"><span>税抜</span></label></div></fieldset>
+<label class="f">いつの分から変えるか<select id="month" autocomplete="off"></select></label>
+<fieldset><legend>支払い</legend><div class="pick">
+<label><input type="radio" name="pay" value="prev" checked autocomplete="off"><span>前の月に払う</span></label>
+<label><input type="radio" name="pay" value="same" autocomplete="off"><span>その月に払う</span></label></div>
+<label style="margin-top:10px">支払日<select id="day" autocomplete="off"></select></label>
+<p class="hint" id="payHint"></p></fieldset>
+<label class="f">お知らせを配る日<input type="date" id="date" autocomplete="off"></label><p id="err3"></p>
+<fieldset><legend>理由</legend><div class="pick" id="why"></div></fieldset>
+<label class="f">教室の名前<input type="text" id="name" maxlength="28" placeholder="例　みなとピアノ教室" autocomplete="off"></label>
+<label class="f">ひとこと　<small>60字まで</small><input type="text" id="note" maxlength="60" placeholder="例　レッスンの回数と時間は変わりません。" autocomplete="off"></label>
+<label class="f">連絡先　<small>30字まで</small><input type="text" id="tel" maxlength="30" placeholder="電話番号や公式LINEなど" autocomplete="off"></label>
+<fieldset><legend>確認票</legend><label class="check"><input type="checkbox" id="slip" checked autocomplete="off"><span>A4の下に、切り取る確認票を付ける</span></label>
+<label id="dueBox">戻してもらう日　<small>自動で入ります。決めないなら空に</small><input type="date" id="due" autocomplete="off"></label><p id="err4"></p>
+<p style="margin:8px 0 0"><button id="autoD" type="button" hidden>戻してもらう日を自動に戻す</button></p></fieldset>
+<fieldset style="margin-bottom:0"><legend>色</legend><div class="pick">
+<label><input type="radio" name="color" value="navy" checked autocomplete="off"><span>紺</span></label>
+<label><input type="radio" name="color" value="red" autocomplete="off"><span>朱</span></label>
+<label><input type="radio" name="color" value="green" autocomplete="off"><span>松</span></label>
+<label><input type="radio" name="color" value="ink" autocomplete="off"><span>墨</span></label></div></fieldset>
+</section>
+
+<section class="card preview" aria-labelledby="t2">
+<h2 id="t2">できあがり</h2>
+<div class="pick" role="group" aria-label="画像の大きさ" style="margin-bottom:12px">
+<label><input type="radio" name="size" value="a4" checked autocomplete="off"><span>A4</span></label>
+<label><input type="radio" name="size" value="line" autocomplete="off"><span>LINEで送る画像</span></label></div>
+<p id="sampleMsg">下は見本です。コースと金額を入れると、あなたの教室のお知らせに変わります。</p>
+<img id="view" alt="">
+<p id="err" role="alert"></p>
+<div class="acts"><button class="main" id="save" type="button">画像を保存する</button><button id="print" type="button">A4で印刷する</button><button id="share" type="button" hidden>画像を送る</button></div>
+<p id="msg" role="status"></p>
+<p class="hint" id="hold" style="margin-top:10px">スマホでは、画像を長押しして写真に保存することもできます。配る前に、金額と日付をもう一度確かめてください。</p>
+<div id="after">
+<h3>これからの予定</h3>
+<ul id="plan"></ul>
+<h3><label for="text">いっしょに送る文（LINE・メール用）</label></h3>
+<div class="pick" role="group" aria-label="文の種類">
+<label><input type="radio" name="which" value="first" checked autocomplete="off"><span>最初のお知らせ</span></label>
+<label><input type="radio" name="which" value="again" autocomplete="off"><span>支払い前のひとこと</span></label></div>
+<textarea id="text" readonly></textarea>
+<button id="copy" type="button">文をコピーする</button>
+</div>
+</section>
+</div>
+
+<aside class="card offer" aria-labelledby="t3">
+<h2 id="t3"><span>一人ずつのお知らせを、</span><span>まとめて作る道具を作ります</span></h2>
+<p>このお知らせの道具は、CHIEROが作りました。生徒さんの一覧を入れると、名前とコースと新しい月謝が入った紙が人数分できる。そんな専用の道具を、ご相談のうえで作ります。</p>
+<p>メールには「何を入れると、何が出てほしいか」を1行書いてください。</p>
+<a class="go" href="mailto:info@chiero.jp?subject=%E5%B0%82%E7%94%A8%E3%81%AE%E9%81%93%E5%85%B7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する（info@chiero.jp）</a><br><a class="go" href="/go/t003/">ほかに作った物を見る →</a>
+</aside>
+
+<section class="card">
+<h2>使い方</h2>
+<ol>
+<li>コースの名前と、いままでの金額・これからの金額を入れます。5つまで足せます。</li>
+<li>いつの分から変えるかと、支払日を選びます。新しい月謝を最初に払う日が、曜日つきで入ります。</li>
+<li>理由を選び、変わらない事があれば「ひとこと」に書きます。</li>
+<li>A4で印刷して配るか、画像と文をLINEで送ります。</li>
+<li>支払日の1週間前に「支払い前のひとこと」を送ると、払う金額の間違いを減らせます。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>月謝を改定する時に、抜けやすいところ</h2>
+<h3>先に、規約と申込書を見る</h3>
+<p>入会の時に渡した規約や申込書に「改定は何か月前までに知らせる」と書いてあれば、その日が先です。配る前に確かめてください。</p>
+<h3>「4月から」だけでは、払う日が分からない</h3>
+<p>前の月に払う教室では、4月分を3月に払います。「4月から」とだけ書くと、3月に前の金額を持ってくる人が出ます。最初に払う日まで書きます。</p>
+<h3>変わらない事も書く</h3>
+<p>レッスンの回数や時間が同じなら、そう書きます。変わるのは金額だけだと伝わります。</p>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>入れた内容は、どこかに送られますか？</h3>
+<p>送りません。画像も文も、お使いの端末の中で作ります。画面を閉じると入力は消えます。</p>
+<h3>金額が変わらないコースも載せられますか？</h3>
+<p>はい。同じ金額を入れると「変わりません」と出ます。</p>
+<h3>何か月前に知らせればよいですか？</h3>
+<p>この頁では決められません。規約や申込書の決まりを先に見てください。迷う時は、契約に詳しい専門家に確かめてください。</p>
+<h3>家にプリンターが無い時は？</h3>
+<p>A4の画像を保存すれば、コンビニの写真やファイルの印刷に使えます。</p>
+<h3>仕事で使ってもいいですか？</h3>
+<p>はい。CHIEROの名前を書く必要はありません。</p>
+</section>
+
+<section class="card">
+<h2>次に使う道具</h2>
+<ul class="next">
+<li><a href="/free/closed-notice/">急な休講の張り紙を作る</a></li>
+<li><a href="/free/holiday-calendar/">年末年始の営業カレンダーを画像で作る</a></li>
+<li><a href="/free/trial-class/">体験レッスンの案内を作る</a></li>
+</ul>
+</section>
+</main>
+<footer>入力した内容は送信しません。道具を使い始めた事と、保存・印刷・コピー・共有のどれかをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、Cloudflareの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<canvas id="paper" width="1" height="1"></canvas>
+<script>
+;(()=>{
+  const tool='fee-notice';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),WD='日月火水木金土',DAY=864e5,MAX=5;
+const HOL=new Set('2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' '));
+const WHY={none:['書かない',''],rent:['家賃・光熱費','教室の家賃や光熱費が上がったため'],goods:['教材・道具','教材や道具の費用が上がったため'],lesson:['内容の見直し','レッスンの内容を見直したため'],keep:['続けるため','これからも教室を続けていくため']};
+const COLORS={navy:'#16385e',red:'#a83225',green:'#1f5a45',ink:'#2b2b2b'};
+const SIZES={line:[1080,1350,1],a4:[1080,1527.27,2480/1080]};
+const ts=s=>Date.parse(s+'T00:00:00Z'),iso=t=>new Date(t).toISOString().slice(0,10),wd=t=>new Date(t).getUTCDay();
+const md=t=>{const d=new Date(t);return (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+WD[wd(t)]+'）'};
+const pick=n=>document.querySelector('input[name='+n+']:checked').value,val=id=>$(id).value.trim();
+const yen=n=>n.toLocaleString('ja-JP')+'円';
+const num=s=>{const v=s.normalize('NFKC').replace(/[,、，\s円¥￥]/g,'');return v===''?null:/^\d{1,7}$/.test(v)?+v:NaN};
+const now=new Date(),TODAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const SAMPLE=[{name:'30分コース',old:7000,now:7500},{name:'45分コース',old:9000,now:9800}];
+let state=null,dueTouched=false;
+for(const k in WHY){const l=document.createElement('label');l.innerHTML='<input type="radio" name="why" value="'+k+'"'+(k==='none'?' checked':'')+' autocomplete="off"><span></span>';l.lastChild.textContent=WHY[k][0];$('why').append(l)}
+{ // 来月から12か月先まで。初めは次の4月（2か月以上先の時）か、3か月先
+  const y=now.getFullYear(),m=now.getMonth();let def='';
+  for(let i=1;i<=12;i++){const d=new Date(Date.UTC(y,m+i,1)),v=iso(+d).slice(0,7),o=new Option(d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月分から',v);$('month').append(o);if(!def&&i>=2&&d.getUTCMonth()===3&&i<=6)def=v}
+  $('month').value=def||$('month').options[2].value;
+  $('day').append(new Option('日を選ぶ',''));for(let i=1;i<=28;i++)$('day').append(new Option(i+'日',i));$('day').append(new Option('末日','end'));
+}
+$('date').value=$('date').min=$('due').min=TODAY;
+let rid=0;
+function addRow(){
+  const d=document.createElement('div');d.className='row';d.dataset.r=++rid;
+  d.innerHTML='<label>コースの名前　<small>14字まで</small><input type="text" class="n" maxlength="14" autocomplete="off"></label><div class="two"><label>いままで（円）<input type="text" class="o" inputmode="numeric" maxlength="12" autocomplete="off"></label><label>これから（円）<input type="text" class="w" inputmode="numeric" maxlength="12" autocomplete="off"></label></div><button type="button" class="del">このコースを消す</button>';
+  d.querySelector('.del').onclick=()=>{d.remove();render();$('add').focus()};
+  $('rows').append(d);label();return d;
+}
+function label(){const R=[...$('rows').children];R.forEach((d,i)=>{const k=(i+1)+'つ目のコース';d.setAttribute('role','group');d.setAttribute('aria-label',k);
+    d.querySelector('.n').placeholder=['例　30分コース','例　45分コース','例　大人コース','例　月2回コース','例　グループ'][i];
+    const b=d.querySelector('.del');b.hidden=R.length<2;b.setAttribute('aria-label',k+'を消す')});
+  $('add').hidden=R.length>=MAX}
+const rowsOf=()=>[...$('rows').children].map(d=>({name:d.querySelector('.n').value.trim(),old:num(d.querySelector('.o').value),now:num(d.querySelector('.w').value)}));
+const firstOf=()=>ts($('month').value+'-01');
+function payDate(){ // 新しい金額を最初に払う日
+  const v=$('day').value;if(!v)return NaN;
+  const f=new Date(firstOf()),y=f.getUTCFullYear(),m=f.getUTCMonth()-(pick('pay')==='prev'?1:0);
+  return v==='end'?Date.UTC(y,m+1,0):Date.UTC(y,m,+v);
+}
+const limit=()=>{const p=payDate();return Number.isFinite(p)?p:firstOf()};
+function autoDue(){const d=ts($('date').value);if(!Number.isFinite(d))return '';const t=Math.min(d+14*DAY,limit()-DAY);return t>d?iso(t):''}
+function calc(){
+  const raw=rowsOf(),rows=raw.filter(r=>r.name||r.old!==null||r.now!==null),pay=payDate(),date=ts($('date').value),due=$('slip').checked?ts($('due').value):NaN,first=firstOf(),LO=ts(TODAY);
+  const s={kind:pick('kind'),tax:pick('tax'),why:WHY[pick('why')][1],color:COLORS[pick('color')],name:val('name'),note:val('note'),tel:val('tel'),slip:$('slip').checked,rows,pay,date,due,first,err:'',sample:false};
+  s.when=new Date(first).getUTCFullYear()+'年'+(new Date(first).getUTCMonth()+1)+'月分';
+  if(!Number.isFinite(date))s.err='お知らせを配る日を入れてください。';
+  else if(date<LO)s.err='お知らせを配る日が、過ぎた日になっています。';
+  else if(Number.isFinite(pay)&&date>=pay)s.err='新しい'+s.kind+'を最初に払う日は、'+md(pay)+'です。お知らせを配る日は、それより前にしてください。間に合わない時は、変える月をもっと後にしてください。';
+  else if(date>=first)s.err='お知らせを配る日が、変える月より前になるようにしてください。';
+  else if(Number.isFinite(due)&&due<date)s.err='確認票を戻してもらう日が、お知らせを配る日より前になっています。';
+  else if(Number.isFinite(due)&&due>=limit())s.err='確認票を戻してもらう日は、'+(Number.isFinite(pay)?'最初に払う日':'変える月')+'より前にしてください。';
+  if(!rows.length){s.sample=true;s.rows=SAMPLE;return s}
+  if(!s.err)raw.forEach((r,i)=>{
+    if(s.err||(!r.name&&r.old===null&&r.now===null))return;
+    const k=(i+1)+'つ目のコース：';
+    if(Number.isNaN(r.old)||Number.isNaN(r.now))s.err=k+'金額は、数字だけで入れてください。';
+    else if(r.old===null)s.err=k+'いままでの金額を入れてください。';
+    else if(r.now===null)s.err=k+'これからの金額を入れてください。';
+    else if(!r.old||!r.now)s.err=k+'金額が0円になっています。';
+    else if(!r.name&&rows.length>1)s.err=k+'コースの名前を入れてください。';
+  });
+  if(!s.err){const seen=new Set();for(const r of rows){if(r.name&&seen.has(r.name)){s.err='「'+r.name+'」が2つあります。名前を分けてください。';break}seen.add(r.name)}}
+  if(!s.err&&rows.every(r=>r.old===r.now))s.err='どのコースも金額が変わっていません。これからの金額を確かめてください。';
+  return s;
+}
+const diff=r=>r.now===r.old?'変わりません':(r.now>r.old?'＋':'−')+yen(Math.abs(r.now-r.old));
+const label2=(s,r)=>r.name||s.kind;
+const payLine=s=>Number.isFinite(s.pay)?'新しい'+s.kind+'のお支払いは、'+md(s.pay)+'からです。':'';
+const up=s=>s.rows.some(r=>r.now>r.old);
+const close=s=>up(s)?'ご負担をおかけしますが、これからもよろしくお願いいたします。':'これからもよろしくお願いいたします。';
+const taxNote=s=>s.tax?'金額は1か月分・'+s.tax+'です。':'金額は1か月分です。';
+const rowText=(s,r)=>r.now===r.old?label2(s,r)+'：'+yen(r.now)+'（変わりません）':label2(s,r)+'：'+yen(r.old)+' → '+yen(r.now);
+function message(s,again){
+  const L=['【'+s.kind+'改定のお知らせ'+(again?'（もう一度）':'')+'】'];
+  if(s.name)L.push(s.name);
+  L.push('');
+  if(again)L.push(Number.isFinite(s.pay)?md(s.pay)+'のお支払いから、新しい'+s.kind+'になります。':s.when+'から、新しい'+s.kind+'になります。');
+  else L.push((s.why?s.why+'、':'')+s.when+'から'+s.kind+'を改めます。');
+  L.push('',...s.rows.map(r=>rowText(s,r)),taxNote(s));
+  if(!again){if(payLine(s))L.push('',payLine(s));if(s.note)L.push('',s.note);L.push('',close(s))}
+  else L.push('','金額のお間違いがないよう、お願いいたします。');
+  if(s.tel)L.push('','ご連絡先：'+s.tel);
+  return L.join('\n');
+}
+function plan(s){
+  const L=[[md(s.date),'お知らせを配る',s.date]];
+  if(s.slip&&Number.isFinite(s.due))L.push([md(s.due),'確認票を戻してもらう',s.due]);
+  if(Number.isFinite(s.pay)){
+    const w=s.pay-7*DAY;if(w>s.date)L.push([md(w),'「支払い前のひとこと」を送る（1週間前）',w]);
+    L.push([md(s.pay),'新しい'+s.kind+'を最初に払う日（お知らせから'+Math.round((s.pay-s.date)/DAY)+'日後）',s.pay]);
+  }else L.push([s.when,'この月の分から、新しい'+s.kind,s.first]);
+  return L.sort((a,b)=>a[2]-b[2]);
+}
+function paint(size){
+  const s=state,[W,H,z]=SIZES[size],a4=size==='a4',c=document.createElement('canvas');c.width=Math.round(W*z);c.height=Math.round(H*z);
+  const x=c.getContext('2d');x.scale(z,z);
+  const F='"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif',P=a4?90:64,IW=W-P*2,INK='#1c2530',SUB='#46566d';
+  const set=(px,w)=>x.font=w+' '+px+'px '+F;
+  const fit=(str,px,w,max)=>{do{set(px,w);if(x.measureText(str).width<=max)break;px--}while(px>18);return px};
+  const wrap=(str,px,w,max)=>{set(px,w);const o=[''];for(const ch of str){if(x.measureText(o[o.length-1]+ch).width>max&&!'、。）」'.includes(ch))o.push('');o[o.length-1]+=ch}return o};
+  const put=(str,X,y,px,w,col,al='center',max=IW)=>{fit(str,px,w,max);x.fillStyle=col;x.textAlign=al;x.fillText(str,X,y)};
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const head=a4?210:230;x.fillStyle=s.color;x.fillRect(0,0,W,head);
+  if(s.name){put(s.name,W/2,70,36,600,'#fff');put(s.kind+'改定のお知らせ',W/2,164,78,800,'#fff')}else put(s.kind+'改定のお知らせ',W/2,head/2+30,84,800,'#fff');
+  let y=head;
+  if(a4){put(new Date(s.date).getUTCFullYear()+'年'+md(s.date),W-P,y+46,26,400,SUB,'right');y+=52}
+  // 上から順に、使う高さを決めて並べる。確認票は下に固定する
+  const slip=a4&&s.slip,bottom=slip?H-372:H-(a4?80:56);
+  const n=s.rows.length,noteL=s.note?wrap(s.note,30,500,IW):[],B=[];
+  if(s.why)B.push([s.why+'、',34,500,SUB,54]);
+  B.push([s.when+'から',s.why?72:76,800,INK,98]);
+  B.push([s.kind+'を改めます',46,700,INK,70]);
+  const A=[];
+  if(Number.isFinite(s.pay))A.push(['最初に払う日　'+md(s.pay),46,800,s.color,74]);
+  noteL.forEach(l=>A.push([l,30,500,INK,46]));
+  A.push([close(s),28,400,INK,48]);
+  if(s.tel)A.push(['ご連絡先　'+s.tel,32,700,INK,50]);
+  const sum=a=>a.reduce((t,r)=>t+r[4],0),fixed=sum(B)+sum(A)+44/*税の行*/,HD=52,room=bottom-y,rh=Math.max(58,Math.min(a4?98:112,(room-fixed-HD-60)/n));
+  let k=Math.min(1,(room-HD-rh*n-60)/fixed),free=room-HD-rh*n-fixed*k,g=Math.max(8,Math.min(50,free/4));
+  y+=Math.max(6,(free-g*3)/2);
+  const block=a=>{for(const r of a){put(r[0],W/2,y+r[4]*k*.76,r[1]*k,r[2],r[3]);y+=r[4]*k}};
+  block(B);y+=g;
+  // 表
+  const cw=[.34,.22,.23,.21].map(v=>v*IW),cx=[P];cw.forEach((v,i)=>cx.push(cx[i]+v));
+  x.fillStyle='#e6ecf4';x.fillRect(P,y,IW,HD);
+  ['コース','いままで','これから','差'].forEach((t,i)=>put(t,i?cx[i+1]-16:P+16,y+36,26,700,SUB,i?'right':'left'));
+  y+=HD;
+  for(const r of s.rows){
+    const m=y+rh/2;x.fillStyle='#f3f7fc';x.fillRect(cx[2],y,cw[2],rh);
+    const nm=label2(s,r),nw=cw[0]-24;set(32,700);
+    if(rh>=74&&x.measureText(nm).width>nw*1.12){const h=wrap(nm,28,700,nw);if(h.length===2&&[...h[1]].length<3){const a=[...nm],k=Math.ceil(a.length/2);h[0]=a.slice(0,k).join('');h[1]=a.slice(k).join('')}h.forEach((l,i)=>put(l,P+16,m+10+(i-(h.length-1)/2)*34,28,700,INK,'left',nw))}
+    else put(nm,P+16,m+11,32,700,INK,'left',nw);
+    put(yen(r.old),cx[2]-16,m+11,32,500,SUB,'right',cw[1]-22);
+    put(yen(r.now),cx[3]-16,m+14,40,800,s.color,'right',cw[2]-22);
+    put(diff(r),cx[4]-16,m+10,28,500,INK,'right',cw[3]-22);
+    y+=rh;x.strokeStyle='#b8c4d4';x.lineWidth=1.5;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();
+  }
+  put(taxNote(s),W-P,y+34*k+2,24,400,SUB,'right');y+=44*k+g;
+  block(A);
+  if(slip){
+    let t=H-352;x.strokeStyle='#7b8798';x.lineWidth=2;x.setLineDash([12,9]);x.beginPath();x.moveTo(40,t);x.lineTo(W-40,t);x.stroke();x.setLineDash([]);
+    x.fillStyle='#fff';x.fillRect(W/2-90,t-18,180,36);put('きりとり',W/2,t+9,24,400,SUB);
+    put('確認票',P,t+74,38,800,INK,'left');
+    put(Number.isFinite(s.due)?md(s.due)+'までにお渡しください':'お早めにお渡しください',W-P,t+72,28,600,INK,'right');
+    put(s.when+'からの'+s.kind+'の改定を、確認しました。',P,t+128,30,500,INK,'left');
+    const line=(txt,X,Y,to)=>{put(txt,X,Y,26,400,SUB,'left');const w=x.measureText(txt).width;x.strokeStyle='#46566d';x.lineWidth=1.5;x.beginPath();x.moveTo(X+w+14,Y+8);x.lineTo(to,Y+8);x.stroke()};
+    line('お名前',P,t+206,W-P-330);line('日付',W-P-300,t+206,W-P);line('保護者のお名前（未成年の方）',P,t+280,W-P);
+  }
+  if(s.sample){x.save();x.translate(W/2,H/2);x.rotate(-.45);x.globalAlpha=.16;put('見本',0,110,330,800,'#a83225','center',9999);x.restore()}
+  return c;
+}
+let url='',timer=0,seq=0;
+const blobOf=size=>new Promise(r=>paint(size).toBlob(r,'image/png'));
+function render(){
+  label();
+  $('dueBox').hidden=!$('slip').checked;if(!dueTouched)$('due').value=autoDue();$('autoD').hidden=!dueTouched||!$('slip').checked;
+  const p=payDate(),K=pick('kind');
+  $('payHint').textContent=!Number.isFinite(p)?'日を選ぶと、新しい'+K+'を最初に払う日が入ります。':'新しい'+K+'を最初に払う日は、'+md(p)+'です。'+(wd(p)%6===0||HOL.has(iso(p))||/-(12-31|01-02|01-03)$/.test(iso(p))?'休みの日に当たります。口座振替は、次の平日になることがあります。':'')+(iso(p)>'2027-12-31'?'2028年からの祝日は、まだ確かめていません。':'');
+  state=calc();const s=state,bad=!!s.err,off=bad||s.sample,msg=off?'':message(s,pick('which')==='again');
+  $('care').textContent=off?'':s.rows.map(r=>r.now<r.old?'「'+label2(s,r)+'」は、いままでより安くなっています。理由の文も確かめてください。':r.now>=r.old*1.5?'「'+label2(s,r)+'」は、'+yen(r.now-r.old)+'上がります。桁を確かめてください。':'').filter(Boolean).join('');
+  $('err').textContent=s.err;{const f=!s.err?'':/^確認票/.test(s.err)?'err4':/^お知らせを配る日/.test(s.err)||/^新しい.*お知らせを配る日/.test(s.err)?'err3':'err2';for(const i of ['err2','err3','err4'])$(i).textContent=i===f?s.err:''}$('text').value=msg;$('msg').textContent='';
+  for(const id of ['save','print','share','copy'])$(id).disabled=off;
+  $('sampleMsg').hidden=!s.sample||bad;$('after').hidden=off;$('hold').hidden=off;
+  $('plan').replaceChildren(...(off?[]:plan(s)).map(([a,b])=>{const l=document.createElement('li'),t=document.createElement('b');t.textContent=a;l.append(t,b);return l}));
+  $('view').alt=s.sample?'見本の画像。30分コースと45分コースの、新旧の月謝表が入ったお知らせ。':msg;$('view').hidden=bad;
+  clearTimeout(timer);const mine=++seq;if(bad)return;
+  timer=setTimeout(async()=>{const b=await blobOf(pick('size'));if(mine!==seq)return;const old=url;url=URL.createObjectURL(b);$('view').src=url;if(old)setTimeout(()=>URL.revokeObjectURL(old),3000)},120);
+}
+// ブラウザの印刷メニューから刷っても、いまの内容が出る
+function fillPaper(){const p=$('paper'),x=p.getContext('2d');
+  if(state.err||state.sample){p.width=1080;p.height=1527;x.font='700 36px sans-serif';x.fillText(state.err?'入力を直してから印刷してください。':'コースと金額を入れてから印刷してください。',60,120);return}
+  const c=paint('a4');p.width=c.width;p.height=c.height;x.drawImage(c,0,0)}
+addEventListener('beforeprint',fillPaper);
+let begun=false;function touched(){if(!begun){begun=true;dispatchEvent(new Event('tool-start'))}}
+function exported(){touched();dispatchEvent(new Event('tool-export'))}
+const fname=size=>pick('kind')+'改定のお知らせ_'+({line:'LINE',a4:'A4'})[size]+'.png';
+document.querySelector('.tool').addEventListener('input',e=>{if(e.target.id==='text')return;touched();if(e.target.id==='due')dueTouched=true;render()});
+$('add').onclick=()=>{touched();const d=addRow();render();d.querySelector('.n').focus()};
+$('autoD').onclick=()=>{dueTouched=false;render()};
+$('save').onclick=async()=>{const size=pick('size'),b=await blobOf(size),a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=fname(size);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);exported();$('msg').textContent='画像を保存しました。見つからない時は、ダウンロードの場所を見てください。'};
+$('print').onclick=()=>{fillPaper();exported();window.print()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('msg').textContent='文をコピーしました。'}catch{$('text').focus();$('text').select();$('msg').textContent='文を選びました。手でコピーしてください。'}exported()};
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})&&matchMedia('(pointer:coarse)').matches)$('share').hidden=false}catch{}
+$('share').onclick=async()=>{const size=pick('size');try{await navigator.share({files:[new File([await blobOf(size)],fname(size),{type:'image/png'})]});exported()}catch(e){if(e.name!=='AbortError')$('msg').textContent='この端末では送れませんでした。「画像を保存する」をお使いください。'}};
+addRow();render();
+addEventListener('pageshow',()=>setTimeout(render,0));
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
