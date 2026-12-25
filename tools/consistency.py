@@ -130,6 +130,8 @@ def verify():
    check(p.meta('twitter:card')=='summary_large_image',rel+' sharing card')
    check(not re.search(r'@[A-Z_:]+@',s),rel+' template tokens')
    check(s.count('static.cloudflareinsights.com/beacon.min.js')==1 and '87c0b3b3197c484598ee1d3d073b56df' in s,rel+' analytics')
+   # 2026-12-25 代表の指示で Google アナリティクスを導入。頁には /assets/ga.js の1行だけを入れ、設定は1か所にまとめる
+   check(s.count('<script defer src="/assets/ga.js"></script>')==1,rel+' Google Analytics loader')
    check(not any(x in s for x in ['googletagmanager.com','google-analytics.com','connect.facebook.net','birthDate','7290001091210','1993']),rel+' unrequested tracking/private facts')
    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S):
     try:json.loads(block)
@@ -156,6 +158,9 @@ def verify():
   # 2026-10-03: the free feature pointed to the ChatGPT course seminar; after the UTAGE exit it points to the recorded seminar embedded on /skills/ (the workbook stays reachable from /free/).
   check('workbook/' not in hero and 'home-free-cover' in s and 'https://chiero.jp/skills/#seminar' in s.split('id="free"')[1].split('</section>')[0],rel+' free feature points to the recorded seminar on /skills/')
  check('Cloudflare Web Analytics' in (ROOT/'privacy/index.html').read_text(),'privacy disclosure')
+ ga=(ROOT/'assets/ga.js').read_text();policy=(ROOT/'privacy/index.html').read_text()
+ check('id="google-analytics"' in policy and 'オプトアウト' in policy and '<li>Cookieの発行</li>' not in policy,'Google Analytics privacy disclosure')
+ check(all(x in ga for x in ["ad_storage:'denied'","ad_personalization:'denied'",'allow_google_signals:false','globalPrivacyControl']),'Google Analytics runs without advertising features')
  check((ROOT/'index.html').read_text().count('<!-- NOTE:START')==1 and (ROOT/'index.html').read_text().count('<!-- NOTE:END -->')==1,'note feed markers')
  check(not list((ROOT/'assets/renewal').glob('*.pdf')),'gated PDF stays private')
  for filename in ['llms.txt','en/llms.txt','en/ai-prompt.txt']:

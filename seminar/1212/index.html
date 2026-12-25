@@ -165,5 +165,6 @@ var built=false;function go(){if(!built){built=true;build()}}
 try{setTimeout(go,3000);fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){var d=r.headers.get('Date');if(d)off=T(d)-Date.now()}).catch(function(){}).then(go)}catch(e){go()}
 })();
 </script>
+<script defer src="/assets/ga.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
 </body></html>
