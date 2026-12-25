@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>開発の実績と使える言語｜株式会社CHIERO</title><meta name="description" content="Web サイト、iPhone・Android のアプリ、業務の自動化。使える言語と開発環境を、自社で作って公開している実物と一緒に並べています。"><link rel="canonical" href="https://chiero.jp/works/dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="株式会社CHIERO"><meta property="og:title" content="開発の実績と使える言語｜株式会社CHIERO"><meta property="og:description" content="Web サイト、iPhone・Android のアプリ、業務の自動化。使える言語と開発環境を、自社で作って公開している実物と一緒に並べています。"><meta property="og:url" content="https://chiero.jp/works/dev/"><meta property="og:locale" content="ja_JP"><meta name="theme-color" content="#ffffff"><link rel="icon" href="/assets/renewal/favicon.svg" type="image/svg+xml"><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>対応できる言語と開発の実績｜株式会社CHIERO</title><meta name="description" content="Java・Python・PHP・TypeScript・Swift ほかに対応。Web サイト、業務システム、iPhone・Android のアプリ、業務の自動化を、公開中の実物と一緒にご紹介します。"><link rel="canonical" href="https://chiero.jp/works/dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="株式会社CHIERO"><meta property="og:title" content="対応できる言語と開発の実績｜株式会社CHIERO"><meta property="og:description" content="Java・Python・PHP・TypeScript・Swift ほかに対応。Web サイト、業務システム、iPhone・Android のアプリ、業務の自動化を、公開中の実物と一緒にご紹介します。"><meta property="og:url" content="https://chiero.jp/works/dev/"><meta property="og:locale" content="ja_JP"><meta name="theme-color" content="#ffffff"><link rel="icon" href="/assets/renewal/favicon.svg" type="image/svg+xml"><style>
 :root{--red:#e60012;--ink:#0e0e0e;--sub:#565656;--soft:#f5f4f1;--line:#dcdad5;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
 body{margin:0;color:var(--ink);background:#fff;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;line-height:1.8;font-size:16px;overflow-wrap:anywhere}
@@ -22,12 +22,11 @@ section.b{padding:72px 0}.soft{background:var(--soft)}.dark{background:var(--ink
 h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0 0 10px;font-weight:800}
 .sub{color:var(--sub);margin-bottom:32px;max-width:44em}.dark .sub{color:#c9c9c9}
 h3{font-size:20px;line-height:1.5;margin:0;font-weight:800}
-.lang{width:100%;border-collapse:collapse}
-.lang th,.lang td{text-align:left;vertical-align:top;padding:20px 24px 20px 0;border-top:1px solid #3b3b3b}
-.lang tr:last-child th,.lang tr:last-child td{border-bottom:1px solid #3b3b3b}
-.lang thead th{font-size:13px;font-weight:500;color:#b5b5b5;padding:0 0 10px;border:0}
-.lang tbody th{font-family:var(--mono);font-size:22px;line-height:1.5;font-weight:600;width:27%}
-.nw{white-space:nowrap}.lang td a{display:inline-block;padding:3px 0}.lang td{width:36%}.lang td:last-child{color:#dedede}
+.langs{border-bottom:1px solid #3b3b3b}
+.lg{display:grid;grid-template-columns:17em 1fr;gap:12px 40px;border-top:1px solid #3b3b3b;padding:26px 0}
+.ltags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}.ltags li{font-family:var(--mono);font-size:22px;font-weight:600;line-height:1.5}
+.fw{margin-top:6px;color:#dedede}.ex{margin-top:8px;font-size:15px;color:#dedede}.ex b{color:#b5b5b5;font-weight:500;margin-right:12px}.ex a{display:inline-block;padding:3px 0;color:#fff}
+.chips .more{border-color:transparent;padding-left:4px;font-family:inherit}.nw{white-space:nowrap}
 .env{display:grid;gap:0 40px;grid-template-columns:1fr 1fr;margin:0}
 .env div{border-top:2px solid var(--ink);padding:18px 0 30px}
 .env dt{font-weight:800;font-size:18px;margin-bottom:10px}.env dd{margin:0}
@@ -55,34 +54,24 @@ h3{font-size:20px;line-height:1.5;margin:0;font-weight:800}
 footer{border-top:1px solid var(--line);font-size:13px;color:var(--sub)}footer .wrap{padding-top:18px;padding-bottom:30px;display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-top:36px;padding-bottom:48px}.phones{max-width:440px;margin:0 auto}.apps{grid-template-columns:1fr;max-width:480px;margin:0 auto}.give{grid-template-columns:1fr}section.b{padding:52px 0}.list li{grid-template-columns:1fr}}
 @media(max-width:640px){nav{gap:14px;font-size:13px}.brand{font-size:17px}.env,.two{grid-template-columns:1fr}
-.lang thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lang,.lang tbody,.lang tr,.lang th,.lang td{display:block;width:auto}
-.lang tbody tr{border-top:1px solid #3b3b3b;padding:18px 0}.lang tbody tr:last-child{border-bottom:1px solid #3b3b3b}.lang tbody th,.lang tbody td,.lang tr:last-child th,.lang tr:last-child td{border:0;padding:0}.lang tbody th,.lang tbody td{width:auto}.lang tbody th{margin-bottom:4px}.lang td:last-child{font-size:14px;margin-top:6px}.lang td:last-child::before{content:"使った物：";color:#b5b5b5}}
+.lg{grid-template-columns:1fr;padding:22px 0}.ltags{gap:2px 18px}.ltags li{font-size:20px}.ex b{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="https://chiero.jp/" aria-label="株式会社CHIERO">CHIER<b>O</b></a><nav aria-label="ページの中"><a href="#lang">言語</a><a href="#env">開発環境</a><a href="#apps">アプリ</a><a href="#code">コード</a></nav></div></header>
 <main>
-<div class="wrap hero"><div><h1>Web もアプリも<br>自動化も、<br><em>動く実物</em>で<br>お見せします</h1><p class="lead">株式会社CHIERO の開発の実績です。設計から公開まで自社で行い、今も動かしています。IT と Web の仕事は2017年からです。</p>
-<ul class="chips" aria-label="使える言語"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Swift</li><li>HTML / CSS</li><li>Google Apps Script</li><li>SQL</li></ul></div>
+<div class="wrap hero"><div><h1>Web もアプリも<br>自動化も、<br><em>動く実物</em>で<br>お見せします</h1><p class="lead">画面の3つは、自社で設計から公開まで行ったアプリです。Java や Python をはじめ、主要な言語に幅広く対応します。IT と Web の仕事は2017年からです。</p>
+<ul class="chips" aria-label="対応できる言語"><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>PHP</li><li>C#</li><li>Go</li><li>Ruby</li><li>Swift</li><li>Kotlin</li><li>Dart</li><li>SQL</li><li class="more"><a href="#lang">すべて見る</a></li></ul></div>
 <div class="phones"><img src="img/bousaicle.webp" alt="防災アプリ「ボウサイクル」の画面" width="480" height="1040"><img src="img/neko.webp" alt="習慣のアプリ「ねこ習慣」の画面" width="480" height="1040"><img src="img/giri.webp" alt="ゲーム「ギリ提出」の画面" width="480" height="1043"></div></div>
 
-<section class="b dark" id="lang"><div class="wrap"><h2>使える言語</h2><p class="sub">下の実物で、実際に使っている言語だけを載せています。</p>
-<table class="lang"><thead><tr><th scope="col">言語</th><th scope="col">作れる物</th><th scope="col">使った物</th></tr></thead><tbody>
-<tr><th scope="row">JavaScript</th><td>動きのある画面、ブラウザのゲーム、申込フォームの受付の仕組み</td><td><a href="https://chiero.jp/games/giri/">ギリ提出のウェブ版</a>、<a href="https://chiero.jp/video-edit/">申込フォーム</a></td></tr>
-<tr><th scope="row">TypeScript</th><td>入力や計算の多い Web アプリ</td><td><a href="https://chiero.jp/bousaicle/">ボウサイクル</a></td></tr>
-<tr><th scope="row">Python</th><td>データの収集と集計、CSV・Excel への書き出し、定期の自動処理、LINE Bot</td><td><a href="#code">データ収集と LINE Bot のコード</a>、<a href="#daily" class="nw">社内の自動処理</a></td></tr>
-<tr><th scope="row">Swift</th><td>iPhone のアプリ</td><td><a href="#apps">ギリ提出の iPhone 版</a></td></tr>
-<tr><th scope="row">HTML / CSS</th><td>会社のサイト、紹介ページ。スマホと PC の両方に合わせます</td><td><a href="https://chiero.jp/">chiero.jp</a>、<a href="https://chiero.jp/tokoyo/">常世</a></td></tr>
-<tr><th scope="row">Google Apps Script</th><td>Google フォームとスプレッドシートの自動化</td><td><a href="#code">回答の整理と通知のコード</a></td></tr>
-<tr><th scope="row">SQL</th><td>申込などのデータの保存と取り出し</td><td><a href="https://chiero.jp/video-edit/">申込フォーム</a></td></tr>
-</tbody></table></div></section>
+<section class="b dark" id="lang"><div class="wrap"><h2>対応できる言語</h2><p class="sub">作りたい物や、今お使いの仕組みに合わせて選びます。一覧にない言語も、ご相談ください。</p><div class="langs"><div class="lg"><h3>Web サイトと Web アプリ</h3><div><ul class="ltags"><li>JavaScript</li><li>TypeScript</li><li>HTML / CSS</li></ul><p class="fw">React、Next.js、Vue.js、Nuxt、Tailwind CSS</p><p class="ex"><b>公開中の実物</b><a href="https://chiero.jp/bousaicle/">ボウサイクル</a>（TypeScript）、<a href="https://chiero.jp/games/giri/">ギリ提出のウェブ版</a>（JavaScript）、<a href="https://chiero.jp/">chiero.jp</a></p></div></div><div class="lg"><h3>業務システムとサーバー</h3><div><ul class="ltags"><li>Java</li><li>PHP</li><li>C#</li><li>Go</li><li>Ruby</li><li>Python</li><li>JavaScript</li></ul><p class="fw">Spring Boot、Laravel、ASP.NET Core、Ruby on Rails、Django、FastAPI、Node.js</p><p class="ex"><b>公開中の実物</b><a href="https://chiero.jp/video-edit/">申込フォーム</a>（JavaScript）</p></div></div><div class="lg"><h3>スマホアプリ</h3><div><ul class="ltags"><li>Swift</li><li>Kotlin</li><li>Dart</li><li>TypeScript</li></ul><p class="fw">SwiftUI、Jetpack Compose、Flutter、React Native</p><p class="ex"><b>公開中の実物</b><a href="#apps">ギリ提出の iPhone 版</a>（Swift）、<a href="https://chiero.jp/neko-habit/">ねこ習慣</a>（React Native）</p></div></div><div class="lg"><h3>自動化とデータの整理</h3><div><ul class="ltags"><li>Python</li><li>Google Apps Script</li><li>VBA</li><li>SQL</li><li>R</li><li>Shell</li></ul><p class="fw">pandas、openpyxl、Excel、Google スプレッドシート</p><p class="ex"><b>公開中の実物</b><a href="#code">データ収集のコード</a>（Python）、<a href="#code">回答の整理のコード</a>（Google Apps Script）</p></div></div><div class="lg"><h3>AI を組み込んだ仕組み</h3><div><ul class="ltags"><li>Python</li><li>TypeScript</li></ul><p class="fw">Claude API、OpenAI API、Gemini API、社内の資料から答える検索</p></div></div><div class="lg"><h3>速さが要る処理や、専用のツール</h3><div><ul class="ltags"><li>C</li><li>C++</li><li>Rust</li></ul><p class="fw">CMake、Cargo</p></div></div></div></div></section>
 
 <section class="b" id="env"><div class="wrap"><h2>開発環境と道具</h2><p class="sub">作る所から、試験、公開まで。やり取りは GitHub でも、ファイルの受け渡しでも進められます。</p>
 <dl class="env">
-<div><dt>画面を作る</dt><dd><ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Canvas</li><li>PWA</li></ul><p>PWA は、ホーム画面に置けて、通信がない時も開ける Web アプリの形です。</p></dd></div>
-<div><dt>スマホアプリを作る</dt><dd><ul class="tags"><li>React Native / Expo</li><li>SwiftUI</li><li>Xcode</li></ul><p>App Store と Google Play での公開、アプリ内購入まで行っています。</p></dd></div>
-<div><dt>受付やデータの保存</dt><dd><ul class="tags"><li>Node.js</li><li>Cloudflare Workers</li><li>Cloudflare D1 / SQLite</li><li>FastAPI</li></ul><p>入力の確認、保存、メールの自動送信、外部サービスとの連携を受け持つ部分です。</p></dd></div>
-<div><dt>試験と公開</dt><dd><ul class="tags"><li>GitHub Actions</li><li>pytest</li><li>Vitest</li><li>XCTest</li></ul><p>コードを変えるたびに、自動で試験が走る形を作れます。</p></dd></div>
-<div><dt>データの収集と書き出し</dt><dd><ul class="tags"><li>requests</li><li>Beautiful Soup</li><li>openpyxl</li></ul><p>Web の一覧を集めて、CSV や Excel にまとめます。</p></dd></div>
+<div><dt>画面を作る</dt><dd><ul class="tags"><li>React</li><li>Next.js</li><li>Vue.js</li><li>Vite</li><li>Tailwind CSS</li><li>WordPress</li><li>PWA</li></ul><p>PWA は、ホーム画面に置けて、通信がない時も開ける Web アプリの形です。</p></dd></div>
+<div><dt>スマホアプリを作る</dt><dd><ul class="tags"><li>React Native / Expo</li><li>SwiftUI</li><li>Flutter</li><li>Jetpack Compose</li><li>Xcode</li></ul><p>自社のアプリでは、App Store と Google Play での公開、アプリ内購入まで行っています。</p></dd></div>
+<div><dt>データを保存する</dt><dd><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>MongoDB</li><li>Redis</li><li>Firebase</li><li>Supabase</li></ul><p>扱う量と使い方に合わせて選びます。今あるデータベースにもつなげます。</p></dd></div>
+<div><dt>動かす場所</dt><dd><ul class="tags"><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Cloudflare</li><li>Vercel</li><li>Docker</li></ul><p>自社の申込の受付は、Cloudflare で動かしています。</p></dd></div>
+<div><dt>試験と公開</dt><dd><ul class="tags"><li>GitHub Actions</li><li>pytest</li><li>Vitest</li><li>JUnit</li><li>XCTest</li><li>Playwright</li></ul><p>コードを変えるたびに、自動で試験が走る形を作れます。</p></dd></div>
 <div><dt>手元の環境</dt><dd><ul class="tags"><li>macOS</li><li>Node.js 24</li><li>Python 3.11</li><li>Git / GitHub</li></ul><p>iPhone アプリの書き出しは、GitHub Actions の Mac（Xcode 26）で行います。</p></dd></div>
 </dl></div></section>
 
