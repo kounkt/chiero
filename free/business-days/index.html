@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>営業日計算｜○営業日後はいつ？2027年の祝日・自社の休みに対応｜CHIERO</title>
+<meta name="description" content="「5営業日後はいつ？」をその場で計算します。土日・2026年と2027年の祝日に加えて、年末年始やお盆など自社の休みも除けます。数えた日はカレンダーで確かめられ、相手に送る文もコピーできます。2027年の月ごとの営業日数の表つき。無料・登録なし。">
+<link rel="canonical" href="https://chiero.jp/free/business-days/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="営業日計算（祝日と自社の休みに対応・無料）">
+<meta property="og:description" content="○営業日後はいつか、期間に何営業日あるか。数えた日をカレンダーで確かめられます。">
+<meta property="og:url" content="https://chiero.jp/free/business-days/">
+<meta property="og:image" content="https://chiero.jp/free/business-days/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/business-days/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="営業日の計算。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="営業日計算（祝日と自社の休みに対応・無料）">
+<meta name="twitter:description" content="○営業日後はいつか、期間に何営業日あるか。数えた日をカレンダーで確かめられます。">
+<meta name="twitter:image" content="https://chiero.jp/free/business-days/og.jpg">
+<meta name="twitter:image:alt" content="営業日の計算。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/business-days/#app","name":"営業日の計算","url":"https://chiero.jp/free/business-days/","description":"「5営業日後はいつ？」をその場で計算します。土日・2026年と2027年の祝日に加えて、年末年始やお盆など自社の休みも除けます。数えた日はカレンダーで確かめられ、相手に送る文もコピーできます。2027年の月ごとの営業日数の表つき。無料・登録なし。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-26","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/business-days/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"営業日の計算","item":"https://chiero.jp/free/business-days/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/business-days/#faq","mainEntity":[{"@type":"Question","name":"5営業日後とは、いつの事ですか？","acceptedAnswer":{"@type":"Answer","text":"この道具の初めの設定では、次の営業日を1日目として数えた5日目です。土日と祝日が休みで、間に祝日が無ければ、月曜から5営業日後は次の週の月曜です。"}},{"@type":"Question","name":"当日を1日目に数える事はできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。「起点の日が1日目」を選んでください。起点の日が休みの時は、次に開く日を1日目にします。「○営業日前」でさかのぼる時は、その前の開く日を1日目にします。"}},{"@type":"Question","name":"2028年の日付は計算できますか？","acceptedAnswer":{"@type":"Answer","text":"まだできません。2028年の祝日が公表されていないためです。公表された祝日だけで計算しています。"}},{"@type":"Question","name":"振替休日も入っていますか？","acceptedAnswer":{"@type":"Answer","text":"はい。2027年は、3月21日の春分の日が日曜なので、3月22日の月曜が休みです。"}},{"@type":"Question","name":"自社の休みは、次に開いた時も残りますか？","acceptedAnswer":{"@type":"Answer","text":"「休みの設定を、この端末に覚えておく」に印をつけた時だけ、お使いの端末の中に残します。印を外すと消えます。"}},{"@type":"Question","name":"入力した内容は、どこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。計算は、お使いの端末の中で行います。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],input[type=time],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;min-width:44px;text-align:center;border:1px solid #9fb2ca;border-radius:9px;padding:8px 12px;line-height:1.6;background:#fff}
+.pick input:checked+span{background:#16385e;border-color:#16385e;color:#fff;font-weight:700}
+#cand button[aria-pressed=true]{background:#16385e;border-color:#16385e;color:#fff}.pick input:focus-visible+span{outline:3px solid #276bcb;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+#view{display:block;width:100%;height:auto;border:1px solid #d6dfe9;border-radius:10px;background:#fff}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#err,#err2{color:#952b15;font-weight:700;margin:12px 0 0;background:#fdeeea;border-radius:9px;padding:12px}#msg{color:#0b614c;margin:12px 0 0;font-weight:700}#err:empty,#err2:empty,#msg:empty{display:none}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.jump{display:none;margin:4px 0 0}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}@media(max-width:800px){.jump{display:block}}
+#care:empty,#care2:empty{display:none}#care,#care2{color:#6b4700;background:#fff4d6;border-radius:9px;padding:9px 12px}
+#paper{display:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.tool{grid-template-columns:1fr;gap:0}.preview{position:static}}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.nav b{text-align:center}
+#sampleMsg{color:#16385e;background:#edf4ff;border-radius:9px;padding:9px 12px;margin:0 0 10px}
+#nav{flex-wrap:nowrap}#nav *{white-space:nowrap}@media(max-width:480px){#save{grid-column:1/-1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}.chips li{background:#e3ebf6;color:#153967;border-radius:99px;padding:3px 12px;font-weight:700}
+.more{border:1px solid #c0ccdb;border-radius:12px;margin:0;padding:0 14px}.more summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-weight:700;cursor:pointer;list-style:none;padding:9px 0}.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"＋";color:#1751ad;font-size:20px;line-height:1}.more[open] summary::before{content:"−"}.more summary small{font-weight:400}.more[open]{padding-bottom:16px}
+.shot{display:block;width:100%;max-width:420px;height:auto;border:1px solid #d6dfe9;border-radius:10px}.ex{background:#f3f7fc;border-radius:9px;padding:12px;white-space:pre-wrap;margin:6px 0 14px}
+.tbl{overflow-x:auto}.num td,.num th{white-space:nowrap}@media(max-width:480px){.num th,.num td{font-size:14px;padding:7px 6px}}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #ccd5e0;padding:8px 9px;text-align:left;vertical-align:top}thead th{background:#e9eff7}tbody th{white-space:nowrap}
+#dock{display:none}@media(max-width:800px){html{scroll-padding-bottom:96px}
+#dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:2px solid #16385e;padding:8px 4% calc(8px + env(safe-area-inset-bottom))}
+#dock a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;min-height:58px}#dock img{width:auto;max-width:82px;height:56px;object-fit:contain;border:1px solid #ccd5e0;border-radius:4px;flex:none;background:#fff}
+#dock span{flex:1;min-width:0;line-height:1.45}#dock b,#dock small{display:block}#dock small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#dock.bad small{color:#952b15;font-weight:700}
+#dock i{font-style:normal;font-weight:700;background:#1751ad;color:#fff;border-radius:9px;padding:10px 13px;flex:none;line-height:1.4}}
+.fe,#err{color:#952b15;font-weight:700;margin:8px 0 14px;background:#fdeeea;border-radius:9px;padding:12px}.fe:empty,#tip:empty,#care:empty{display:none}
+textarea.in{display:block;width:100%;min-height:150px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:10px 12px;font:inherit;font-weight:400;color:inherit;margin-top:4px;resize:vertical}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0 -6px}.week span{min-width:0;padding-inline:0}
+#tip{color:#16385e;background:#edf4ff;border-radius:9px;padding:9px 12px;margin:0 0 10px}
+@media print{html,body{background:#fff;margin:0}body>*:not(#paper){display:none!important}#paper{display:block}#paper svg{display:block;break-after:page}#paper svg:last-child{break-after:auto}}
+.big{font-size:clamp(25px,6.6vw,34px);font-weight:800;line-height:1.4;margin:2px 0 4px}.big:empty{display:none}
+.rest{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}.rest button{padding:9px 11px}@media(max-width:480px){.rest{grid-template-columns:1fr 1fr;border-bottom:1px solid #d6dfe9;padding-bottom:10px}.rest button{grid-column:1/-1;justify-self:end;min-width:88px}}
+.cal{margin:16px 0 0}.cal h3{margin:0 0 4px}.cal table{table-layout:fixed}.cal th,.cal td{text-align:center;padding:3px 0;height:44px;vertical-align:middle;line-height:1.25;font-size:15px}.cal thead th{height:28px;font-size:13px}
+.cal td small{display:block;font-size:12px;color:inherit;line-height:1.2}.cal .n{background:#e3f1e8;font-weight:700}.cal .x{background:#e6eaf0;color:#59677a}.cal .h{background:#fbe6e2;color:#952b15}.cal .o{background:#fff1ca;color:#6b4700}.cal .s{outline:2px solid #16385e;outline-offset:-3px}.cal .g{background:#1751ad;color:#fff;font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:8px 0 0;font-size:14px}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-2px;border:1px solid #b9c4d2}
+#line{min-height:110px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main>
+<h1><span>5営業日後は、いつ？</span><span>自社の休みも除いて計算。</span></h1>
+<p>日付と日数を入れると、答えの日と曜日が出ます。どの日を数えて、どの日を飛ばしたかを、カレンダーで確かめられます。</p>
+<ul class="chips"><li>無料</li><li>登録なし</li><li>2027年の祝日に対応</li></ul>
+
+<div class="tool">
+<section class="card" aria-labelledby="t1">
+<h2 id="t1">何を調べますか</h2>
+<fieldset><legend>調べたい事</legend><div class="pick"><label><input type="radio" name="mode" value="after" checked autocomplete="off"><span>○営業日後</span></label><label><input type="radio" name="mode" value="before" autocomplete="off"><span>○営業日前</span></label><label><input type="radio" name="mode" value="between" autocomplete="off"><span>間の営業日数</span></label></div></fieldset>
+<div class="two"><label class="f"><span id="fromT">起点の日</span><input type="date" id="from" autocomplete="off"></label>
+<label class="f" id="nBox">営業日の数<input type="text" id="n" inputmode="numeric" maxlength="3" value="5" autocomplete="off"></label><label class="f" id="toBox" hidden>最後の日<input type="date" id="to" autocomplete="off"></label></div><p class="fe" id="e_from"></p>
+<fieldset id="oneBox"><legend>1日目の数え方</legend><div class="pick"><label><input type="radio" name="one" value="next" checked autocomplete="off"><span><em id="oneA" style="font-style:normal">次の営業日</em>が1日目</span></label><label><input type="radio" name="one" value="same" autocomplete="off"><span>起点の日が1日目</span></label></div></fieldset>
+<fieldset><legend>毎週の休み</legend><div class="pick week" id="weekly"><label><input type="checkbox" value="0" checked autocomplete="off"><span>日</span></label><label><input type="checkbox" value="1" autocomplete="off"><span>月</span></label><label><input type="checkbox" value="2" autocomplete="off"><span>火</span></label><label><input type="checkbox" value="3" autocomplete="off"><span>水</span></label><label><input type="checkbox" value="4" autocomplete="off"><span>木</span></label><label><input type="checkbox" value="5" autocomplete="off"><span>金</span></label><label><input type="checkbox" value="6" checked autocomplete="off"><span>土</span></label></div><p class="fe" id="e_week"></p>
+<label class="check" style="margin-top:6px"><input type="checkbox" id="hol" checked autocomplete="off"><span>祝日も休み</span></label></fieldset>
+<fieldset style="margin-bottom:0"><legend>自社の休み　<small style="font-weight:400">年末年始は12/29〜1/3で入ります。足した後で直せます</small></legend><div class="pick" style="margin:6px 0 10px"><button id="ny" type="button">年末年始を足す</button><button id="add" type="button">ほかの休みを足す</button></div><div id="rests"></div><p class="fe" id="e_rest"></p>
+<label class="check" style="margin-top:8px"><input type="checkbox" id="keep" autocomplete="off"><span>休みの設定を、この端末に覚えておく</span></label></fieldset>
+</section>
+<section class="card preview" aria-labelledby="t2">
+<h2 id="t2">答え</h2>
+<p class="big" id="big" role="status"></p><p id="sub"></p><p id="err" role="alert"></p>
+<div id="ok"><div id="cals"></div>
+<ul class="key"><li><i style="background:#e3f1e8"></i>数えた日</li><li><i style="background:#1751ad"></i>答えの日</li><li><i style="background:#e6eaf0"></i>毎週の休み</li><li><i style="background:#fbe6e2"></i>祝日</li><li><i style="background:#fff1ca"></i>自社の休み</li></ul>
+<h3>相手に送る文</h3><label><small>直してからコピーできます</small><textarea class="in" id="line"></textarea></label><div class="acts"><button class="main" id="copy" type="button">文をコピー</button></div><p class="hint" id="msg" role="status"></p></div>
+</section>
+</div>
+
+<aside class="card offer" aria-labelledby="t3">
+<h2 id="t3"><span>納期や支払日を</span><span>自動で出す道具を作ります</span></h2>
+<p>この計算の道具は、CHIEROが作りました。注文の一覧に、自社の休みを除いた納期を自動で入れる。期限が近い物を毎朝知らせる。そんな専用の道具を、ご相談のうえで作ります。</p>
+<p>メールには「何を入れると、何が出てほしいか」を1行書いてください。</p>
+<a class="go" href="mailto:info@chiero.jp?subject=%E5%B0%82%E7%94%A8%E3%81%AE%E9%81%93%E5%85%B7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する（info@chiero.jp）</a><br><a class="go" href="/go/t007/">ほかに作った物を見る →</a>
+</aside>
+
+<section class="card">
+<h2>使い方</h2>
+<ol>
+<li>「○営業日後」「○営業日前」「間の営業日数」から選びます。</li>
+<li>起点の日と、営業日の数を入れます。</li>
+<li>毎週の休みを選びます。初めは土日と祝日が休みです。</li>
+<li>年末年始やお盆など、自社の休みを足します。</li>
+<li>カレンダーで数えた日を確かめ、相手に送る文をコピーします。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>答えの見本</h2>
+<img class="shot" src="/free/business-days/sample.jpg" width="1208" height="1036" loading="lazy" alt="答えの見本。12月28日から5営業日後は2027年1月8日の金曜。12月29日から1月3日までが自社の休みで、数えた日に1から5の番号が付いたカレンダー">
+<p class="hint">12月28日から5営業日後を、12月29日〜1月3日を自社の休みにして計算した例です。</p>
+</section>
+
+<section class="card">
+<h2>2027年の、月ごとの営業日数</h2>
+<p>「営業日」は土日と祝日を除いた数、「年末年始も休み」は12月29日〜1月3日も除いた数です。</p>
+<div class="tbl"><table class="num"><thead><tr><th>2027年</th><th>日数</th><th>営業日</th><th>年末年始も休み</th></tr></thead><tbody><tr><th>1月</th><td>31日</td><td>19日</td><td>19日</td></tr><tr><th>2月</th><td>28日</td><td>18日</td><td>18日</td></tr><tr><th>3月</th><td>31日</td><td>22日</td><td>22日</td></tr><tr><th>4月</th><td>30日</td><td>21日</td><td>21日</td></tr><tr><th>5月</th><td>31日</td><td>18日</td><td>18日</td></tr><tr><th>6月</th><td>30日</td><td>22日</td><td>22日</td></tr><tr><th>7月</th><td>31日</td><td>21日</td><td>21日</td></tr><tr><th>8月</th><td>31日</td><td>21日</td><td>21日</td></tr><tr><th>9月</th><td>30日</td><td>20日</td><td>20日</td></tr><tr><th>10月</th><td>31日</td><td>20日</td><td>20日</td></tr><tr><th>11月</th><td>30日</td><td>20日</td><td>20日</td></tr><tr><th>12月</th><td>31日</td><td>23日</td><td>20日</td></tr><tr><th>合計</th><td>365日</td><td>245日</td><td>242日</td></tr></tbody></table></div>
+<p class="hint">祝日は、内閣府が公表している2027年の「国民の祝日」です。</p>
+</section>
+
+<section class="card">
+<h2>「営業日」の数え方で、行き違いが起きる所</h2>
+<h3>当日を数えるか、次の日から数えるか</h3>
+<p>「5営業日以内」には、次の営業日を1日目にする数え方と、当日を1日目にする数え方があります。この道具の初めの設定は、次の営業日が1日目です。日付でも伝えると、行き違いが減ります。</p>
+<h3>土曜を数えるか</h3>
+<p>土曜も開いている店や運送の会社では、土曜を営業日に入れる事があります。相手の休みに合わせて、毎週の休みを選んでください。</p>
+<h3>年末年始とお盆</h3>
+<p>祝日ではないので、会社ごとに違います。例えば12月28日から5営業日後は、12月29日〜1月3日を休みにするかどうかで、3日変わります。</p>
+<h3>契約や法律の期限</h3>
+<p>契約書や役所の期限には、別の数え方が決まっている事があります。その時は、書面か窓口で確かめてください。</p>
+</section>
+
+<section class="card">
+<h2>2027年の祝日</h2>
+<ul><li>1月1日（金）　元日</li><li>1月11日（月）　成人の日</li><li>2月11日（木）　建国記念の日</li><li>2月23日（火）　天皇誕生日</li><li>3月21日（日）　春分の日</li><li>3月22日（月）　休日</li><li>4月29日（木）　昭和の日</li><li>5月3日（月）　憲法記念日</li><li>5月4日（火）　みどりの日</li><li>5月5日（水）　こどもの日</li><li>7月19日（月）　海の日</li><li>8月11日（水）　山の日</li><li>9月20日（月）　敬老の日</li><li>9月23日（木）　秋分の日</li><li>10月11日（月）　スポーツの日</li><li>11月3日（水）　文化の日</li><li>11月23日（火）　勤労感謝の日</li></ul>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>5営業日後とは、いつの事ですか？</h3>
+<p>この道具の初めの設定では、次の営業日を1日目として数えた5日目です。土日と祝日が休みで、間に祝日が無ければ、月曜から5営業日後は次の週の月曜です。</p>
+<h3>当日を1日目に数える事はできますか？</h3>
+<p>はい。「起点の日が1日目」を選んでください。起点の日が休みの時は、次に開く日を1日目にします。「○営業日前」でさかのぼる時は、その前の開く日を1日目にします。</p>
+<h3>2028年の日付は計算できますか？</h3>
+<p>まだできません。2028年の祝日が公表されていないためです。公表された祝日だけで計算しています。</p>
+<h3>振替休日も入っていますか？</h3>
+<p>はい。2027年は、3月21日の春分の日が日曜なので、3月22日の月曜が休みです。</p>
+<h3>自社の休みは、次に開いた時も残りますか？</h3>
+<p>「休みの設定を、この端末に覚えておく」に印をつけた時だけ、お使いの端末の中に残します。印を外すと消えます。</p>
+<h3>入力した内容は、どこかに送られますか？</h3>
+<p>送りません。計算は、お使いの端末の中で行います。</p>
+</section>
+
+<section class="card">
+<h2>次に使う道具</h2>
+<ul class="next">
+<li><a href="/free/holiday-calendar/">年末年始の営業カレンダーを作る</a></li>
+<li><a href="/free/closed-notice/">臨時休業・休講の張り紙を作る</a></li>
+<li><a href="/free/work-mail/">仕事のメールの文を作る</a></li>
+<li><a href="/free/speech-time/">スピーチ原稿の時間を計算する</a></li>
+</ul>
+</section>
+<p class="hint" style="margin-top:20px">作成・更新：株式会社CHIERO　<time datetime="2026-12-26">2026年12月26日</time></p>
+</main>
+<div id="dock" hidden><a href="#t2"><span><b id="dockT">できあがり</b><small id="dockS"></small></span><i>見る・コピー</i></a></div>
+<footer>入力した内容は送信しません。道具を使い始めた事と、コピーをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='business-days';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),DAY=864e5;
+const ts=s=>Date.parse(s+'T00:00:00Z'),pick=n=>document.querySelector('input[name='+n+']:checked').value;
+// 画像を作れない見えない文字を除く
+const safe=s=>[...s.replace(/[\u000b\u000c]/g,' ').replace(/[\u0000-\u0008\u000e-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\ufeff\ufffe\uffff]/g,'')].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join('').trim(),val=id=>safe($(id).value);
+const clean=s=>safe(s).replace(/[\t　 ]+/g,' ').trim(),num=id=>{const t=$(id).value.normalize('NFKC').replace(/,/g,'').trim();return /^\d+$/.test(t)?+t:NaN};
+const blank=id=>!$(id).value.trim();
+const now=new Date(),iso=t=>new Date(t).toISOString().slice(0,10),TODAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const WD='日月火水木金土',jd=t=>{const d=new Date(t);return d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日'},jw=t=>jd(t)+'（'+WD[new Date(t).getUTCDay()]+'）';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let begun=false;function touched(){if(!begun){begun=true;dispatchEvent(new Event('tool-start'))}}
+function exported(){touched();dispatchEvent(new Event('tool-export'))}
+async function copyOut(id,ok){const a=$(id);let y=false;try{await navigator.clipboard.writeText(a.value);y=true}catch{a.focus();a.select();try{y=document.execCommand('copy')}catch{}}
+  exported();$(ok).textContent=y?'コピーしました。':'コピーできませんでした。文を長く押して選んでください。'}
+const HOL={"2026-01-01":"元日","2026-01-12":"成人の日","2026-02-11":"建国記念の日","2026-02-23":"天皇誕生日","2026-03-20":"春分の日","2026-04-29":"昭和の日","2026-05-03":"憲法記念日","2026-05-04":"みどりの日","2026-05-05":"こどもの日","2026-05-06":"休日","2026-07-20":"海の日","2026-08-11":"山の日","2026-09-21":"敬老の日","2026-09-22":"休日","2026-09-23":"秋分の日","2026-10-12":"スポーツの日","2026-11-03":"文化の日","2026-11-23":"勤労感謝の日","2027-01-01":"元日","2027-01-11":"成人の日","2027-02-11":"建国記念の日","2027-02-23":"天皇誕生日","2027-03-21":"春分の日","2027-03-22":"休日","2027-04-29":"昭和の日","2027-05-03":"憲法記念日","2027-05-04":"みどりの日","2027-05-05":"こどもの日","2027-07-19":"海の日","2027-08-11":"山の日","2027-09-20":"敬老の日","2027-09-23":"秋分の日","2027-10-11":"スポーツの日","2027-11-03":"文化の日","2027-11-23":"勤労感謝の日"};
+const LO=ts('2026-01-01'),HI=ts('2027-12-31'),md=t=>{const d=new Date(t);return (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日'},mw=t=>md(t)+'（'+WD[new Date(t).getUTCDay()]+'）';
+let state={},rests=[],lineTouched=false;
+$('from').value=TODAY;$('to').value=iso(ts(TODAY)+30*DAY);
+try{const k=JSON.parse(localStorage.getItem('chiero-business-days')||'null');if(k&&Array.isArray(k.rests)&&Array.isArray(k.week)){rests=k.rests.filter(r=>Array.isArray(r)&&r.length===2&&r.every(x=>typeof x==='string'&&/^(\d{4}-\d\d-\d\d)?$/.test(x))).slice(0,12);$('keep').checked=true;$('hol').checked=k.hol!==false;document.querySelectorAll('#weekly input').forEach(x=>x.checked=k.week.includes(+x.value))}}catch{}
+function drawRests(){$('rests').innerHTML=rests.map((r,i)=>'<div class="rest"><label>最初の日<input type="date" data-i="'+i+'" data-k="0" value="'+r[0]+'" autocomplete="off"></label><label>最後の日<input type="date" data-i="'+i+'" data-k="1" value="'+r[1]+'" autocomplete="off"></label><button type="button" data-del="'+i+'" aria-label="'+(i+1)+'つ目の休みを消す">消す</button></div>').join('');$('add').disabled=rests.length>=12}
+function kind(t,s){const d=iso(t);for(const [a,b] of s.rests)if(t>=a&&t<=b)return 'o';if(s.hol&&HOL[d])return 'h';return s.week.includes(new Date(t).getUTCDay())?'x':''}
+function calc(){
+  const s={mode:pick('mode'),from:ts($('from').value),to:ts($('to').value),n:num('n'),one:pick('one'),hol:$('hol').checked,week:[...document.querySelectorAll('#weekly input:checked')].map(x=>+x.value),rests:[],err:'',at:'',marks:new Map(),skip:{x:0,h:[],o:0}};
+  const bad=(at,e)=>{s.at=at;s.err=e;return s},btw=s.mode==='between',out='祝日が公表されている、2026年1月1日から2027年12月31日までで計算します。';
+  const lack=[!Number.isFinite(s.from)&&(btw?'最初の日':'起点の日'),btw&&!Number.isFinite(s.to)&&'最後の日',!btw&&blank('n')&&'営業日の数'].filter(Boolean);if(lack.length){s.todo=lack.join('と')+'を入れると、答えが出ます。';return s}
+  if(s.from<LO||s.from>HI||btw&&s.to>HI)return bad('from',out+'「年」を確かめてください。');
+  if(btw&&s.to<s.from)return bad('from','最後の日が、最初の日より前になっています。');
+  if(!btw&&!(s.n>=1&&s.n<=400))return bad('from','営業日の数は、1から400までの数字で入れてください。');
+  if(s.week.length>6)return bad('week','毎週の休みが7日とも選ばれています。営業する曜日の印を外してください。');
+  for(const [i,r] of rests.entries()){let a=ts(r[0]),b=ts(r[1]);if(!Number.isFinite(a)&&!Number.isFinite(b))continue;if(!Number.isFinite(a))a=b;if(!Number.isFinite(b))b=a;if(b<a)return bad('rest',(i+1)+'つ目の休みは、最後の日が最初の日より前です。');s.rests.push([a,b])}
+  const see=t=>{const k=kind(t,s);if(k==='x')s.skip.x++;else if(k==='h')s.skip.h.push(t);else if(k==='o')s.skip.o++;return !k};
+  let c=0;s.closed=!btw&&s.one==='same'&&!!kind(s.from,s);
+  if(btw){for(let t=s.from;t<=s.to;t+=DAY)if(see(t))s.marks.set(t,++c);s.count=c;s.lo=s.from;s.hi=s.to}
+  else{const d=s.mode==='after'?DAY:-DAY;let t=s.from;if(s.one==='next')t+=d;
+    for(;;t+=d){if(t<LO||t>HI)return bad('from','答えの日が、計算できる範囲の外です。'+out);if(see(t)){s.marks.set(t,++c);if(c===1)s.first=t;if(c===s.n)break}}
+    s.goal=t;s.lo=Math.min(t,s.from);s.hi=Math.max(t,s.from)}
+  return s}
+const list=a=>a.join('、');
+function why(s){const L=[];if(s.week.length)L.push(s.week.length===2&&s.week.includes(0)&&s.week.includes(6)?'土日':list(s.week.map(i=>WD[i]))+'曜日');if(s.hol)L.push('祝日');
+  const M=[];for(const [a,b] of s.rests.filter(([a,b])=>b>=s.lo&&a<=s.hi).sort((p,q)=>p[0]-q[0])){const l=M[M.length-1];if(l&&a<=l[1]+DAY)l[1]=Math.max(l[1],b);else M.push([a,b])}
+  const yr=t=>new Date(t).getUTCFullYear(),far=M.length>1&&yr(M[0][0])!==yr(M[M.length-1][0]),f=far?jd:md,R=M.map(([a,b])=>a===b?f(a):f(a)+'〜'+md(b));if(R.length)L.push('当社の休み（'+list(R)+'）');return L.length?L.join('・')+'を除いて数えています。':'休みを除かずに数えています。'}
+function months(s){const a=new Date(s.lo),b=new Date(s.hi),H=[];let y=a.getUTCFullYear(),m=a.getUTCMonth(),k=0;
+  for(;Date.UTC(y,m,1)<=s.hi;m++,k++){if(m>11){m=0;y++}if(k>=24)break;
+    const f=Date.UTC(y,m,1),e=new Date(Date.UTC(y,m+1,0)).getUTCDate(),w=new Date(f).getUTCDay();let h='',row='<td></td>'.repeat(w);
+    for(let d=1;d<=e;d++){const t=f+(d-1)*DAY,k2=kind(t,s),n=s.marks.get(t),inn=t>=s.lo&&t<=s.hi,cl=[t===s.goal?'g':n?'n':k2,t===s.from&&s.mode!=='between'?'s':''].filter(Boolean).join(' '),nm=HOL[iso(t)]&&s.hol?HOL[iso(t)]:'';
+      const say=n?n+'営業日目':t===s.from&&s.mode!=='between'?'起点':k2==='o'?'自社の休み':k2==='h'?nm:k2==='x'?'休み':'';
+      row+='<td'+(cl?' class="'+cl+'"':'')+(say?' aria-label="'+(m+1)+'月'+d+'日 '+say+'"':'')+'>'+d+(n||t===s.from&&s.mode!=='between'?'<small>'+(n?n+(t===s.goal?'日目':''):'起点')+'</small>':'')+'</td>';
+      if((w+d)%7===0||d===e){if(d===e)row+='<td></td>'.repeat((7-(w+d)%7)%7);h+='<tr>'+row+'</tr>';row=''}}
+    H.push('<div class="cal"><h3>'+y+'年'+(m+1)+'月</h3><table><thead><tr>'+[...WD].map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+h+'</tbody></table></div>')}
+  return H}
+function render(){
+  const b=pick('mode')==='between';$('nBox').hidden=$('oneBox').hidden=b;$('toBox').hidden=!b;$('fromT').textContent=b?'最初の日':'起点の日';$('oneA').textContent=pick('mode')==='before'?'前の営業日':'次の営業日';
+  state=calc();const s=state,bad=!!s.err;$('err').textContent=s.err;for(const p of document.querySelectorAll('.fe'))p.textContent=p.id==='e_'+s.at?s.err:'';$('ok').hidden=bad||!!s.todo;$('msg').textContent='';nyLabel();if(s.todo){$('big').textContent='';$('sub').textContent=s.todo;s.big='答え';return}
+  if(bad){$('big').textContent=$('sub').textContent='';s.big='答え';return}
+  const K=[s.skip.x&&'毎週の休み'+s.skip.x+'日',s.skip.h.length&&'祝日'+s.skip.h.length+'日（'+list(s.skip.h.slice(0,4).map(t=>md(t)+' '+HOL[iso(t)]))+(s.skip.h.length>4?' ほか':'')+'）',s.skip.o&&'自社の休み'+s.skip.o+'日'].filter(Boolean),sk=K.length?'飛ばした日：'+list(K)+'。':'飛ばした日はありません。';
+  let L;if(b){s.big=s.count+'営業日';s.done=md(s.from)+'〜'+md(s.to);$('sub').textContent=mw(s.from)+'から'+mw(s.to)+'まで。両方の日を含みます。'+sk;L=mw(s.from)+'から'+mw(s.to)+'までは、'+s.count+'営業日です。\n'+why(s)}
+  else{const h=s.mode==='after'?'後':'前';s.big=jw(s.goal);s.done=md(s.from)+(s.one==='same'?'を1日目に'+s.n+'営業日目':'から'+s.n+'営業日'+h);$('sub').textContent=(s.closed?mw(s.from)+'は休みなので、'+mw(s.first)+'を1日目として、'+s.n+'営業日目'+(h==='前'?'（さかのぼり）':''):mw(s.from)+(s.one==='same'?'を1日目として、'+s.n+'営業日目'+(h==='前'?'（さかのぼり）':''):'から'+s.n+'営業日'+h))+'です。'+sk;
+    L=(s.closed?mw(s.from)+'は休みのため、'+mw(s.first)+'を1日目として'+(h==='前'?'さかのぼり、':'')+s.n+'営業日目は、':mw(s.from)+(s.one==='same'?'を1日目として'+(h==='前'?'さかのぼり、':'')+s.n+'営業日目は、':'から'+s.n+'営業日'+h+'は、'))+mw(s.goal)+'です。\n'+why(s)}
+  $('big').textContent=s.big;const M=months(s);$('cals').innerHTML=M.length>3?M.slice(0,1).join('')+'<details class="more" style="margin-top:14px"><summary>間の月を見る <small>'+(M.length-2)+'か月</small></summary>'+M.slice(1,-1).join('')+'</details>'+M[M.length-1]:M.join('');$('line').value=L;
+  try{if($('keep').checked)localStorage.setItem('chiero-business-days',JSON.stringify({rests,week:s.week,hol:s.hol}));else localStorage.removeItem('chiero-business-days')}catch{}}
+document.querySelector('.tool').addEventListener('input',e=>{if(e.target.id==='line')return;touched();const d=e.target.dataset;if(d&&d.i)rests[+d.i][+d.k]=e.target.value;render()});
+$('rests').addEventListener('click',e=>{const i=e.target.dataset.del;if(i===undefined)return;rests.splice(+i,1);drawRests();render();$('add').focus()});
+$('add').onclick=()=>{touched();rests.push(['','']);drawRests();render();$('rests').querySelector('.rest:last-child input').focus()};
+// 計算する期間にかかる年末年始を、全部足す
+function nyList(){const s=state,f=Number.isFinite(s.from)?s.from:ts(TODAY),d=new Date(f),Y=d.getUTCFullYear(),y=(s.mode==='before'?d.getUTCMonth()<6:f<=ts(Y+'-01-03'))?Y-1:Y,L=[];
+  if(s.lo!==undefined&&s.lo<s.hi)for(let k=2025;k<=2027;k++)if(ts(k+1+'-01-03')>=s.lo&&ts(k+'-12-29')<=s.hi)L.push(k);return (L.length?L:[y]).map(k=>[k+'-12-29',(k+1)+'-01-03'])}
+const nyNew=()=>nyList().filter(r=>!rests.some(x=>x[0]===r[0]&&x[1]===r[1]));
+function nyLabel(){const N=nyNew(),b=$('ny');b.disabled=!N.length||rests.length+N.length>12;b.textContent=N.length?N.map(r=>r[0].slice(0,4)+'〜'+r[1].slice(2,4)+'年').join('と')+'の年末年始を足す':'年末年始は入っています'}
+$('ny').onclick=()=>{touched();for(const r of nyNew()){const e=rests.findIndex(x=>!x[0]&&!x[1]);if(e>=0)rests[e]=r;else rests.push(r)}drawRests();render()};
+$('copy').onclick=()=>copyOut('line','msg');
+drawRests();render();
+
+</script>
+<script>
+(()=>{const d=$('dock'),v=$('view'),im=d.querySelector('img'),form=document.querySelector('.tool>section'),res=$('t2').parentElement,seen=new Set();
+  const sync=()=>{const e=$('err').textContent;d.classList.toggle('bad',!!e);
+    if(im){im.hidden=v.hidden||!v.getAttribute('src');if(!im.hidden&&im.src!==v.src)im.src=v.src}
+    if(state.big)$('dockT').textContent=state.big;
+    $('dockS').textContent=e||state.todo||($('sampleMsg')&&!$('sampleMsg').hidden?'いまは見本です。入れると変わります':typeof begun!=='undefined'&&begun?state.done||'この内容で保存できます':'入れると、すぐ変わります')};
+  const mo=new MutationObserver(sync);for(const x of [v,$('err'),$('sampleMsg'),$('big'),$('fitMsg'),$('tip')])if(x)mo.observe(x,{attributes:true,childList:true});
+  new IntersectionObserver(L=>{for(const x of L)x.isIntersecting?seen.add(x.target):seen.delete(x.target);d.hidden=!seen.has(form)||seen.has(res)},{rootMargin:'0px 0px -110px'}).observe(form);
+  new IntersectionObserver(L=>{for(const x of L)x.isIntersecting?seen.add(x.target):seen.delete(x.target);d.hidden=!seen.has(form)||seen.has(res)},{rootMargin:'0px 0px -30%'}).observe(res);
+  // たたんだ欄にまちがいが在る時は開く
+  const m=document.querySelector('.more');if(m)new MutationObserver(()=>{if(m.querySelector('p.fe:not(:empty)'))m.open=true}).observe(form,{childList:true,subtree:true});
+  sync();
+})();
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>タイムコード計算｜複数行の尺を合計・29.97ドロップフレーム対応｜CHIERO</title>
+<meta name="description" content="動画のタイムコードを何行でもまとめて足し算できます。イン点とアウト点を並べると尺を出し、目標の長さとの差も分かります。23.976・24・25・29.97（ドロップ／ノンドロップ）・30・59.94・60fpsに対応。無料・登録なし。">
+<link rel="canonical" href="https://chiero.jp/free/timecode/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="タイムコード計算（複数行の合計・ドロップフレーム対応）">
+<meta property="og:description" content="行を貼るだけで尺を合計。目標の長さまで、あと何秒何コマかが分かります。">
+<meta property="og:url" content="https://chiero.jp/free/timecode/">
+<meta property="og:image" content="https://chiero.jp/free/timecode/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/timecode/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="タイムコードの計算。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="タイムコード計算（複数行の合計・ドロップフレーム対応）">
+<meta name="twitter:description" content="行を貼るだけで尺を合計。目標の長さまで、あと何秒何コマかが分かります。">
+<meta name="twitter:image" content="https://chiero.jp/free/timecode/og.jpg">
+<meta name="twitter:image:alt" content="タイムコードの計算。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/timecode/#app","name":"タイムコードの計算","url":"https://chiero.jp/free/timecode/","description":"動画のタイムコードを何行でもまとめて足し算できます。イン点とアウト点を並べると尺を出し、目標の長さとの差も分かります。23.976・24・25・29.97（ドロップ／ノンドロップ）・30・59.94・60fpsに対応。無料・登録なし。","applicationCategory":"MultimediaApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-26","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/timecode/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"タイムコードの計算","item":"https://chiero.jp/free/timecode/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/timecode/#faq","mainEntity":[{"@type":"Question","name":"編集ソフトのタイムコードを、そのまま貼れますか？","acceptedAnswer":{"@type":"Answer","text":"はい。00:00:10:00 や 00:00:10;00 の形なら、そのまま計算できます。"}},{"@type":"Question","name":"00:01:00;00 を入れると、存在しないと出ます。なぜですか？","acceptedAnswer":{"@type":"Answer","text":"29.97fpsのドロップフレームでは、毎分の頭で「;00」と「;01」の番号を飛ばすためです。00:00:59;29 の次は 00:01:00;02 です。ノンドロップの映像なら、フレームレートの欄を切り替えてください。"}},{"@type":"Question","name":"コマの無い「1:23」も計算できますか？","acceptedAnswer":{"@type":"Answer","text":"「1:23:00」のように、コマまで入れてください。3つに区切った行は「分:秒:コマ」として読みます。"}},{"@type":"Question","name":"字幕ファイルの時間も貼れますか？","acceptedAnswer":{"@type":"Answer","text":"「00:00:01,000」のようなミリ秒の形は読めません。コマで書いた形に直してください。"}},{"@type":"Question","name":"引き算はできますか？","acceptedAnswer":{"@type":"Answer","text":"はい。行の頭に「-」をつけると、その分を引きます。「BGM - 00:00:10;00」のように、線の後ろに空白がある時は、区切りの線として読み、引き算にしません。「CM -00:00:10;00」のように番号に直接つけると、引き算になります。CMの時間を抜きたい時などに使えます。"}},{"@type":"Question","name":"入力した内容は、どこかに送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。計算は、お使いの端末の中で行います。画面を閉じると入力は消えます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],input[type=time],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;min-width:44px;text-align:center;border:1px solid #9fb2ca;border-radius:9px;padding:8px 12px;line-height:1.6;background:#fff}
+.pick input:checked+span{background:#16385e;border-color:#16385e;color:#fff;font-weight:700}
+#cand button[aria-pressed=true]{background:#16385e;border-color:#16385e;color:#fff}.pick input:focus-visible+span{outline:3px solid #276bcb;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+#view{display:block;width:100%;height:auto;border:1px solid #d6dfe9;border-radius:10px;background:#fff}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#err,#err2{color:#952b15;font-weight:700;margin:12px 0 0;background:#fdeeea;border-radius:9px;padding:12px}#msg{color:#0b614c;margin:12px 0 0;font-weight:700}#err:empty,#err2:empty,#msg:empty{display:none}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.jump{display:none;margin:4px 0 0}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}@media(max-width:800px){.jump{display:block}}
+#care:empty,#care2:empty{display:none}#care,#care2{color:#6b4700;background:#fff4d6;border-radius:9px;padding:9px 12px}
+#paper{display:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.tool{grid-template-columns:1fr;gap:0}.preview{position:static}}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.nav b{text-align:center}
+#sampleMsg{color:#16385e;background:#edf4ff;border-radius:9px;padding:9px 12px;margin:0 0 10px}
+#nav{flex-wrap:nowrap}#nav *{white-space:nowrap}@media(max-width:480px){#save{grid-column:1/-1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}.chips li{background:#e3ebf6;color:#153967;border-radius:99px;padding:3px 12px;font-weight:700}
+.more{border:1px solid #c0ccdb;border-radius:12px;margin:0;padding:0 14px}.more summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-weight:700;cursor:pointer;list-style:none;padding:9px 0}.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"＋";color:#1751ad;font-size:20px;line-height:1}.more[open] summary::before{content:"−"}.more summary small{font-weight:400}.more[open]{padding-bottom:16px}
+.shot{display:block;width:100%;max-width:420px;height:auto;border:1px solid #d6dfe9;border-radius:10px}.ex{background:#f3f7fc;border-radius:9px;padding:12px;white-space:pre-wrap;margin:6px 0 14px}
+.tbl{overflow-x:auto}.num td,.num th{white-space:nowrap}@media(max-width:480px){.num th,.num td{font-size:14px;padding:7px 6px}}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #ccd5e0;padding:8px 9px;text-align:left;vertical-align:top}thead th{background:#e9eff7}tbody th{white-space:nowrap}
+#dock{display:none}@media(max-width:800px){html{scroll-padding-bottom:96px}
+#dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:2px solid #16385e;padding:8px 4% calc(8px + env(safe-area-inset-bottom))}
+#dock a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;min-height:58px}#dock img{width:auto;max-width:82px;height:56px;object-fit:contain;border:1px solid #ccd5e0;border-radius:4px;flex:none;background:#fff}
+#dock span{flex:1;min-width:0;line-height:1.45}#dock b,#dock small{display:block}#dock small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#dock.bad small{color:#952b15;font-weight:700}
+#dock i{font-style:normal;font-weight:700;background:#1751ad;color:#fff;border-radius:9px;padding:10px 13px;flex:none;line-height:1.4}}
+.fe,#err{color:#952b15;font-weight:700;margin:8px 0 14px;background:#fdeeea;border-radius:9px;padding:12px}.fe:empty,#tip:empty,#care:empty{display:none}
+textarea.in{display:block;width:100%;min-height:150px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:10px 12px;font:inherit;font-weight:400;color:inherit;margin-top:4px;resize:vertical}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:0 -6px}.week span{min-width:0;padding-inline:0}
+#tip{color:#16385e;background:#edf4ff;border-radius:9px;padding:9px 12px;margin:0 0 10px}
+@media print{html,body{background:#fff;margin:0}body>*:not(#paper){display:none!important}#paper{display:block}#paper svg{display:block;break-after:page}#paper svg:last-child{break-after:auto}}
+.big{font-size:clamp(27px,7.4vw,38px);font-weight:800;line-height:1.35;margin:2px 0 4px;font-variant-numeric:tabular-nums;letter-spacing:.01em}.big:empty{display:none}
+#src{font-family:ui-monospace,Menlo,Consolas,monospace;min-height:190px;white-space:pre;overflow-x:auto}
+#rows td,#rows th{font-variant-numeric:tabular-nums;font-size:14px;padding:7px 6px}#rows td.t{white-space:nowrap}
+#goalMsg{font-weight:700;background:#edf4ff;border-radius:9px;padding:9px 12px}#goalMsg.over{background:#fff4d6;color:#6b4700}#goalMsg:empty{display:none}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main>
+<h1><span>貼るだけで、</span><span>尺の合計が出る。</span></h1>
+<p>タイムコードを1行に1つずつ貼ると、合計が出ます。イン点とアウト点を並べた行は、間の長さを数えます。15秒や60秒など、目標の長さとの差も出ます。</p>
+<ul class="chips"><li>無料</li><li>登録なし</li><li>ドロップフレーム対応</li></ul>
+
+<div class="tool">
+<section class="card" aria-labelledby="t1">
+<h2 id="t1">タイムコードを貼る</h2>
+<label class="f">フレームレート<select id="fps" autocomplete="off"><option value="24000/1001">23.976 fps</option><option value="24">24 fps</option><option value="25">25 fps</option><option value="df30" selected>29.97 fps（ドロップフレーム）</option><option value="30000/1001">29.97 fps（ノンドロップ）</option><option value="30">30 fps</option><option value="50">50 fps</option><option value="df60">59.94 fps（ドロップフレーム）</option><option value="60000/1001">59.94 fps（ノンドロップ）</option><option value="60">60 fps</option></select></label>
+<label class="f">1行に1つ　<small>300行まで。前に名前を書けます</small><textarea class="in" id="src" placeholder="オープニング 00:00:05;00&#10;本編 00:01:00;02 → 00:01:45;10" autocomplete="off" spellcheck="false" autocapitalize="off"></textarea></label><p class="fe" id="e_src"></p>
+<div class="pick" style="margin-bottom:12px"><button id="demo" type="button">例を入れてみる</button><button id="clear" type="button">全部消す</button></div>
+<p class="hint">例　オープニング 00:00:05;00<br>例　本編 00:01:00;02 → 00:01:45;10（イン点 → アウト点）<br>例　-00:00:03;00（行の頭に「-」で引き算）</p>
+<fieldset><legend>目標の長さ</legend><div class="pick"><label><input type="radio" name="goal" value="0" checked autocomplete="off"><span>なし</span></label><label><input type="radio" name="goal" value="15" autocomplete="off"><span>15秒</span></label><label><input type="radio" name="goal" value="30" autocomplete="off"><span>30秒</span></label><label><input type="radio" name="goal" value="60" autocomplete="off"><span>60秒</span></label><label><input type="radio" name="goal" value="180" autocomplete="off"><span>3分</span></label><label><input type="radio" name="goal" value="own" autocomplete="off"><span>ほか</span></label></div><label id="goalBox" style="margin-top:10px" hidden>目標　<small>分:秒</small><input type="text" id="own" maxlength="8" placeholder="例　5:30" autocomplete="off"></label><p class="fe" id="e_goal"></p></fieldset>
+<details class="more"><summary>もっと決める <small>始まりの時間・アウト点の数え方</small></summary>
+<label class="f">始まりのタイムコード　<small>各行の始まる位置に使います</small><input type="text" id="base" maxlength="13" value="00:00:00:00" autocomplete="off"></label><p class="fe" id="e_base"></p>
+<label class="check"><input type="checkbox" id="inc" autocomplete="off"><span>アウト点のコマも数に入れる（1コマ長くなります）</span></label>
+</details>
+</section>
+<section class="card preview" aria-labelledby="t2">
+<h2 id="t2">合計の尺</h2>
+<p class="big" id="big" role="status"></p><p id="sub"></p><p id="goalMsg"></p><p class="hint" id="care"></p><p id="err" role="alert"></p>
+<div id="ok" hidden><div class="tbl"><table id="rows"><thead><tr><th>行</th><th>尺</th><th>始まる位置</th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="main" id="copy" type="button">合計をコピー</button><button id="copyAll" type="button">表をコピー</button></div><p class="hint" id="msg" role="status"></p><label id="outBox" hidden><small>コピーする文</small><textarea class="in" id="out" readonly></textarea></label></div>
+</section>
+</div>
+
+<aside class="card offer" aria-labelledby="t3">
+<h2 id="t3"><span>撮った素材から、</span><span>完成まで任せられます</span></h2>
+<p>尺を合わせる所から、カット・字幕・音の調整まで。CHIEROは動画編集を受けています。素材と「何分にしたいか」が決まっていれば、相談を始められます。</p>
+<a class="go" href="/go/t010/">動画編集のページを見る →</a>
+</aside>
+
+<section class="card">
+<h2>使い方</h2>
+<ol>
+<li>フレームレートを選びます。編集ソフトの、シーケンスの設定と同じ物です。</li>
+<li>タイムコードを1行に1つずつ貼ります。前に「本編」などの名前を書けます。</li>
+<li>イン点とアウト点を並べた行は、間の長さを数えます。</li>
+<li>目標の長さを選ぶと、あと何秒何コマかが出ます。</li>
+<li>合計か、始まる位置つきの表をコピーします。表計算ソフトにそのまま貼れます。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>答えの見本</h2>
+<img class="shot" src="/free/timecode/sample.jpg" width="1208" height="916" loading="lazy" alt="答えの見本。オープニング5秒、本編45秒8コマ、エンディング8秒15コマの合計が00:00:58;23で、60秒まであと1秒7コマと出た画面">
+<p class="hint">3行を足して、目標を60秒にした例です。</p>
+</section>
+
+<section class="card">
+<h2>ドロップフレームとノンドロップの違い</h2>
+<p>29.97fpsの映像は、1秒に30コマより少しだけ少なく進みます。番号を30ずつ数えると、1時間で約3.6秒ずれます。</p>
+<p>ドロップフレームは、このずれを直すために、毎分の頭で番号を2つ飛ばします（0分・10分・20分のような10の倍数の分は飛ばしません）。飛ばすのは番号だけで、映像のコマは消えません。</p>
+<div class="tbl"><table><thead><tr><th></th><th>ドロップ</th><th>ノンドロップ</th></tr></thead><tbody><tr><th>書き方</th><td>00:01:00;02</td><td>00:01:00:00</td></tr><tr><th>実際の時間と</th><td>ほぼ合う</td><td>1時間で約3.6秒ずれる</td></tr><tr><th>よく使う所</th><td>テレビの放送・長い番組</td><td>短い動画・ネット用の動画</td></tr></tbody></table></div>
+<p class="hint">どちらを使うかは、納品先の決まりに合わせてください。</p>
+</section>
+
+<section class="card">
+<h2>秒とコマの早見表</h2>
+<div class="tbl"><table class="num"><thead><tr><th>尺</th><th>24fps</th><th>30fps</th><th>60fps</th></tr></thead><tbody><tr><th>1秒</th><td>24</td><td>30</td><td>60</td></tr><tr><th>15秒</th><td>360</td><td>450</td><td>900</td></tr><tr><th>30秒</th><td>720</td><td>900</td><td>1,800</td></tr><tr><th>60秒</th><td>1,440</td><td>1,800</td><td>3,600</td></tr><tr><th>3分</th><td>4,320</td><td>5,400</td><td>10,800</td></tr><tr><th>10分</th><td>14,400</td><td>18,000</td><td>36,000</td></tr></tbody></table></div><p class="hint">単位はコマです。29.97fpsでも、15秒は450コマ、60秒は1,800コマと、30fpsと同じ数で数えるのがふつうです。ドロップフレームで1分を超える時の「目標の長さ」は、番号がその時間を過ぎる所に合わせます。3分なら 00:03:00;02（5,396コマ）です。</p>
+</section>
+
+<section class="card">
+<h2>尺を合わせる時に、つまずきやすい所</h2>
+<h3>アウト点のコマを数えるか</h3>
+<p>編集ソフトによって、アウト点のコマまで使うか、その手前までかが違います。1か所で1コマ違うと、30か所で1秒ずれます。「もっと決める」で切り替えられます。</p>
+<h3>フレームレートの違う素材</h3>
+<p>24fpsと29.97fpsの素材のタイムコードは、そのままでは足せません。シーケンスに置いた後の番号で計算してください。</p>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>編集ソフトのタイムコードを、そのまま貼れますか？</h3>
+<p>はい。00:00:10:00 や 00:00:10;00 の形なら、そのまま計算できます。</p>
+<h3>00:01:00;00 を入れると、存在しないと出ます。なぜですか？</h3>
+<p>29.97fpsのドロップフレームでは、毎分の頭で「;00」と「;01」の番号を飛ばすためです。00:00:59;29 の次は 00:01:00;02 です。ノンドロップの映像なら、フレームレートの欄を切り替えてください。</p>
+<h3>コマの無い「1:23」も計算できますか？</h3>
+<p>「1:23:00」のように、コマまで入れてください。3つに区切った行は「分:秒:コマ」として読みます。</p>
+<h3>字幕ファイルの時間も貼れますか？</h3>
+<p>「00:00:01,000」のようなミリ秒の形は読めません。コマで書いた形に直してください。</p>
+<h3>引き算はできますか？</h3>
+<p>はい。行の頭に「-」をつけると、その分を引きます。「BGM - 00:00:10;00」のように、線の後ろに空白がある時は、区切りの線として読み、引き算にしません。「CM -00:00:10;00」のように番号に直接つけると、引き算になります。CMの時間を抜きたい時などに使えます。</p>
+<h3>入力した内容は、どこかに送られますか？</h3>
+<p>送りません。計算は、お使いの端末の中で行います。画面を閉じると入力は消えます。</p>
+</section>
+
+<section class="card">
+<h2>次に使う道具</h2>
+<ul class="next">
+<li><a href="/free/video-revisions/">動画の修正の指示をまとめる</a></li>
+<li><a href="/free/chapters/">YouTubeのチャプターを作る</a></li>
+<li><a href="/free/speech-time/">原稿を読む時間を計算する</a></li>
+<li><a href="/free/video-script/">動画の台本を作る</a></li>
+</ul>
+</section>
+<p class="hint" style="margin-top:20px">作成・更新：株式会社CHIERO　<time datetime="2026-12-26">2026年12月26日</time></p>
+</main>
+<div id="dock" hidden><a href="#t2"><span><b id="dockT">できあがり</b><small id="dockS"></small></span><i>見る・コピー</i></a></div>
+<footer>入力した内容は送信しません。道具を使い始めた事と、コピーをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='timecode';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),DAY=864e5;
+const ts=s=>Date.parse(s+'T00:00:00Z'),pick=n=>document.querySelector('input[name='+n+']:checked').value;
+// 画像を作れない見えない文字を除く
+const safe=s=>[...s.replace(/[\u000b\u000c]/g,' ').replace(/[\u0000-\u0008\u000e-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\ufeff\ufffe\uffff]/g,'')].filter(c=>!/^[\ud800-\udfff]$/.test(c)).join('').trim(),val=id=>safe($(id).value);
+const clean=s=>safe(s).replace(/[\t　 ]+/g,' ').trim(),num=id=>{const t=$(id).value.normalize('NFKC').replace(/,/g,'').trim();return /^\d+$/.test(t)?+t:NaN};
+const blank=id=>!$(id).value.trim();
+const now=new Date(),iso=t=>new Date(t).toISOString().slice(0,10),TODAY=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+const WD='日月火水木金土',jd=t=>{const d=new Date(t);return d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日'},jw=t=>jd(t)+'（'+WD[new Date(t).getUTCDay()]+'）';
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let begun=false;function touched(){if(!begun){begun=true;dispatchEvent(new Event('tool-start'))}}
+function exported(){touched();dispatchEvent(new Event('tool-export'))}
+async function copyOut(id,ok){const a=$(id);let y=false;try{await navigator.clipboard.writeText(a.value);y=true}catch{a.focus();a.select();try{y=document.execCommand('copy')}catch{}}
+  exported();$(ok).textContent=y?'コピーしました。':'コピーできませんでした。文を長く押して選んでください。'}
+
+let state={};const DEMO='オープニング 00:00:05:00\n本編 00:01:00:04 → 00:01:45:12\nエンディング 00:00:08:15';
+// ドロップフレーム：毎分の頭で番号を2つ（60コマの時は4つ）飛ばす。10の倍数の分は飛ばさない。映像のコマは落とさない
+const RATE=()=>{const v=$('fps').value,df=v[0]==='d',n=df?+v.slice(2):Math.round(eval2(v));return {df,n,d:df?n/15:0,real:df?n*1000/1001:eval2(v)}};
+function eval2(v){const [a,b]=v.split('/').map(Number);return b?a/b:a}
+function toF(h,m,s,f,r){const M=h*60+m;return (M*60+s)*r.n+f-(r.df?r.d*(M-Math.floor(M/10)):0)}
+function toT(F,r){const neg=F<0;let n=Math.abs(F);if(r.df){const p10=r.n*600-9*r.d,p1=r.n*60-r.d,D=Math.floor(n/p10),M=n%p10;n+=9*r.d*D+(M>=r.n*60?r.d*(Math.floor((M-r.n*60)/p1)+1):0)}
+  const p=x=>String(x).padStart(2,'0'),f=n%r.n,s=Math.floor(n/r.n);return (neg?'-':'')+p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+(r.df?';':':')+p(f)}
+function tc(t,r){const a=t.split(/[:;.]/).map(Number);let [h,m,s,f]=a.length===4?a:[0,...a];
+  if(m>59||s>59)return '分と秒は、59までです';if(f>=r.n)return 'コマの数は、このフレームレートでは'+(r.n-1)+'までです';
+  if(r.df&&s===0&&f<r.d&&m%10)return 'この番号は、ドロップフレームでは飛ばされて存在しません（この時刻の最初の番号は '+[h,m].map(x=>String(x).padStart(2,'0')).join(':')+':00;'+String(r.d).padStart(2,'0')+'）';return toF(h,m,s,f,r)}
+const TC=/\d{1,3}(?:[:;]\d{1,2}){1,2}[:;.]\d{1,2}(?![\d:;])/g,MS=/\d:\d{1,2}(?:[.,]\d{3}(?!\d)|\.\d(?!\d)|,\d{1,2}(?![\d:;]))/;
+function real(F,r){let x=Math.round(Math.abs(F)/r.real*100)/100;const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=(x-h*3600-m*60).toFixed(2).replace(/\.?0+$/,'');return (F<0?'マイナス':'')+(h?h+'時間':'')+(h||m?m+'分':'')+s+'秒'}
+function calc(){
+  const r=RATE(),s={r,rows:[],sum:0,err:'',at:'',todo:'',three:false},bad=(at,e)=>{s.at=at;s.err=e;return s};
+  $('goalBox').hidden=pick('goal')!=='own';
+  const b=(clean($('base').value||'00:00:00:00').normalize('NFKC').match(/^\d{1,2}(?:[:;.]\d{1,2}){3}$/)||[])[0];if(!b)return bad('base','始まりのタイムコードは、00:00:00:00 の形で入れてください。');
+  s.base=tc(b,r);if(typeof s.base==='string')return bad('base','始まりのタイムコード：'+s.base+'。');
+  s.goal=+pick('goal');if(pick('goal')==='own'){const g=clean($('own').value).normalize('NFKC').match(/^(?:(\d{1,3}):)?(\d{1,4})$/);if(!$('own').value.trim())s.goal=0;else if(!g||g[1]!==undefined&&+g[2]>59||!(+(g[1]||0)*60+ +g[2]))return bad('goal','目標の長さは、5:30 のように「分:秒」で入れてください。');else s.goal=+(g[1]||0)*60+ +g[2]}
+  const L=$('src').value.split(/\r?\n/);let k=0;
+  for(const [i,raw] of L.entries()){const t=clean(raw).normalize('NFKC');if(!t)continue;if(++k>300)return bad('src','300行を超えています。分けて計算してください。');
+    const at=(i+1)+'行目「'+(t.length>24?t.slice(0,24)+'…':t)+'」',m=[...t.matchAll(TC)];
+    if(MS.test(t))return bad('src',at+'は、秒より細かい所が小数かミリ秒です。コマで書いた 00:00:10:00 の形にしてください。');
+    if(!m.length)return bad('src',at+'に、タイムコードがありません。00:00:10:00 の形で入れてください。');
+    if(m.length>2)return bad('src',at+'に、タイムコードが3つ以上あります。1行に、尺を1つか、イン点とアウト点の2つにしてください。');
+    const v=[];for(const x of m){if(x[0].split(/[:;.]/).length===3)s.three=true;const q=tc(x[0],r);if(typeof q==='string')return bad('src',at+'：'+q+'。');v.push(q)}
+    const pre=t.slice(0,m[0].index),minus=m.length===1&&/^[-−–]\s*$|\s[-−–]$/.test(pre);let F=v[0];
+    if(m.length===2){F=v[1]-v[0]+($('inc').checked?1:0);if(v[1]<v[0])return bad('src',at+'：アウト点が、イン点より前です。')}
+    s.rows.push({name:pre.replace(/[\s:：,|(\[「\-−–—―]+$/,'').trim(),F:minus?-F:F,line:i+1})}
+  s.empty=!s.rows.length;for(const x of s.rows){x.from=s.base+s.sum;s.sum+=x.F}
+  s.minus=s.rows.filter(x=>x.F<0).length;s.neg=s.rows.some(x=>x.from<0);return s}
+function render(){
+  state=calc();const s=state,r=s.r,bad=!!s.err;$('err').textContent=s.err;for(const p of document.querySelectorAll('.fe'))p.textContent=p.id==='e_'+s.at?s.err:'';$('msg').textContent='';$('goalMsg').textContent=$('care').textContent='';$('outBox').hidden=true;
+  $('demo').disabled=!!$('src').value.trim();$('ok').hidden=bad||s.empty;if(bad){$('big').textContent=$('sub').textContent='';s.big='合計の尺';return}
+  s.big=toT(s.sum,r);$('big').textContent=s.big;if(s.empty){$('sub').textContent='左の欄に貼ると、ここに合計が出ます。';if(matchMedia('(max-width:800px)').matches)$('sub').textContent='上の欄に貼ると、ここに合計が出ます。';return}
+  $('sub').textContent=s.rows.length+'行の合計・'+s.sum.toLocaleString('ja-JP')+'コマ・実際の時間は'+real(s.sum,r)+'です。';
+  if(s.goal){const gm=Math.floor(s.goal/60),G=toF(0,gm,s.goal%60,0,r)+(r.df&&s.goal%60===0&&gm%10?r.d:0),d=G-s.sum,g=$('goalMsg'),nm=s.goal<=60?s.goal+'秒':Math.floor(s.goal/60)+'分'+(s.goal%60?s.goal%60+'秒':''),a=Math.abs(d),sec=Math.floor(a/r.n),t=(sec>59?Math.floor(sec/60)+'分':'')+(sec?sec%60+'秒':'')+a%r.n+'コマ';g.classList.toggle('over',d<0);g.textContent=d===0?nm+'に、ちょうど収まっています。':d>0?nm+'まで、あと'+t+'です。':nm+'を、'+t+'超えています。'}
+  s.done=$('goalMsg').textContent||s.rows.length+'行の合計です';$('care').textContent=(/\d:\d{1,2}\.\d{2}(?!\d)/.test($('src').value.normalize('NFKC'))?'「.」の後ろの2けたは、コマ数として読みました。':'')+(s.three?'3つに区切った行は「分:秒:コマ」として読みました。':'')+(s.minus?'頭に「-」のある'+s.minus+'行は、引いています。':'')+(s.neg?'引き算で、始まる位置がマイナスになる行があります。':'')+(r.df&&/\d:\d\d:\d\d:\d\d/.test($('src').value)?'「:」で書いた行も、ドロップフレームとして計算しました。':'');
+  $('rows').tBodies[0].innerHTML=s.rows.map((x,i)=>'<tr><th>'+esc(x.name||(i+1)+'')+'</th><td class="t">'+toT(x.F,r)+'</td><td class="t">'+toT(x.from,r)+'</td></tr>').join('')}
+document.querySelector('.tool').addEventListener('input',e=>{touched();render()});
+$('demo').onclick=()=>{touched();$('src').value=DEMO;render()};
+$('clear').onclick=()=>{$('src').value='';render();$('src').focus()};
+const fpsName=()=>$('fps').selectedOptions[0].textContent;
+async function put(t){$('out').value=t;$('outBox').hidden=false;await copyOut('out','msg')}
+$('copy').onclick=()=>put(toT(state.sum,state.r));
+$('copyAll').onclick=()=>put(['名前\t尺\t始まる位置',...state.rows.map((x,i)=>(x.name||i+1)+'\t'+toT(x.F,state.r)+'\t'+toT(x.from,state.r)),'合計\t'+toT(state.sum,state.r)+'\t'+fpsName()].join('\n'));
+render();addEventListener('pageshow',()=>setTimeout(render,0));
+
+</script>
+<script>
+(()=>{const d=$('dock'),v=$('view'),im=d.querySelector('img'),form=document.querySelector('.tool>section'),res=$('t2').parentElement,seen=new Set();
+  const sync=()=>{const e=$('err').textContent;d.classList.toggle('bad',!!e);
+    if(im){im.hidden=v.hidden||!v.getAttribute('src');if(!im.hidden&&im.src!==v.src)im.src=v.src}
+    if(state.big)$('dockT').textContent=state.big;
+    $('dockS').textContent=e||state.todo||($('sampleMsg')&&!$('sampleMsg').hidden?'いまは見本です。入れると変わります':typeof begun!=='undefined'&&begun?state.done||'この内容で保存できます':'入れると、すぐ変わります')};
+  const mo=new MutationObserver(sync);for(const x of [v,$('err'),$('sampleMsg'),$('big'),$('fitMsg'),$('tip')])if(x)mo.observe(x,{attributes:true,childList:true});
+  new IntersectionObserver(L=>{for(const x of L)x.isIntersecting?seen.add(x.target):seen.delete(x.target);d.hidden=!seen.has(form)||seen.has(res)},{rootMargin:'0px 0px -110px'}).observe(form);
+  new IntersectionObserver(L=>{for(const x of L)x.isIntersecting?seen.add(x.target):seen.delete(x.target);d.hidden=!seen.has(form)||seen.has(res)},{rootMargin:'0px 0px -30%'}).observe(res);
+  // たたんだ欄にまちがいが在る時は開く
+  const m=document.querySelector('.more');if(m)new MutationObserver(()=>{if(m.querySelector('p.fe:not(:empty)'))m.open=true}).observe(form,{childList:true,subtree:true});
+  sync();
+})();
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
