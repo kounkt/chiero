@@ -85,17 +85,17 @@ footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-h
 <h2 id="t1">日にちを決める</h2>
 <label class="f">教室・お店の名前<input type="text" id="name" maxlength="28" placeholder="例　みなとピアノ教室" autocomplete="off"></label>
 <fieldset><legend>言い方</legend><div class="pick" id="word">
-<label><input type="radio" name="word" value="営業" checked><span>営業</span></label>
-<label><input type="radio" name="word" value="レッスン"><span>レッスン</span></label>
-<label><input type="radio" name="word" value="受付"><span>受付</span></label></div></fieldset>
+<label><input type="radio" name="word" value="営業" checked autocomplete="off"><span>営業</span></label>
+<label><input type="radio" name="word" value="レッスン" autocomplete="off"><span>レッスン</span></label>
+<label><input type="radio" name="word" value="受付" autocomplete="off"><span>受付</span></label></div></fieldset>
 <fieldset><legend>年末年始の休み</legend><div class="two">
-<label>最初の日<input type="date" id="from" value="2026-12-29" min="2026-12-01" max="2027-02-28"></label>
-<label>最後の日<input type="date" id="to" value="2027-01-03" min="2026-12-01" max="2027-02-28"></label></div><p id="err2"></p></fieldset>
+<label>最初の日<input type="date" id="from" value="2026-12-29" min="2026-12-01" max="2027-02-28" autocomplete="off"></label>
+<label>最後の日<input type="date" id="to" value="2027-01-03" min="2026-12-01" max="2027-02-28" autocomplete="off"></label></div><p id="err2"></p></fieldset>
 <fieldset><legend>毎週の定休日</legend><div class="pick" id="weekly"></div>
-<label class="check"><input type="checkbox" id="hol"><span>祝日も休みにする</span></label></fieldset>
+<label class="check"><input type="checkbox" id="hol" autocomplete="off"><span>祝日も休みにする</span></label></fieldset>
 <div class="two">
-<label class="f">最初の週<select id="start"></select></label>
-<label class="f">週の数<select id="weeks"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
+<label class="f">最初の週<select id="start" autocomplete="off"></select></label>
+<label class="f">週の数<select id="weeks" autocomplete="off"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
 
 <h2>1日ずつ変える</h2>
 <p class="hint">種類を選んでから、日付を押します。○は<span id="openWord">営業</span>の日、「振替」は休みの代わりに開く日です。</p>
@@ -108,18 +108,18 @@ footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-h
 <label class="f">時短の日の時間<input type="text" id="shortHours" maxlength="24" placeholder="10〜15時" autocomplete="off"></label></div>
 <label class="f">ひとこと　<small>60字まで</small><input type="text" id="note" maxlength="60" placeholder="休み中の連絡先など" autocomplete="off"></label>
 <fieldset style="margin-bottom:0"><legend>色</legend><div class="pick" id="color">
-<label><input type="radio" name="color" value="navy" checked><span>紺</span></label>
-<label><input type="radio" name="color" value="red"><span>朱</span></label>
-<label><input type="radio" name="color" value="green"><span>松</span></label>
-<label><input type="radio" name="color" value="ink"><span>墨</span></label></div></fieldset>
+<label><input type="radio" name="color" value="navy" checked autocomplete="off"><span>紺</span></label>
+<label><input type="radio" name="color" value="red" autocomplete="off"><span>朱</span></label>
+<label><input type="radio" name="color" value="green" autocomplete="off"><span>松</span></label>
+<label><input type="radio" name="color" value="ink" autocomplete="off"><span>墨</span></label></div></fieldset>
 </section>
 
 <section class="card preview" aria-labelledby="t2">
 <h2 id="t2">できあがり</h2>
 <div class="pick" id="size" role="group" aria-label="画像の大きさ" style="margin-bottom:12px">
-<label><input type="radio" name="size" value="post" checked><span>投稿</span></label>
-<label><input type="radio" name="size" value="story"><span>ストーリーズ</span></label>
-<label><input type="radio" name="size" value="a4"><span>A4</span></label></div>
+<label><input type="radio" name="size" value="post" checked autocomplete="off"><span>投稿</span></label>
+<label><input type="radio" name="size" value="story" autocomplete="off"><span>ストーリーズ</span></label>
+<label><input type="radio" name="size" value="a4" autocomplete="off"><span>A4</span></label></div>
 <img id="view" alt="">
 <p id="err" role="alert"></p>
 <div class="acts"><button class="main" id="save" type="button">画像を保存する</button><button id="print" type="button">A4で印刷する</button><button id="share" type="button" hidden>画像を送る・投稿する</button></div>
@@ -212,12 +212,12 @@ const md=t=>{const d=new Date(t);return (d.getUTCMonth()+1)+'月'+d.getUTCDate()
 const pick=n=>document.querySelector('input[name='+n+']:checked').value;
 let edits=new Map(),state=null;
 
-for(let i=1;i<8;i++){const d=i%7,l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+d+'"><span>'+WD[d]+'</span>';$('weekly').append(l)}
+for(let i=1;i<8;i++){const d=i%7,l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+d+'" autocomplete="off"><span>'+WD[d]+'</span>';$('weekly').append(l)}
 for(let t=ts('2026-11-30');t<=ts('2027-01-04');t+=7*DAY){const o=new Option(iso(t).slice(5).replace(/^0/,'').replace('-0','/').replace('-','/')+'の週',iso(t));o.selected=iso(t)==='2026-12-21';$('start').add(o)}
 function brushes(){
   $('openWord').textContent=pick('word');
   const old=document.querySelector('input[name=brush]:checked')?.value||'off';
-  $('brush').replaceChildren(...Object.keys(KIND).map(k=>{const l=document.createElement('label');l.innerHTML='<input type="radio" name="brush" value="'+k+'"'+(k===old?' checked':'')+'><span></span>';l.lastChild.textContent=k==='open'?pick('word'):KIND[k];return l}));
+  $('brush').replaceChildren(...Object.keys(KIND).map(k=>{const l=document.createElement('label');l.innerHTML='<input type="radio" name="brush" value="'+k+'"'+(k===old?' checked':'')+' autocomplete="off"><span></span>';l.lastChild.textContent=k==='open'?pick('word'):KIND[k];return l}));
 }
 function groups(list){
   const out=[];for(const t of list){const g=out[out.length-1];g&&t-g[1]===DAY?g[1]=t:out.push([t,t])}
@@ -365,6 +365,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').va
 try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})&&matchMedia('(pointer:coarse)').matches)$('share').hidden=false}catch{}
 $('share').onclick=async()=>{const size=pick('size');try{await navigator.share({files:[new File([await blobOf(size)],fname(size),{type:'image/png'})]});exported()}catch(e){if(e.name!=='AbortError')$('msg').textContent='この端末では送れませんでした。「画像を保存する」をお使いください。'}};
 brushes();render();
+addEventListener('pageshow',()=>setTimeout(()=>{brushes();render()},0));
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
 </body></html>
