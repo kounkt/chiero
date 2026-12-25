@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>スピーチ原稿の時間を測る（無料）自分の読む速さで計算｜CHIERO</title>
+<meta name="description" content="スピーチ・発表・ナレーションの原稿が何分かかるかを、文字数と読む速さから計算します。自分の速さを測って当てはめられます。段落ごとの時間の目印を付けて印刷でき、練習用のタイマーも使えます。無料・登録不要。原稿は外へ送りません。">
+<link rel="canonical" href="https://chiero.jp/free/speech-time/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="スピーチ原稿の時間を測る（無料）自分の読む速さで計算">
+<meta property="og:description" content="原稿を貼ると、何分かかるかと、段落ごとの時間の目印が出ます。練習用のタイマーつき。">
+<meta property="og:url" content="https://chiero.jp/free/speech-time/">
+<meta property="og:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:secure_url" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="スピーチ原稿の時間を測る（無料）自分の読む速さで計算">
+<meta name="twitter:description" content="原稿を貼ると、何分かかるかと、段落ごとの時間の目印が出ます。練習用のタイマーつき。">
+<meta name="twitter:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta name="twitter:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],input[type=time],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;min-width:44px;text-align:center;border:1px solid #9fb2ca;border-radius:9px;padding:8px 12px;line-height:1.6;background:#fff}
+.pick input:checked+span{background:#16385e;border-color:#16385e;color:#fff;font-weight:700}
+#cand button[aria-pressed=true]{background:#16385e;border-color:#16385e;color:#fff}.pick input:focus-visible+span{outline:3px solid #276bcb;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:10px -6px 0}
+#days b{text-align:center;font-size:14px;color:#475c74}
+#days button{min-height:60px;padding:4px 1px;font-size:14px;line-height:1.4;font-weight:400;border-color:#c0ccdb}
+#days button strong{display:block;font-size:16px;white-space:nowrap}#days button strong.m{font-size:13px;line-height:22px;letter-spacing:-.03em}
+#days .off{background:#dfe5ed}#days .short{background:#fff1ca}#days .online{background:#ddf0fb}#days .move{background:#dff5e6}
+#days .hol strong{color:#b3261e}
+#view{display:block;width:100%;height:auto;border:1px solid #d6dfe9;border-radius:10px;background:#fff}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#err,#err2{color:#952b15;font-weight:700;margin:12px 0 0;background:#fdeeea;border-radius:9px;padding:12px}#msg{color:#0b614c;margin:12px 0 0;font-weight:700}#err:empty,#err2:empty,#msg:empty{display:none}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+.jump{display:none;margin:4px 0 0}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}@media(max-width:800px){.jump{display:block}}
+#care:empty,#care2:empty{display:none}#care,#care2{color:#6b4700;background:#fff4d6;border-radius:9px;padding:9px 12px}
+#paper{display:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.tool{grid-template-columns:1fr;gap:0}.preview{position:static}}
+#src{display:block;width:100%;min-height:260px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;font-weight:400;color:inherit;margin-top:4px;resize:vertical}
+input[type=number]{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400}
+#big{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.3;color:#16385e;margin:0}#fitMsg{font-weight:700;margin:6px 0 0}#fitMsg.over{color:#952b15}
+#list{list-style:none;margin:14px 0 0;padding:0}#list li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:10px 8px;border-top:1px solid #d6dfe9;border-radius:6px}
+#list b{color:#1751ad;font-variant-numeric:tabular-nums}#list span{white-space:pre-wrap}#list li.now{background:#fff1ca}
+#clock{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;margin:0 0 8px}
+#sample{background:#f3f7fc;border-radius:9px;padding:12px;white-space:pre-wrap;margin:8px 0}
+#prac.on{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;border-radius:0;border-width:2px 0 0;border-color:#16385e;background:#fff;display:flex;align-items:center;justify-content:center;gap:20px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#prac.on h3,#prac.on .hint,#prac.on #runMsg{display:none}#prac.on #clock{margin:0}#list li{scroll-margin:24px 0 110px}
+.box{border:1px solid #d6dfe9;border-radius:12px;padding:12px;margin:10px 0 0}
+#paper h2{font-size:15pt;margin:0 0 2mm}#paper p{margin:0 0 5mm;font-size:11pt}#paper div{display:grid;grid-template-columns:18mm 1fr;gap:4mm;padding:2.6mm 0;border-top:.3mm solid #999;font-size:15pt;line-height:1.75;break-inside:avoid}#paper div span{white-space:pre-wrap}#paper div b{font-variant-numeric:tabular-nums}
+@media print{@page{size:A4 portrait;margin:15mm}html,body{background:#fff;margin:0;color:#000}body>*:not(#paper){display:none!important}#paper{display:block}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main>
+<h1><span>この原稿、</span><span>読むと何分？</span></h1>
+<p>スピーチ・発表・ナレーションの原稿を貼ると、かかる時間が出ます。自分の読む速さを測って当てはめ、段落ごとの時間の目印を付けて印刷できます。無料・登録不要です。原稿は外へ送りません。</p>
+
+<div class="tool">
+<section class="card" aria-labelledby="t1">
+<h2 id="t1">原稿と速さ</h2>
+<label class="f">原稿　<small>2万字まで</small><textarea id="src" placeholder="ここに原稿を貼ります。段落のあいだを1行あけると、その段落ごとに時間が出ます。" autocomplete="off" spellcheck="false"></textarea></label>
+<p id="err2"></p><p class="jump"><a href="#t2">かかる時間を見る ↓</a></p>
+<fieldset><legend>目標の時間　<small style="font-weight:400">なくても使えます</small></legend><div class="two">
+<label>分<input type="number" id="tm" min="0" max="120" step="1" inputmode="numeric" autocomplete="off"></label>
+<label>秒<input type="number" id="tsec" min="0" max="59" step="1" inputmode="numeric" autocomplete="off"></label></div></fieldset>
+<fieldset><legend>読む速さ</legend><div class="pick">
+<label><input type="radio" name="sp" value="300" checked autocomplete="off"><span>ふつう</span></label>
+<label><input type="radio" name="sp" value="250" autocomplete="off"><span>ゆっくり</span></label>
+<label><input type="radio" name="sp" value="350" autocomplete="off"><span>速め</span></label>
+<label><input type="radio" name="sp" value="own" autocomplete="off"><span>自分で決める</span></label></div>
+<label id="cpmBox" style="margin-top:10px" hidden>1分に読む字数<input type="number" id="cpm" min="100" max="800" step="1" value="300" inputmode="numeric" autocomplete="off"></label>
+<p class="hint">ふつうは1分300字、ゆっくりは250字、速めは350字で計算します。よく使われる目安です。</p>
+<div class="box"><h3 style="margin-top:0">自分の速さを測る</h3>
+<p class="hint">原稿の初めの所を、本番と同じつもりで声に出して読みます。</p>
+<p id="sample" hidden></p>
+<button id="meas" type="button">測る所を出す</button>
+<p id="measMsg" role="status" style="margin:8px 0 0"></p></div></fieldset>
+<label class="f" style="margin-bottom:0">段落のあいだの間<select id="gap" autocomplete="off"><option value="0">とらない</option><option value="1" selected>1秒</option><option value="2">2秒</option><option value="3">3秒</option></select></label>
+</section>
+
+<section class="card preview" style="position:static" aria-labelledby="t2">
+<h2 id="t2">かかる時間</h2>
+<p id="big">0分0秒</p>
+<p id="fitMsg" role="status"></p>
+<p class="hint" id="info">原稿を貼ると、ここに時間が出ます。</p>
+<p id="err" role="alert"></p>
+<div class="acts"><button class="main" id="print" type="button">時間の目印つきで印刷する</button><button id="copy" type="button">目印つきの原稿をコピー</button></div>
+<p id="msg" role="status"></p>
+<div class="box" id="prac"><h3 style="margin-top:0">練習する</h3>
+<p class="hint">始めると、いま読んでいるはずの段落に色が付きます。</p>
+<p id="clock">0:00</p><button id="run" type="button">始める</button>
+<p id="runMsg" role="status" style="margin:8px 0 0"></p></div>
+<ol id="list" aria-label="時間の目印つきの原稿"></ol>
+</section>
+</div>
+
+<aside class="card offer" aria-labelledby="t3">
+<h2 id="t3"><span>読んだ録音が1本あれば、</span><span>動画にして渡せます</span></h2>
+<p>会社やお店の説明の原稿なら、読んだ声をスマホで録音して送ってください。図解・字幕・効果音・音楽を付けたYouTubeの動画に、CHIEROが編集します。顔を出さなくても作れます。</p>
+<a class="go" href="/go/t005/">録音から作った動画の見本を見る →</a>
+</aside>
+
+<section class="card">
+<h2>使い方</h2>
+<ol>
+<li>原稿を貼ります。段落のあいだは1行あけます。</li>
+<li>目標の時間があれば入れます。足りない字数か、けずる字数が出ます。</li>
+<li>「自分の速さを測る」で、原稿の初めの所を声に出して読みます。その速さで計算し直します。</li>
+<li>「始める」を押して、色の付く段落に合わせて練習します。</li>
+<li>時間の目印つきで印刷して、本番に持っていきます。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>時間どおりに終えるために</h2>
+<h3>目安の字数より、自分の速さで決める</h3>
+<p>1分300字は目安です。同じ人でも、緊張すると速くなり、広い会場ではゆっくりになります。声に出して1回測ると、原稿の長さを決めやすくなります。</p>
+<h3>まん中の目印を覚えておく</h3>
+<p>終わりの時間だけを見ていると、遅れに気づくのが最後になります。まん中の段落が何分何秒かを見ておくと、途中で直せます。</p>
+<h3>けずる所を、先に決めておく</h3>
+<p>長くなりそうな時は、読まなくても話が通る段落に印を付けておきます。当日は、そこを飛ばします。</p>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>貼った原稿は、どこかに送られますか？</h3>
+<p>送りません。計算は、お使いの端末の中で行います。画面を閉じると原稿は消えます。声も録音しません。</p>
+<h3>字数は、何を数えていますか？</h3>
+<p>空白と改行のほかは、句読点も含めて1字と数えます。数字や英語は、読むと字数より長くかかる事があります。「2026年」のような所が多い原稿は、測った速さを使ってください。</p>
+<h3>段落に分けていない原稿でも使えますか？</h3>
+<p>はい。改行ごとに分けます。長い段落は、文の切れ目で分けて目印を付けます。</p>
+<h3>スライドを使う発表でも使えますか？</h3>
+<p>使えます。スライドを替える時間や、質問の時間は入りません。その分を引いて目標の時間を入れてください。</p>
+</section>
+
+<section class="card">
+<h2>次に使う道具</h2>
+<ul class="next">
+<li><a href="/free/video-script/">解説動画の台本を作る</a></li>
+<li><a href="/mini/clip/">ショート動画の台本の文字数を計算する</a></li>
+<li><a href="/free/certificate/">修了証・受講証明書をまとめて作る</a></li>
+</ul>
+</section>
+</main>
+<footer>入力した内容は送信しません。道具を使い始めた事と、印刷・コピー・練習のどれかをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、Cloudflareの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='speech-time';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),pick=n=>document.querySelector('input[name='+n+']:checked').value,MAX=20000;
+const count=s=>[...s.replace(/\s/g,'')].length;
+const mmss=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const jp=s=>{s=Math.round(s);const m=Math.floor(s/60),h=Math.floor(m/60);return (h?h+'時間':'')+(h||m?m%60+'分':'')+s%60+'秒'};
+// 段落に分ける。1行あきが在ればそこで、無ければ改行で。長い段落は文の切れ目で分ける
+function split(t){
+  t=t.replace(/\r\n?/g,'\n');const blocks=(/\n[ \t　]*\n/.test(t.trim())?t.split(/\n[ \t　]*\n+/):t.split('\n')).map(b=>b.trim()).filter(Boolean),out=[];
+  for(const b of blocks){
+    if(count(b)<=220){out.push({t:b,end:true});continue}
+    const S=b.match(/[^。！？!?\n]*[。！？!?\n]+[」』）)]*|[^。！？!?\n]+$/g)||[b];let cur='';const part=[];
+    for(const x of S){if(cur&&count(cur+x)>170){part.push(cur);cur=''}cur+=x}
+    if(cur.trim()){if(part.length&&count(cur)<40)part[part.length-1]+=cur;else part.push(cur)}
+    part.forEach((p,i)=>out.push({t:p.trim(),end:i===part.length-1}));
+  }
+  return out;
+}
+let state=null,run=null,mode=null;
+function speed(){const v=pick('sp');return v==='own'?Number($('cpm').value):+v}
+function calc(){
+  const text=$('src').value,n=count(text),cpm=speed(),gap=+$('gap').value,tm=$('tm').value.trim(),tc=$('tsec').value.trim(),s={n,cpm,gap,rows:[],total:0,target:null,err:''};
+  if($('tm').validity.badInput||$('tsec').validity.badInput||(tm&&!/^\d+$/.test(tm))||(tc&&!/^\d+$/.test(tc))||+tm>120||+tc>59)s.err='目標の時間は、分が0〜120、秒が0〜59の数字で入れてください。';
+  else if(!(Number.isInteger(cpm)&&cpm>=100&&cpm<=800))s.err='1分に読む字数は、100〜800の整数で入れてください。';
+  else if(n>MAX)s.err='原稿が'+n.toLocaleString('ja-JP')+'字あります。2万字までに分けてください。';
+  if((tm||tc)&&(+tm||+tc))s.target=+tm*60+ +tc;
+  if(s.err||!n)return s;
+  let at=0;const P=split(text);
+  P.forEach((p,i)=>{const c=count(p.t);s.rows.push({t:p.t,at,c});at+=c/cpm*60;if(p.end&&i<P.length-1)at+=gap});
+  s.total=at;return s;
+}
+function fitText(s){
+  if(s.target===null||!s.n||s.err)return ['',false];
+  const d=Math.round(s.total)-s.target,c=Math.round(Math.abs(d)*s.cpm/60);
+  return d>0?['目標より'+jp(d)+'長いです。約'+c+'字けずると収まります。',true]:d<0?['目標まで、あと'+jp(-d)+'あります。約'+c+'字ふやせます。',false]:['目標の時間とちょうど同じです。',false];
+}
+function render(){
+  stopRun(false);$('clock').textContent='0:00';$('runMsg').textContent='';
+  $('cpmBox').hidden=pick('sp')!=='own';
+  state=calc();const s=state,off=!!s.err||!s.n,[f,over]=fitText(s);
+  $('err').textContent=$('err2').textContent=s.err;$('big').hidden=!!s.err;$('big').textContent=s.n?'約'+jp(s.total):'0分0秒';
+  $('fitMsg').textContent=f;$('fitMsg').className=over?'over':'';$('msg').textContent='';
+  $('info').hidden=!!s.err;$('info').textContent=s.n?s.n.toLocaleString('ja-JP')+'字・1分に'+s.cpm+'字で計算。読む速さが1割変わると、'+jp(s.total-(s.n/s.cpm*60)*(1-1/1.1))+'〜'+jp(s.total+(s.n/s.cpm*60)*(1/.9-1))+'になります。':'原稿を貼ると、ここに時間が出ます。';
+  for(const id of ['print','copy','run'])$(id).disabled=off;$('prac').hidden=off;
+  $('list').replaceChildren(...s.rows.map(r=>{const l=document.createElement('li'),b=document.createElement('b'),t=document.createElement('span');b.textContent=mmss(r.at);t.textContent=r.t;l.append(b,t);return l}));
+}
+// 自分の速さを測る
+function sampleText(){
+  const t=$('src').value.trim(),S=t.match(/[^。！？!?\n]*(?:[。！？!?]+[」』）)]*|\n+|$)/g)||[];let o='';
+  for(const x of S){if(count(o)>=200)break;o+=x}
+  if(count(o)>400)o=[...o].slice(0,400).join('');return o.trim();
+}
+function resetMeas(msg){mode=null;$('sample').hidden=true;$('meas').textContent='測る所を出す';$('measMsg').textContent=msg||''}
+$('meas').onclick=()=>{
+  touched();
+  if(!mode){const t=sampleText();if(count(t)<60){$('measMsg').textContent='原稿を60字以上貼ると測れます。';return}
+    mode={t,c:count(t)};$('sample').textContent=t;$('sample').hidden=false;$('meas').textContent='読み始める';$('measMsg').textContent=mode.c+'字あります。用意ができたら押して、すぐ読み始めてください。';return}
+  if(!mode.at){mode.at=performance.now();$('meas').textContent='読み終わった';$('measMsg').textContent='測っています。最後まで読んだら押してください。';return}
+  const sec=(performance.now()-mode.at)/1000,c=Math.round(mode.c/sec*60);
+  if(c<100||c>800){resetMeas(c>800?'早すぎて測れませんでした。声に出して、最後まで読んでください。':'時間がかかりすぎて測れませんでした。もう一度、続けて読んでください。');return}
+  $('cpm').value=c;document.querySelector('input[name=sp][value=own]').checked=true;render();
+  resetMeas('あなたの速さは、1分に約'+c+'字でした（'+Math.round(sec)+'秒で読みました）。この速さで計算し直しました。');
+};
+// 練習の間は、使える端末なら画面を消さない
+let wake=null;async function lock(on){try{if(on){const w=await navigator.wakeLock?.request('screen');if(run)wake=w;else w?.release()}else{wake?.release();wake=null}}catch{}}
+document.addEventListener('visibilitychange',()=>{if(run&&document.visibilityState==='visible')lock(true)});
+function stopRun(say){if(!run)return;clearInterval(run.id);const sec=(performance.now()-run.at)/1000;run=null;$('prac').classList.remove('on');lock(false);$('run').textContent='始める';
+  document.querySelectorAll('#list li.now').forEach(x=>{x.classList.remove('now');x.removeAttribute('aria-current')});
+  if(say){const d=Math.round(sec)-Math.round(state.total);$('runMsg').textContent=jp(sec)+'でした。'+(d===0?'計算とちょうど同じです。':'計算より'+jp(Math.abs(d))+(d>0?'長いです。':'短いです。'))}}
+$('run').onclick=()=>{
+  if(run){stopRun(true);$('prac').scrollIntoView({block:'center'});return}
+  exported();$('prac').classList.add('on');lock(true);run={at:performance.now()};$('run').textContent='読み終わった';$('runMsg').textContent='';
+  const L=[...$('list').children],tick=()=>{const sec=(performance.now()-run.at)/1000;$('clock').textContent=Math.floor(sec/60)+':'+String(Math.floor(sec%60)).padStart(2,'0');
+    let k=0;state.rows.forEach((r,i)=>{if(r.at<=sec)k=i});L.forEach((x,i)=>{x.classList.toggle('now',i===k);i===k?x.setAttribute('aria-current','true'):x.removeAttribute('aria-current')});
+    if(run.k!==k){run.k=k;L[k].scrollIntoView({block:'center'})}};
+  tick();run.id=setInterval(tick,250);
+};
+const marked=()=>state.rows.map(r=>'['+mmss(r.at)+'] '+r.t).join('\n\n')+'\n\n['+mmss(state.total)+'] 終わり';
+// ブラウザの印刷メニューから刷っても、いまの内容が出る
+function fillPaper(){const p=$('paper'),s=state;p.replaceChildren();const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+  if(s.err||!s.n){p.append(el('p',s.err?'入力を直してから印刷してください。':'原稿を貼ってから印刷してください。'));return}
+  p.append(el('h2','かかる時間　約'+jp(s.total)),el('p',s.n.toLocaleString('ja-JP')+'字・1分に'+s.cpm+'字で計算'+(s.target!==null?'・目標 '+jp(s.target):'')));
+  for(const r of [...s.rows,{at:s.total,t:'終わり'}]){const d=document.createElement('div');d.append(el('b',mmss(r.at)),el('span',r.t));p.append(d)}}
+addEventListener('beforeprint',fillPaper);
+let begun=false;function touched(){if(!begun){begun=true;dispatchEvent(new Event('tool-start'))}}
+function exported(){touched();dispatchEvent(new Event('tool-export'))}
+document.querySelector('.tool').addEventListener('input',e=>{touched();if(e.target.id==='src'&&mode)resetMeas('原稿が変わりました。もう一度「測る所を出す」を押してください。');render()});
+$('print').onclick=()=>{fillPaper();exported();window.print()};
+$('copy').onclick=async()=>{const t=marked();try{await navigator.clipboard.writeText(t);$('msg').textContent='目印つきの原稿をコピーしました。'}catch{$('msg').textContent='コピーできませんでした。下の原稿を選んで、手でコピーしてください。'}exported()};
+render();
+addEventListener('pageshow',()=>setTimeout(render,0));
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>

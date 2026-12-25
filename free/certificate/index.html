@@ -75,7 +75,7 @@ footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-h
 @media(max-width:800px){.tool{grid-template-columns:1fr;gap:0}.preview{position:static}}
 #names{display:block;width:100%;min-height:150px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:10px 12px;font:inherit;font-weight:400;color:inherit;margin-top:4px;resize:vertical}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.nav b{text-align:center}
-#err3,#err4{color:#952b15;font-weight:700;margin:8px 0 14px;background:#fdeeea;border-radius:9px;padding:12px}#err3:empty,#err4:empty{display:none}
+#err3,#err4,#err5{color:#952b15;font-weight:700;margin:8px 0 14px;background:#fdeeea;border-radius:9px;padding:12px}#err3:empty,#err4:empty,#err5:empty{display:none}
 #sampleMsg{color:#16385e;background:#edf4ff;border-radius:9px;padding:9px 12px;margin:0 0 10px}
 @media print{html,body{background:#fff;margin:0}body>*:not(#paper){display:none!important}#paper{display:block}#paper svg{display:block;break-after:page}#paper svg:last-child{break-after:auto}}
 </style>
@@ -103,7 +103,7 @@ footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-h
 <label class="f">回数・時間　<small>なくても作れます</small><input type="text" id="hours" maxlength="24" placeholder="例　全6回・12時間" autocomplete="off"></label>
 <fieldset><legend>講座の日</legend><div class="two">
 <label>最初の日<input type="date" id="from" autocomplete="off"></label>
-<label>最後の日<input type="date" id="to" autocomplete="off"></label></div><p class="hint">1日だけの講座は、同じ日にします。</p></fieldset>
+<label>最後の日<input type="date" id="to" autocomplete="off"></label></div><p class="hint">1日だけの講座は、同じ日にします。</p><p id="err5"></p></fieldset>
 <label class="f">発行する日<input type="date" id="issue" autocomplete="off"></label><p id="err3"></p>
 <fieldset><legend>年の書き方</legend><div class="pick">
 <label><input type="radio" name="era" value="w" checked autocomplete="off"><span>2026年</span></label>
@@ -297,7 +297,7 @@ function render(){
   if(!toTouched)$('to').value=$('from').value;if(!issueTouched)$('issue').value=$('to').value>TODAY?$('to').value:TODAY;
   $('numBox').hidden=!$('numOn').checked;
   state=calc();const s=state,bad=!!s.err,off=bad||s.sample,n=s.names.length;at=Math.max(0,Math.min(at,n-1));
-  $('err').textContent=s.err;{const f=!s.err?'':/^発行する日/.test(s.err)?'err3':/^始まりの番号/.test(s.err)?'err4':'err2';for(const i of ['err2','err3','err4'])$(i).textContent=i===f?s.err:''}$('care').textContent=s.care;$('msg').textContent='';
+  $('err').textContent=s.err;{const f=!s.err?'':/^発行する日/.test(s.err)?'err3':/^始まりの番号/.test(s.err)?'err4':/^講座の(?!名前)/.test(s.err)?'err5':'err2';for(const i of ['err2','err3','err4','err5'])$(i).textContent=i===f?s.err:''}$('care').textContent=s.care;$('msg').textContent='';
   for(const id of ['save','print','share'])$(id).disabled=off;
   $('sampleMsg').hidden=!s.sample;$('hold').hidden=off;$('nav').hidden=off;$('view').hidden=bad;
   $('who').textContent=off?'':(at+1)+'人目／'+n+'人';$('prev').disabled=at<=0;$('next').disabled=at>=n-1;

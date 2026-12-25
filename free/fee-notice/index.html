@@ -284,6 +284,14 @@ function calc(){
   if(!s.err&&rows.every(r=>r.old===r.now))s.err='どのコースも金額が変わっていません。これからの金額を確かめてください。';
   return s;
 }
+// コース名を2行に分ける。数字と「分」「回」の間や、小さい字・伸ばす棒の前では切らない
+function halve(nm){
+  const a=[...nm],kind=c=>/[0-9０-９A-Za-z.]/.test(c)?1:/[ぁ-ん]/.test(c)?2:/[ァ-ヶー]/.test(c)?3:/[一-龠々]/.test(c)?4:0;let best=1,low=1e9;
+  for(let i=1;i<a.length;i++){const p=a[i-1],q=a[i];
+    const bad=(kind(p)===1&&(kind(q)===1||/[分回歳才人名月年時級組週本枚円%％]/.test(q)))||(/[月週年第約全]/.test(p)&&kind(q)===1)||/[ーっゃゅょぁぃぅぇぉッャュョァィゥェォ、。・）」\])]/.test(q)||/[（「(\[]/.test(p);
+    const v=Math.abs(i-a.length/2)+(bad?100:0)+(kind(p)===kind(q)&&!/[\s　・]/.test(p)?2.5:0);if(v<low){low=v;best=i}}
+  return [a.slice(0,best).join('').trim(),a.slice(best).join('').trim()];
+}
 const diff=r=>r.now===r.old?'変わりません':(r.now>r.old?'＋':'−')+yen(Math.abs(r.now-r.old));
 const label2=(s,r)=>r.name||s.kind;
 const payLine=s=>Number.isFinite(s.pay)?'新しい'+s.kind+'のお支払いは、'+md(s.pay)+'からです。':'';
@@ -349,7 +357,7 @@ function paint(size){
   for(const r of s.rows){
     const m=y+rh/2;x.fillStyle='#f3f7fc';x.fillRect(cx[2],y,cw[2],rh);
     const nm=label2(s,r),nw=cw[0]-24;set(32,700);
-    if(rh>=74&&x.measureText(nm).width>nw*1.12){const h=wrap(nm,28,700,nw);if(h.length===2&&[...h[1]].length<3){const a=[...nm],k=Math.ceil(a.length/2);h[0]=a.slice(0,k).join('');h[1]=a.slice(k).join('')}h.forEach((l,i)=>put(l,P+16,m+10+(i-(h.length-1)/2)*34,28,700,INK,'left',nw))}
+    if(rh>=74&&x.measureText(nm).width>nw*1.12){const h=halve(nm);h.forEach((l,i)=>put(l,P+16,m+10+(i-(h.length-1)/2)*34,28,700,INK,'left',nw))}
     else put(nm,P+16,m+11,32,700,INK,'left',nw);
     put(yen(r.old),cx[2]-16,m+11,32,500,SUB,'right',cw[1]-22);
     put(yen(r.now),cx[3]-16,m+14,40,800,s.color,'right',cw[2]-22);
