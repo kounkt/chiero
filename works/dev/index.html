@@ -1,32 +1,113 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>開発の実績｜株式会社CHIERO</title><meta name="description" content="Web サイト、iPhone・Android のアプリ、業務の自動化。自社で作り、公開している物とコードの見本を並べています。"><link rel="canonical" href="https://chiero.jp/works/dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="株式会社CHIERO"><meta property="og:title" content="開発の実績｜株式会社CHIERO"><meta property="og:description" content="Web サイト、iPhone・Android のアプリ、業務の自動化。自社で作り、公開している物とコードの見本を並べています。"><meta property="og:url" content="https://chiero.jp/works/dev/"><meta property="og:locale" content="ja_JP"><meta name="theme-color" content="#E60012"><link rel="icon" href="/assets/renewal/favicon.svg" type="image/svg+xml"><style>
-:root{--red:#e60012;--ink:#0e0e0e;--sub:#575757;--soft:#f4f4f4;--line:#dcdcdc}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;line-height:1.8;font-size:16px;overflow-wrap:anywhere}
-a{color:var(--ink)}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid var(--line)}header .wrap{padding-top:14px;padding-bottom:14px}
-.brand{text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:20px}.brand b{color:var(--red)}.brand small{display:block;font-size:11px;font-weight:500;letter-spacing:0;color:var(--sub)}
-.hero{padding-top:44px;padding-bottom:12px}h1{font-size:clamp(28px,5vw,42px);line-height:1.35;margin:0 0 14px}
-.lead{font-size:17px;margin:0 0 18px}
-.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.facts li{background:var(--soft);border-left:4px solid var(--red);padding:14px 16px}.facts b{display:block}
-h2{font-size:22px;margin:52px 0 16px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.card{border:1px solid var(--line);border-radius:10px;padding:18px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0 0 8px}
-.app{display:flex;gap:16px;align-items:flex-start}.app img{width:104px;height:auto;flex:none;border:1px solid var(--line);border-radius:10px}
-.tech{font-size:13px;color:var(--sub)}.links a{display:inline-block;margin:0 12px 4px 0;font-weight:700}
-ul.plain{padding-left:1.2em;margin:0}ul.plain li{margin-bottom:6px}
-.note{font-size:14px;color:var(--sub)}
-.close{background:var(--soft);border-radius:10px;padding:20px;margin:52px 0 0}
-footer{margin-top:52px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}footer .wrap{padding-top:18px;padding-bottom:30px;display:flex;gap:18px;flex-wrap:wrap}
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>開発の実績と使える言語｜株式会社CHIERO</title><meta name="description" content="Web サイト、iPhone・Android のアプリ、業務の自動化。使える言語と開発環境を、自社で作って公開している実物と一緒に並べています。"><link rel="canonical" href="https://chiero.jp/works/dev/"><meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:site_name" content="株式会社CHIERO"><meta property="og:title" content="開発の実績と使える言語｜株式会社CHIERO"><meta property="og:description" content="Web サイト、iPhone・Android のアプリ、業務の自動化。使える言語と開発環境を、自社で作って公開している実物と一緒に並べています。"><meta property="og:url" content="https://chiero.jp/works/dev/"><meta property="og:locale" content="ja_JP"><meta name="theme-color" content="#ffffff"><link rel="icon" href="/assets/renewal/favicon.svg" type="image/svg+xml"><style>
+:root{--red:#e60012;--ink:#0e0e0e;--sub:#565656;--soft:#f5f4f1;--line:#dcdad5;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;color:var(--ink);background:#fff;font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;line-height:1.8;font-size:16px;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}p{margin:0;text-wrap:pretty}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:20px}.brand b{color:var(--red)}
+nav{display:flex;gap:20px;font-size:14px;font-weight:700}nav a{text-decoration:none;padding:8px 0}nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+h1{font-size:clamp(32px,4.7vw,56px);line-height:1.3;margin:0 0 20px;font-weight:800;letter-spacing:.01em}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:17px;max-width:32em}
+.chips{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-family:var(--mono);font-size:15px;font-weight:600;line-height:1.4;border:1.5px solid var(--ink);border-radius:6px;padding:6px 12px}
+.phones{display:flex;justify-content:center;align-items:center}
+.phones img{width:36%;border-radius:22px;border:5px solid var(--ink);background:var(--ink)}
+.phones img:nth-child(1){margin-right:-5%;margin-top:60px}.phones img:nth-child(2){position:relative;z-index:1;width:41%}.phones img:nth-child(3){margin-left:-5%;margin-top:60px}
+section.b{padding:72px 0}.soft{background:var(--soft)}.dark{background:var(--ink);color:#fff}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.4;margin:0 0 10px;font-weight:800}
+.sub{color:var(--sub);margin-bottom:32px;max-width:44em}.dark .sub{color:#c9c9c9}
+h3{font-size:20px;line-height:1.5;margin:0;font-weight:800}
+.lang{width:100%;border-collapse:collapse}
+.lang th,.lang td{text-align:left;vertical-align:top;padding:20px 24px 20px 0;border-top:1px solid #3b3b3b}
+.lang tr:last-child th,.lang tr:last-child td{border-bottom:1px solid #3b3b3b}
+.lang thead th{font-size:13px;font-weight:500;color:#b5b5b5;padding:0 0 10px;border:0}
+.lang tbody th{font-family:var(--mono);font-size:22px;line-height:1.5;font-weight:600;width:27%}
+.nw{white-space:nowrap}.lang td a{display:inline-block;padding:3px 0}.lang td{width:36%}.lang td:last-child{color:#dedede}
+.env{display:grid;gap:0 40px;grid-template-columns:1fr 1fr;margin:0}
+.env div{border-top:2px solid var(--ink);padding:18px 0 30px}
+.env dt{font-weight:800;font-size:18px;margin-bottom:10px}.env dd{margin:0}
+.tags{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{background:var(--soft);border-radius:5px;padding:4px 10px;font-size:15px;font-weight:600;line-height:1.6}
+.env p{font-size:14px;color:var(--sub)}
+.apps{display:grid;gap:28px;grid-template-columns:repeat(3,1fr)}
+.app{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.shot{height:340px;overflow:hidden;padding:28px 0 0;display:flex;justify-content:center}
+.shot img{width:210px;border-radius:22px 22px 0 0;border:5px solid var(--ink);border-bottom:0;align-self:flex-start}
+.s1{background:#cfe6f5}.s2{background:#e2cfa9}.s3{background:#eec9c5}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.made{font-size:14px;font-weight:700;border-left:4px solid var(--red);padding-left:10px;line-height:1.7}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700;margin-top:auto;padding-top:4px}.links a{padding:6px 0}
+.two{display:grid;gap:28px;grid-template-columns:1fr 1fr}
+.site img{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:10px;margin-bottom:16px}
+.site p{margin:6px 0 10px}
+.list{margin:44px 0 0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:18em 1fr;gap:6px 28px;border-top:1px solid var(--line);padding:20px 0}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list small{display:block;font-size:14px;color:var(--sub);margin-top:4px}
+.give{display:grid;gap:28px;grid-template-columns:repeat(3,1fr);margin-top:28px}
+.give div{border-top:4px solid var(--red);padding-top:14px}.give p{margin-top:6px}
+.close{margin-top:40px;font-size:17px;max-width:44em}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--sub)}footer .wrap{padding-top:18px;padding-bottom:30px;display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-top:36px;padding-bottom:48px}.phones{max-width:440px;margin:0 auto}.apps{grid-template-columns:1fr;max-width:480px;margin:0 auto}.give{grid-template-columns:1fr}section.b{padding:52px 0}.list li{grid-template-columns:1fr}}
+@media(max-width:640px){nav{gap:14px;font-size:13px}.brand{font-size:17px}.env,.two{grid-template-columns:1fr}
+.lang thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lang,.lang tbody,.lang tr,.lang th,.lang td{display:block;width:auto}
+.lang tbody tr{border-top:1px solid #3b3b3b;padding:18px 0}.lang tbody tr:last-child{border-bottom:1px solid #3b3b3b}.lang tbody th,.lang tbody td,.lang tr:last-child th,.lang tr:last-child td{border:0;padding:0}.lang tbody th,.lang tbody td{width:auto}.lang tbody th{margin-bottom:4px}.lang td:last-child{font-size:14px;margin-top:6px}.lang td:last-child::before{content:"使った物：";color:#b5b5b5}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header><div class="wrap"><a class="brand" href="https://chiero.jp/">CHIER<b>O</b><small>株式会社CHIERO</small></a></div></header>
+<header><div class="wrap"><a class="brand" href="https://chiero.jp/" aria-label="株式会社CHIERO">CHIER<b>O</b></a><nav aria-label="ページの中"><a href="#lang">言語</a><a href="#env">開発環境</a><a href="#apps">アプリ</a><a href="#code">コード</a></nav></div></header>
 <main>
-<section class="wrap hero"><h1>Web サイト、アプリ、<br>業務の自動化を作ります</h1><p class="lead">2017年から IT と Web の仕事をしています。下は、自社で作って公開している物と、コードの見本です。</p>
-<ul class="facts"><li><b>作れる物</b>Web サイトと Web アプリ／iPhone・Android のアプリ／LINE Bot／GAS・Python の自動化／API の連携／申込フォームの受け口</li><li><b>お渡しする物</b>コード一式／導入と使い方の手順書／動かして確かめた記録</li></ul></section>
-<section class="wrap"><h2>公開中のアプリ</h2><div class="grid"><article class="card app"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b8/8f/7b/b88f7beb-74b0-4954-a9e6-c19da73aa453/1-brand-home.png/320x480bb.jpg" alt="ねこ習慣 の画面" loading="lazy" width="196" height="426"><div><h3>ねこ習慣</h3><p>小さな片づけや習慣を記録すると、猫の部屋が育つアプリ。日本語と英語、アプリ内購入があります。</p><p class="tech">iPhone と Android／React Native（Expo）</p><p class="links"><a href="https://apps.apple.com/jp/app/id6810275918" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=jp.chiero.nekohabit.mvp" rel="noopener">Google Play</a></p></div></article><article class="card app"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/72/72/32/727232be-0fec-3455-0d33-21efca071d22/6.9in_1320x2868_01_start.png/320x480bb.jpg" alt="ギリ提出 の画面" loading="lazy" width="196" height="426"><div><h3>ギリ提出</h3><p>締切ぎりぎりまで画面を押して書類を仕上げるゲーム。ウェブ版を、同じ遊びのまま iPhone 版に作り直しました。</p><p class="tech">iPhone／Swift（SwiftUI）</p><p class="links"><a href="https://apps.apple.com/jp/app/id6834305783" rel="noopener">App Store</a><a href="https://chiero.jp/games/giri/" rel="noopener">ウェブ版を遊ぶ</a></p></div></article><article class="card app"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/39/3b/5c/393b5c2c-567d-7e66-8ce4-4b16454c9175/4.png/320x480bb.jpg" alt="ありがとうカウント の画面" loading="lazy" width="196" height="426"><div><h3>ありがとうカウント</h3><p>感謝をボタンひとつで記録し、今日と週の回数を振り返るアプリ。登録なしで使えます。</p><p class="tech">iPhone</p><p class="links"><a href="https://apps.apple.com/jp/app/id6744264341" rel="noopener">App Store</a></p></div></article><article class="card app"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/67/7d/52/677d52a2-82b8-02df-b4a8-3286e592168c/6.png/320x480bb.jpg" alt="瞑想アプリ の画面" loading="lazy" width="196" height="426"><div><h3>瞑想アプリ</h3><p>呼吸に集中するためのタイマーアプリ。</p><p class="tech">iPhone</p><p class="links"><a href="https://apps.apple.com/jp/app/id6744363435" rel="noopener">App Store</a></p></div></article></div></section>
-<section class="wrap"><h2>公開中のサイトと、動いている仕組み</h2><div class="grid"><article class="card"><h3>会社の公式サイト</h3><p>事業の案内、作品、記事をまとめたサイト。</p><p class="tech">HTML・CSS・JavaScript</p><p class="links"><a href="https://chiero.jp/">chiero.jp</a></p></article><article class="card"><h3>作品のサイト「常世」</h3><p>点が動く数式アートを、作品ごとの頁（日本語と英語）で公開しています。</p><p class="tech">HTML・CSS・JavaScript</p><p class="links"><a href="https://chiero.jp/tokoyo/">chiero.jp/tokoyo/</a></p></article><article class="card"><h3>申込フォームの受け口</h3><p>入力の確認、保存、受付メールの自動送信、送りすぎの制限まで。自社の申込フォームで動いています。</p><p class="tech">Cloudflare Workers・D1・メール送信の API</p></article><article class="card"><h3>LINE の登録と決済の導線</h3><p>公式LINE の登録の入口と、カード決済へ進む流れを組み込んでいます。</p><p class="tech">公式LINE・配信ツール・決済サービス</p></article></div></section>
-<section class="wrap"><h2>コードを公開している見本</h2><div class="grid"><article class="card"><h3>フォームの回答を整えて通知（GAS）</h3><p>Google フォームの回答を整えてシートに保存し、Slack と LINE に知らせるコード。</p><p class="tech">Google Apps Script。Google の実際の環境で、試験13件と保存までを確認（Slack・LINE への通知は未確認）</p><p class="links"><a href="https://github.com/kounkt/gas-form-to-sheet-notify" rel="noopener">GitHub で見る</a></p></article><article class="card"><h3>一覧を集めて CSV・Excel に（Python）</h3><p>サイトの決まり（robots.txt）とアクセスの間隔を守って一覧を集め、書き出すコード。</p><p class="tech">Python・pytest の自動テストつき</p><p class="links"><a href="https://github.com/kounkt/py-scrape-to-csv" rel="noopener">GitHub で見る</a></p></article><article class="card"><h3>よくある質問に答える LINE Bot</h3><p>署名を確かめてから、FAQ で自動返信するコード。</p><p class="tech">Python・FastAPI。手元の自動テストまで（本番の LINE には未接続）</p><p class="links"><a href="https://github.com/kounkt/line-bot-faq" rel="noopener">GitHub で見る</a></p></article></div></section>
-<section class="wrap"><h2>毎日動かしている仕組み</h2><p class="note">社内で動かしているため、公開の URL はありません。</p><ul class="plain"><li>サイトや SNS の数字を毎朝集める（Python・各サービスの API）</li><li>技術の情報を毎朝集めてまとめる（Python）</li><li>作品の注文の入金を確かめて、受け取りの案内を送る（Python・5分ごと）</li><li>空き容量・メモリ・定期の処理を見張って記録する（Python・5分ごと）</li></ul></section>
-<section class="wrap"><div class="close"><p>ご相談は、この頁をご覧になった依頼や提案のやり取りでお送りください。「何を入れて、何が出てくれば完成か」を一緒に決めてから作ります。</p></div></section>
+<div class="wrap hero"><div><h1>Web もアプリも<br>自動化も、<br><em>動く実物</em>で<br>お見せします</h1><p class="lead">株式会社CHIERO の開発の実績です。設計から公開まで自社で行い、今も動かしています。IT と Web の仕事は2017年からです。</p>
+<ul class="chips" aria-label="使える言語"><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Swift</li><li>HTML / CSS</li><li>Google Apps Script</li><li>SQL</li></ul></div>
+<div class="phones"><img src="img/bousaicle.webp" alt="防災アプリ「ボウサイクル」の画面" width="480" height="1040"><img src="img/neko.webp" alt="習慣のアプリ「ねこ習慣」の画面" width="480" height="1040"><img src="img/giri.webp" alt="ゲーム「ギリ提出」の画面" width="480" height="1043"></div></div>
+
+<section class="b dark" id="lang"><div class="wrap"><h2>使える言語</h2><p class="sub">下の実物で、実際に使っている言語だけを載せています。</p>
+<table class="lang"><thead><tr><th scope="col">言語</th><th scope="col">作れる物</th><th scope="col">使った物</th></tr></thead><tbody>
+<tr><th scope="row">JavaScript</th><td>動きのある画面、ブラウザのゲーム、申込フォームの受付の仕組み</td><td><a href="https://chiero.jp/games/giri/">ギリ提出のウェブ版</a>、<a href="https://chiero.jp/video-edit/">申込フォーム</a></td></tr>
+<tr><th scope="row">TypeScript</th><td>入力や計算の多い Web アプリ</td><td><a href="https://chiero.jp/bousaicle/">ボウサイクル</a></td></tr>
+<tr><th scope="row">Python</th><td>データの収集と集計、CSV・Excel への書き出し、定期の自動処理、LINE Bot</td><td><a href="#code">データ収集と LINE Bot のコード</a>、<a href="#daily" class="nw">社内の自動処理</a></td></tr>
+<tr><th scope="row">Swift</th><td>iPhone のアプリ</td><td><a href="#apps">ギリ提出の iPhone 版</a></td></tr>
+<tr><th scope="row">HTML / CSS</th><td>会社のサイト、紹介ページ。スマホと PC の両方に合わせます</td><td><a href="https://chiero.jp/">chiero.jp</a>、<a href="https://chiero.jp/tokoyo/">常世</a></td></tr>
+<tr><th scope="row">Google Apps Script</th><td>Google フォームとスプレッドシートの自動化</td><td><a href="#code">回答の整理と通知のコード</a></td></tr>
+<tr><th scope="row">SQL</th><td>申込などのデータの保存と取り出し</td><td><a href="https://chiero.jp/video-edit/">申込フォーム</a></td></tr>
+</tbody></table></div></section>
+
+<section class="b" id="env"><div class="wrap"><h2>開発環境と道具</h2><p class="sub">作る所から、試験、公開まで。やり取りは GitHub でも、ファイルの受け渡しでも進められます。</p>
+<dl class="env">
+<div><dt>画面を作る</dt><dd><ul class="tags"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Canvas</li><li>PWA</li></ul><p>PWA は、ホーム画面に置けて、通信がない時も開ける Web アプリの形です。</p></dd></div>
+<div><dt>スマホアプリを作る</dt><dd><ul class="tags"><li>React Native / Expo</li><li>SwiftUI</li><li>Xcode</li></ul><p>App Store と Google Play での公開、アプリ内購入まで行っています。</p></dd></div>
+<div><dt>受付やデータの保存</dt><dd><ul class="tags"><li>Node.js</li><li>Cloudflare Workers</li><li>Cloudflare D1 / SQLite</li><li>FastAPI</li></ul><p>入力の確認、保存、メールの自動送信、外部サービスとの連携を受け持つ部分です。</p></dd></div>
+<div><dt>試験と公開</dt><dd><ul class="tags"><li>GitHub Actions</li><li>pytest</li><li>Vitest</li><li>XCTest</li></ul><p>コードを変えるたびに、自動で試験が走る形を作れます。</p></dd></div>
+<div><dt>データの収集と書き出し</dt><dd><ul class="tags"><li>requests</li><li>Beautiful Soup</li><li>openpyxl</li></ul><p>Web の一覧を集めて、CSV や Excel にまとめます。</p></dd></div>
+<div><dt>手元の環境</dt><dd><ul class="tags"><li>macOS</li><li>Node.js 24</li><li>Python 3.11</li><li>Git / GitHub</li></ul><p>iPhone アプリの書き出しは、GitHub Actions の Mac（Xcode 26）で行います。</p></dd></div>
+</dl></div></section>
+
+<section class="b soft" id="apps"><div class="wrap"><h2>公開中のアプリ</h2><p class="sub">どれも、今すぐ触って確かめられます。</p><div class="apps">
+<article class="app"><div class="shot s1"><img src="img/neko.webp" alt="" loading="lazy" width="480" height="1040"></div><div class="body"><h3>ねこ習慣</h3><p>片づけや習慣を記録すると、猫の部屋が育つアプリ。日本語と英語に対応し、アプリ内購入もあります。</p><p class="made">iPhone・Android<br>React Native / Expo</p><p class="links"><a href="https://chiero.jp/neko-habit/">紹介ページ</a><a href="https://play.google.com/store/apps/details?id=jp.chiero.nekohabit.mvp" rel="noopener">Google Play</a></p></div></article>
+<article class="app"><div class="shot s2"><img src="img/giri.webp" alt="" loading="lazy" width="480" height="1043"></div><div class="body"><h3>ギリ提出</h3><p>締切ぎりぎりまで書類を仕上げるゲーム。ウェブ版を iPhone 用に作り直し、同じ操作で同じ結果になる事を試験で確かめました。iPhone 版は App Store で公開中です。</p><p class="made">iPhone：Swift / SwiftUI<br>ウェブ：JavaScript</p><p class="links"><a href="https://chiero.jp/games/giri/">ウェブ版を遊ぶ</a></p></div></article>
+<article class="app"><div class="shot s3"><img src="img/bousaicle.webp" alt="" loading="lazy" width="480" height="1040"></div><div class="body"><h3>ボウサイクル</h3><p>家族の人数から、必要な水や備蓄の量を計算するアプリ。登録は要らず、入力した内容は使う人の端末に残ります。</p><p class="made">Web アプリ<br>TypeScript / React</p><p class="links"><a href="https://chiero.jp/bousaicle/">使ってみる</a><a href="https://github.com/kounkt/bousaicle" rel="noopener">コードを見る</a></p></div></article>
+</div></div></section>
+
+<section class="b" id="sites"><div class="wrap"><h2>公開中のサイトと、動いている仕組み</h2><p class="sub">見た目だけでなく、申込を受け取る裏側まで自社で作っています。</p><div class="two">
+<article class="site"><img src="img/chiero.webp" alt="会社のサイト chiero.jp の紹介画像" loading="lazy" width="960" height="504"><h3>会社の公式サイト</h3><p>事業の案内、作品、記事をまとめたサイト。HTML・CSS・JavaScript で作っています。</p><p class="links"><a href="https://chiero.jp/">chiero.jp</a></p></article>
+<article class="site"><img src="img/tokoyo.webp" alt="作品のサイト「常世」の紹介画像" loading="lazy" width="960" height="504"><h3>作品のサイト「常世」</h3><p>数式で点が動く作品を、日本語と英語のページで公開しています。動きは Canvas と JavaScript です。</p><p class="links"><a href="https://chiero.jp/tokoyo/">chiero.jp/tokoyo/</a></p></article></div>
+<ul class="list"><li><h3>申込フォームの受付の仕組み</h3><div>入力の確認、保存、受付メールの自動送信、送りすぎの制限まで。自社の申込フォームで動いています。<small>JavaScript・SQL／Cloudflare Workers・D1・メール送信の API</small></div></li>
+<li><h3>LINE の登録から支払いまでの流れ</h3><div>公式LINE の登録の入口と、カード決済へ進む流れを組み込んでいます。<small>公式LINE・配信ツール・決済サービス</small></div></li></ul></div></section>
+
+<section class="b soft" id="code"><div class="wrap"><h2>中身を読めるコード</h2><p class="sub">書き方を先に確かめたい方のために、GitHub で公開しています。3つとも自動の試験つきです。</p>
+<ul class="list" style="margin-top:0"><li><h3><a href="https://github.com/kounkt/gas-form-to-sheet-notify" rel="noopener">フォームの回答を整えて通知</a></h3><div>Google フォームの回答を整えてシートに保存し、Slack と LINE に知らせます。<small>Google Apps Script。Google の実際の環境で、試験13件と保存まで確認（Slack・LINE への通知は未確認）</small></div></li>
+<li><h3><a href="https://github.com/kounkt/py-scrape-to-csv" rel="noopener">一覧を集めて CSV・Excel に</a></h3><div>サイトの決まり（robots.txt）とアクセスの間隔を守って一覧を集め、書き出します。<small>Python・pytest</small></div></li>
+<li><h3><a href="https://github.com/kounkt/line-bot-faq" rel="noopener">よくある質問に答える <span class="nw">LINE Bot</span></a></h3><div>LINE から届いた通信かを確かめてから、用意した答えを自動で返します。<small>Python・FastAPI。手元の自動試験まで確認（本番の LINE には未接続）</small></div></li></ul></div></section>
+
+<section class="b" id="daily"><div class="wrap"><h2>毎日動かしている自動処理</h2><p class="sub">社内で動かしているため、公開の URL はありません。主に Python で作っています。</p>
+<ul class="list" style="margin-top:0"><li><h3>数字の収集</h3><div>サイトや SNS の数字を、毎朝集めます。</div></li><li><h3>技術情報のまとめ</h3><div>新しい技術の情報を、毎朝集めてまとめます。</div></li><li><h3>注文の確認</h3><div>作品の注文の入金を5分ごとに確かめ、受け取りの案内を送ります。</div></li><li><h3>動作の見張り</h3><div>パソコンの空き容量や、決まった時刻の処理が動いたかを5分ごとに確かめます。</div></li></ul></div></section>
+
+<section class="b soft"><div class="wrap"><h2>お渡しする物</h2><div class="give"><div><h3>コード一式</h3><p>そのまま動かせる形でお渡しします。</p></div><div><h3>手順書</h3><p>導入の仕方と使い方を、順番に書きます。</p></div><div><h3>動作の記録</h3><p>何を試し、どうなったかを残してお渡しします。</p></div></div>
+<p class="close">「何を入れて、何が出てくれば完成か」を、一緒に決めてから作ります。ご相談は、このページをご覧になった依頼や提案のやり取りでお送りください。</p></div></section>
 </main>
 <footer><div class="wrap"><span>© CHIERO Inc.</span><a href="https://chiero.jp/privacy/">プライバシーポリシー</a></div></footer>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
