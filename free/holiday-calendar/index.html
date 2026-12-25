@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>年末年始の営業カレンダー作成（無料・登録不要）インスタ用画像とA4張り紙｜CHIERO</title>
+<meta name="description" content="12月の最終週から1月の再開日までを、年をまたいだ1枚のカレンダー画像にします。休み・時短・オンラインのみ・振替を日ごとに選べて、曜日と祝日は自動。インスタの投稿、ストーリーズ、A4の印刷に使えます。教室・サロン・個人事業主向け。">
+<link rel="canonical" href="https://chiero.jp/free/holiday-calendar/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="年末年始の営業カレンダー作成（無料・登録不要）">
+<meta property="og:description" content="年をまたいだ1枚の画像に。インスタの投稿、ストーリーズ、A4の印刷に使えます。">
+<meta property="og:url" content="https://chiero.jp/free/holiday-calendar/">
+<meta property="og:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:secure_url" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="年末年始の営業カレンダー作成（無料・登録不要）">
+<meta name="twitter:description" content="年をまたいだ1枚の画像に。インスタの投稿、ストーリーズ、A4の印刷に使えます。">
+<meta name="twitter:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<meta name="twitter:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;min-width:44px;text-align:center;border:1px solid #9fb2ca;border-radius:9px;padding:8px 12px;line-height:1.6;background:#fff}
+.pick input:checked+span{background:#16385e;border-color:#16385e;color:#fff;font-weight:700}
+.pick input:focus-visible+span{outline:3px solid #276bcb;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:10px -6px 0}
+#days b{text-align:center;font-size:14px;color:#475c74}
+#days button{min-height:60px;padding:4px 1px;font-size:14px;line-height:1.4;font-weight:400;border-color:#c0ccdb}
+#days button strong{display:block;font-size:16px;white-space:nowrap}#days button strong.m{font-size:13px;line-height:22px;letter-spacing:-.03em}
+#days .off{background:#dfe5ed}#days .short{background:#fff1ca}#days .online{background:#ddf0fb}#days .move{background:#dff5e6}
+#days .hol strong{color:#b3261e}
+#view{display:block;width:100%;height:auto;border:1px solid #d6dfe9;border-radius:10px;background:#fff}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#err,#err2{color:#952b15;font-weight:700;margin:12px 0 0;background:#fdeeea;border-radius:9px;padding:12px}#msg{color:#0b614c;margin:12px 0 0;font-weight:700}#err:empty,#err2:empty,#msg:empty{display:none}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+#paper{display:none}
+[hidden]{display:none!important}
+@media(max-width:800px){.tool{grid-template-columns:1fr;gap:0}.preview{position:static}}
+@media print{@page{size:A4 portrait;margin:0}html,body{background:#fff;margin:0}body>*:not(#paper){display:none!important}#paper{display:block;width:210mm;height:296mm}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main>
+<h1><span>年末年始の</span><span>営業カレンダーを、</span><span>1枚の画像に。</span></h1>
+<p>12月の最終週から1月の再開日までを、年をまたいで1枚にまとめます。曜日と祝日は自動で入ります。インスタの投稿とストーリーズ、A4の張り紙に使えます。無料・登録不要です。</p>
+
+<div class="tool">
+<section class="card" aria-labelledby="t1">
+<h2 id="t1">日にちを決める</h2>
+<label class="f">教室・お店の名前<input type="text" id="name" maxlength="28" placeholder="例　みなとピアノ教室" autocomplete="off"></label>
+<fieldset><legend>言い方</legend><div class="pick" id="word">
+<label><input type="radio" name="word" value="営業" checked><span>営業</span></label>
+<label><input type="radio" name="word" value="レッスン"><span>レッスン</span></label>
+<label><input type="radio" name="word" value="受付"><span>受付</span></label></div></fieldset>
+<fieldset><legend>年末年始の休み</legend><div class="two">
+<label>最初の日<input type="date" id="from" value="2026-12-29" min="2026-12-01" max="2027-02-28"></label>
+<label>最後の日<input type="date" id="to" value="2027-01-03" min="2026-12-01" max="2027-02-28"></label></div><p id="err2"></p></fieldset>
+<fieldset><legend>毎週の定休日</legend><div class="pick" id="weekly"></div>
+<label class="check"><input type="checkbox" id="hol"><span>祝日も休みにする</span></label></fieldset>
+<div class="two">
+<label class="f">最初の週<select id="start"></select></label>
+<label class="f">週の数<select id="weeks"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label></div>
+
+<h2>1日ずつ変える</h2>
+<p class="hint">種類を選んでから、日付を押します。○は<span id="openWord">営業</span>の日、「振替」は休みの代わりに開く日です。</p>
+<div class="pick" id="brush" role="group" aria-label="日付に付ける種類"></div>
+<div id="days"></div>
+<p style="margin-top:10px"><button id="reset" type="button">1日ずつの変更を取り消す</button></p>
+
+<div class="two">
+<label class="f">いつもの時間<input type="text" id="hours" maxlength="24" placeholder="10〜19時" autocomplete="off"></label>
+<label class="f">時短の日の時間<input type="text" id="shortHours" maxlength="24" placeholder="10〜15時" autocomplete="off"></label></div>
+<label class="f">ひとこと　<small>60字まで</small><input type="text" id="note" maxlength="60" placeholder="休み中の連絡先など" autocomplete="off"></label>
+<fieldset style="margin-bottom:0"><legend>色</legend><div class="pick" id="color">
+<label><input type="radio" name="color" value="navy" checked><span>紺</span></label>
+<label><input type="radio" name="color" value="red"><span>朱</span></label>
+<label><input type="radio" name="color" value="green"><span>松</span></label>
+<label><input type="radio" name="color" value="ink"><span>墨</span></label></div></fieldset>
+</section>
+
+<section class="card preview" aria-labelledby="t2">
+<h2 id="t2">できあがり</h2>
+<div class="pick" id="size" role="group" aria-label="画像の大きさ" style="margin-bottom:12px">
+<label><input type="radio" name="size" value="post" checked><span>投稿</span></label>
+<label><input type="radio" name="size" value="story"><span>ストーリーズ</span></label>
+<label><input type="radio" name="size" value="a4"><span>A4</span></label></div>
+<img id="view" alt="">
+<p id="err" role="alert"></p>
+<div class="acts"><button class="main" id="save" type="button">画像を保存する</button><button id="print" type="button">A4で印刷する</button><button id="share" type="button" hidden>画像を送る・投稿する</button></div>
+<p id="msg" role="status"></p>
+<p class="hint" id="hold" style="margin-top:10px">スマホでは、画像を長押しして写真に保存することもできます。貼る前、投稿する前に、日付と曜日をもう一度確かめてください。</p>
+<h3><label for="text">いっしょに送る文（LINE・投稿・メール用）</label></h3>
+<textarea id="text" readonly></textarea>
+<button id="copy" type="button">文をコピーする</button>
+</section>
+</div>
+
+<aside class="card offer" aria-labelledby="t3">
+<h2 id="t3"><span>この道具を、</span><span>あなたの教室・会社専用に作ります</span></h2>
+<p>このカレンダーの道具は、CHIEROが作りました。定休日も色も最初から入っていて、日付を選ぶだけで毎月の予定表ができる。そんな専用の道具を、ご相談のうえで作ります。</p>
+<p>メールには「何を入れると、何が出てほしいか」を1行書いてください。</p>
+<a class="go" href="mailto:info@chiero.jp?subject=%E5%B0%82%E7%94%A8%E3%81%AE%E9%81%93%E5%85%B7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する（info@chiero.jp）</a><br><a class="go" href="/go/t001/">ほかに作った物を見る →</a>
+</aside>
+
+<section class="card">
+<h2>使い方</h2>
+<ol>
+<li>名前を入れ、年末年始の休みの最初の日と最後の日を選びます。</li>
+<li>毎週の定休日を押します。12月と1月の両方に入ります。</li>
+<li>時短の日や振替の日があれば、種類を選んでから日付を押します。</li>
+<li>投稿・ストーリーズ・A4から大きさを選び、保存か印刷をします。</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>年末年始のお知らせで、間違えやすいところ</h2>
+<h3>「3日まで休み」と「4日から営業」は、片方だけだと迷わせます</h3>
+<p>休みの最後の日の翌日が定休日だと、実際に開くのはもっと後です。この道具は、定休日を飛ばして「年始は何日の何曜日から」を出します。たとえば、1月3日まで休みで月曜が定休なら、年始は1月5日（火）からです。</p>
+<h3>1月11日（月）は成人の日です</h3>
+<p>年始の営業が始まってすぐ、また祝日が来ます。祝日に休むなら、週の数を4にして、同じ1枚に入れておくと二度知らせずに済みます。</p>
+<h3>画像を出したら、地図の営業時間も変えます</h3>
+<p>Googleマップに載せている場合は、画像とは別に、年末年始の営業時間の設定が要ります。地図だけを見て来る人がいるためです。</p>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>入れた内容は、どこかに送られますか？</h3>
+<p>送りません。画像も文も、お使いの端末の中で作ります。保存もしないので、画面を閉じると入力は消えます。</p>
+<h3>仕事で使ってもいいですか？</h3>
+<p>はい。店内の掲示、投稿、印刷して配る紙に、そのまま使えます。CHIEROの名前を書く必要はありません。</p>
+<h3>祝日は正しいですか？</h3>
+<p>内閣府が公表している祝日（2026年12月〜2027年3月）を使っています。</p>
+<h3>オンラインだけ開ける日も書けますか？</h3>
+<p>はい。種類で「オンライン」を選び、日付を押してください。振替の日も同じように付けられます。</p>
+</section>
+
+<section class="card">
+<h2>次に使う道具</h2>
+<ul class="next">
+<li><a href="/free/trial-class/">体験レッスンの案内を作る</a></li>
+<li><a href="/free/sns-start/">会社のSNSの最初の投稿を作る</a></li>
+<li><a href="/mini/deadline/">納期から着手日を逆算する</a></li>
+</ul>
+<p style="margin:14px 0 0">専用の道具のご相談は、<a href="mailto:info@chiero.jp?subject=%E5%B0%82%E7%94%A8%E3%81%AE%E9%81%93%E5%85%B7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">info@chiero.jp</a> へ。「何を入れると、何が出てほしいか」を1行書いてください。</p>
+</section>
+</main>
+<footer>入力した内容は送信しません。道具を使い始めた事と、保存・印刷・コピー・共有のどれかをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、Cloudflareの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<canvas id="paper" width="1" height="1"></canvas>
+<script>
+;(()=>{
+  const tool='holiday-calendar';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),WD='日月火水木金土',DAY=864e5;
+const HOL={'2026-11-23':'勤労感謝の日','2027-01-01':'元日','2027-01-11':'成人の日','2027-02-11':'建国記念の日','2027-02-23':'天皇誕生日','2027-03-21':'春分の日','2027-03-22':'休日'};
+const KIND={open:'',off:'休み',short:'時短',online:'オンライン',move:'振替'};
+const COLORS={navy:['#16385e','#e4ebf4'],red:['#a83225','#f8e8e4'],green:['#1f5a45','#e3efe9'],ink:['#2b2b2b','#ebebeb']};
+const SIZES={post:[1080,1350,1],story:[1080,1920,1],a4:[1080,1527.27,2480/1080]};
+const ts=s=>Date.parse(s+'T00:00:00Z'),iso=t=>new Date(t).toISOString().slice(0,10),wd=t=>new Date(t).getUTCDay();
+const md=t=>{const d=new Date(t);return (d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+WD[wd(t)]+'）'};
+const pick=n=>document.querySelector('input[name='+n+']:checked').value;
+let edits=new Map(),state=null;
+
+for(let i=1;i<8;i++){const d=i%7,l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+d+'"><span>'+WD[d]+'</span>';$('weekly').append(l)}
+for(let t=ts('2026-11-30');t<=ts('2027-01-04');t+=7*DAY){const o=new Option(iso(t).slice(5).replace(/^0/,'').replace('-0','/').replace('-','/')+'の週',iso(t));o.selected=iso(t)==='2026-12-21';$('start').add(o)}
+function brushes(){
+  $('openWord').textContent=pick('word');
+  const old=document.querySelector('input[name=brush]:checked')?.value||'off';
+  $('brush').replaceChildren(...Object.keys(KIND).map(k=>{const l=document.createElement('label');l.innerHTML='<input type="radio" name="brush" value="'+k+'"'+(k===old?' checked':'')+'><span></span>';l.lastChild.textContent=k==='open'?pick('word'):KIND[k];return l}));
+}
+function groups(list){
+  const out=[];for(const t of list){const g=out[out.length-1];g&&t-g[1]===DAY?g[1]=t:out.push([t,t])}
+  return out.map(([a,b])=>a===b?md(a):md(a)+'〜'+md(b)).join('、');
+}
+function calc(){
+  const w=pick('word'),start=ts($('start').value),n=+$('weeks').value*7,from=ts($('from').value),to=ts($('to').value),end=start+(n-1)*DAY;
+  const weekly=new Set([...document.querySelectorAll('#weekly input:checked')].map(x=>+x.value)),hol=$('hol').checked;
+  let err='';
+  if(!Number.isFinite(from)||!Number.isFinite(to))err='年末年始の休みの、最初の日と最後の日を入れてください。';
+  else if([from,to].some(t=>t<ts('2026-12-01')||t>ts('2027-02-28')))err='休みの日付の「年」を確かめてください。2026年12月から2027年2月までの日付で作れます。';
+  else if(from>to)err='休みの最後の日が、最初の日より前になっています。';
+  else if(weekly.size===7)err='定休日がすべての曜日になっています。開く曜日を外してください。';
+  else if(from<start||to>end)err='休みの日がカレンダーに入りきっていません。最初の週か、週の数を変えてください。';
+  // 表に出る週の前後も含めて並べ、実際に開く日を探す
+  const all=[],X=28;
+  for(let i=-X;i<n+X;i++){const t=start+i*DAY,key=iso(t);
+    const base=(!err&&t>=from&&t<=to)||weekly.has(wd(t))||(hol&&HOL[key])?'off':'open';
+    all.push({t,key,kind:edits.get(key)||base,hol:HOL[key]||''})}
+  const days=all.slice(X,X+n),off=i=>all[i]&&all[i].kind==='off';
+  let a=all.findIndex(d=>d.key==='2027-01-01'&&d.kind==='off');
+  if(a<0)a=all.findIndex(d=>d.key==='2026-12-31'&&d.kind==='off');
+  let b=a,run=null;
+  if(a>=0&&!err){
+    all.forEach((d,i)=>{if(d.kind==='off'&&d.t>=from&&d.t<=to){a=Math.min(a,i);b=Math.max(b,i)}});
+    while(off(a-1))a--;while(off(b+1))b++;
+    const part=all.slice(a,b+1);
+    run={off:part.filter(d=>d.kind==='off').map(d=>d.t),mid:part.filter(d=>d.kind!=='off'),last:all[a-1]||null,first:all[b+1]||null,a:all[a].t,b:all[b].t};
+    if(!run.first||run.first.t>end)err='年始に開く日がカレンダーに入っていません。週の数を増やしてください。';
+  }
+  const rest=k=>days.filter(d=>d.kind===k&&!(k==='off'&&run&&d.t>=run.a&&d.t<=run.b)).map(d=>d.t);
+  return {w,days,err,run,rest,none:!days.some(d=>d.kind==='off')};
+}
+// 画像と文で同じ言い方を使う
+const kindWord=(s,d)=>d.kind==='open'?s.w:d.kind==='move'?'振替':KIND[d.kind];
+function midGroups(s){const g=[];for(const d of s.run.mid){const k=kindWord(s,d),l=g[g.length-1];l&&l.k===k&&d.t-l.b===DAY?l.b=d.t:g.push({k,a:d.t,b:d.t})}
+  return g.map(x=>(x.a===x.b?md(x.a):md(x.a)+'〜'+md(x.b))+' '+x.k)}
+const tailOf=d=>d.kind==='online'?'（オンライン）':d.kind==='short'?'（時短）':'';
+function lead(s){
+  const r=s.run;
+  if(!r)return {big:s.none&&s.days.some(d=>d.kind==='online')?'休みなし（オンラインだけの日があります）':s.none?({営業:'年末年始も休まず営業します',レッスン:'年末年始もレッスンがあります',受付:'年末年始も受付します'})[s.w]:'お休みは下のカレンダーのとおりです',sub:[]};
+  const f=r.first,tail=tailOf(f);
+  const sub=[];
+  if(r.mid.length){const o=groups(r.off),m=midGroups(s);
+    if(o.split('、').length>2||m.length>1)sub.push('休みの途中で開く日があります','くわしくは下のカレンダーのとおりです');
+    else sub.push('休みは'+o,'途中で開く日　'+m[0]);
+    return {big:'休み明けは'+md(f.t)+'から'+tail,sub}}
+  sub.push((r.last?'年内は'+md(r.last.t)+'まで'+tailOf(r.last)+'　':'')+'休みは'+groups(r.off));
+  return {big:(f.key>='2027'?'年始は':'休み明けは')+md(f.t)+'から'+tail,sub};
+}
+function message(s){
+  const L=['【年末年始の'+s.w+'のお知らせ】'],name=$('name').value.trim(),hours=$('hours').value.trim(),sh=$('shortHours').value.trim(),note=$('note').value.trim();
+  if(name)L.push(name);
+  L.push('');
+  const r=s.run;
+  if(r){
+    if(r.mid.length){L.push('休み：'+groups(r.off));L.push('途中で開く日：'+midGroups(s).join('、'))}
+    else{if(r.last)L.push('年内：'+md(r.last.t)+'まで'+tailOf(r.last));L.push('休み：'+groups(r.off))}
+    L.push((r.mid.length||r.first.key<'2027'?'休み明け：':'年始：')+md(r.first.t)+'から'+(r.first.kind==='online'?'（この日はオンラインのみ）':r.first.kind==='short'?'（この日は時短）':''));
+  }else if(s.none)L.push(lead(s).big+'。');
+  const off=s.rest('off'),short=s.rest('short'),online=s.rest('online'),move=s.rest('move');
+  if(off.length)L.push((s.run?'そのほかの休み：':'休み：')+groups(off));
+  if(short.length)L.push('時短'+(sh?'（'+sh+'）':'')+'：'+groups(short));
+  if(online.length)L.push('オンラインのみ：'+groups(online));
+  if(move.length)L.push('振替（休みの代わりに開く日）：'+groups(move));
+  if(hours)L.push('いつもの時間：'+hours);
+  if(note)L.push('',note);
+  return L.join('\n');
+}
+function drawDays(s){
+  const box=$('days'),focus=document.activeElement?.dataset?.key;
+  box.replaceChildren(...[1,2,3,4,5,6,0].map(d=>{const b=document.createElement('b');b.textContent=WD[d];return b}),...s.days.map(d=>{
+    const b=document.createElement('button'),dt=new Date(d.t),label=d.kind==='open'?s.w:KIND[d.kind];
+    b.type='button';b.dataset.key=d.key;b.className=d.kind+(d.hol||wd(d.t)===0?' hol':'');
+    b.setAttribute('aria-label',md(d.t)+(d.hol?' '+d.hol:'')+' '+label);
+    const st=document.createElement('strong');if(dt.getUTCDate()===1||d===s.days[0])st.className='m';st.textContent=(dt.getUTCDate()===1||d===s.days[0]?(dt.getUTCMonth()+1)+'/':'')+dt.getUTCDate();
+    b.append(st,d.kind==='open'?'○':d.kind==='online'?'ネット':label);
+    b.onclick=()=>{edits.set(d.key,document.querySelector('input[name=brush]:checked').value);touched();render()};return b}));
+  if(focus)box.querySelector('[data-key="'+focus+'"]')?.focus();
+}
+function paint(size){
+  const s=state,[W,H,z]=SIZES[size],c=document.createElement('canvas');c.width=Math.round(W*z);c.height=Math.round(H*z);
+  const x=c.getContext('2d');x.scale(z,z);
+  const [main,tint]=COLORS[pick('color')],font='"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif',P=60,IW=W-P*2;
+  const text=(str,X,Y,px,{w=700,color='#1c2530',max=IW,align='center'}={})=>{x.textAlign=align;x.textBaseline='alphabetic';x.fillStyle=color;
+    do{x.font=w+' '+px+'px '+font;if(x.measureText(str).width<=max)break;px--}while(px>14);x.fillText(str,X,Y);return px};
+  const wrap=(str,px,max)=>{x.font='400 '+px+'px '+font;const out=[''];for(const ch of str){if(x.measureText(out[out.length-1]+ch).width>max&&!'、。）」'.includes(ch))out.push('');out[out.length-1]+=ch}return out};
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const top=size==='story'?230:0,bottom=size==='story'?H-300:H-(size==='a4'?50:34);
+  x.fillStyle=main;x.fillRect(0,0,W,top+190);
+  const name=$('name').value.trim();
+  if(name){text(name,W/2,top+66,38,{color:'#fff',w:600});text('年末年始の'+s.w+'のお知らせ',W/2,top+146,64,{color:'#fff'})}
+  else text('年末年始の'+s.w+'のお知らせ',W/2,top+118,66,{color:'#fff'});
+  let y=top+190;
+  // 大事な行：年始はいつから
+  const ld=lead(s);
+  text(ld.big,W/2,y+96,ld.sub.length?70:54,{color:main});y+=ld.sub.length?96:112;
+  ld.sub.forEach((l,i)=>text(l,W/2,y+60+i*50,40,{w:600}));if(ld.sub.length)y+=90+(ld.sub.length-1)*50;
+  // 下の文
+  const foot=[],hours=$('hours').value.trim(),sh=$('shortHours').value.trim(),note=$('note').value.trim();
+  if(hours)foot.push('いつもの時間　'+hours);
+  if(sh&&s.days.some(d=>d.kind==='short'))foot.push('時短の日　'+sh);
+  if(s.days.some(d=>d.kind==='move'))foot.push('振替＝休みの代わりに開く日');
+  const lines=[...foot,...(note?wrap(note,30,IW):[])],fh=lines.length?lines.length*44+22:0;
+  const cw=IW/7,rows=s.days.length/7,hh=48,rh=Math.min((bottom-fh-y-hh)/rows,cw*1.5);
+  const slack=Math.max(0,bottom-fh-y-hh-rh*rows);y+=slack*.35;
+  [1,2,3,4,5,6,0].forEach((d,i)=>text(WD[d],P+cw*(i+.5),y+34,28,{color:d===0?'#b3261e':'#46566d'}));y+=hh;
+  const G={off:[main,'#fff'],short:['#ffe9ae','#5c4300'],online:['#cfe8f8','#0d466b'],move:['#cfeeda','#0e5230']};
+  s.days.forEach((d,i)=>{
+    const X=P+cw*(i%7),Y=y+rh*Math.floor(i/7),dt=new Date(d.t),off=d.kind==='off';
+    x.fillStyle=off?tint:'#fff';x.fillRect(X,Y,cw,rh);x.strokeStyle='#b9c4d1';x.lineWidth=1.5;x.strokeRect(X,Y,cw,rh);
+    const m=dt.getUTCDate()===1||i===0,num=(m?(dt.getUTCMonth()+1)+'/':'')+dt.getUTCDate();
+    text(num,X+cw/2,Y+rh*.4,Math.min(46,rh*.32),{color:d.hol||wd(d.t)===0?'#b3261e':'#1c2530',max:cw-10});
+    const by=Y+rh*.56,bh=rh*.32,label=d.kind==='open'?s.w:KIND[d.kind];
+    if(d.kind!=='open'){x.fillStyle=G[d.kind][0];x.beginPath();x.roundRect(X+8,by,cw-16,bh,8);x.fill()}
+    text(label,X+cw/2,by+bh*.72,Math.min(30,bh*.68),{color:d.kind==='open'?'#46566d':G[d.kind][1],w:d.kind==='open'?500:700,max:cw-(d.kind==='online'?18:24)});
+  });
+  y+=rh*rows+22;
+  lines.forEach((l,i)=>text(l,W/2,y+34+i*44,30,{w:i<foot.length?700:400}));
+  return c;
+}
+let url='',timer=0,seq=0;
+const blobOf=size=>new Promise(r=>paint(size).toBlob(r,'image/png'));
+function render(){
+  state=calc();drawDays(state);const bad=!!state.err,msg=bad?'':message(state);
+  $('err').textContent=$('err2').textContent=state.err;$('text').value=msg;$('msg').textContent='';
+  for(const id of ['save','print','share','copy'])$(id).disabled=bad;
+  $('view').alt=msg;$('view').hidden=$('hold').hidden=bad;
+  clearTimeout(timer);const mine=++seq;if(bad)return;
+  timer=setTimeout(async()=>{const b=await blobOf(pick('size'));if(mine!==seq)return;const old=url;url=URL.createObjectURL(b);$('view').src=url;if(old)setTimeout(()=>URL.revokeObjectURL(old),3000)},120);
+}
+// ブラウザの印刷メニューから刷っても、いまの内容が出る
+function fillPaper(){const p=$('paper'),x=p.getContext('2d');
+  if(state.err){p.width=1080;p.height=1527;x.font='700 36px sans-serif';x.fillText('日付を直してから印刷してください。',60,120);return}
+  const c=paint('a4');p.width=c.width;p.height=c.height;x.drawImage(c,0,0)}
+addEventListener('beforeprint',fillPaper);
+let begun=false;function touched(){if(!begun){begun=true;dispatchEvent(new Event('tool-start'))}}
+function exported(){touched();dispatchEvent(new Event('tool-export'))}
+const fname=size=>'年末年始のお知らせ_'+({post:'投稿',story:'ストーリーズ',a4:'A4'})[size]+'.png';
+document.querySelector('.tool').addEventListener('input',e=>{if(e.target.id==='text')return;if(e.target.name==='brush')return;touched();if(e.target.name==='word')brushes();render()});
+$('reset').onclick=()=>{edits.clear();render()};
+$('save').onclick=async()=>{const size=pick('size'),b=await blobOf(size),a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=fname(size);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);exported();$('msg').textContent='画像を保存しました。見つからない時は、ダウンロードの場所を見てください。'};
+$('print').onclick=()=>{fillPaper();exported();window.print()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('msg').textContent='文をコピーしました。'}catch{$('text').focus();$('text').select();$('msg').textContent='文を選びました。手でコピーしてください。'}exported()};
+try{if(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.png',{type:'image/png'})]})&&matchMedia('(pointer:coarse)').matches)$('share').hidden=false}catch{}
+$('share').onclick=async()=>{const size=pick('size');try{await navigator.share({files:[new File([await blobOf(size)],fname(size),{type:'image/png'})]});exported()}catch(e){if(e.name!=='AbortError')$('msg').textContent='この端末では送れませんでした。「画像を保存する」をお使いください。'}};
+brushes();render();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
