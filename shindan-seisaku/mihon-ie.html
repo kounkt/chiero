@@ -1,0 +1,20 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>家づくりタイプ診断（見本）｜CHIERO</title>
+<style>*{box-sizing:border-box;margin:0}body{font-family:"Hiragino Sans","Noto Sans JP",sans-serif;background:#f3efe6;color:#2c2a25;line-height:1.7;padding:22px}h2{word-break:auto-phrase;text-wrap:balance;font-size:22px;line-height:1.45;margin:6px 0 16px;outline:0}.no{font-size:14px;font-weight:700;color:#5d5140}progress{display:block;width:100%;height:6px;border:0;border-radius:3px;margin-bottom:16px;overflow:hidden;background:#ddd3c0;-webkit-appearance:none;appearance:none}progress::-webkit-progress-bar{background:#ddd3c0}progress::-webkit-progress-value{background:#2f6b4f}progress::-moz-progress-bar{background:#2f6b4f}button,.cta{font:inherit;font-size:16px;font-weight:600;color:#2c2a25;display:block;width:100%;text-align:left;background:#fff;border:1.5px solid #c9bda6;border-radius:10px;padding:13px 16px;margin-top:10px;cursor:pointer}button:hover{border-color:#2f6b4f;background:#f5fbf7}button:focus-visible{outline:3px solid #2f6b4f;outline-offset:2px}.cta{background:#2f6b4f;color:#fff;text-align:center;border-color:#2f6b4f}.cta:hover{background:#24543e}.txt{border:0;background:none;text-decoration:underline;text-align:center;font-size:14px;padding:10px}.why{background:#fff;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:15px}.name{font-size:14px;font-weight:700;margin-bottom:10px}#msg{font-size:14px;margin-top:10px;text-align:center}</style></head><body>
+<p class="name">みどり工務店（架空）</p><main id="app"></main>
+<script>
+const Q=[['休みの日、家でいちばん長くいたい場所は？',[['家族が集まるリビング','集'],['ひとりになれる小さな部屋','巣'],['風の通る庭やテラス','庭']]],
+['片づけは、どちらに近いですか？',[['使う場所の近くに、すぐしまいたい','動'],['見せたくない物は、全部隠したい','巣'],['少し出ているくらいが落ち着く','集']]],
+['朝の時間に、いちばん困っている事は？',[['洗面所が混む','動'],['部屋が暗くて寒い','庭'],['家族と話す時間がない','集']]],
+['10年後の家に、あってほしい物は？',[['手入れした木や花','庭'],['夢中になれる趣味の部屋','巣'],['楽に回せる家事の道すじ','動']]]];
+const R={集:['集まるリビングの家','家族の気配を感じて過ごすのが好きな方です。リビングを通って2階へ上がる間取りが候補になります。','リビング階段の家を見る'],
+巣:['こもれる小部屋の家','ひとりの時間で元気になる方です。2畳ほどの小部屋を足すだけで、家の過ごし方が変わります。','小部屋のある家を見る'],
+庭:['光と風が通る家','外の気配が近いと落ち着く方です。窓の向きと、庭への出入り口を先に決めるのが合っています。','庭とつながる家を見る'],
+動:['家事がひと回りで済む家','毎日の動きを軽くしたい方です。洗う、干す、しまうを1か所に集める間取りが候補になります。','家事が楽な家を見る']};
+function result(a){const p={集:0,巣:0,庭:0,動:0};a.forEach((n,i)=>p[Q[i][1][n][1]]++);const m=Math.max(...Object.values(p));const t=Object.keys(p).filter(k=>p[k]===m);for(let i=a.length-1;i>=0;i--){const k=Q[i][1][a[i]][1];if(t.includes(k))return k}}
+if(typeof document!=='undefined'){let a=[];const app=document.getElementById('app'),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const size=()=>parent!==window&&parent.postMessage({chieroH:document.documentElement.offsetHeight,id:'ie'},'*');
+function draw(f){app.replaceChildren();const i=a.length,b=el('progress');b.max=Q.length;b.value=i;b.setAttribute('aria-label','答えた質問の数');app.append(b);let h;
+if(i<Q.length){app.append(el('p','質問 '+(i+1)+' / '+Q.length,'no'));h=el('h2',Q[i][0]);app.append(h);Q[i][1].forEach((o,n)=>{const x=el('button',o[0]);x.onclick=()=>{a.push(n);draw(1)};app.append(x)});if(i){const x=el('button','1つ前に戻る','txt');x.onclick=()=>{a.pop();draw(1)};app.append(x)}}
+else{const r=R[result(a)];app.append(el('p','あなたに合うのは','no'));h=el('h2',r[0]);app.append(h,el('p',r[1],'why'));const c=el('button',r[2],'cta'),m=el('p');m.id='msg';m.setAttribute('role','status');c.onclick=()=>{m.textContent='本番では、ここから御社の施工例や来場予約のページへ進みます。';size()};const x=el('button','もう一度やってみる','txt');x.onclick=()=>{a=[];draw(1)};app.append(c,m,x)}
+if(f){h.tabIndex=-1;h.focus({preventScroll:true})}size()}draw(0);addEventListener('resize',size);addEventListener('load',size)}
+</script></body></html>
