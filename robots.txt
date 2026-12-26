@@ -10,6 +10,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /video-edit/shiryo/
 
 # --- AI検索・学習クローラー（明示的に許可する） ---
 # 明示しない＝各社の既定に委ねる、になる。ここでは意図を書いておく。
@@ -58,6 +59,7 @@ Allow: /
 
 User-agent: Bingbot
 Allow: /
+Disallow: /video-edit/shiryo/
 
 Sitemap: https://chiero.jp/sitemap.xml
 Sitemap: https://chiero.jp/fukuoka/sitemap.xml
