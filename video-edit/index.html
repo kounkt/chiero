@@ -81,14 +81,13 @@ if (location.hash === '#samples') history.replaceState(history.state,'',location
 <h2 id="shr-t">資料「スマホで話すだけの、<span style="white-space:nowrap">解説動画の頼み方」</span></h2>
 <img class="shr-i" src="/video-edit/shiryo/1mai.jpg" width="640" height="452" loading="lazy" alt="1枚で決められる表。費用、届く日、直し、取り消しと、分割・一括の支払いボタンがある">
 <p class="shr-s">9,800円で何が届くか、やめたい時はどうなるかが、1枚で分かります。決まったら、資料のボタンからそのまま払えます（分割か一括）。</p>
-<p class="shr-h">お送りするのは、資料のメール1通だけです。営業のメールは送りません。</p>
 <form id="shr-f" data-api="https://chiero-video-edit-intake.nkt1214.workers.dev" novalidate>
 <label for="shr-c">会社名か屋号</label><input id="shr-c" name="name" autocomplete="organization" maxlength="100" required>
 <label for="shr-m">メールアドレス</label><input id="shr-m" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="320" required>
 <div class="trap" aria-hidden="true"><label for="shr-w">こちらは入力しないでください</label><input id="shr-w" name="website" tabindex="-1" autocomplete="off"></div>
 <p class="shr-e" id="shr-e" role="alert" hidden></p>
 <button class="button dark" type="submit">資料を受け取る</button>
-<p class="shr-n">入力した内容は資料をお送りするために使い、90日で消します（<a href="/privacy/">くわしく</a>）。</p>
+<p class="shr-n">ボタンを押すと、資料と当社のサービスのご案内をメールでお送りします。案内は「不要」のご返信で止められます。入力した内容は90日で消します（<a href="/privacy/">くわしく</a>）。</p>
 </form>
 <div id="shr-d" hidden tabindex="-1"><p><b>資料の用意ができました。</b>同じリンクを、メールでもお送りします。</p><p><a class="button dark" href="/video-edit/shiryo/chiero-kaisetsu-douga-1mai.pdf">1枚だけ見る（PDF）</a></p><p><a href="/video-edit/shiryo/chiero-kaisetsu-douga.pdf">全部（8枚）を開く</a></p></div>
 <p class="shr-o">フォームを使わない受け取り方：<a href="mailto:info@chiero.jp?subject=%E8%B3%87%E6%96%99%E5%B8%8C%E6%9C%9B&body=%E8%A7%A3%E8%AA%AC%E5%8B%95%E7%94%BB%E3%81%AE%E8%B3%87%E6%96%99%E3%82%92%E9%80%81%E3%81%A3%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82">メールで頼む</a></p>
