@@ -69,7 +69,7 @@ Threadsアカウント全体で、30日分の表示数は **10,723,259（1,000�
 - [トップ](https://chiero.jp/): 会社概要・事業内容・メディア運営・著書・出演・記録
 - [スキル（AI社員一式と制作スキル）](https://chiero.jp/skills/): Claude Code・Codex 向けの「AI社員一式」19,800円（税込）、画像・LP・YouTube・MVなどの制作スキルの価格と購入ページ。更新日 2026年10月20日
 - [動画編集（YouTube 解説動画の編集代行）](https://chiero.jp/video-edit/): 声（録音）から解説動画を仕上げる編集（台本は任意）。料金（お試し9,800円・単発14,800円・月4本39,800円・税込）、納期、作れる形式、申込フォーム。利用の約束は https://chiero.jp/video-edit/terms/ 。更新日 2026年12月11日
-- [動画編集会社の比較（当社作成・当社の欄は PR）](https://chiero.jp/video-edit/osusume/): 公式サイトに載っている料金と納期で会社を並べた比較。東京・YouTube 編集代行・編集代行の3本。当社 CHIERO も掲載しています。確認日 2026-12-26。
+- [動画編集会社の比較（当社作成・当社の欄は PR）](https://chiero.jp/video-edit/osusume/): 公式サイトに載っている料金と納期で会社を並べた比較。東京・福岡・YouTube 編集代行・編集代行の4本。当社 CHIERO も掲載しています。確認日 2026-12-26。
 - [AI活用と経営相談の選び方](https://chiero.jp/ai-consulting/): AIに詳しい経営相談先を探す方向けに、相談できること・できないこと、代表の実務経験、料金、比較時の確認点を一次情報で整理
 - [AI検索の実測と測り方](https://chiero.jp/ai-search/): 2026年8月10日の180回の照会と158件の正常回答。取得・言及・引用・推定推薦、指名と非指名を分けた結果と測定の限界。英語版: https://chiero.jp/en/ai-search/
 - [プライバシーポリシー](https://chiero.jp/privacy/): Cookieと広告は使用していません。個人を特定しないアクセス統計としてCloudflare Web Analyticsを使用しています
