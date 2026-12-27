@@ -11,6 +11,9 @@
    if(dest?.matches('details.choice')) dest.querySelector('summary').after(msg);
    else get('order').prepend(msg);
    msg.setAttribute('role','status');
+   const form=msg.parentElement.querySelector('form.buy');
+   if(form){form.hidden=true;try{sessionStorage.removeItem(form.dataset.code)}catch{}}
+   requestAnimationFrame(()=>msg.scrollIntoView({behavior:'instant'}));
  }
  const seen=new Set();
  function record(event,sku){
@@ -20,7 +23,25 @@
    }
  }
  document.querySelectorAll('details.choice').forEach(r=>r.addEventListener('toggle',()=>{if(r.open)record('story_detail','ST27-'+r.id)}));
- document.querySelectorAll('[data-code]').forEach(a=>a.addEventListener('click',()=>record('story_mail',a.dataset.code)));
+ document.querySelectorAll('form.buy').forEach(form=>{
+  const key=form.dataset.code, button=form.querySelector('button');
+  form.addEventListener('submit',event=>{
+   if(button.disabled){event.preventDefault();return}
+   if(window.crypto?.randomUUID){
+     let val={nonce:crypto.randomUUID(),time:Date.now()};
+     try{
+       const old=JSON.parse(sessionStorage.getItem(key));
+       if(old?.nonce&&Date.now()-old.time<23*3600000)val=old;
+       sessionStorage.setItem(key,JSON.stringify(val));
+     }catch{}
+     form.elements.nonce.value=val.nonce;
+   }
+   button.disabled=true;
+   setTimeout(()=>button.disabled=false,15000);
+   record('story_checkout',key);
+  });
+  window.addEventListener('pageshow',()=>button.disabled=false);
+ });
  let job,end;
  const btn=get('start'),timer=get('seconds');
  function reset(label){clearInterval(job);job=null;btn.textContent='練習を始める';timer.textContent=label}
