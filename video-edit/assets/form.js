@@ -24,7 +24,11 @@ const topic=el('topic'),chBox=document.getElementById('ve-more');
 /* ご相談の内容の下書き（種類×プラン） */
 const KIND={undecided:['解説動画','まだ決めていません（相談したい）'],intro:['会社やサービスを紹介する動画','会社やサービスの紹介'],explain:['仕事を解説する動画','仕事の解説'],faq:['お客様のよくある質問に答える動画','お客様のよくある質問への答え']};
 const PLAN={trial:['1本','15分まで'],single:['1本','20分まで'],monthly4:['月4本','1本20分まで']};
+/* 相談の対象の商品（リンクの data-item）。種類を選び直すか、ほかのリンクを押すと外れる */
+const ITEM={zu10:'縦の10秒の動く図（1本4,400円）を相談したいです。\n商品ページのURL（無ければ「写真あり」）：\n伝えたい事1つ：\n声：なし・録音・AIの音声（当てはまる物を残してください）'};
+let item='';
 function draft(){
+ if(advice&&Object.hasOwn(ITEM,item))return ITEM[item];
  const k=(checked('kind')||{}).value||'undecided',pl=(checked('plan')||{}).value||'trial';
  if(k==='other')return '声の録音から作る、ほかの形式（ショート・切り抜き・PR の縦動画など）を相談したいです。\n形式：まだ決めていません（相談したい）\n本数：まず1本\n参考にしたい動画：なし';
  if(advice)return k==='undecided'?'録音からどんな動画を作れるか、料金や納期を知りたいです。':'「'+KIND[k][1]+'」の動画を作りたいです。料金と納期を教えてください。';
@@ -88,12 +92,13 @@ function refreshFinal(){
  const ul=document.getElementById('ve-final-dl');ul.replaceChildren();FINAL[planOf()].forEach(v=>{const li=document.createElement('li');li.textContent=v.slice(0,-5);const nw=document.createElement('span');nw.className='ve-nw';nw.textContent=v.slice(-5);li.append(nw);ul.append(li);});const pp=document.getElementById('ve-plan-pick');if(pp)pp.classList.toggle('is-off',planOf()==='consult');const k=(checked('kind')||{}).value||'undecided',pl=(checked('plan')||{}).value||'trial';const now=document.getElementById('ve-now');if(now)now.textContent='いま：'+(consult?'無料相談・'+NOWK[k]:NOWP[pl]+'・'+NOWK[k]);}
 
 /* 送る前の入力を、この端末の中だけに残す */
-function save(){try{const d={};['name','email','topic','channel_url'].forEach(n=>d[n]=el(n).value);d.plan=(checked('plan')||{}).value;d.kind=(checked('kind')||{}).value;d.advice=advice;d.auto=auto;sessionStorage.setItem(KEY,JSON.stringify(d));}catch{}}
-function restore(){try{const d=JSON.parse(sessionStorage.getItem(KEY)||'null');if(!d)return;advice=d.advice===true;['name','email','channel_url'].forEach(n=>{if(d[n])el(n).value=d[n];});['plan','kind'].forEach(n=>{const r=d[n]&&form.querySelector('input[name="'+n+'"][value="'+d[n]+'"]');if(r)r.checked=true;});if(d.channel_url&&chBox)chBox.open=true;if(typeof d.topic==='string'){topic.value=d.topic;auto=d.auto||'';}}catch{}}
+function save(){try{const d={};['name','email','topic','channel_url'].forEach(n=>d[n]=el(n).value);d.plan=(checked('plan')||{}).value;d.kind=(checked('kind')||{}).value;d.advice=advice;d.item=item;d.auto=auto;sessionStorage.setItem(KEY,JSON.stringify(d));}catch{}}
+function restore(){try{const d=JSON.parse(sessionStorage.getItem(KEY)||'null');if(!d)return;advice=d.advice===true;item=typeof d.item==='string'?d.item:'';['name','email','channel_url'].forEach(n=>{if(d[n])el(n).value=d[n];});['plan','kind'].forEach(n=>{const r=d[n]&&form.querySelector('input[name="'+n+'"][value="'+d[n]+'"]');if(r)r.checked=true;});if(d.channel_url&&chBox)chBox.open=true;if(typeof d.topic==='string'){topic.value=d.topic;auto=d.auto||'';}}catch{}}
 
 /* プランのリンク（#apply へ・data-plan）で、プランを先に選んでおく */
-function choose(pl){
+function choose(pl,it=''){
  if(busy||form.hidden)return;
+ item=it;
  advice=pl==='consult';
  if(!advice){
   if(pl!=='order'){
@@ -104,9 +109,9 @@ function choose(pl){
  }
  refreshTopic();refreshFinal();save();
 }
-document.querySelectorAll('a[data-plan]').forEach(a=>a.addEventListener('click',()=>choose(a.dataset.plan)));
+document.querySelectorAll('a[data-plan]').forEach(a=>a.addEventListener('click',()=>choose(a.dataset.plan,a.dataset.item||'')));
 intentButtons.forEach(btn=>btn.addEventListener('click',()=>choose(btn.dataset.intent)));
-form.addEventListener('change',e=>{if(e.target.name==='plan'||e.target.name==='kind'){refreshTopic();refreshFinal();}if(e.target.name==='consent'&&e.target.checked)showErr('consent','');save();});
+form.addEventListener('change',e=>{if(e.target.name==='kind')item='';if(e.target.name==='plan'||e.target.name==='kind'){refreshTopic();refreshFinal();}if(e.target.name==='consent'&&e.target.checked)showErr('consent','');save();});
 form.addEventListener('input',e=>{if(e.target.name==='name'||e.target.name==='email')showErr(e.target.name,'');save();});
 
 /* 抜けや間違いは、その欄のすぐ下に赤い字で */
