@@ -47,18 +47,36 @@ if (location.hash === '#samples') history.replaceState(history.state,'',location
 #client-reviews .cw-stars{grid-row:2;grid-column:2;font-size:14px}
 #client-reviews figcaption>span:first-child{grid-column:1/-1}
 }
+</style><style>/* 12/27 BENCH1227-F4：スマホの最初の画面に、用途の1文・見本・値段・相談ボタンを入れる（並べ替えだけ。外す部品は無し） */
+@media(max-width:760px){
+.pitch .pitch-copy,.pitch .pitch-offer{display:contents}
+.pitch .pitch-inner{gap:10px;padding-block:16px 26px}
+.pitch .pitch-inner>*,.pitch .pitch-copy>*,.pitch .pitch-offer>*,.pitch .pitch-actions>*{grid-column:1;grid-row:auto}
+.pitch .kicker{order:1;font-size:clamp(14px,4.4vw,19px)}
+.pitch .kicker:before{display:none}
+.ve-page .pitch h1{order:2;margin:0;font-size:clamp(25px,8.1vw,46px);line-height:1.25}
+.pitch .pitch-detail{order:3}
+.pitch .pitch-preview{order:4}
+.pitch .pitch-price{order:5;margin:0}
+.pitch .pitch-actions .lead-button{order:6}
+.pitch .pitch-actions~.pitch-fine{order:7;margin:0}
+.pitch .reach{order:8}
+.pitch .pitch-actions .demo-link{order:9}
+.pitch .pitch-price~.pitch-fine:not(.pitch-actions~.pitch-fine){order:10;margin:0}
+.pitch .alt-material{order:11}
+}
 </style></head><body class="corporate-site fluid-mode fluid-subpage sk-page ve-page" data-page-motion data-fluid-page="video-edit"><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="brand" href="https://chiero.jp/"><span>CHIER<b>O</b><small>株式会社CHIERO</small></span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/" aria-current="page">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="#apply" data-plan="consult">無料相談 <span aria-hidden="true">↗</span></a></nav><a class="language-switch" href="https://chiero.jp/en/" lang="en" hreflang="en" aria-label="EN · English">EN</a><details class="mobile-menu"><summary>メニュー <span aria-hidden="true">＋</span></summary><nav aria-label="モバイルナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/" aria-current="page">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="#apply" data-plan="consult">無料相談 <span aria-hidden="true">↗</span></a></nav></details></header><main id="main"><nav class="breadcrumbs wrap" aria-label="パンくずリスト"><a href="https://chiero.jp/">CHIERO</a><span aria-hidden="true">/</span><span>動画編集</span></nav>
 <section id="fluid-hero" class="pitch" aria-labelledby="pitch-title">
 <div class="wrap pitch-inner">
 <div class="pitch-copy">
-<p class="kicker">録音・資料・商品写真・画面録画から動画制作</p>
+<p class="kicker">お客様によく聞かれる説明を、動画1本に。</p>
 <h1 id="pitch-title"><span>スマホで話せば、</span><span>YouTubeの</span><span>解説動画に。</span></h1>
 <p class="pitch-detail">録音を送るだけで、図解・字幕から<br>最後の問い合わせ案内まで作ります。</p>
 <a href="#proof" class="reach" aria-label="自社SNSの実績とInstagramの閲覧画面を見る">
 <span>SNS総再生数<strong>11<small>億回超</small></strong></span><span>総フォロワー<strong>40<small>万人</small></strong></span><span aria-hidden="true">↓</span></a>
 </div>
 <div class="pitch-offer">
-<p class="pitch-price">録音プラン 初回1本 <b>9,800</b>円（税込）<span>横長15分まで・修正1回　<i>素材がそろってから72時間以内</i></span></p>
+<p class="pitch-price">録音プラン 1本 <b>9,800</b>円（税込・初回）<span>横長15分まで・修正1回　<i>素材がそろってから72時間以内</i></span><span>2本目からは1本14,800円（20分まで・修正2回）</span></p>
 <p class="pitch-fine">頼まずに、ご自分で作る方へ。台本の冒頭と構成は<a href="https://chiero.jp/go/h057/">無料で作れます</a>（登録は要りません）。</p>
 <p class="pitch-fine"><a href="https://chiero.jp/go/edit/h095/">買わない前提で聞いてください。合わない時のお断りの連絡は要りません。</a></p>
 <div class="pitch-actions"><a href="#apply" data-plan="consult" class="lead-button">動画編集を無料で相談する <span aria-hidden="true">→</span></a>
@@ -71,9 +89,9 @@ if (location.hash === '#samples') history.replaceState(history.state,'',location
 <figure class="pitch-preview">
 <div class="demo-frame">
 <video playsinline preload="none" controls poster="/video-edit/assets/hero-voice.webp" width="1200" height="578" aria-label="図解の作例。東日本と西日本で異なる電気の周波数を地図で説明する10秒の動画。音声なし"><source src="/video-edit/assets/sample-10s-1080p.mp4" type="video/mp4"></video>
-<button type="button" class="preview-trigger" hidden aria-label="図解の見本を10秒再生する"><img src="/video-edit/assets/hero-voice.webp" width="1200" height="578" alt="スマホの音声から図解の動画へ。制作のイメージ" fetchpriority="high"></button>
+<button type="button" class="preview-trigger" hidden aria-label="図解の見本を10秒再生する"><img src="/video-edit/assets/hero-frame.webp" width="1200" height="578" alt="作った動画の画面。電気の周波数が東と西でちがう事を、地図と数字で見せている" fetchpriority="high"></button>
 </div>
-<figcaption><span>▶　図解の見本を再生</span><span>10秒・音なし</span></figcaption>
+<figcaption><span>▶　作った動画の見本を再生</span><span>10秒・音なし</span></figcaption>
 </figure>
 </div></section>
 <section class="shr" id="shiryo" aria-labelledby="shr-t">
