@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白い窓のカフェ（1ページのホームページの見本）｜株式会社CHIERO</title>
+<meta name="description" content="開店前で写真がまだ無いカフェのための、1ページのホームページの見本です。お店、メニュー、価格はすべて架空です。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{--base:#fffdf9;--cream:#fbf3e7;--milk:#f2e6d5;--ink:#4b3a2e;--sub:#7a6452;--caramel:#93571f;--sky:#e3f0f6;--pink:#f7ddd4;--leaf:#8fa97f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--base);color:var(--ink);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;font-weight:500;font-size:17px;line-height:1.9;overflow-wrap:anywhere}
+p{margin:0;text-wrap:pretty}h1,h2,h3{margin:0;font-weight:700;line-height:1.5}h1 span,h2 span{display:inline-block}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.band{background:var(--ink);color:#fff;font-size:13px;line-height:1.6;padding:7px 16px;text-align:center}
+.top{position:sticky;top:0;z-index:5;background:var(--base)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.name{font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:18px;font-size:15px}.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(#fffdf9,#fbf3e7 78%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:24px;padding-top:26px;padding-bottom:0}
+h1{font-size:clamp(31px,4.1vw,50px);letter-spacing:.02em}
+.lead{margin-top:18px;max-width:23em}
+.go{display:inline-block;margin-top:24px;background:var(--caramel);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:12px 28px}.go:hover{background:#874d1e}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.scene{position:relative}.scene svg{display:block;width:100%;height:auto;overflow:visible}
+.cup{cursor:pointer}.cup:focus{outline:none}.cup:focus-visible .ring{opacity:1}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:14px;line-height:1.5;color:var(--sub);background:#fff;border-radius:999px;padding:5px 16px;white-space:nowrap}
+.art{opacity:0;transition:opacity .45s}.art.on{opacity:1}
+.foam{transform-box:fill-box;transform-origin:50% 100%}.foam.puff{animation:puff .7s ease-out}
+@keyframes puff{0%{transform:scale(1)}40%{transform:scale(1.06,1.35)}100%{transform:scale(1)}}
+.c1{animation:drift 26s ease-in-out infinite alternate}.c2{animation:drift 34s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(38px)}}
+.steam path{animation:steam 5s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1.4s}.steam path:nth-child(3){animation-delay:2.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(14px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-22px)}}
+section{padding:72px 0}h2{font-size:clamp(25px,3vw,34px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.about p{margin-top:18px}.about svg{width:100%;height:auto;display:block;border-radius:28px}
+.owner{margin-top:26px;background:var(--cream);border-radius:24px;padding:20px 24px}.owner h3{font-size:19px}.owner p{margin-top:8px}.owner small{display:block;margin-top:8px;font-size:14px;color:var(--sub)}
+.menu{background:var(--cream)}
+.tabs{display:flex;gap:10px;margin:22px 0 26px;flex-wrap:wrap}
+.tabs button{border:0;background:#fff;border-radius:999px;padding:9px 22px;cursor:pointer;font-weight:700}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
+.list li[hidden]{display:none}.list svg{width:100%;height:auto;display:block;background:#dfeaf0;border-radius:26px}
+.list h3{font-size:19px;margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}.list h3 b{color:var(--caramel);white-space:nowrap;font-variant-numeric:tabular-nums}
+.list p{font-size:15.5px;line-height:1.75;color:var(--sub)}
+.note{font-size:14px;color:var(--sub);margin-top:26px}
+.shop .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px;margin-top:26px;align-items:start}
+.today{background:var(--sky);border-radius:22px;padding:16px 22px;font-weight:700;font-size:18px;line-height:1.6}.today small{display:block;font-weight:500;font-size:14.5px}
+dl{margin:20px 0 0}dl div{display:grid;grid-template-columns:5.5em 1fr;padding:12px 0;border-bottom:2px dotted var(--milk)}dt{font-weight:700}dd{margin:0}
+.way svg{width:100%;height:auto;display:block;border-radius:26px}
+.walk{stroke-dasharray:3 15;animation:walk 1.6s linear infinite}@keyframes walk{to{stroke-dashoffset:-36}}
+.way ol{list-style:none;counter-reset:n;margin:18px 0 0;padding:0}.way li{counter-increment:n;display:flex;gap:14px;align-items:flex-start;font-size:18px;font-weight:700;padding:7px 0;line-height:1.6}
+.way li:before{content:counter(n);flex:none;width:30px;height:30px;border-radius:50%;background:var(--caramel);color:#fff;font-size:16px;line-height:30px;text-align:center}
+.map{margin-top:16px}.map button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:9px 24px;cursor:pointer;font-weight:700}.map button:hover{background:var(--cream)}
+.map iframe{width:100%;height:320px;border:0;border-radius:22px;display:block}
+.insta{background:var(--pink);text-align:center;padding:44px 0}.insta p{margin-top:6px}
+.memo{background:#fff;font-family:'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;font-size:15px;line-height:1.85;padding:48px 0 56px}
+.memo h2{font-size:20px}.memo ul{margin:12px 0 0;padding-left:1.2em;max-width:44em}.memo li{padding:3px 0}.memo p{margin-top:14px}
+@media(max-width:760px){
+ .top .wrap{height:54px}.top nav{gap:14px;font-size:14px}.name{font-size:16px}
+ .hero .wrap{grid-template-columns:1fr;gap:4px;padding-top:18px}.lead{margin-top:10px;font-size:16px;line-height:1.8}.go{display:none}
+ .scene{margin:0 -22px}.hint{bottom:9px;font-size:13.5px;padding:3px 14px}
+ section{padding:54px 0}.about .wrap,.shop .grid{grid-template-columns:1fr;gap:30px}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}.list h3{font-size:16.5px;display:block;line-height:1.5}.list h3 b{display:block}.list p{font-size:14.5px}
+ .insta{padding:38px 0}
+}
+@media(max-width:350px){.top nav{gap:10px;font-size:13px}.name{font-size:14px}.wrap{padding:0 16px}h1{font-size:28px}.lead{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.steam path{opacity:.5}}
+</style>
+</head>
+<body>
+<p class="band">見本のページです。お店も価格も架空です。</p>
+<header class="top"><div class="wrap"><a class="name" href="#top">白い窓のカフェ</a><nav aria-label="ページの中の案内"><a href="#about">お店</a><a href="#menu">メニュー</a><a href="#shop">行き方</a></nav></div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div>
+  <h1><span>ふわふわの泡と、</span><span>白い窓の光。</span></h1>
+  <p class="lead">ラテと焼きたてのおやつを、窓ぎわの席で。<br>大阪・堀江の、ちいさなカフェです。</p>
+  <a class="go" href="#menu">メニューを見る</a>
+ </div>
+ <div class="scene">
+ <p class="vh">白い窓から光が入るテーブルに、泡がもこもこのラテと、厚いパンケーキが並んでいる絵</p>
+ <svg viewBox="0 0 760 752">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f1"/><stop offset="1" stop-color="#f6f4ea"/></linearGradient>
+   <linearGradient id="tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#f0e1cb"/></linearGradient>
+   <linearGradient id="cupg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fdf6ec"/><stop offset="1" stop-color="#ead9c3"/></linearGradient>
+   <linearGradient id="cake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe3ae"/><stop offset="1" stop-color="#f2cb84"/></linearGradient>
+   <radialGradient id="puffg" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff8ee"/><stop offset="1" stop-color="#f1e1cb"/></radialGradient>
+   <radialGradient id="cloud" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f3f8fa"/></radialGradient>
+   <clipPath id="win"><path d="M150 520V262a230 230 0 0 1 460 0v258z"/></clipPath>
+   <clipPath id="milk"><ellipse cx="300" cy="462" rx="116" ry="35"/></clipPath>
+  </defs>
+  <path d="M128 540V262a252 252 0 0 1 504 0v278z" fill="#fff"/><path d="M128 540V262a252 252 0 0 1 504 0v278" fill="none" stroke="#efe2d0" stroke-width="5"/>
+  <g clip-path="url(#win)">
+   <rect x="140" y="20" width="480" height="510" fill="url(#sky)"/>
+   <circle cx="500" cy="150" r="46" fill="#fff6d8"/>
+   <g class="c1" fill="url(#cloud)"><circle cx="232" cy="222" r="34"/><circle cx="276" cy="200" r="46"/><circle cx="326" cy="216" r="38"/><rect x="204" y="214" width="156" height="42" rx="21"/></g>
+   <g class="c2" fill="url(#cloud)"><circle cx="452" cy="300" r="26"/><circle cx="488" cy="284" r="36"/><circle cx="528" cy="300" r="28"/><rect x="430" y="296" width="124" height="32" rx="16"/></g>
+   <g fill="#c9d9b8"><circle cx="170" cy="500" r="58"/><circle cx="246" cy="522" r="50"/><circle cx="560" cy="504" r="66"/><circle cx="478" cy="528" r="48"/></g>
+   <g fill="#b7cba4"><circle cx="206" cy="534" r="44"/><circle cx="524" cy="540" r="48"/></g>
+  </g>
+  <g stroke="#fff" stroke-width="13" stroke-linecap="round"><path d="M380 34V520M150 282H610"/></g>
+  <path d="M112 40c70 40 96 150 66 270-16 66-20 130-14 226H70V60z" fill="#fffdf8" opacity=".93"/><path d="M648 40c-70 40-96 150-66 270 16 66 20 130 14 226h94V60z" fill="#fffdf8" opacity=".93"/>
+  <g fill="none" stroke="#f0e5d5" stroke-width="4" stroke-linecap="round"><path d="M104 76c32 90 24 180 6 270-10 60-10 120-8 180M140 96c26 90 10 180-8 250-12 60-10 120-8 180M656 76c-32 90-24 180-6 270 10 60 10 120 8 180M620 96c-26 90-10 180 8 250 12 60 10 120 8 180"/></g>
+  <path d="M56 32h648" stroke="#d9bf9e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-90 760C-70 610-10 528 110 528h2400v232z" fill="url(#tbl)"/>
+  <path d="M210 540h170l70 150H190zM420 540h150l120 150H510z" fill="#fff" opacity=".6"/>
+  <!-- 花 -->
+  <g transform="translate(668 372)"><path d="M0 98C-4 50-14 20-30-14M0 98C4 44 14 10 24-34M0 98C2 60 2 40 0 6" stroke="#8fa97f" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#fff" stroke="#f0dccb" stroke-width="2"><circle cx="-34" cy="-20" r="13"/><circle cx="-20" cy="-30" r="13"/><circle cx="-38" cy="-36" r="12"/><circle cx="20" cy="-44" r="14"/><circle cx="34" cy="-36" r="13"/><circle cx="32" cy="-54" r="12"/></g><g fill="#f6c9bd"><circle cx="-4" cy="2" r="12"/><circle cx="8" cy="-6" r="11"/><circle cx="-2" cy="-14" r="10"/></g><path d="M-30 92h60l-8 88c-1 9-8 14-22 14s-21-5-22-14z" fill="#dfeaf0"/><path d="M-26 120h52" stroke="#fff" stroke-width="5" opacity=".7"/></g>
+  <!-- パンケーキ -->
+  <g id="pk">
+   <ellipse cx="530" cy="640" rx="150" ry="27" fill="#e6d3ba" opacity=".5"/><ellipse cx="530" cy="626" rx="146" ry="27" fill="#fff"/><ellipse cx="530" cy="621" rx="118" ry="18" fill="#f6ece0"/>
+   <g><rect x="434" y="570" width="192" height="54" rx="27" fill="url(#cake)"/><rect x="434" y="566" width="192" height="24" rx="12" fill="#d99a4e"/><rect x="442" y="522" width="180" height="54" rx="27" fill="url(#cake)"/><rect x="442" y="516" width="180" height="25" rx="12.500" fill="#d99a4e"/><rect x="438" y="474" width="184" height="54" rx="27" fill="url(#cake)"/><ellipse cx="530" cy="484" rx="92" ry="21" fill="#dfa356"/><ellipse cx="530" cy="480" rx="78" ry="14" fill="#e9b468"/></g>
+   <path d="M462 488c10-14 120-20 140-2 8 8-2 14-4 26s2 30-7 30-7-18-9-26-14-4-16 6 0 44-9 44-8-30-10-42-16-8-20-2 0 20-9 20-5-14-8-24-40-8-48-30z" fill="#a4622b" opacity=".88"/>
+   <g fill="url(#puffg)"><circle cx="502" cy="466" r="23"/><circle cx="534" cy="460" r="28"/><circle cx="562" cy="470" r="20"/><circle cx="526" cy="436" r="22"/><circle cx="546" cy="438" r="17"/></g>
+   <path d="M536 392c17-7 34 4 32 22-2 17-18 30-28 32-12-4-24-18-23-34 1-14 9-20 19-20z" fill="#e2685c"/><path d="M536 394c-9-10-18-8-22-3 8 1 12 5 16 9 2-3 6-4 10-3 5 0 8 3 12 1-3-8-9-9-16-4z" fill="#8fa97f"/><g fill="#fbd9b0"><circle cx="530" cy="412" r="2"/><circle cx="544" cy="408" r="2"/><circle cx="554" cy="418" r="2"/><circle cx="538" cy="426" r="2"/></g>
+  </g>
+  <!-- ラテ -->
+  <g class="cup" id="cup" tabindex="0" role="button" aria-label="ラテの絵を変える">
+   <ellipse class="ring" cx="300" cy="540" rx="190" ry="146" fill="none" stroke="#a4622b" stroke-width="4" opacity="0"/>
+   <rect x="110" y="380" width="360" height="290" fill="transparent"/>
+   <ellipse cx="300" cy="664" rx="178" ry="28" fill="#e6d3ba" opacity=".5"/><ellipse cx="300" cy="648" rx="174" ry="30" fill="#fff"/><ellipse cx="300" cy="643" rx="132" ry="19" fill="#f3e6d6"/>
+   <path d="M182 492c-54-14-86 14-80 54 6 38 48 58 100 46l-6-22c-38 8-66-2-70-28-4-24 20-36 58-26z" fill="#f4e8d9"/>
+   <path d="M176 458c0 108 34 186 78 194h92c44-8 78-86 78-194z" fill="url(#cupg)"/>
+   <ellipse cx="300" cy="460" rx="124" ry="40" fill="#fff"/><ellipse cx="300" cy="462" rx="116" ry="35" fill="#c98d56"/>
+   <g class="foam" id="foam" fill="url(#puffg)"><circle cx="206" cy="456" r="24"/><circle cx="238" cy="436" r="31"/><circle cx="282" cy="424" r="36"/><circle cx="328" cy="426" r="34"/><circle cx="368" cy="440" r="29"/><circle cx="396" cy="458" r="22"/><ellipse cx="300" cy="462" rx="104" ry="33"/><circle cx="262" cy="404" r="20"/><circle cx="304" cy="396" r="25"/><circle cx="342" cy="406" r="19"/></g>
+   <g fill="none" stroke="#c98d56" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <g class="art on"><path d="M300 480c-34-16-52-30-46-44 6-13 34-12 46 4 12-16 40-17 46-4 6 14-12 28-46 44z" fill="#c98d56" stroke="none"/></g>
+    <g class="art"><g fill="#c98d56" stroke="none"><circle cx="262" cy="422" r="13"/><circle cx="338" cy="422" r="13"/><ellipse cx="300" cy="450" rx="48" ry="36"/></g><g fill="#fff8ee" stroke="none"><ellipse cx="300" cy="462" rx="20" ry="14"/></g><g fill="#5b3a22" stroke="none"><circle cx="282" cy="443" r="4.500"/><circle cx="318" cy="443" r="4.500"/><ellipse cx="300" cy="457" rx="6" ry="4.500"/></g></g>
+    <g class="art"><path d="M256 474c-24 0-24-28-2-30 4-24 40-28 50-8 22-10 42 4 36 20 18 4 14 18-2 18z"/></g>
+   </g>
+   <g class="steam" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M256 362c-14-20 14-32 0-54"/><path d="M304 350c-16-24 16-38 0-64"/><path d="M350 362c-14-20 14-32 0-54"/></g>
+  </g>
+ </svg>
+ <p class="hint">ラテにさわると、絵が変わります</p>
+ </div>
+</div></div>
+
+<section class="about" id="about"><div class="wrap">
+ <div><h2><span>窓ぎわに、</span><span>8つの席があります。</span></h2>
+ <p>朝はまっすぐ、夕方はななめに。一日の中で、テーブルに落ちる光の形が変わります。</p>
+ <p>スコーンが焼き上がるのは、10時と14時。扉をあけた時の、甘いにおいもどうぞ。</p>
+ <div class="owner"><h3>店主のこだわり</h3><p>ラテの泡は、カップのふちより高く。ひと口目に、思わず笑ってしまう高さにしています。</p><p>歩き疲れた午後に、深呼吸をしに来てください。</p><small>（文の例です。店主さまのお話をもとに書きます）</small></div></div>
+ <svg viewBox="0 0 520 360" role="img" aria-label="白い壁のお店の外観。アーチ形の窓と木の扉、焼き上がり時刻の看板がある絵">
+  <rect width="520" height="360" fill="#e3f0f6"/><g fill="#fff"><circle cx="82" cy="70" r="20"/><circle cx="108" cy="58" r="27"/><circle cx="138" cy="70" r="21"/><rect x="66" y="66" width="90" height="25" rx="12"/></g>
+  <rect y="306" width="520" height="54" fill="#efe1cd"/><path d="M96 306V112c0-14 10-24 24-24h280c14 0 24 10 24 24v194z" fill="#fffdf9"/><path d="M84 92h352a10 10 0 0 1 0 22H84a10 10 0 0 1 0-22z" fill="#d9bf9e"/>
+  <path d="M122 276V206a62 62 0 0 1 124 0v70z" fill="#fff3d2" stroke="#e8d6bd" stroke-width="8"/><path d="M184 146v130M122 212h124" stroke="#e8d6bd" stroke-width="6"/>
+  <path d="M144 276v-16c0-6 4-10 10-10h24c6 0 10 4 10 10v16z" fill="#fff"/><path d="M188 254c14-4 14 16 0 14" fill="none" stroke="#fff" stroke-width="6"/>
+  <path d="M290 306V200a42 42 0 0 1 84 0v106z" fill="#c08a55"/><path d="M306 250v-48a26 26 0 0 1 52 0v48z" fill="#fff3d2"/><circle cx="360" cy="268" r="5" fill="#fff3d2"/>
+  <g transform="translate(442 238)"><path d="M-26 70L-14 0h40l12 70" fill="none" stroke="#a4622b" stroke-width="7" stroke-linecap="round"/><rect x="-34" y="-12" width="80" height="62" rx="8" fill="#4b3a2e"/><text x="6" y="15" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">焼き上がり</text><text x="6" y="38" fill="#ffe3b0" font-size="17" font-weight="700" text-anchor="middle">10・14時</text></g>
+  <g><path d="M56 306v-40" stroke="#8fa97f" stroke-width="7"/><circle cx="56" cy="246" r="27" fill="#a9bf9a"/><circle cx="40" cy="262" r="19" fill="#b9ccab"/><path d="M38 296h36l-6 26H44z" fill="#e2b48c"/></g>
+ </svg>
+</div></section>
+
+<section class="menu" id="menu"><div class="wrap">
+ <h2>メニュー</h2>
+ <div class="tabs" role="group" aria-label="メニューをしぼる"><button type="button" aria-pressed="true" data-k="">すべて</button><button type="button" aria-pressed="false" data-k="d">のみもの</button><button type="button" aria-pressed="false" data-k="s">おやつ</button></div>
+ <ul class="list">
+  <li data-k="d"><svg viewBox="0 0 300 210" aria-hidden="true"><ellipse cx="150" cy="178" rx="82" ry="13" fill="#c6d8e1"/><path d="M90 98c-28-8-44 6-41 26 3 20 25 30 52 23" fill="none" stroke="#f0e2d0" stroke-width="12"/><path d="M86 88c0 52 18 82 40 86h48c22-4 40-34 40-86z" fill="#fff" stroke="#c6d8e1" stroke-width="3"/><g fill="url(#puffg)"><circle cx="102" cy="86" r="16"/><circle cx="126" cy="74" r="20"/><circle cx="156" cy="70" r="22"/><circle cx="184" cy="80" r="18"/><circle cx="200" cy="90" r="12"/><ellipse cx="150" cy="90" rx="58" ry="15"/></g><path d="M150 100c-16-7-24-13-21-19 3-6 15-5 21 2 6-7 18-8 21-2 3 6-5 12-21 19z" fill="#c98d56"/></svg><h3>もこもこラテ<b>580円</b></h3><p>泡を高く盛った、お店の看板の一杯。</p></li>
+  <li data-k="d"><svg viewBox="0 0 300 210" aria-hidden="true"><ellipse cx="150" cy="184" rx="56" ry="10" fill="#c6d8e1"/><path d="M106 44h88l-10 126c-1 8-6 12-14 12h-40c-8 0-13-4-14-12z" fill="#fff"/><path d="M112 104h76l-5 64c-1 7-5 10-11 10h-44c-6 0-10-3-11-10z" fill="#f3b9ad"/><path d="M109 74h82l-3 34c-24 14-50-10-76 2z" fill="#fffaf3"/><g fill="#fff" opacity=".85"><rect x="120" y="66" width="24" height="22" rx="6" transform="rotate(-12 132 77)"/><rect x="152" y="62" width="24" height="22" rx="6" transform="rotate(10 164 73)"/></g><path d="M170 24l-14 64" stroke="#8fa97f" stroke-width="7" stroke-linecap="round"/><path d="M196 38c12-6 22 2 21 13-1 11-10 19-17 20-8-3-15-11-14-21 0-8 4-12 10-12z" fill="#e2685c"/></svg><h3>いちごミルク<b>640円</b></h3><p>つぶした苺を、冷たい牛乳の下に。</p></li>
+  <li data-k="d"><svg viewBox="0 0 300 210" aria-hidden="true"><ellipse cx="150" cy="178" rx="78" ry="12" fill="#c6d8e1"/><path d="M92 78h116l-9 74c-2 14-12 22-26 22h-46c-14 0-24-8-26-22z" fill="#d7e3cd"/><ellipse cx="150" cy="80" rx="58" ry="16" fill="#eef3e8"/><ellipse cx="150" cy="82" rx="50" ry="12" fill="#b98a5c"/><path d="M122 82c10-8 20 6 30-1s18-5 26 1" fill="none" stroke="#f7ead9" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"><path d="M132 52c-8-10 8-16 0-28M166 52c-8-10 8-16 0-28"/></g></svg><h3>ほうじ茶ラテ<b>600円</b></h3><p>香ばしくて、あと味は軽め。甘さは選べます。</p></li>
+  <li data-k="s"><svg viewBox="0 0 300 210" aria-hidden="true"><use href="#pk" transform="translate(-199.800 -232) scale(.66)"/></svg><h3>窓ぎわのパンケーキ<b>1,180円</b></h3><p>注文のあとに焼きます。20分ほどお待ちください。</p></li>
+  <li data-k="s"><svg viewBox="0 0 300 210" aria-hidden="true"><ellipse cx="150" cy="176" rx="104" ry="16" fill="#fff" stroke="#c6d8e1" stroke-width="3"/><path d="M66 166c-6-30 6-46 20-52 8-22 58-22 66 0 16 8 24 26 16 52-22 10-82 10-102 0z" fill="#ecc183"/><path d="M68 142c30 10 70 10 100 0" stroke="#fff1d6" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M84 114c14-12 52-12 68 0" stroke="#d99a4e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M186 136h52l-6 32c-1 6-5 8-10 8h-20c-5 0-9-2-10-8z" fill="#fff" stroke="#c6d8e1" stroke-width="3"/><ellipse cx="212" cy="137" rx="25" ry="8" fill="#e2685c"/></svg><h3>焼きたてスコーン<b>420円</b></h3><p>10時と14時に焼き上がり。苺ジャムつき。</p></li>
+  <li data-k="s"><svg viewBox="0 0 300 210" aria-hidden="true"><ellipse cx="150" cy="180" rx="102" ry="15" fill="#fff" stroke="#c6d8e1" stroke-width="3"/><path d="M78 104l136-22v76l-136 18z" fill="#fbe3ae"/><path d="M78 126l136-20v14L78 142z" fill="#fffaf3"/><g fill="#e2685c"><circle cx="102" cy="132" r="6"/><circle cx="138" cy="127" r="6"/><circle cx="174" cy="121" r="6"/></g><path d="M78 108c-6-18 6-24 22-26l84-14c20-3 34 2 30 22-10 10-18-2-28 4s-18 0-28 4-18 0-28 4-22-2-30 4-16 6-22 2z" fill="url(#puffg)"/><path transform="translate(-2 15)" d="M146 28c14-6 26 3 25 16-1 14-12 23-21 24-9-4-18-14-17-26 1-9 5-14 13-14z" fill="#e2685c"/></svg><h3>苺のショートケーキ<b>690円</b></h3><p>軽いクリームで、甘さはひかえめ。</p></li>
+ </ul>
+ <p class="note">価格は税込の例です。アレルギーの表示も、この下に足せます。</p>
+</div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+ <h2><span>行き方と</span><span>営業時間</span></h2>
+ <div class="grid">
+  <div><p class="today" id="today">営業は10時から18時、火曜はお休みです。</p>
+   <dl><div><dt>営業時間</dt><dd>10:00〜18:00<br>ラストオーダー 17:30</dd></div><div><dt>お休み</dt><dd>毎週火曜日</dd></div><div><dt>席</dt><dd>12席（窓ぎわ8席）</dd></div><div><dt>場所</dt><dd>大阪市西区 堀江<br>（番地が入ります）</dd></div></dl></div>
+  <div class="way">
+   <svg viewBox="0 0 560 300" role="img" aria-label="駅から公園の角を左、次の角も左に曲がり、白い窓のお店に着く道順の絵"><rect width="560" height="300" fill="#fbf3e7"/><g stroke="#fff" stroke-width="42" stroke-linecap="round" fill="none"><path d="M-10 236h580M322 310V-10M-10 84h580"/></g><rect x="368" y="124" width="150" height="80" rx="24" fill="#cfdec2"/><g fill="#a9bf9a"><circle cx="398" cy="152" r="17"/><circle cx="488" cy="176" r="18"/><circle cx="484" cy="146" r="13"/></g><text x="440" y="172" text-anchor="middle" font-size="19" font-weight="700" fill="#4b3a2e">公園</text>
+   <rect x="28" y="142" width="96" height="54" rx="14" fill="#4b3a2e"/><text x="76" y="176" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">駅</text>
+   <path class="walk" d="M76 204v18q0 14 14 14h218q14 0 14-14V98q0-14-14-14H222" fill="none" stroke="#a4622b" stroke-width="8" stroke-linecap="round"/>
+   <g transform="translate(150 28)"><path d="M0 72V26C0 12 12 0 26 0h22c14 0 26 12 26 26v46z" fill="#fff" stroke="#d9bf9e" stroke-width="5"/><path d="M18 58V38a19 19 0 0 1 38 0v20z" fill="#fff3d2" stroke="#e8d6bd" stroke-width="4"/></g></svg>
+   <ol><li>駅の出口から、公園の方へ</li><li>公園の角を左、次の角も左へ</li><li>白い窓が見えたら、着きました</li></ol>
+   <div class="map" id="map"><button type="button">Googleマップで見る</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="insta"><div class="wrap"><h2>今日の焼き上がりは、Instagramで</h2><p>（見本のため、リンクはまだありません）</p></div></section>
+</main>
+
+<footer class="memo"><div class="wrap"><h2>この見本について</h2>
+ <ul><li>写真は1枚も使っていません。絵はすべてこのページのために描いた物です。</li><li>お店の写真が撮れたら、最初の絵やメニューの絵を、写真に差し替えられます。</li><li>「ただいま営業中」などの案内は、曜日と時刻を見て自動で変わります。祝日と臨時休業は、まだ反映しません。</li><li>地図の印は、仮に堀江公園へ付けています。</li></ul>
+ <p>制作：<a href="https://chiero.jp/works/dev/">株式会社CHIERO　中田光</a></p></div></footer>
+
+<script>
+(function(){
+ var cup=document.getElementById('cup'),foam=document.getElementById('foam'),arts=cup.querySelectorAll('.art'),n=0;
+ function next(){arts[n].classList.remove('on');n=(n+1)%arts.length;arts[n].classList.add('on');foam.classList.remove('puff');void foam.getBoundingClientRect();foam.classList.add('puff')}
+ cup.addEventListener('click',next);cup.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}});
+ var tabs=document.querySelectorAll('.tabs button'),items=document.querySelectorAll('.list li');
+ tabs.forEach(function(b){b.addEventListener('click',function(){tabs.forEach(function(t){t.setAttribute('aria-pressed',t===b)});items.forEach(function(i){i.hidden=!!b.dataset.k&&i.dataset.k!==b.dataset.k})})});
+ function today(d){var j=new Date(d.getTime()+9*36e5),w=j.getUTCDay(),m=j.getUTCHours()*60+j.getUTCMinutes();
+  if(w===2)return['今日はお休みです','あした水曜は、10時にあけます'];
+  if(m<600)return['今日は10時にあきます','最初のスコーンも、10時に焼き上がります'];
+  if(m<1050)return['ただいま営業中です','ラストオーダーは17時30分です'];
+  if(m<1080)return['まもなく閉店です','ラストオーダーは終わりました'];
+  return w===1?['今日は閉店しました','あした火曜はお休み。水曜の10時にあけます']:['今日は閉店しました','あしたは10時にあけます']}
+ window.cafeToday=today;
+ var t=today(new Date()),p=document.getElementById('today'),s=document.createElement('small');p.textContent=t[0];s.textContent=t[1];p.appendChild(s);
+ var m=document.getElementById('map');m.querySelector('button').addEventListener('click',function(){var f=document.createElement('iframe');f.title='堀江公園のGoogleマップ';f.src='https://www.google.com/maps?q='+encodeURIComponent('大阪市西区 堀江公園')+'&output=embed';m.replaceChildren(f);f.tabIndex=0;f.focus()});
+})();
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body>
+</html>
