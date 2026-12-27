@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" fill="none" stroke="#181819" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ed2333" stroke="none"/></pattern></defs>
+<circle cx="302" cy="228" r="192" fill="#fff1ef" stroke="none"/><circle cx="426" cy="279" r="93" fill="url(#dots)" stroke="none"/>
+<g transform="rotate(9 350 216)"><rect x="236" y="62" width="236" height="313" rx="13" fill="#161616"/><rect x="225" y="53" width="236" height="313" rx="13" fill="white"/>
+<path d="M253 92h90m-90 24h157" stroke-width="11"/><rect x="252" y="145" width="177" height="83" rx="4" fill="#fff4f3"/><path d="m254 220 50-56 34 38 21-19 58 43H254Z" fill="#e60012" stroke="none"/><circle cx="393" cy="165" r="12" fill="#e60012" stroke="none"/>
+<path d="M255 257h171m-171 23h126m-126 23h165m-165 23h84" stroke-width="6"/></g>
+<path d="M188 389c52 54 130 57 170 14 33-36-21-61-30-26-10 43 117 59 167-17" stroke="#d9091a" stroke-dasharray="6 12"/>
+<g transform="rotate(-12 147 182)"><path d="M50 174c-14-4-25-21-25-45V93c0-28 19-45 47-45h82c26 0 47 19 47 46v41c0 22-14 40-37 42h-24l-32 30v-30Z" fill="white"/><path d="M58 116v-11m18-10v30m19-50v69m18-53v37m18-46v57m19-44v29m18-20v11" stroke="#e60012" stroke-width="8"/></g>
+<path d="M109 330q-45 0-53 40c-6 27 58 40 98 39s101-13 91-44c-6-21-22-31-52-33" fill="#161616"/>
+<path d="M142 331v26q16 15 32 0v-28" fill="white"/>
+<ellipse cx="155" cy="278" rx="85" ry="67" fill="white"/><path d="M86 255q-12 30 15 54l-19 15c-57-20-47-80 4-69Z" fill="#181819"/>
+<ellipse cx="158" cy="272" rx="5" ry="9" fill="#181819"/><ellipse cx="208" cy="270" rx="5" ry="9" fill="#181819"/><circle cx="187" cy="289" r="10" fill="#e60012" stroke="none"/><path d="M163 308q16 17 37-2"/>
+<g transform="rotate(-8 133 219)"><path fill="#e60012" d="M134 167c-34 0-52 23-55 53-11 3-21 7-21 14 0 10 34 17 76 17s76-7 76-17c0-7-10-11-21-14-3-30-21-53-55-53Z"/><path d="M79 220q46 10 110 0"/><path d="M97 202q7-16 24-20" stroke="#fff" stroke-width="6"/></g>
+<g transform="rotate(34 463 240)"><path fill="#e60012" d="M445 124h36v184l-18 34-18-34Z"/><path d="M445 303h36l-18 39Z" fill="white"/><path d="M459 330h9l-5 12Z" fill="black"/><path d="M445 134h36v24h-36Z" fill="white"/><path d="M455 168v123" stroke="white" stroke-width="3"/></g>
+<path d="M497 69v43m-21-21h42M38 214v28m-14-14h28M214 26l7 13M185 33l9 9" stroke="#e60012" stroke-width="6"/>
+</svg>
