@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://chiero.jp/free/first-offer/</loc><lastmod>2026-12-14</lastmod></url>
   <url>
-    <loc>https://chiero.jp/</loc><lastmod>2026-12-16</lastmod>
+    <loc>https://chiero.jp/</loc><lastmod>2026-12-28</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,7 +12,7 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://chiero.jp/en/</loc><lastmod>2026-12-15</lastmod>
+    <loc>https://chiero.jp/en/</loc><lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -773,7 +773,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-<url><loc>https://chiero.jp/about/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://chiero.jp/about/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://chiero.jp/works/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://chiero.jp/books/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://chiero.jp/press/20261215-video-check/</loc><lastmod>2026-12-15</lastmod></url>
@@ -785,7 +785,7 @@
 <url><loc>https://chiero.jp/press/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://chiero.jp/journal/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://chiero.jp/journal/genba-001/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://chiero.jp/contact/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://chiero.jp/contact/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://chiero.jp/interviews/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://chiero.jp/free/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://chiero.jp/en/japanese-video/</loc><lastmod>2026-12-18</lastmod></url>
@@ -1050,7 +1050,7 @@
 <url><loc>https://chiero.jp/tokoyo/videoformes/fr/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/zukai-clip/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://chiero.jp/zukai-clip/example/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://chiero.jp/business-tools/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://chiero.jp/business-tools/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://chiero.jp/tokoyo/050/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://chiero.jp/tokoyo/051/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://chiero.jp/tokoyo/052/</loc><lastmod>2026-12-20</lastmod></url>
@@ -1242,4 +1242,5 @@
   <url><loc>https://chiero.jp/video-edit/osusume/youtube-getsugaku/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://chiero.jp/shindan-seisaku/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://chiero.jp/experience/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://chiero.jp/works/dev/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
