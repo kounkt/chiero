@@ -1,0 +1,8 @@
+.project .rows article{display:grid;grid-template-columns:32% 1fr;gap:8px 24px;border-top:1px solid var(--line);padding:26px 0}
+.project .rows article>*{margin:0}
+.project .rows article div>p{margin:0 0 6px}
+.project .kind{display:block;color:#c5c4c9;font:400 14px/1.7 var(--f-body);letter-spacing:.03em}
+.project h2+p{margin-bottom:26px}
+@media(max-width:640px){.project .rows article{grid-template-columns:1fr}}
+.project .live{width:min(100%,560px);margin:26px auto 0}.project #grow{aspect-ratio:1/.9;overflow:hidden}.project #grow canvas{width:100%!important;height:auto!important}.project #grow img{display:block;width:100%;height:auto}.project .live figcaption{text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.project .cast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.project .cast img{display:block;width:100%;height:auto}
