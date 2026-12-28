@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>古い士業サイトのトップページを、Lightningの標準機能だけで作り直した見本｜株式会社CHIERO</title>
+<style>
+:root{--navy:#1d3f72;--line:#c9d3e0;--pale:#f2f5f9;--text:#2b3240}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:#fff;font:16px/1.85 "Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;overflow-wrap:anywhere}
+main{max-width:1080px;margin:0 auto;padding:36px 20px 72px}
+.note{display:inline-block;margin:0 0 14px;padding:3px 12px;border:1px solid var(--line);font-size:14px}
+h1{margin:0 0 14px;font-size:clamp(25px,4.2vw,38px);line-height:1.45;color:var(--navy);text-wrap:balance}
+.lead{max-width:43em;margin:0 0 26px}
+h2{margin:60px 0 16px;font-size:clamp(20px,2.6vw,25px);line-height:1.5;color:var(--navy)}
+h3{margin:26px 0 8px;font-size:17px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pair figure{margin:0}
+.pair figcaption{margin-bottom:8px;font-weight:700}.pair figcaption a{margin-left:10px;font-weight:400;font-size:14px}
+.view{position:relative;height:470px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.view iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0}
+.open{padding:22px 24px;background:var(--navy);color:#fff}.open p{margin:0 0 14px}
+.btn{display:inline-block;padding:12px 22px;border:0;border-radius:4px;background:#fff;color:var(--navy);font:700 16px/1.5 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.sub{padding:8px 16px;background:var(--navy);color:#fff;font-size:14px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e39a3c;outline-offset:3px}
+a{color:#1b4f9c}.open .small{margin:12px 0 0;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl thead th{background:var(--pale);white-space:nowrap}.tbl tbody th{width:23%;font-weight:700}
+pre{max-height:280px;overflow:auto;margin:10px 0 0;padding:14px;background:var(--pale);font:13px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700}
+ul,ol{padding-left:1.4em}li{margin-bottom:6px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.view{height:360px}
+.tbl thead{display:none}.tbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.tbl th,.tbl td,.tbl tbody th{display:block;width:auto;padding:2px 0;border:0}.tbl td:before{content:attr(data-l) "：";color:#5b6576;font-size:13px}}
+</style></head><body><main>
+<p class="note">架空の税理士事務所で作った見本です</p>
+<h1>古い士業サイトのトップページを、Lightningの標準機能だけで作り直しました</h1>
+<p class="lead">トップページ1枚の見本です。追加したCSSは0行、テーマの編集もしていません。納めたあとに、社内の方が文章も料金表も編集画面で直せます。</p>
+
+<div class="pair">
+<figure><figcaption>作り直す前<a href="before/">全体を見る</a></figcaption><div class="view"><iframe src="before/" title="作り直す前の画面" data-w="960" tabindex="-1" scrolling="no"></iframe></div></figure>
+<figure><figcaption>作り直した後<a href="after/">全体を見る</a></figcaption><div class="view"><iframe src="after/" title="作り直した後の画面" data-w="1200" tabindex="-1" scrolling="no"></iframe></div></figure>
+</div>
+
+<h2>編集画面で、直しやすさを確かめられます</h2>
+<div class="open"><p>文章を書き換えたり、カードを1枚増やしたりしてみてください。</p>
+<a class="btn" href="https://playground.wordpress.net/?blueprint-url=https%3A%2F%2Fchiero.jp%2Fworks%2Fdev%2Flightning%2Fsrc%2Fblueprint.json" target="_blank" rel="noopener">編集画面を開く（別のタブ）</a>
+<p class="small">WordPressの公式のお試し環境が、お使いのブラウザーの中で立ち上がります。30秒ほどかかります。ログインは要らず、変えた内容は保存されません。パソコンでの表示をおすすめします。</p></div>
+
+<h2>どの部分を、何で作ったか</h2>
+<table class="tbl"><thead><tr><th>元のサイト</th><th>使った標準機能</th><th>直す場所</th></tr></thead><tbody>
+<tr><th>いちばん上の絵と言葉</th><td data-l="機能">Lightningのトップスライド。スマートフォン用の絵は専用の欄に設定</td><td data-l="直す場所">外観 → カスタマイズ</td></tr>
+<tr><th>メニュー</th><td data-l="機能">Lightningのヘッダーメニュー</td><td data-l="直す場所">外観 → メニュー</td></tr>
+<tr><th>業務のご案内の3枚</th><td data-l="機能">カラム・見出し・段落。枠と色はブロックの設定</td><td data-l="直す場所">固定ページ「ホーム」</td></tr>
+<tr><th>料金と事務所概要の表</th><td data-l="機能">テーブル。罫線はVK Blocksのスタイル「Border」</td><td data-l="直す場所">固定ページ「ホーム」</td></tr>
+<tr><th>右の欄のボタンと持ち物</th><td data-l="機能">ボタン・グループ・リスト</td><td data-l="直す場所">外観 → ウィジェット</td></tr>
+<tr><th>いちばん下のフッター</th><td data-l="機能">Lightningの標準のフッター。サイト名が自動で入る</td><td data-l="直す場所">設定は変えていません</td></tr>
+</tbody></table>
+
+<h2>元のサイトと変えた所</h2>
+<p>標準機能を優先したので、元と形が変わった所です。実際の案件では、この一覧をお見せして、合わせ込むかどうかを先に決めていただきます。</p>
+<table class="tbl"><thead><tr><th>場所</th><th>今の見本</th><th>元に近づける時</th></tr></thead><tbody>
+<tr><th>紺色のメニューの帯</th><td data-l="今の見本">白いヘッダーの右側に、メニューを並べた</td><td data-l="近づける時">Lightning Proのヘッダー設定で合わせられるか、貴社の環境で確かめたい所</td></tr>
+<tr><th>ヘッダーの説明文・電話番号・受付時間</th><td data-l="今の見本">ヘッダーには事務所名だけ。電話番号と受付時間は「お問い合わせ」に載せた</td><td data-l="近づける時">同じく、Lightning Proで確かめたい所</td></tr>
+<tr><th>見出しの左の帯</th><td data-l="今の見本">テーマの標準の見出し。線の色はキーカラーとそろう</td><td data-l="近づける時">見出しごとに枠線を付ける案がある（この見本では未確認）。増やすたびに同じ設定が要る</td></tr>
+<tr><th>表の左の列の薄い色</th><td data-l="今の見本">色は付けず、罫線だけ</td><td data-l="近づける時">CSSを追加する案がある（この見本では未確認）</td></tr>
+<tr><th>事務所名と上の言葉の書体</th><td data-l="今の見本">明朝体から、テーマの標準のゴシック体へ</td><td data-l="近づける時">事務所名は、ロゴの画像を設定する欄がある</td></tr>
+<tr><th>紺色のフッター</th><td data-l="今の見本">白い標準のフッター。WordPressとLightningの表記が入る</td><td data-l="近づける時">Lightning Proで確かめたい所</td></tr>
+<tr><th>スマートフォンの右の欄</th><td data-l="今の見本">本文の下へ回る</td><td data-l="近づける時">予約のボタンを本文の中にも置く</td></tr>
+</tbody></table>
+
+<h2>お渡しする物の例</h2>
+<h3>1. 編集画面に貼り付けるデータ</h3>
+<p>固定ページの編集画面を「コードエディター」に切り替えて貼り付けると、「ごあいさつ」から「お問い合わせ」までの本文ができます。上の絵とメニューは、次の「設定の一覧」で作ります。</p>
+<button class="btn sub" type="button" id="copy">本文のデータをコピー</button> <span id="done" role="status"></span>
+<details><summary>本文のデータを見る</summary><pre id="blocks">&lt;!-- wp:paragraph {"fontSize":"small"} --&gt;
+&lt;p class="has-small-font-size"&gt;架空の事務所の見本です。連絡先は実在しません。&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;
+
+&lt;!-- wp:heading {"anchor":"greeting"} --&gt;
+&lt;h2 class="wp-block-heading" id="greeting"&gt;ごあいさつ&lt;/h2&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:paragraph --&gt;
+&lt;p&gt;はじめて税理士に相談する方は、何を持って行けばよいかで迷われます。当事務所では、最初のご相談の前に、ご用意いただく書類を1枚の表にしてお送りしています。&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;
+
+&lt;!-- wp:heading {"anchor":"service"} --&gt;
+&lt;h2 class="wp-block-heading" id="service"&gt;業務のご案内&lt;/h2&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:columns {"style":{"spacing":{"margin":{"bottom":"3em"}}}} --&gt;
+&lt;div class="wp-block-columns" style="margin-bottom:3em"&gt;&lt;!-- wp:column {"style":{"border":{"width":"1px","color":"#c5d1e2"},"spacing":{"padding":{"top":"0","right":"0","bottom":"0","left":"0"}}}} --&gt;
+&lt;div class="wp-block-column has-border-color" style="border-color:#c5d1e2;border-width:1px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"&gt;&lt;!-- wp:heading {"level":3,"className":"is-style-vk-heading-plain","style":{"color":{"background":"#1d3f72","text":"#ffffff"},"typography":{"textAlign":"center","fontSize":"17px"},"spacing":{"padding":{"top":"0.7em","right":"0.4em","bottom":"0.7em","left":"0.4em"},"margin":{"top":"0","bottom":"0"}}}} --&gt;
+&lt;h3 class="wp-block-heading has-text-align-center is-style-vk-heading-plain has-text-color has-background" style="color:#ffffff;background-color:#1d3f72;margin-top:0;margin-bottom:0;padding-top:0.7em;padding-right:0.4em;padding-bottom:0.7em;padding-left:0.4em;font-size:17px"&gt;相続の申告&lt;/h3&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"1em","right":"1.1em","bottom":"1em","left":"1.1em"},"margin":{"bottom":"0"}}}} --&gt;
+&lt;p style="margin-bottom:0;padding-top:1em;padding-right:1.1em;padding-bottom:1em;padding-left:1.1em"&gt;財産の一覧づくりから申告書の提出まで。期限の10か月に合わせて進めます。&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
+&lt;!-- /wp:column --&gt;
+
+&lt;!-- wp:column {"style":{"border":{"width":"1px","color":"#c5d1e2"},"spacing":{"padding":{"top":"0","right":"0","bottom":"0","left":"0"}}}} --&gt;
+&lt;div class="wp-block-column has-border-color" style="border-color:#c5d1e2;border-width:1px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"&gt;&lt;!-- wp:heading {"level":3,"className":"is-style-vk-heading-plain","style":{"color":{"background":"#1d3f72","text":"#ffffff"},"typography":{"textAlign":"center","fontSize":"17px"},"spacing":{"padding":{"top":"0.7em","right":"0.4em","bottom":"0.7em","left":"0.4em"},"margin":{"top":"0","bottom":"0"}}}} --&gt;
+&lt;h3 class="wp-block-heading has-text-align-center is-style-vk-heading-plain has-text-color has-background" style="color:#ffffff;background-color:#1d3f72;margin-top:0;margin-bottom:0;padding-top:0.7em;padding-right:0.4em;padding-bottom:0.7em;padding-left:0.4em;font-size:17px"&gt;会社の決算&lt;/h3&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"1em","right":"1.1em","bottom":"1em","left":"1.1em"},"margin":{"bottom":"0"}}}} --&gt;
+&lt;p style="margin-bottom:0;padding-top:1em;padding-right:1.1em;padding-bottom:1em;padding-left:1.1em"&gt;毎月の帳簿の確認と、決算・申告。数字の見方もご説明します。&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
+&lt;!-- /wp:column --&gt;
+
+&lt;!-- wp:column {"style":{"border":{"width":"1px","color":"#c5d1e2"},"spacing":{"padding":{"top":"0","right":"0","bottom":"0","left":"0"}}}} --&gt;
+&lt;div class="wp-block-column has-border-color" style="border-color:#c5d1e2;border-width:1px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"&gt;&lt;!-- wp:heading {"level":3,"className":"is-style-vk-heading-plain","style":{"color":{"background":"#1d3f72","text":"#ffffff"},"typography":{"textAlign":"center","fontSize":"17px"},"spacing":{"padding":{"top":"0.7em","right":"0.4em","bottom":"0.7em","left":"0.4em"},"margin":{"top":"0","bottom":"0"}}}} --&gt;
+&lt;h3 class="wp-block-heading has-text-align-center is-style-vk-heading-plain has-text-color has-background" style="color:#ffffff;background-color:#1d3f72;margin-top:0;margin-bottom:0;padding-top:0.7em;padding-right:0.4em;padding-bottom:0.7em;padding-left:0.4em;font-size:17px"&gt;個人の確定申告&lt;/h3&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:paragraph {"style":{"spacing":{"padding":{"top":"1em","right":"1.1em","bottom":"1em","left":"1.1em"},"margin":{"bottom":"0"}}}} --&gt;
+&lt;p style="margin-bottom:0;padding-top:1em;padding-right:1.1em;padding-bottom:1em;padding-left:1.1em"&gt;お店やフリーランスの方の申告。領収書の整理からご相談ください。&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;&lt;/div&gt;
+&lt;!-- /wp:column --&gt;&lt;/div&gt;
+&lt;!-- /wp:columns --&gt;
+
+&lt;!-- wp:heading {"anchor":"fee"} --&gt;
+&lt;h2 class="wp-block-heading" id="fee"&gt;料金の目安&lt;/h2&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:table {"hasFixedLayout":false,"className":"is-style-vk-table-border"} --&gt;
+&lt;figure class="wp-block-table is-style-vk-table-border"&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;初回のご相談&lt;/td&gt;&lt;td&gt;60分 5,500円（税込）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;個人の確定申告&lt;/td&gt;&lt;td&gt;55,000円（税込）から&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;会社の決算&lt;/td&gt;&lt;td&gt;165,000円（税込）から&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;!-- /wp:table --&gt;
+
+&lt;!-- wp:heading {"anchor":"office"} --&gt;
+&lt;h2 class="wp-block-heading" id="office"&gt;事務所概要&lt;/h2&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:table {"hasFixedLayout":false,"className":"is-style-vk-table-border"} --&gt;
+&lt;figure class="wp-block-table is-style-vk-table-border"&gt;&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;名称&lt;/td&gt;&lt;td&gt;みなと坂税理士事務所（架空）&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;所在地&lt;/td&gt;&lt;td&gt;○○県○○市みなと坂1-2-3&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;受付時間&lt;/td&gt;&lt;td&gt;平日 9:00〜17:30&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+&lt;!-- /wp:table --&gt;
+
+&lt;!-- wp:heading {"anchor":"contact"} --&gt;
+&lt;h2 class="wp-block-heading" id="contact"&gt;お問い合わせ&lt;/h2&gt;
+&lt;!-- /wp:heading --&gt;
+
+&lt;!-- wp:paragraph --&gt;
+&lt;p&gt;お電話でご予約ください。ご相談の内容は、一言だけで大丈夫です。&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;
+
+&lt;!-- wp:paragraph {"fontSize":"large"} --&gt;
+&lt;p class="has-large-font-size"&gt;&lt;strong&gt;TEL 000-000-0000&lt;/strong&gt;（平日 9:00〜17:30）&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;</pre></details>
+<details><summary>右の欄のデータを見る（外観 → ウィジェットに入れる分）</summary><pre>&lt;!-- wp:buttons {"style":{"spacing":{"margin":{"bottom":"1.8em"}}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} --&gt;
+&lt;div class="wp-block-buttons" style="margin-bottom:1.8em"&gt;&lt;!-- wp:button {"width":100,"style":{"color":{"background":"#a85a0c","text":"#ffffff"}}} --&gt;
+&lt;div class="wp-block-button has-custom-width wp-block-button__width-100"&gt;&lt;a class="wp-block-button__link has-text-color has-background wp-element-button" href="#contact" style="color:#ffffff;background-color:#a85a0c"&gt;ご相談の予約&lt;/a&gt;&lt;/div&gt;
+&lt;!-- /wp:button --&gt;
+
+&lt;!-- wp:button {"width":100,"style":{"color":{"background":"#1d3f72","text":"#ffffff"}}} --&gt;
+&lt;div class="wp-block-button has-custom-width wp-block-button__width-100"&gt;&lt;a class="wp-block-button__link has-text-color has-background wp-element-button" href="#fee" style="color:#ffffff;background-color:#1d3f72"&gt;料金の目安&lt;/a&gt;&lt;/div&gt;
+&lt;!-- /wp:button --&gt;&lt;/div&gt;
+&lt;!-- /wp:buttons --&gt;
+
+&lt;!-- wp:group {"style":{"border":{"width":"1px","color":"#c5d1e2"},"spacing":{"padding":{"top":"1.2em","right":"1.2em","bottom":"0.4em","left":"1.2em"}}},"layout":{"type":"constrained"}} --&gt;
+&lt;div class="wp-block-group has-border-color" style="border-color:#c5d1e2;border-width:1px;padding-top:1.2em;padding-right:1.2em;padding-bottom:0.4em;padding-left:1.2em"&gt;&lt;!-- wp:paragraph --&gt;
+&lt;p&gt;&lt;strong&gt;ご相談の日にお持ちいただく物&lt;/strong&gt;&lt;/p&gt;
+&lt;!-- /wp:paragraph --&gt;
+
+&lt;!-- wp:list --&gt;
+&lt;ul class="wp-block-list"&gt;&lt;!-- wp:list-item --&gt;
+&lt;li&gt;前の年の申告書&lt;/li&gt;
+&lt;!-- /wp:list-item --&gt;
+
+&lt;!-- wp:list-item --&gt;
+&lt;li&gt;収入のわかる書類&lt;/li&gt;
+&lt;!-- /wp:list-item --&gt;
+
+&lt;!-- wp:list-item --&gt;
+&lt;li&gt;届いた税務署の封筒&lt;/li&gt;
+&lt;!-- /wp:list-item --&gt;&lt;/ul&gt;
+&lt;!-- /wp:list --&gt;&lt;/div&gt;
+&lt;!-- /wp:group --&gt;</pre></details>
+<h3>2. 設定の一覧</h3>
+<ul><li>キーカラー：#1d3f72（見出しの線の色も、これで変わります）</li><li>トップページのレイアウト：2カラム</li><li>トップスライド：1枚。絵はパソコン用 1900×570px、スマートフォン用 960×760px</li><li>スライドの文字：「税金の「わからない」を、（改行）机の上で一つずつ。」左寄せ、色 #1d3f72、影なし。説明文とボタンは空</li><li>右の欄：ウィジェットの「サイドバー (トップページ)」に、右の欄のデータを入れる</li><li>メニュー：ホーム／業務のご案内／料金の目安／事務所概要／お問い合わせ</li></ul>
+<h3>3. 作業の手順と、次のサイトで使うプロンプトのひな形</h3>
+<ol><li>元の画面を部品に分け、標準のブロックに割り当てる</li><li>生成AIでブロックの下書きを作る</li><li>編集画面で読み込み、エラーの出るブロックが無いことを確かめる</li><li>パソコンとスマートフォンの幅で、元の画面と並べて見る</li><li>合わなかった所を一覧にする</li></ol>
+<details><summary>プロンプトのひな形を見る</summary><pre>添付した画面とHTMLを、WordPressのブロックエディター用のデータに置き換えてください。
+・使うのは、WordPress標準のブロックと、VK Blocksだけ。カスタムHTMLと追加CSSは使わない
+・文章、金額、名称は一字も変えない。読み取れない所は【要確認】と書く
+・見出しの順番は、ページの題の次をh2、その中をh3にする
+・色は次のものだけを使う：【キーカラー】【ボタンの色】【枠の色】
+・標準のブロックで再現できない所は、無理に合わせず、最後に一覧で出す</pre></details>
+
+<h2>確かめた環境</h2>
+<p>WordPress 7.2、Lightning 15.44.1（無料版）、VK Blocks 1.134.1（無料版）。編集画面でエラーになるブロックが無いことと、幅390pxと1280pxでの表示を確かめました。Lightning Proでは、まだ確かめていません。</p>
+<p>絵はこの見本のために描いた物です。文章と電話番号、料金は架空です。</p>
+<p>制作：<a href="https://chiero.jp/works/dev/">株式会社CHIERO 中田光</a></p>
+</main>
+<script>
+function fit(){document.querySelectorAll('.view iframe').forEach(function(f){var w=+f.dataset.w,b=f.parentNode,k=b.clientWidth/w;f.style.width=w+'px';f.style.height=Math.ceil(b.clientHeight/k)+'px';f.style.transform='scale('+k+')'})}
+fit();addEventListener('resize',fit);
+document.getElementById('copy').onclick=function(){var t=document.getElementById('blocks').textContent,d=document.getElementById('done');navigator.clipboard.writeText(t).then(function(){d.textContent='コピーしました'},function(){d.textContent='コピーできませんでした。下の「本文のデータを見る」から選んでください'})};
+</script><script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
