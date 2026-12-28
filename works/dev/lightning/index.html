@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>古い士業サイトのトップページを、Lightningの標準機能だけで作り直した見本｜株式会社CHIERO</title>
+<title>古い士業サイトのトップページを、LightningとVK Blocksの標準機能で作り直した見本｜株式会社CHIERO</title>
 <style>
 :root{--navy:#1d3f72;--line:#c9d3e0;--pale:#f2f5f9;--text:#2b3240}
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:#fff;font:16px/1.85 "Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;overflow-wrap:anywhere}
@@ -27,7 +27,7 @@ ul,ol{padding-left:1.4em}li{margin-bottom:6px}
 .tbl thead{display:none}.tbl tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.tbl th,.tbl td,.tbl tbody th{display:block;width:auto;padding:2px 0;border:0}.tbl td:before{content:attr(data-l) "：";color:#5b6576;font-size:13px}}
 </style></head><body><main>
 <p class="note">架空の税理士事務所で作った見本です</p>
-<h1>古い士業サイトのトップページを、Lightningの標準機能だけで作り直しました</h1>
+<h1>古い士業サイトのトップページを、LightningとVK Blocksの標準機能で作り直しました</h1>
 <p class="lead">トップページ1枚の見本です。追加したCSSは0行、テーマの編集もしていません。納めたあとに、社内の方が文章も料金表も編集画面で直せます。</p>
 
 <div class="pair">
@@ -44,7 +44,7 @@ ul,ol{padding-left:1.4em}li{margin-bottom:6px}
 <table class="tbl"><thead><tr><th>元のサイト</th><th>使った標準機能</th><th>直す場所</th></tr></thead><tbody>
 <tr><th>いちばん上の絵と言葉</th><td data-l="機能">Lightningのトップスライド。スマートフォン用の絵は専用の欄に設定</td><td data-l="直す場所">外観 → カスタマイズ</td></tr>
 <tr><th>メニュー</th><td data-l="機能">Lightningのヘッダーメニュー</td><td data-l="直す場所">外観 → メニュー</td></tr>
-<tr><th>業務のご案内の3枚</th><td data-l="機能">カラム・見出し・段落。枠と色はブロックの設定</td><td data-l="直す場所">固定ページ「ホーム」</td></tr>
+<tr><th>業務のご案内の3枚</th><td data-l="機能">WordPress標準のカラム・見出し・段落。枠と色はブロックの設定</td><td data-l="直す場所">固定ページ「ホーム」</td></tr>
 <tr><th>料金と事務所概要の表</th><td data-l="機能">テーブル。罫線はVK Blocksのスタイル「Border」</td><td data-l="直す場所">固定ページ「ホーム」</td></tr>
 <tr><th>右の欄のボタンと持ち物</th><td data-l="機能">ボタン・グループ・リスト</td><td data-l="直す場所">外観 → ウィジェット</td></tr>
 <tr><th>いちばん下のフッター</th><td data-l="機能">Lightningの標準のフッター。サイト名が自動で入る</td><td data-l="直す場所">設定は変えていません</td></tr>
@@ -53,6 +53,7 @@ ul,ol{padding-left:1.4em}li{margin-bottom:6px}
 <h2>元のサイトと変えた所</h2>
 <p>標準機能を優先したので、元と形が変わった所です。実際の案件では、この一覧をお見せして、合わせ込むかどうかを先に決めていただきます。</p>
 <table class="tbl"><thead><tr><th>場所</th><th>今の見本</th><th>元に近づける時</th></tr></thead><tbody>
+<tr><th>ページ全体の枠と、上の絵の幅</th><td data-l="今の見本">左右の枠をなくし、上の絵は画面の幅いっぱいに広げた</td><td data-l="近づける時">Lightning Proで確かめたい所</td></tr>
 <tr><th>紺色のメニューの帯</th><td data-l="今の見本">白いヘッダーの右側に、メニューを並べた</td><td data-l="近づける時">Lightning Proのヘッダー設定で合わせられるか、貴社の環境で確かめたい所</td></tr>
 <tr><th>ヘッダーの説明文・電話番号・受付時間</th><td data-l="今の見本">ヘッダーには事務所名だけ。電話番号と受付時間は「お問い合わせ」に載せた</td><td data-l="近づける時">同じく、Lightning Proで確かめたい所</td></tr>
 <tr><th>見出しの左の帯</th><td data-l="今の見本">テーマの標準の見出し。線の色はキーカラーとそろう</td><td data-l="近づける時">見出しごとに枠線を付ける案がある（この見本では未確認）。増やすたびに同じ設定が要る</td></tr>
@@ -171,7 +172,7 @@ ul,ol{padding-left:1.4em}li{margin-bottom:6px}
 &lt;!-- /wp:list --&gt;&lt;/div&gt;
 &lt;!-- /wp:group --&gt;</pre></details>
 <h3>2. 設定の一覧</h3>
-<ul><li>キーカラー：#1d3f72（見出しの線の色も、これで変わります）</li><li>トップページのレイアウト：2カラム</li><li>トップスライド：1枚。絵はパソコン用 1900×570px、スマートフォン用 960×760px</li><li>スライドの文字：「税金の「わからない」を、（改行）机の上で一つずつ。」左寄せ、色 #1d3f72、影なし。説明文とボタンは空</li><li>右の欄：ウィジェットの「サイドバー (トップページ)」に、右の欄のデータを入れる</li><li>メニュー：ホーム／業務のご案内／料金の目安／事務所概要／お問い合わせ</li></ul>
+<ul><li>サイト名：みなと坂税理士事務所</li><li>表示設定：固定ページ「ホーム」を、トップページにする</li><li>キーカラー：#1d3f72（見出しの線の色も、これで変わります）</li><li>トップページのレイアウト：2カラム</li><li>トップスライド：1枚。絵はパソコン用 1900×570px、スマートフォン用 960×760px（<a href="src/hero.png" download>パソコン用の絵</a>／<a href="src/hero-sp.png" download>スマートフォン用の絵</a>）</li><li>スライドの文字：「税金の「わからない」を、（改行）机の上で一つずつ。」左寄せ、色 #1d3f72、影なし。説明文とボタンは空</li><li>右の欄：ウィジェットの「サイドバー (トップページ)」に、右の欄のデータを入れる（この見本ではデータを直接登録しました。画面からの貼り付けは、まだ確かめていません）</li><li>メニュー：位置は「Header Navigation」。リンク先は順に「/」「/#service」「/#fee」「/#office」「/#contact」。項目は、ホーム／業務のご案内／料金の目安／事務所概要／お問い合わせ</li></ul>
 <h3>3. 作業の手順と、次のサイトで使うプロンプトのひな形</h3>
 <ol><li>元の画面を部品に分け、標準のブロックに割り当てる</li><li>生成AIでブロックの下書きを作る</li><li>編集画面で読み込み、エラーの出るブロックが無いことを確かめる</li><li>パソコンとスマートフォンの幅で、元の画面と並べて見る</li><li>合わなかった所を一覧にする</li></ol>
 <details><summary>プロンプトのひな形を見る</summary><pre>添付した画面とHTMLを、WordPressのブロックエディター用のデータに置き換えてください。
