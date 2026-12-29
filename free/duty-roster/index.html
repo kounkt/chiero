@@ -176,7 +176,7 @@ function roster(s){
  const a=[];dropped='';
  for(const v of lines(s))for(const part of v.split(/[、，]/)){
    const cells=part.split(/\t|,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(x=>x.replace(/["＂]/g,'').replace(/　/g,' ').trim()).filter(Boolean);
-   const head=/^(?:お?名前|氏名|番号|no\.?|名簿)$/i;
+   const head=/^(?:(?:生徒|児童|園児|学生|受講者?|受講生|参加者|会員|選手|部員|団員|担当者?|社員|スタッフ|当番)?(?:の?お?名前|名|氏名)|生徒|児童|園児|学生|受講者|受講生|参加者|会員|担当|担当者|スタッフ|当番|学年|クラス|出席番号|番号|no\.?|#|名簿|(?:生徒|児童|会員)(?:一覧|名簿)|ふりがな|フリガナ|名前[(（]ふりがな[)）])$/i;
    if(cells.length&&cells.every(c=>head.test(c.normalize('NFKC')))){dropped=cells.at(-1);continue}
    if(cells.length>1&&/^\d+[.)、]?$/.test(cells[0].normalize('NFKC')))cells.shift();
    if(cells.length>1)fail('名前は1行に1人、番号と名前の2列までにしてください。');
