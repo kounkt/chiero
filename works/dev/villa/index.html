@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地層に、泊まる。｜MIKASANE（トップページのデザイン案）</title>
+<meta name="description" content="高級ヴィラの運営会社を想定した、日本語と英語のトップページのデザイン案です。施設とお知らせは架空、画像は生成したイメージです。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Zen+Kaku+Gothic+New:wght@400;500&family=Zen+Old+Mincho&display=swap">
+<style>
+:root{--ink:#161717;--coal:#1f2121;--stone:#d6d5d1;--pale:#e9e8e5;--mist:#a9aaa7;--line:rgba(22,23,23,.22);--head:64px;--strip:52px;
+--disp:'Tenor Sans','Zen Old Mincho','Hiragino Mincho ProN',serif;--body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--stone);color:var(--ink);font-family:var(--body);font-size:16px;line-height:2;overflow-wrap:anywhere}
+html[lang=ja] .e,html[lang=en] .j{display:none!important}
+html[lang=en] body{line-height:1.75}
+p,h1,h2,h3,dl,dd,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-wrap:balance}
+p{text-wrap:pretty}
+.k{display:inline-block}
+a{color:inherit;text-underline-offset:6px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.pad{padding-inline:clamp(22px,5.2vw,84px)}
+
+.note{background:var(--ink);color:#cfcfcb;font-size:12.5px;line-height:1.6;padding-block:8px}
+header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:#f0efec}
+.logo{font-family:var(--disp);font-size:21px;letter-spacing:.3em;text-decoration:none;line-height:1}
+nav{display:flex;align-items:center;gap:clamp(14px,2vw,32px);font-size:14px;line-height:1}
+nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
+.lang{display:flex;font-family:var(--disp);font-size:14px}
+.lang button{padding:12px 8px;color:var(--mist)}.lang button[aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.menu{display:none}.m1,.menu[aria-expanded=true] .m0{display:none}.menu[aria-expanded=true] .m1{display:inline}
+.toast{position:fixed;left:50%;bottom:28px;z-index:40;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 44px);background:#fff;color:var(--ink);padding:14px 22px;font-size:14px;line-height:1.7;visibility:hidden;opacity:0;transition:opacity .25s}.toast.on{visibility:visible;opacity:1}
+
+.hero{position:relative;height:calc(100svh - var(--head) - 36px);min-height:520px;color:var(--ink);overflow:hidden;background:#8e9191}
+.hero img{position:absolute;inset:0;object-position:50% 100%;animation:settle 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.05)}to{transform:none}}
+.hero .in{position:relative;padding-top:clamp(44px,10vh,110px)}
+h1{font-size:clamp(46px,8.6vw,132px);line-height:1.16;letter-spacing:.01em}
+html[lang=en] h1{font-size:clamp(44px,8vw,122px);line-height:1.04;letter-spacing:-.015em}
+.hero p{margin-top:clamp(16px,2.6vh,28px);font-size:clamp(15px,1.25vw,18px)}
+
+.phil{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,8vw,140px);padding-block:clamp(90px,17vh,190px);align-items:end}
+.phil figure{margin:0;aspect-ratio:2/3;max-height:78vh}
+h2{font-size:clamp(28px,3.9vw,58px);line-height:1.5}
+html[lang=en] h2{line-height:1.22}
+.phil p{margin-top:2.2em;max-width:31em}
+
+.props{background:var(--ink);color:#efeeeb;padding-bottom:0}
+.props::after{content:"";display:block;height:45vh}
+.props>h2{padding-block:clamp(64px,11vh,120px) clamp(32px,5vh,56px)}
+.layer{position:sticky;top:calc(var(--head) + var(--i)*var(--strip));height:calc(100svh - var(--head) - var(--i)*var(--strip));display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}
+.dwell{height:42vh}
+.layer h3{flex:none;height:var(--strip);display:flex;align-items:center;gap:clamp(14px,2vw,30px);font-size:21px;line-height:1;border-top:1px solid rgba(255,255,255,.16)}
+.layer h3 small{font-family:var(--body);font-size:14px}
+.layer h3 .st{margin-left:auto;font-family:var(--body);font-size:14px;white-space:nowrap}
+.layer figure{margin:0;flex:1;min-height:0}
+.layer .cap{flex:none;display:flex;justify-content:space-between;align-items:center;gap:30px;padding-block:20px 24px;line-height:1.8}
+.layer .cap p{max-width:38em}.layer .cap a{flex:none}
+
+.room{display:grid;grid-template-columns:minmax(0,1fr);background:var(--pale)}
+.room figure{margin:0;aspect-ratio:21/9}
+.room .t{padding-block:clamp(48px,8vh,90px) clamp(80px,14vh,150px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,6vw,100px);align-items:start}
+.room p{max-width:30em}
+
+.news{padding-block:clamp(80px,14vh,150px);display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.news li{border-top:1px solid var(--line)}.news li:last-child{border-bottom:1px solid var(--line)}
+.news a{display:grid;grid-template-columns:8em 1fr;gap:18px;padding:22px 0;text-decoration:none;line-height:1.7}.news a:hover .ti{text-decoration:underline}
+.news time{font-family:var(--disp);font-size:15px}
+
+.contact{background:var(--coal);color:#efeeeb;padding-block:clamp(80px,15vh,160px);display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+.btn{display:inline-block;border:1px solid currentColor;padding:14px 34px;text-decoration:none;line-height:1.5}
+.btn:hover{background:#efeeeb;color:var(--ink)}
+.said{margin-top:14px;font-size:14px;min-height:2em}
+
+.memo{background:#fff;color:var(--ink);padding-block:clamp(64px,10vh,110px)}
+.memo h2{font-family:var(--body);font-weight:500;font-size:clamp(21px,2vw,27px);line-height:1.6}
+.memo .g{margin-top:34px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.memo h3{font-family:var(--body);font-weight:500;font-size:17px;line-height:1.7}
+.memo p{margin-top:8px;font-size:15px;line-height:1.95}
+.sw{margin-top:16px;border:1px solid var(--ink);padding:10px 18px;font-size:15px;line-height:1.5}.sw:hover{background:var(--ink);color:#fff}
+footer{background:var(--ink);color:#bdbdb9;font-size:13px;line-height:1.8;padding-block:26px}
+
+@media(max-width:820px){
+:root{--head:58px;--strip:46px}
+.menu{display:block;font-size:14px;padding:12px 0}
+nav{position:absolute;top:100%;left:0;right:0;height:calc(100svh - var(--head));background:var(--ink);flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;padding:34px 22px;font-size:20px;font-family:var(--disp);display:none}
+nav.on{display:flex}
+.hero{height:min(calc(100svh - var(--head) - 36px),152vw);min-height:0}.hero img{object-position:60% 100%}
+.hero .in{padding-top:clamp(34px,6vh,64px)}h1{font-size:clamp(54px,15.5vw,104px)}html[lang=en] h1{font-size:clamp(50px,14vw,100px)}
+.phil{grid-template-columns:minmax(0,1fr);gap:44px}.phil figure{aspect-ratio:4/3;margin-inline:calc(-1*clamp(22px,5.2vw,84px))}
+.layer h3{font-size:19px;gap:12px}.layer h3 small,.layer h3 .st{font-size:13px}
+.layer .cap{flex-direction:column;align-items:flex-start;gap:8px;padding-block:16px 20px;font-size:15px}
+.room figure{aspect-ratio:3/2}.room .t,.news,.memo .g{grid-template-columns:minmax(0,1fr)}
+.news a{grid-template-columns:1fr;gap:2px;padding:18px 0}
+}
+@media(min-width:600px) and (max-width:820px){.hero{height:min(calc(100svh - var(--head) - 36px),98vw)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero img{animation:none}}
+</style>
+</head>
+<body>
+<div class="note pad"><span class="j">デザイン案です。施設は架空、画像は生成イメージです。</span><span class="e">A concept. Fictional villas, generated images.</span></div>
+<header class="pad">
+<a class="logo" href="#top" aria-label="MIKASANE">MIKASANE</a>
+<nav id="nav">
+<a href="#properties"><span class="j">施設</span><span class="e">Our Properties</span></a>
+<a href="#ishi"><span class="j">開業予定</span><span class="e">Coming Soon</span></a>
+<a href="#philosophy"><span class="j">理念</span><span class="e">Philosophy</span></a>
+<a href="#news"><span class="j">お知らせ</span><span class="e">News</span></a>
+<a href="#about" data-none><span class="j">会社概要</span><span class="e">About</span></a>
+<a href="#contact"><span class="j">お問い合わせ</span><span class="e">Contact</span></a>
+<span class="lang" role="group" aria-label="Language"><button type="button" data-l="ja" aria-pressed="true" lang="ja">日本語</button><button type="button" data-l="en" aria-pressed="false" lang="en">English</button></span>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span class="m0"><span class="j">メニュー</span><span class="e">Menu</span></span><span class="m1"><span class="j">閉じる</span><span class="e">Close</span></span></button>
+</header>
+
+<main id="top">
+<section class="hero">
+<img src="hero.webp" alt="夕暮れの水面の向こうに、黒い石を積んだ低く長いヴィラが建つイメージ" data-en="A long, low villa of dark stone beyond still water at dusk" width="1536" height="1024" fetchpriority="high">
+<div class="in pad">
+<h1><span class="j"><span class="k">地層に、</span><span class="k">泊まる。</span></span><span class="e">Sleep in<br>the strata.</span></h1>
+<p><span class="j">海と、森と、石の土地に。三つの滞在地。</span><span class="e">Three retreats: by the sea, in the forest, on volcanic ground.</span></p>
+</div>
+</section>
+
+<section class="phil pad" id="philosophy">
+<figure><img src="strata.webp" alt="斜めの光に浮かぶ、灰色から黒へ重なる岩の層のイメージ" data-en="Layers of rock running from grey to black in raking light" width="1024" height="1536" loading="lazy"></figure>
+<div>
+<h2><span class="j"><span class="k">私たちが重ねるのは、</span><span class="k">いちばん上の</span><span class="k">一層だけです。</span></span><span class="e">We add only the topmost layer.</span></h2>
+<p class="j">土地には、長い時間をかけて積もった層があります。山を削らず、木を動かさず、その上に低く、薄く建てる。窓の高さも、廊下の向きも、先にあった地形に合わせて決めています。</p>
+<p class="e">Every place is already made of layers, laid down over a very long time. We leave the hill uncut and the trees where they stand, and build low and thin on top. The height of a window and the line of a corridor both follow the ground that was there first.</p>
+</div>
+</section>
+
+<section class="props" id="properties">
+<h2 class="pad"><span class="j">三つの土地、三つの層。</span><span class="e">Three places, three layers.</span></h2>
+
+<article class="layer" style="--i:0;--bg:#2a2e2f;--fg:#f0efec">
+<h3 class="pad"><span class="j">海</span><span class="e">Umi</span><small><span class="j">長崎 五島</span><span class="e">Goto, Nagasaki</span></small><span class="st"><span class="j">営業中</span><span class="e">Open</span></span></h3>
+<figure><img src="umi.webp" alt="低い海の崖に、段を重ねるように建つ石と木のヴィラのイメージ" data-en="A stone and timber villa stepping along a low sea cliff" width="1536" height="1024" loading="lazy"></figure>
+<div class="cap pad"><p><span class="j">崖の段に沿って六棟。どの部屋からも、水平線が同じ高さに見えます。</span><span class="e">Six villas along the steps of the cliff. From every room, the horizon sits at the same height.</span></p><a href="#properties" data-none><span class="j">施設を見る</span><span class="e">View property</span></a></div>
+</article>
+<div class="dwell" aria-hidden="true"></div>
+
+<article class="layer" style="--i:1;--bg:#39403a;--fg:#f0efec">
+<h3 class="pad"><span class="j">森</span><span class="e">Mori</span><small><span class="j">長野 木曽</span><span class="e">Kiso, Nagano</span></small><span class="st"><span class="j">営業中</span><span class="e">Open</span></span></h3>
+<figure><img src="mori.webp" alt="霧の杉林に建つ、横に長い窓のある黒い木のヴィラのイメージ" data-en="A dark timber villa with one long window in a misty cedar forest" width="1536" height="1024" loading="lazy"></figure>
+<div class="cap pad"><p><span class="j">杉を一本も切らずに四棟。朝は、霧が窓の下を通ります。</span><span class="e">Four villas, not one cedar felled. In the morning, mist passes below the window.</span></p><a href="#properties" data-none><span class="j">施設を見る</span><span class="e">View property</span></a></div>
+</article>
+<div class="dwell" aria-hidden="true"></div>
+
+<article class="layer" id="ishi" style="--i:2;--bg:#55585a;--fg:#fff">
+<h3 class="pad"><span class="j">石</span><span class="e">Ishi</span><small><span class="j">鹿児島 霧島</span><span class="e">Kirishima, Kagoshima</span></small><span class="st" aria-live="polite"><span class="soon"><span class="j">2027年秋 開業予定</span><span class="e">Coming autumn 2027</span></span><span class="open" hidden><span class="j">営業中</span><span class="e">Open</span></span></span></h3>
+<figure><img src="ishi.webp" alt="明け方の火山の高原で、霧に半分かくれた石のヴィラのイメージ" data-en="A stone villa half hidden in fog on a volcanic highland at dawn" width="1536" height="1024" loading="lazy"></figure>
+<div class="cap pad"><p><span class="j">火山の石を、敷地の中だけで積んでいます。</span><span class="e">Built from volcanic stone found on the site itself.</span></p><a href="#contact" id="ishilink"><span class="soon"><span class="j">開業の知らせを受け取る</span><span class="e">Be the first to know</span></span><span class="open" hidden><span class="j">施設を見る</span><span class="e">View property</span></span></a></div>
+</article>
+</section>
+
+<section class="room">
+<figure><img src="room.webp" alt="苔の庭に向いた、低く長い窓のある静かな部屋のイメージ" data-en="A quiet room with a long, low window onto a moss garden" width="1536" height="1024" loading="lazy"></figure>
+<div class="t pad">
+<h2><span class="j"><span class="k">窓は、</span><span class="k">座った目の高さに。</span></span><span class="e">Windows, set at the height of a seated eye.</span></h2>
+<div><p class="j">立って眺める景色ではなく、腰を下ろした時に見える景色を選びました。部屋に絵を飾らないのは、外がいちばん近くに見えるようにするためです。</p><p class="e">We chose the view you see once you sit down, not the one you see standing. There is no art on the walls, so that nothing comes between you and the outside.</p></div>
+</div>
+</section>
+
+<section class="news pad" id="news">
+<h2><span class="j">お知らせ</span><span class="e">News</span></h2>
+<ul>
+<li><a href="#news" data-none><time datetime="2026-12-18">2026.12.18</time><span class="ti"><span class="j">「石」の開業時期を、2027年秋に決めました</span><span class="e">Ishi will open in autumn 2027</span></span></a></li>
+<li><a href="#news" data-none><time datetime="2026-12-05">2026.12.05</time><span class="ti"><span class="j">「森」で、冬の朝食が始まりました</span><span class="e">Winter breakfast has begun at Mori</span></span></a></li>
+<li><a href="#news" data-none><time datetime="2026-11-20">2026.11.20</time><span class="ti"><span class="j">「海」の年末年始のご予約について</span><span class="e">Booking Umi over the New Year</span></span></a></li>
+</ul>
+</section>
+
+<section class="contact pad" id="contact">
+<h2><span class="j"><span class="k">滞在と、事業の</span><span class="k">ご相談。</span></span><span class="e">For stays and partnerships.</span></h2>
+<div><button class="btn" type="button" id="ask"><span class="j">お問い合わせ</span><span class="e">Contact us</span></button><p class="said" id="said" role="status"></p></div>
+</section>
+</main>
+
+<aside class="memo pad" aria-label="この案の説明">
+<h2><span class="j"><span class="k">ここから下は、案の説明です。</span><span class="k">公開するページには入りません。</span></span><span class="e">Notes on this concept (not part of the published page)</span></h2>
+<div class="g">
+<div><h3><span class="j">「重ねる」を、動きにする</span><span class="e">Layering becomes the movement</span></h3><p><span class="j">施設の欄をスクロールすると、名前の帯が上に積み重なって残ります。施設が増えるほど、層が増えて見えます。</span><span class="e">As you scroll the properties, each name stays as a band on top of the last. Each new property adds another layer.</span></p></div>
+<div><h3><span class="j">開業したら、状態を切り替えるだけ</span><span class="e">Opening day is one switch</span></h3><p><span class="j">開業予定の施設も、同じ形で登録しておきます。下のボタンで「石」の表示が変わります。実際のサイトでは、管理画面で切り替えます。</span><span class="e">Upcoming properties are stored the same way. The button below changes Ishi above; on the real site this is done in the admin screen.</span></p><button class="sw" type="button" id="sw"><span class="j">「石」を営業中にする</span><span class="e">Mark Ishi as open</span></button></div>
+<div><h3><span class="j">実際の写真で、組み直します</span><span class="e">Rebuilt around your photographs</span></h3><p><span class="j">文字を写真に重ねるのは最初の画面だけにしました。お手元の写真に合わせて、色と帯の濃さを決め直せます。</span><span class="e">Text sits on a photograph only once, on the first screen, so colours and bands can be reset to suit your own images.</span></p></div>
+</div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+<footer class="pad"><span class="j">デザイン案の制作：株式会社CHIERO　中田</span><span class="e">Concept by CHIERO Inc.</span></footer>
+
+<script>
+(function(){
+var d=document,h=d.documentElement,T={ja:'地層に、泊まる。｜MIKASANE（トップページのデザイン案）',en:'Sleep in the strata. | MIKASANE (homepage concept)'};
+function lang(l,push){h.lang=l;d.title=T[l];d.querySelectorAll('img[data-en]').forEach(function(i){i.dataset.ja=i.dataset.ja||i.alt;i.alt=l==='en'?i.dataset.en:i.dataset.ja});d.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});say(false);
+ if(push)try{history.replaceState(null,'',(l==='en'?'?lang=en':location.pathname)+location.hash)}catch(e){}}
+var said=d.getElementById('said'),shown=false;
+function say(on){if(on)shown=true;said.textContent=shown?(h.lang==='en'?'This is a concept, so nothing is sent.':'デザイン案のため、送信はされません。'):''}
+d.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){lang(b.dataset.l,true);menu(false)}});
+var nav=d.getElementById('nav'),mb=d.querySelector('.menu');
+function menu(on){nav.classList.toggle('on',on);mb.setAttribute('aria-expanded',on);d.body.style.overflow=on?'hidden':''}
+mb.onclick=function(){menu(!nav.classList.contains('on'))};
+nav.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu(false)}});
+d.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});
+d.getElementById('ishilink').onclick=function(e){if(open){e.preventDefault();tell()}};
+d.getElementById('ask').onclick=function(){say(true)};
+var to=d.getElementById('toast'),tm;
+function tell(){to.textContent=h.lang==='en'?'This page is not part of the concept yet.':'案のため、この先のページはまだありません。';to.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){to.classList.remove('on')},3200)}
+d.querySelectorAll('[data-none]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();menu(false);tell()})});
+var open=false,sw=d.getElementById('sw');
+sw.onclick=function(){open=!open;d.querySelectorAll('#ishi .soon').forEach(function(x){x.hidden=open});d.querySelectorAll('#ishi .open').forEach(function(x){x.hidden=!open});
+ sw.innerHTML=open?'<span class="j">「石」を開業予定に戻す</span><span class="e">Set Ishi back to upcoming</span>':'<span class="j">「石」を営業中にする</span><span class="e">Mark Ishi as open</span>';
+ toIshi()};
+function toIshi(){var p=d.getElementById('properties'),i=d.getElementById('ishi'),c=getComputedStyle(h),s=parseFloat(c.getPropertyValue('--head'))+2*parseFloat(c.getPropertyValue('--strip')),e=parseFloat(getComputedStyle(p,'::after').height);
+ scrollTo(0,p.getBoundingClientRect().top+scrollY+p.offsetHeight-e-i.offsetHeight-s+4)}
+d.querySelectorAll('[href="#ishi"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();menu(false);toIshi()})});
+if(/[?&]lang=en/.test(location.search))lang('en',false);
+})();
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body>
+</html>
