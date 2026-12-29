@@ -1,0 +1,528 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>デイサービス 送迎表 テンプレート｜印刷前に車ごとの空きを1便ずつ確認</title><meta name="description" content="デイサービス・放課後等デイサービスやスクール向けの無料の送迎表。曜日と休みで名簿を絞り、迎えと送りを便別にA4印刷。エクセルにも保存できます。">
+<link rel="canonical" href="https://chiero.jp/free/pickup-schedule/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="送迎表 テンプレート｜印刷前に車ごとの空きを確認">
+<meta property="og:description" content="曜日と休みを反映し、乗車と降車を記録できます。">
+<meta property="og:url" content="https://chiero.jp/free/pickup-schedule/">
+<meta property="og:image" content="https://chiero.jp/free/pickup-schedule/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/pickup-schedule/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="送迎表の作成。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="送迎表 テンプレート｜印刷前に車ごとの空きを確認">
+<meta name="twitter:description" content="曜日と休みを反映し、乗車と降車を記録できます。">
+<meta name="twitter:image" content="https://chiero.jp/free/pickup-schedule/og.jpg">
+<meta name="twitter:image:alt" content="送迎表の作成。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/pickup-schedule/#app","name":"送迎表の作成","url":"https://chiero.jp/free/pickup-schedule/","description":"デイサービス・放課後等デイサービスやスクール向けの無料の送迎表。曜日と休みで名簿を絞り、迎えと送りを便別にA4印刷。エクセルにも保存できます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/pickup-schedule/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"送迎表の作成","item":"https://chiero.jp/free/pickup-schedule/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/pickup-schedule/#faq","mainEntity":[{"@type":"Question","name":"道順も決まりますか？","acceptedAnswer":{"@type":"Answer","text":"地図や所要時間は使いません。入力した時刻順に並べ、同じ便で5分未満の間隔を知らせます。"}},{"@type":"Question","name":"曜日はどう書きますか？","acceptedAnswer":{"@type":"Answer","text":"月水金、月・水・金、毎日、平日（月〜金）が使えます。第2土などは該当する週だけ土と書いてください。曜日別は月曜から土曜までで、休みは選んだ日の車の紙と事務所の表に反映し、曜日別には通う人を全員載せます。迎えか送りだけの人は、乗らない方の時刻に「なし」と書きます。"}},{"@type":"Question","name":"送りの時刻が未定なら？","acceptedAnswer":{"@type":"Answer","text":"空欄のままにすると、その便の末尾に「未定」と出ます。送りの前に時刻を記入してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+#paper{display:none}
+[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}.chips li{background:#e3ebf6;color:#153967;border-radius:99px;padding:3px 12px;font-weight:700}
+.more{border:1px solid #c0ccdb;border-radius:12px;margin:0;padding:0 14px}.more summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-weight:700;cursor:pointer;list-style:none;padding:9px 0}.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"＋";color:#1751ad;font-size:20px;line-height:1}.more[open] summary::before{content:"−"}.more summary small{font-weight:400}.more[open]{padding-bottom:16px}
+textarea{display:block;width:100%;resize:vertical;padding:10px;border:1px solid #8b9db5;border-radius:9px;font-weight:400;font-family:inherit;font-size:16px;line-height:1.5;color:inherit;background:#fbfcfe}
+.preview{position:static}.pick span{min-height:44px}
+summary{min-height:44px;cursor:pointer}
+.tool{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:800px){body{padding-bottom:92px}.tool{grid-template-columns:minmax(0,1fr)}.preview{order:-1}#form{margin-top:0}}
+@media(max-width:430px){h1{font-size:6.4vw}.acts button{padding-inline:4px;font-size:15px}}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{display:inline-block;padding:10px}
+#view{border:1px solid #cbd7e4;border-radius:10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+td,th{padding:6px;text-align:left;border-bottom:1px solid #bdcbe0}
+thead, .band{background:#16385e;color:white}tbody tr:nth-child(even){background:#f1f6fc}
+#view th:first-child{width:90px}#view td:first-child{font-weight:bold;color:#1751ad}
+
+body{padding-bottom:0}.band{padding:10px;font-weight:bold}#view{overflow:hidden}#mini{transform-origin:top left;width:277mm}
+#notice{white-space:pre-line;color:#774111;max-height:16em;overflow:auto}#result{order:-1} @media(min-width:801px){#result{order:1}}
+.sheet{background:white;width:277mm;font:6mm/1.24 "Hiragino Sans",sans-serif;overflow-wrap:anywhere;color:#172a42}
+.sheet .band{font-size:7mm}.sheet p{margin:2mm 0}.sheet td,.sheet th{padding:1mm;border:.3mm solid #8395ae;text-align:center;text-wrap:balance;height:var(--rh,auto)}
+.sheet th{height:auto}.sheet b{white-space:nowrap}.sheet .ex{white-space:normal}.sheet footer{width:100%;font:inherit;color:inherit;padding:3mm 0}
+#measure{position:fixed;left:-4000px;top:0;visibility:hidden}
+@media print{@page{size:A4 landscape;margin:9mm}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}body>*:not(#paper):not(#measure){display:none!important}#paper{display:block}.sheet{break-after:page}.sheet:last-child{break-after:auto}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a>無料・登録不要</header>
+<main><h1><span>名簿を貼ると、</span><span>車ごとの送迎表と</span><span>事務所の一覧が完成。</span></h1>
+<p>デイサービスや教室で、その日に来る人だけを迎えと送りの時刻順に並べます。A4で印刷でき、エクセルにも保存できます。</p>
+<div class="tool"><section class="card" id="input"><h2>名簿と車を貼る</h2>
+<p>外部へ送りません。画面を閉じると消えます。住所・電話番号・病名は入れず、場所は目印だけにしてください。</p>
+<label>名簿は300人まで。名前・曜日・車・迎え・送り・目印・車いすの順で表を貼ります。空欄はタブで区切ります。<textarea id="names" rows="8" autocomplete="off"></textarea></label>
+<p class="hint">1行ずつなら「佐藤 月水金 8:40 北町」「鈴木 火木 1号車 9:05 16:00」。2便目は車名に「/2便」を付けます。車の指定がなければ「2便」だけでも使えます。</p>
+<label>50便まで。車名・乗客の定員・車いすの枠（定員の内数）<textarea id="cars" rows="3"></textarea></label>
+<p class="hint">例「軽 3人 車いす1」。2便目も使う日は「軽/2便 3人 車いす1」を別の行に追加します。枠の省略は0台です。</p>
+<label>日付か曜日<input type="text" id="day" placeholder="月、2027年1月11日、1/11"></label>
+<label>今日の休み（1行に1人）<textarea rows="2" id="off"></textarea></label>
+<label>迎えの車が事業所に着く時刻<input type="text" id="arrival" placeholder="9:30"></label>
+<label>事業所名<input type="text" id="office"></label>
+<details class="more"><summary>便ごとの運転・添乗（任意）</summary><label>車と便、運転、添乗をタブか空白で区切ります。<textarea id="staff" placeholder="軽/2便 井上 木村"></textarea></label></details>
+<a href="#result">送迎表を確認する ↑</a></section>
+<section class="card preview" id="result"><h2 id="summary"></h2><a href="#input">自分の名簿に替える</a>
+<label>表示・印刷する紙<select id="mode"><option>すべて</option><option>迎え</option><option>送り</option><option>事務所</option><option>曜日別</option></select></label>
+<div id="notice" role="status" tabindex="0"></div>
+<div class="acts"><button class="main" id="print">A4で印刷・PDF保存</button><button id="xlsx">全表をエクセル保存</button><button id="reset">案を組み直す</button></div>
+<p class="hint">保存・印刷後は車の案をできるだけ維持します。名簿を変えたら変更を担当者に伝えてください。</p>
+<div id="view"><div id="mini"></div></div><div id="list"></div>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">事業所専用の送迎管理の道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">当日の欠席を各車の担当者に知らせる仕組みなど、今お使いの名簿に合わせてご相談いただけます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t037c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t037s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<section class="card"><nav>目次　<a href="#how">使い方</a><a href="#check">間違えやすい所</a><a href="#faq">よくある質問</a></nav>
+<h2 id="how">使い方</h2><ol><li>見本の名簿と車を自分の表に替えます。</li><li>日付か曜日と、休みの人を入れます。年を省くと、今日にいちばん近い日付として読みます。</li><li>車が空欄の人には空きのある便を「案」として表示します。車を決めたら名簿に書き込み、印刷します。</li></ol>
+<h3>見本で試す</h3><p>月曜の休みに「佐藤」と入れると、迎えと送りの両方から佐藤さんが外れ、事務所の人数も1人減ります。</p>
+<h2 id="check">間違えやすい所</h2><p>同じ名字の人は下の名前まで入れてください。置き去り防止の手順や記録の様式は、自治体や事業所の決まりも確認してください。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>道順も決まりますか？</h3><p>地図や所要時間は使いません。入力した時刻順に並べ、同じ便で5分未満の間隔を知らせます。</p>
+<h3>曜日はどう書きますか？</h3><p>月水金、月・水・金、毎日、平日（月〜金）が使えます。第2土などは該当する週だけ土と書いてください。曜日別は月曜から土曜までで、休みは選んだ日の車の紙と事務所の表に反映し、曜日別には通う人を全員載せます。迎えか送りだけの人は、乗らない方の時刻に「なし」と書きます。</p>
+<h3>送りの時刻が未定なら？</h3><p>空欄のままにすると、その便の末尾に「未定」と出ます。送りの前に時刻を記入してください。</p></section>
+<p class="hint">作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷のボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="measure" aria-hidden="true"></div><div id="paper"></div>
+<script>
+;(()=>{
+  const tool='pickup-schedule';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const norm=s=>s.normalize('NFKC').trim(),fail=m=>{throw Error(m)},pad=n=>String(n).padStart(2,'0');
+// 共通の部品（頁の中に写して使う）：決定した時の名簿の名前の並び old と、今の並び now を渡すと、
+// 「字を直しただけの人・同じ場所で入れ替わった人」の Map（前の名前→今の名前）を返す。返らない前の名前＝抜けた人、返らない今の名前＝新しい人。
+// 使い方：前の名前が今も在る人→同じ席。Map に在る人→前の人の席。新しい人→空きへ。ほかの人は動かさない。
+// 案内した時の名簿と今の名簿を上から照らし、同じ場所で名前だけ変わった人は同じ席に残す。
+function renamed(old,now){
+ const n=old.length,m=now.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0)),to=new Map();
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=old[i]===now[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,out=[],inn=[];
+ const flush=()=>{
+  const a=out.filter(x=>!now.includes(x)),b=inn.filter(x=>!old.includes(x));
+  // 字の似た人どうしを先に組にし、残りは同じ人数の時だけ上から順に当てる。
+  const like=(x,y)=>[...x].filter(c=>c.trim()&&y.includes(c)).length;
+  for(const x of a.slice()){const y=b.slice().sort((p,q)=>like(x,q)-like(x,p))[0];if(y&&like(x,y)){to.set(x,y);a.splice(a.indexOf(x),1);b.splice(b.indexOf(y),1)}}
+  if(a.length===b.length)a.forEach((x,k)=>to.set(x,b[k]));out=[];inn=[]
+ };
+ while(i<n||j<m){
+  if(i<n&&j<m&&old[i]===now[j]){flush();i++;j++}
+  else if(j>=m||i<n&&L[i+1][j]>=L[i][j+1])out.push(old[i++]);else inn.push(now[j++])
+ }
+ flush();return to
+}
+
+const $=id=>document.getElementById(id),days='日月火水木金土',N=s=>s.normalize('NFKC').trim(),key=s=>N(s).replace(/\s/g,'').replace(/(?:さん|くん|ちゃん|様|さま|(?<=..)君)$/,''),san=s=>s?/(?:くん|ちゃん|様|さま|..君|..氏)$/.test(s)?s:s.replace(/さん$/,'')+'さん':'＿＿＿＿',WC=/(?:車|くるま|クルマ)\s*(?:いす|椅子|イス)/,NO='なし';
+let notes=[],base={},current,parsed,removed=new Set;
+function clock(t){
+ if(!t)return '';
+ if(/^(?:なし|無し?|×|不要|-|－|―)$/.test(N(t)))return NO;
+ let pm=/^午後/.test(N(t)),m=N(t).replace(/^午[前後]\s*/,'').replace('時半',':30').replace(/時$/,':00').replace('時',':').replace(/分$/,'').match(/^(\d{1,2}):?(\d\d)$/);
+ if(!m||+m[1]>23||+m[2]>59)fail('時刻を8:40の形にしてください');
+ return pad(+m[1]+(pm&&+m[1]<12?12:0))+':'+m[2]
+}
+function date(v){
+ v=N(v).replace(/曜日$/,'');if(days.includes(v)&&v.length===1)return [v,v+'曜日'];
+ let m=v.match(/^(?:(\d{4})[年\/-])?(\d\d?)[月\/-](\d\d?)日?$/);
+ if(m&&!m[1]){let t=new Date(),y=t.getFullYear(),gap=q=>Math.abs(new Date(q,m[2]-1,+m[3])-t);m[1]=[y,y+1,y-1].sort((a,b)=>gap(a)-gap(b))[0]}
+ if(m){let y=+m[1],d=new Date(y,m[2]-1,+m[3]);if(d.getFullYear()==y&&d.getMonth()==m[2]-1&&d.getDate()==+m[3])return [days[d.getDay()],y+'年'+ +m[2]+'月'+ +m[3]+'日（'+days[d.getDay()]+'）']}
+ fail('日付か曜日を入れてください（例 月）')
+}
+function week(t){
+ t=N(t).replace(/曜日|[・、\s]/g,'');if(!t)return '';
+ if(t==='毎日')return days;if(t==='平日')return '月火水木金';
+ t=t.replace(/([日月火水木金土])[~〜-]([日月火水木金土])/g,(_,a,b)=>{let r=(days+days).slice(days.indexOf(a));return r.slice(0,r.indexOf(b)+1)});
+ if(/[^日月火水木金土]/.test(t))fail('曜日を確かめる（例 月水金）');return t
+}
+function car(t){return N(t).replace(/\s/g,'').replace(/^(\d+)号(?=\/|$)/,'$1号車').replace(/\/?(\d+)便$/,'/$1便').replace(/\/1便$/,'')}
+function rows(raw,fn){
+ let no=1,line=1,q=false,s='',a=[];
+ raw=raw.replace(/\r\n?/g,'\n');let tab=raw.includes('\t');
+ for(let i=0;i<=raw.length;i++){
+ let c=raw[i]??'\n';
+ if(c==='"'){if(q&&raw[i+1]==='"'){s+=c;i++}else q=!q;continue}
+ if(!q&&(c==='\n'||c==='\t'||!tab&&/[,，]/.test(c))){
+ a.push(s.trim());s='';
+ if(c==='\n'){if(a.some(Boolean)){try{fn(a,no)}catch(e){fail(no+'行目　'+e.message)}}a=[];no=line+1}
+ }else s+=c;if(c==='\n')line++
+ }if(q)fail(no+'行目　引用符を閉じてください')
+}
+// 見出しは語の中身で役を決める。分からない列は、使わずに止まって聞く
+const ROLES=[['w',/車いす|車椅子|車イス/],['-',/^(?:no\.?|#|番号|.*番号|曲順|曲名|学年|年齢|組|クラス|ふりがな|フリガナ|かな|カナ|電話.*|携帯.*|tel|メール.*|e-?mail|住所|備考|メモ|担当.*|申し送り)$/i],['name',/(?:氏名|名前|利用者|児童|生徒|園児|参加者|受講者|会員|お?客さま|ご?利用者様)(?:名|様)?$|^名$/],['place',/目印|場所|乗車地|降車地|地区|待ち合わせ|方面|行き先|エリア/],['d',/曜日?$|^(?:利用|通所|来所|送迎)日$/],['c',/^(?:送迎)?(?:車|車両|号車|便)(?:名|・便|番)?$/],['p',/迎|^行き|往路|^朝|乗車時/],['r',/^お?送り|送り(?:時|予)|^帰り|復路|^夕|降車時/]];
+const role=t=>{t=N(t).replace(/\s/g,'');return t&&!/\d{1,2}[:時]\d|^\d+$/.test(t)?(ROLES.find(([k,re])=>re.test(t))||[''])[0]:''};
+const YN=/^(?:あり|なし|有|無|有り|無し|要|不要|必要|[○〇×✓✔])$/;
+function parse(raw,vs=[],only=false){
+ let out=[],seq=1,head=null;
+ rows(raw,(a,i)=>{
+ let v=a.map(N),first=v.find(Boolean),non=v.filter(Boolean);
+ if(!out.length&&!head){
+ let cells=a.length>1?v:v[0].split(/\s+/),ks=cells.map(role);
+ if(cells.length===1?ks[0]==='name'||ks[0]==='-':ks.includes('name')&&(ks.filter(Boolean).length>1||cells.length===2)){
+ if(cells.length===2&&ks[0]==='name'&&!ks[1]||cells.length===1){notes.push(i+'行目の見出しを外しました');return}
+ let odd=cells.filter((t,n)=>t&&!ks[n]);
+ if(odd.length)fail('見出し「'+odd.join('・')+'」の意味が分かりません。名前・曜日・車・迎え・送り・目印・車いす に直すか、その列を外してください');
+ let use=ks.filter(k=>k&&k!=='-');
+ if(new Set(use).size<use.length)fail('同じ意味の見出しが2つあります。列を1つにしてください');
+ if(a.length===1&&cells.length>1){let at=use.map(k=>['name','d','c','p','r','place','w'].indexOf(k));if(ks.includes('-')||at.some((n,q)=>q&&n<at[q-1]))fail('空白で区切る時は、名前・曜日・車・迎え・送り・目印・車いすの順にしてください')}
+ head={ks,tab:a.length>1};notes.push(i+'行目の見出しを外しました'+(ks.includes('-')?'。使わない列　'+cells.filter((t,n)=>ks[n]==='-').join('・'):''));return}
+ }
+ if(/^(?:休憩|.+計|合計\d+名)$/.test(first)&&!non.slice(1).some(t=>/^(?:[月火水木金土日][・、月火水木金土日〜~-]*|毎日|平日)$/.test(t))){notes.push(i+'行目の「'+first+'」を合計・休憩として外しました');return}
+ if(non.length===1&&/^\d+$/.test(first)){if(+first===seq)seq++;notes.push(i+'行目の番号を外しました');return}
+ if(head?.tab)seq=-1;
+ else if(v[0]===String(seq)&&a.length>1){seq++;a.shift();v.shift()}
+ else if(new RegExp('^'+seq+'(?:[.)]|\\s)').test(v[0])||/^[①-⑳]/.test(a[0])&&a[0].codePointAt(0)-9311===seq){
+ a[0]=a[0].replace(/^(?:[①-⑳]|[0-9０-９]+[.．)）\s])\s*/,'');seq++}
+ while(a.length&&!a.at(-1))a.pop();
+ const add=(name,d='',c='',p='',r='',place='',w='')=>{
+ for(let f of ['name','place']){let t=f==='name'?name:place;if(!WC.test(N(t)))continue;
+ let u=N(t),no=/(?:車|くるま|クルマ)\s*(?:いす|椅子|イス)\s*(?:は|の利用)?\s*(?:なし|無|不要)/.test(u);u=u.replace(/[（(]?\s*(?:車|くるま|クルマ)\s*(?:いす|椅子|イス)\s*(?:は|の)?\s*(?:利用|使用|あり|有り?|なし|無し?|不要)?\s*[)）]?/,'').trim();
+ if(WC.test(u)||/^[・,、]/.test(u))fail('「'+t+'」の車いすの書き方を確かめてください。行の最後に「車いす」と書きます');
+ if(!no)w='車いす';notes.push(i+'行目　車いす'+(no?'なし':'あり')+'と読みました');if(f==='name')name=u;else place=u}
+ if(!N(w)&&/いす|椅子|イス(?:利用|使用|あり|有|$)/.test(N(name+' '+place)))notes.push(i+'行目　車いすとは読んでいません。車いすの人は行の最後に「車いす」と書いてください');
+ name=name.trim().replace(/さん$/,'');
+ if(!name||name.includes('【名前を再入力】')||/^\d+$|^\d{1,2}[:時]|^[ー─━=_-]+$/.test(N(name))||name.length>60)fail('名前を確かめてください（60字以内）');
+ if(!/^(?:|なし|無|不要|0|×|有|あり|必要|要|1|○|〇|(?:車|くるま|クルマ)(?:いす|椅子|イス)|利用|使用)$/i.test(N(w)))fail('車いすは「あり」か「なし」と書いてください');
+ if(clock(p)===NO&&clock(r)===NO)fail('迎えも送りも「なし」です。通わない日は曜日から外してください');
+ if(p&&r&&clock(p)!==NO&&clock(r)!==NO&&clock(p)>clock(r))notes.push(i+'行目　送りが迎えより早いので時刻を確かめてください');
+ let k=car(c),trip=/^\d+便$/.test(N(c))?N(c):'';
+ if(trip)k='';
+ out.push({name,id:key(name),line:i,d:week(d),c:k,trip,p:clock(p),r:clock(r),place,w:/^(有|あり|必要|要|1|○|〇|(?:車|くるま|クルマ)(?:いす|椅子|イス)|利用|使用)$/.test(N(w))})
+ };
+ if(head?.tab){
+ let z={};if(a.slice(head.ks.length).some(Boolean))fail('見出しより列が多い行です。列をそろえてください');
+ head.ks.forEach((k,n)=>{if(a[n]&&!k)fail((n+1)+'列目に見出しがありません');z[k]=a[n]||''});return add(z.name||'',z.d,z.c,z.p,z.r,z.place,z.w)}
+ if(a.length===1&&/^.+\s+\d{1,2}:\d\d\s+.+\s+\d{1,2}:\d\d$/.test(N(a[0]))&&!/\s[月火水木金土日毎平第]/.test(a[0].split(/\d{1,2}[:：]/)[0]))fail('1行に1人ずつ入れてください');
+ if(only||a.length===1&&!/\s(?:[月火水木金土日]|毎日|平日|第|\d{1,2}[:時]|\d{4}(?:\s|$))/.test(N(a[0]))){
+ if(!only&&/^[一-龠ぁ-んァ-ヶ]+\s+[一-龠ぁ-んァ-ヶ]+\s+[一-龠ぁ-んァ-ヶ]+$/.test(a[0]))fail('名前は1行に1人ずつ入れてください');
+ for(let n of a.flatMap(x=>x.split(/[、，,]/)).filter(Boolean))add(n);return}
+ if(a.length>1){
+ if(a.length===2&&/^(?:午[前後])?\d{1,2}[:時]|^\d{4}$/.test(N(a[1])))return add(a[0],'','',a[1]);
+ if(a.length===2&&!raw.includes('\t')&&!/^[月火水木金土日毎平第]/.test(a[1])&&!head){add(a[0]);add(a[1]);return}
+ if(a.length===3&&!a[1]&&/^\d{1,2}:/.test(N(a[2])))return add(a[0],'','',a[2]);if(a.length>7)fail('表を7列以内にしてください');if(YN.test(N(a[5]||'')))fail('「'+a[5]+'」が目印か車いすか分かりません。1行目に見出し（名前・曜日・車・迎え・送り・目印・車いす）を付けてください');return add(...a)}
+ let b=a[0].split(/\s+/),j=b.findIndex((t,h)=>h&&/^(?:[日月火水木金土]|毎日|平日|第|(?:午[前後])?\d{1,2}[:時]|\d{4}$)/.test(N(t)));
+ if(j<1)fail('名前と曜日を分けてください');
+ let n=a[0].match(new RegExp('^(?:\\S+\\s+){'+j+'}'))[0].trim();b.splice(0,j);let d=/^(?:午[前後])?\d/.test(N(b[0]))?'':b.shift(),c='',p=[],place=[],w='';
+ for(let [q,t] of b.entries()){
+ if(WC.test(t)&&!N(t).replace(/[（()）]/g,'').replace(WC,'').replace(/利用|使用|あり|有/,''))w='車いす';
+ else if(/^(?:なし|無し|×)$/.test(t)&&!place.length&&p.length<2&&(p.length||/^(?:午[前後])?\d/.test(N(b[q+1]||''))))p.push(NO);
+ else if(YN.test(t)){if(!head?.ks.includes('w')||w)fail('「'+t+'」が車いすの事か分かりません。車いすの人だけ、行の最後に「車いす」と書いてください');w=t}
+ else if(vs.some(x=>x.k===car(t))||/号車?$|便$/.test(t)){if(c)fail('車は1人1台にしてください');c=t}
+ else if(/^(?:午[前後])?\d/.test(N(t))){if(place.length)fail('時刻は目印の前に続けて入れてください');p.push(clock(t))}
+ else if(p.length&&place.length===0)place.push(t);
+ else fail('車名と目印を確かめてください。表はタブで区切ります')
+ }
+ if(p.length>2)fail('時刻は迎え・送りの順に続けて入れてください');
+ add(n,d,c,p[0],p[1],place.join(''),w)
+ });return out
+}
+function vehicles(raw,staff){
+ let vs=[];
+ rows(raw,(a,i)=>{
+ let m=N(a.join(' ')).match(/^(.+?)\s+(\d+)人?(?:\s+(?:車いす|車椅子)?\s*(\d+)(?:台|人)?)?$/);
+ if(!m||!+m[2]||+m[3]>+m[2])fail('車を「軽 3人 車いす1」の形で入れてください');
+ let k=car(m[1]);if(!k||k.length>24||/^[0-9]+便$/.test(k))fail('車名を24字以内で入れてください');if(vs.some(x=>x.k===k))fail('車と便が重複しています');
+ vs.push({k,n:+m[2],w:+(m[3]||0),label:k.includes('/')?k:k+'/1便'})
+ });
+ rows(staff,a=>{if(a.length===1)a=a[0].split(/\s+/);let x=vs.find(x=>x.k===car(a[0]));if(!x||a.length>3||x.staff||!a[1]&&!a[2])fail('担当の車名・便と運転・添乗を確かめてください');x.staff='運転 '+san(a[1])+'　添乗 '+san(a[2])});
+ return vs
+}
+function plan(all,vs,d,off,arrival){
+ let groups=vs.map(x=>({...x,a:[],used:0})),a=all.filter(x=>x.d.includes(d)&&!off.has(x.id)),old=base[d]||[],map=renamed(old.map(x=>x.id),a.map(x=>x.id)),seen=new Set,issues=[];
+ let warn=s=>issues.push(d+'曜　'+s);
+ function put(g,x){g.a.push({...x,tag:g.label+(x.c?'':'（案）')});g.used+=+x.w}
+ for(let x of a){
+ if(seen.has(x.id))fail(x.line+'行目　'+san(x.name)+'が'+d+'曜に重複しています。2台への登録を確かめ、同姓ならフルネームにしてください');
+ seen.add(x.id);
+ if(x.c){let g=groups.find(g=>g.k===x.c);if(!g)fail(x.line+'行目　車と便「'+x.c+'」を車の欄に追加してください');put(g,x)}
+ }
+ let pending=a.filter(x=>!x.c).map(x=>({...x,prior:old.find(z=>z.id===x.id||map.get(z.id)===x.id)?.k}));
+ let slots=[],un=[];
+ for(let g of groups){
+ let free=Math.min(pending.length,g.n-g.a.length);
+ for(let i=0;i<free;i++)slots.push({g,w:i>=free-(g.w-g.used)})
+ }
+ function assign(x,seen){
+ let choices=slots.filter(z=>(!x.w||z.w)&&(!x.trip||z.g.label.endsWith('/'+x.trip))).sort((a,b)=>Number(b.g.k===x.prior)-Number(a.g.k===x.prior)||a.w-b.w);
+ let free=choices.find(z=>!z.x);
+ if(free){free.x=x;return true}
+ for(let z of choices)if(!seen.has(z)){
+ seen.add(z);if(assign(z.x,seen)){z.x=x;return true}
+ }
+ return false
+ }
+ for(let x of pending.sort((a,b)=>Number(!!b.prior)-Number(!!a.prior)||b.w-a.w||Number(!!b.trip)-Number(!!a.trip)))if(!assign(x,new Set))un.push(x);
+ for(let z of slots)if(z.x)put(z.g,z.x);
+ if(un.length)warn('未配車 '+un.map(x=>san(x.name)+x.trip).join('・')+'。あと'+un.length+'席（うち車いす'+un.filter(x=>x.w).length+'台分）を確保してください');
+ for(let g of groups){
+ g.info=g.label+'　'+g.a.length+'人／'+g.n+'席　'+(g.n>=g.a.length?'空き'+(g.n-g.a.length)+'席':'定員超過 あと'+(g.a.length-g.n)+'席必要')+'　車いす'+g.used+'台／'+g.w+'枠 '+(g.used<=g.w?'空き'+(g.w-g.used)+'枠':'あと'+(g.used-g.w)+'枠必要');
+ if(g.used>g.w||g.a.length>g.n)warn(g.info);
+ for(let t of ['p','r']){
+ let prev;
+ for(let x of sorted(g.a,t)){
+ if(x[t]===NO)continue;
+ if(!x[t]){warn(g.label+' '+san(x.name)+(t==='p'?'の迎え':'の送り')+'の時刻が未定です');continue}
+ let min=+x[t].slice(0,2)*60+ +x[t].slice(3);
+ if(prev&&min-prev.min<5)warn(g.label+(t==='p'?' 迎え ':' 送り ')+san(prev.name)+'・'+san(x.name)+'は'+(min===prev.min?'同時刻':(min-prev.min)+'分差'));
+ if(t==='p'&&arrival&&x.p!==NO&&x.p>arrival)warn(g.label+' '+san(x.name)+'の迎えが到着予定より後です');
+ prev={min,name:x.name}
+ }}
+ }
+ return {groups,issues,un,a:groups.flatMap(g=>g.a).concat(un.map(x=>({...x,tag:'未配車'}))),d}
+}
+function sorted(a,t){return [...a].sort((x,y)=>(x[t]||'99').localeCompare(y[t]||'99'))}
+
+
+function docs(s){
+ let out=[],day=s.today;
+ for(let [t,label] of [['p','迎え'],['r','送り']])for(let g of day.groups){
+ let ride=g.a.filter(x=>x[t]!==NO),skip=g.a.concat(day.un).filter(x=>x[t]===NO);if(!ride.length)continue;
+ let extra=[day.un.some(x=>x[t]!==NO)?'【未配車】乗る車が決まっていません　'+day.un.filter(x=>x[t]!==NO).map(x=>san(x.name)).join('・'):'',day.rest.length?'今日の休み　'+day.rest.map(x=>san(x.name)).join('・'):'',skip.length?label+'なし　'+skip.map(x=>san(x.name)).join('・'):''].filter(Boolean);
+ let place=ride.some(x=>x.place),cols=['順','名前','予定','実際','乗車','降車','車いす',...(place?['目印']:[]),'申し送り'];
+ out.push({label,extra,title:label+'　'+(skip.length?g.info.replace(/　\d+人／/,'　乗る人'+ride.length+'人　登録'+g.a.length+'人／'):g.info),staff:(g.staff||'運転 ＿＿＿＿　添乗 ＿＿＿＿')+'　事業所着（迎え） '+(s.arrival||'未定'),cols,width:[4,21,10,10,6,6,10,...(place?[19]:[]),place?14:33],rows:sorted(ride,t).map((x,i)=>[i+1,san(x.name)+(x.c?'':'（案）'),x[t]||'未定','　：　','□','□',x.w?'有':'―',...(place?[x.place]:[]),''])})
+ }
+ for(let p of [day,...s.week.map(x=>({...x}))]){
+ let label=p===day?'事務所':'曜日別';if(p!==day&&!p.a.length)continue;
+ let rest=day.rest.map(x=>san(x.name)).join('・'),extra=rest&&p.d===day.d?[p===day?'今日の休み　'+rest:s.title.split(' ').at(-1)+'の休み　'+rest+'。この表は休みを引かない、いつもの割り当てです']:[];extra.unshift(...p.groups.filter(g=>g.a.length>g.n||g.used>g.w).map(g=>'【定員を確認】'+g.info));if(p.un.length)extra.unshift('【未配車】'+p.un.map(x=>san(x.name)).join('・'));
+ out.push({label,extra,title:label+'　'+p.d+'曜日　'+p.a.length+'人'+(p===day?'　事業所着 '+(s.arrival||'未定'):''),cols:['車・便','迎え','送り','名前','車いす','目印'],width:[23,11,11,26,10,19],rows:sorted(p.a,'p').map(x=>[x.tag,x.p===NO?'迎えなし':x.p||'未定',x.r===NO?'送りなし':x.r||'未定',san(x.name),x.w?'有':'―',x.place])})
+ }
+ return out
+}
+function docTitle(s,o){return (o.label==='曜日別'?s.weekTitle:s.title)+'　'+o.title}
+function sheetHTML(s,o,rows,num){
+ let use=o.cols.map((c,i)=>i).filter(i=>o.cols[i]!=='目印'||rows.some(r=>r[i]));
+ let tr=(a,k)=>'<tr>'+use.map(i=>'<'+k+'>'+X(a[i])+'</'+k+'>').join('')+'</tr>';
+ return '<article class="sheet"><div class="band">'+X(docTitle(s,o))+'　'+num+'</div>'+(o.staff?'<p>'+X(o.staff)+'</p>':'')+(o.extra||[]).map(t=>'<p><b class="ex">'+X(t)+'</b></p>').join('')+'<table><colgroup>'+use.map(i=>'<col style="width:'+o.width[i]+'%">').join('')+'</colgroup><thead>'+tr(o.cols,'th')+'</thead><tbody>'+rows.map(r=>tr(r,'td')).join('')+'</tbody></table>'+(o.staff?'<footer>□ 車内に残っている人がいないか確かめた　確認者 ＿＿＿＿＿＿＿＿</footer>':'')+'</article>'
+}
+function pages(s,o){
+ const box=$('measure'),limit=190*96/25.4,n=o.rows.length;
+ for(let count=1;count<=Math.max(1,n);count++)for(let fs of [6,5.5,5]){
+ let html=[],fit=true;
+ for(let i=0;i<count;i++){
+ let a=o.rows.slice(Math.floor(i*n/count),Math.floor((i+1)*n/count));
+ box.innerHTML=sheetHTML(s,o,a,(i+1)+' / '+count);
+ let el=box.firstElementChild;el.style.fontSize=fs+'mm';
+ if(el.offsetHeight>limit&&a.length>1){fit=false;break}
+ if(a.length){let h=Math.min(22,(limit-el.offsetHeight)/a.length*25.4/96+9);
+ while(h>9){el.style.setProperty('--rh',h+'mm');if(el.offsetHeight<=limit)break;h--}
+ if(el.offsetHeight>limit)el.style.removeProperty('--rh')}
+ html.push(el.outerHTML)
+ }
+ if(fit)return html
+ }
+}
+
+function workbook(s){
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+breaks+'</worksheet>';
+ }
+
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+
+ const arr=docs(s),names=arr.map((o,i)=>(i+1)+' '+o.title.split('　').slice(0,2).join(' ').replace(/[\\/?*[\]:'"]/g,'-').slice(0,25)),ids=arr.map((_,i)=>i+1);
+ const sheets=arr.map(o=>{
+ let last=L[o.cols.length-1],r=row(1,cell('A1',docTitle(s,o)+'　'+(o.staff||''),1),80)+row(2,o.cols.map((v,i)=>cell(L[i]+2,v,11)).join(''),28);
+ let widths=o.staff?[6,24,11,11,8,8,10,...(o.cols.length===9?[18]:[]),20]:[24,12,12,30,12,24];
+ o.rows.forEach((a,j)=>r+=row(j+3,a.map((v,i)=>cell(L[i]+(j+3),v,25)).join(''),Math.max(30,...a.map((v,i)=>22*Math.ceil(String(v).length*3/widths[i])))));
+ let m=o.rows.length+3,ex=o.extra||[];
+ if(o.staff)r+=row(m,cell('A'+m,'□ 車内に残っている人がいないか確かめた　確認者 ＿＿＿＿＿＿＿＿',25),40);
+ ex.forEach((t,q)=>r+=row(m+q+1,cell('A'+(m+q+1),t,25),40));
+ let merge='<mergeCells count="'+((o.staff?2:1)+ex.length)+'">'+ex.map((t,q)=>'<mergeCell ref="A'+(m+q+1)+':'+last+(m+q+1)+'"/>').join('')+'<mergeCell ref="A1:'+last+'1"/>'+(o.staff?'<mergeCell ref="A'+m+':'+last+m+'"/>':'')+'</mergeCells>';
+ let br=[];for(let i=22;i<m-1;i+=20)br.push('<brk id="'+i+'" max="16383" man="1"/>');
+ return sheet(r,widths,merge,true,br.length?'<rowBreaks count="'+br.length+'" manualBreakCount="'+br.length+'">'+br.join('')+'</rowBreaks>':'')
+ });
+
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' wrapText="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="2"><numFmt numFmtId="164" formatCode="d"/><numFmt numFmtId="165" formatCode="d(ddd)"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="26">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',fit)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',wrap)+
+    '</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$2,\''+n+'\'!$A:$A</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rIdStyles" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+
+const sample={cars:'1号車 5人 車いす1\n軽 3人 車いす1',names:'佐藤 月水金 1号車 8:05 16:50 北町\n鈴木 平日 軽 8時半 16:10 公園の角 車いす\n高橋 毎日 1号車 8:20 16:35 南口\n田中 月〜金 1号車 0840 16:20 東町\n山本 月木 8:55 16:05 西口\n中村 月・水・金 軽 8:15 16:30 駅前\n伊藤 火木 9:00 16:45 大橋\n吉田 月土 1号車 8:30 16:10 広場 車いす',arrival:'9:20',office:'みどり教室'};
+let next=new Date();next.setDate(next.getDate()+29-next.getDay());sample.day=next.getFullYear()+'-'+pad(next.getMonth()+1)+'-'+pad(next.getDate());
+let offByDay=new Map,offKey='',dayNotice='';
+function syncOff(){
+ let nextKey='';try{nextKey=date($('day').value)[1]}catch{}
+ if(nextKey===offKey)return;
+ let prev=$('off').value;
+ if(offKey&&prev)offByDay.set(offKey,prev);
+ if(nextKey){
+ let value=offByDay.get(nextKey)??'';
+ if(!offKey&&prev){if(value&&value!==prev)value+='\n'+prev;else value=prev}
+ if(prev||value||offByDay.size&&[...offByDay.values()].some(Boolean))dayNotice=nextKey+'の休みを確かめてください。別の日の休みは日付を戻すと表示します。';
+ $('off').value=value
+ }else if(offKey)$('off').value='';
+ offKey=nextKey
+}
+let untouched=new Set(Object.keys(sample));
+for(let k in sample)$(k).value=sample[k];
+function clean(el){
+ let re=/(?<!\d)(?:\+81[.\s-]?|0)\d{1,4}[.・‐–—ー− 　-]+\d{1,4}[.・‐–—ー− 　-]+\d{4}(?!\d)|[\w.+-]+@[\w.-]+\.[a-z]+|(?:\+81[- ]?|0)(?:\(\d{1,5}\)|\d{1,5})?[- ()]*\d{1,4}[- )]*\d{4}(?!\d)|[0-9一二三四五六七八九十]+(?:丁目|番地?|号室)(?:[-の]?[0-9一二三四五六七八九十]+(?:番地?|号室|号)?)*|\d+[-‐−ー]\d+(?:[-‐−ー]\d+)*号?/gi;
+ let value=el.value.split('\n').map((t,i)=>{
+ let u=t.replace(/[０-９－（）＠＋．]/g,x=>N(x)),a=u.replace(re,m=>/^\d{4} +\d{4}$/.test(m)&&m.split(/ +/).every(t=>+t.slice(0,2)<24&&+t.slice(2)<60)?m:'');
+ if(a===u)return t;
+ removed.add((i+1)+'行目から電話・メール・番地の候補を外しました。内容を確かめてください');
+ return a.trim()?a:'【名前を再入力】'
+ }).join('\n');if(value!==el.value)el.value=value
+}
+function compute(){
+ notes=[...removed];if(dayNotice)notes.push(dayNotice);parsed=null;
+ let v=id=>$(id).value.trim(),vs=vehicles(v('cars'),v('staff'));
+ parsed=parse($('names').value,vs);
+ let a=parsed;
+ if(a.length>300||vs.length>50)fail('名簿は300人、車と便は計50行以内にしてください');
+ if(!a.length)fail('名簿を入れてください');
+ if(a.some(x=>x.name.includes('【名前を再入力】')))fail(a.find(x=>x.name.includes('【名前を再入力】')).line+'行目　名前を再入力してください');
+ let ids=new Map;
+ for(let x of a)for(let day of new Set(x.d)){
+ let k=day+x.id;if(ids.has(k))fail(ids.get(k)+'行目と'+x.line+'行目　'+san(x.name)+'が'+day+'曜に重複しています。2台への登録や休みを確かめ、同姓ならフルネームにしてください');ids.set(k,x.line)
+ }
+ let missing=a.filter(x=>!x.d);
+ if(missing.length)fail(missing.map(x=>x.line+'行目').join('・')+'　曜日を入れてください');
+ if(!vs.length)fail('車と定員を入れてください');
+ if(/^\d\d?[月\/-]/.test(N(v('day'))))notes.push('日付は'+date(v('day'))[1]+'と読みました');
+ let [d,label]=date(v('day')),arrival=clock(v('arrival')),off=new Set(parse(v('off'),[],true).map(x=>x.id));
+ for(let n of off)if(!a.some(x=>x.id===n&&x.d.includes(d)))notes.push('休みの'+san(n)+'は当日の名簿に見当たりません。名前を確かめてください');
+ let schedule=[...days].map(w=>plan(a,vs,w,w===d?off:new Set,arrival)),today=schedule[days.indexOf(d)],rest=a.filter(x=>x.d.includes(d)&&off.has(x.id));today.rest=rest;
+ let week=schedule.slice(1).map(p=>p.d===d&&rest.length?plan(a,vs,d,new Set,arrival):p),example=untouched.has('names')||untouched.has('cars');
+ let same=$('names').value.split('\n').map((t,n)=>sample.names.split('\n').includes(t.trim())?n+1:0).filter(Boolean);
+ if(!untouched.has('names')&&same.length)notes.push('名簿の'+same.join('・')+'行目は見本と同じです。実際の利用者か確かめてください');
+ if(!untouched.has('names')&&untouched.size)notes.push('見本の'+[...untouched].map(k=>({cars:'車',day:'日付',arrival:'到着時刻',office:'事業所名'})[k]).join('・')+'が残っています');
+ notes.push(...today.issues,...week.filter(p=>p.d!==d).flatMap(p=>p.issues));
+ for(let g of today.groups)for(let [t,l] of [['p','迎え'],['r','送り']])if(g.a.length&&g.a.every(x=>x[t]===NO))notes.push(g.label+'は'+l+'に乗る人がいないので、'+l+'の紙を出しません');
+ if(rest.length)for(let g of week.find(p=>p.d===d)?.groups||[])if(g.a.length>g.n||g.used>g.w)notes.push('休みの人が全員来る日は、定員を超えます　'+g.info);
+ let hot=t=>/未配車|必要/.test(t)?0:/時刻が未定|分差|同時刻/.test(t)?2:1;notes=notes.map((t,n)=>[hot(t),n,t]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(t=>t[2]);
+ if(!today.a.length)notes.push('当日は利用者がいません');
+ return {weekTitle:(example?'見本　':'')+v('office'),title:(example?'見本　':'')+v('office')+' '+label,arrival,today,week,schedule}
+}
+function selected(){return docs(current).filter(o=>$('mode').value==='すべて'||o.label===$('mode').value)}
+function scale(){let m=$('mini'),r=$('view').clientWidth/m.offsetWidth;m.style.transform='scale('+r+')';$('view').style.height=Math.ceil(m.offsetHeight*r)+2+'px'}
+function update(e){
+ let id=e?.target.id;
+ if(id){
+ if(!['day','arrival'].includes(id))clean($(id));untouched.delete(id);
+ if(id==='names'){
+ let t=$('names').value;
+ if(t.trim()!==sample.names&&t.includes(sample.names))$('names').value=t.replace(sample.names,'');
+ if($('names').value.trim()===sample.names)untouched.add('names');
+ else for(let k of ['office','day','arrival'])if(untouched.delete(k))$(k).value='';
+ }
+ dispatchEvent(new Event('tool-start'))
+ }
+ if(id==='off'){dayNotice='';if(offKey)offByDay.set(offKey,$('off').value)}
+ syncOff();
+ current=null;
+ try{current=compute()}catch(err){notes.unshift(err.message)}
+ $('summary').textContent=current?current.title+'　'+current.today.a.length+'人':'送迎表を作るには';
+ let arr=current?selected():[];
+ $('print').disabled=!arr.length;$('xlsx').disabled=!current;
+ if(current&&!arr.length)notes.push('この種類の紙はありません。「事務所」で人数と未配車を確認してください');
+ $('notice').textContent=notes.join('\n');
+ $('mini').innerHTML=arr.length?pages(current,arr[0])[0]:'';
+ scale();
+ $('list').innerHTML=current?current.today.groups.map(g=>'<p>'+X(g.info)+'</p>').join('')+'<details class="more"><summary>紙ごとの中身を読む（'+arr.length+'種類）</summary>'+arr.map(o=>'<h3>'+X(o.title)+'</h3><p>'+X(o.cols.join('・'))+'</p>'+o.rows.map(r=>'<p>'+X(r.join(' ・ '))+'</p>').join('')).join('')+'</details>':'';
+}
+function saveBase(){
+ if(!current||untouched.has('names'))return;
+ for(let p of current.schedule)base[p.d]=p.a.map(x=>({id:x.id,k:p.groups.find(g=>g.a.includes(x))?.k}))
+}
+function prepare(){
+ $('paper').innerHTML=current?selected().flatMap(o=>pages(current,o)).join('')||'対象の便がありません':X($('notice').textContent);
+ saveBase()
+}
+$('input').addEventListener('input',update);
+$('mode').onchange=()=>update();
+$('reset').onclick=()=>{base={};update()};
+addEventListener('resize',scale);addEventListener('beforeprint',prepare);
+$('print').onclick=()=>{prepare();window.print();dispatchEvent(new Event('tool-export'))};
+$('xlsx').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(workbook(current));
+ a.href=url;a.download='送迎表.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);saveBase();dispatchEvent(new Event('tool-export'))
+};
+update();
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
