@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarn & Ledger: interior design and fit-out (design sample)</title>
+<meta name="description" content="A homepage design sample for a fictional interior fit-out company. Projects and figures are placeholders and the images are generated.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1b1e1c;--plaster:#f3f3f0;--slab:#dcddd9;--green:#20392f;--mute:#5a605c;--line:rgba(27,30,28,.2);--head:68px;
+--f:'Albert Sans','Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;--g:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plaster);color:var(--ink);font:400 17px/1.6 var(--f);overflow-wrap:anywhere}
+h1,h2,h3,p,dl,dd,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:500;text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.pad{padding-inline:var(--g)}
+.note{background:var(--ink);color:#d9dbd7;font-size:13px;line-height:1.5;padding-block:7px}
+header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--plaster);border-bottom:1px solid var(--line)}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);font-size:16px}
+nav a{text-decoration:none;padding:10px 0;white-space:nowrap}nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--green);color:#fff;border:1px solid var(--green);padding:14px 26px;text-decoration:none;font-weight:500;line-height:1.3;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.line{background:none;color:var(--ink);border-color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+nav .btn{padding:10px 18px}nav a.btn:hover{text-decoration:none}
+.menu{display:none;background:none;border:0;padding:12px 0;cursor:pointer}
+
+.cmp{--x:50%;position:relative;height:calc(100svh - var(--head) - 34px - 236px);min-height:320px;overflow:hidden;background:var(--slab)}
+.cmp img{position:absolute;inset:0;object-position:50% 58%}
+.cmp .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp .bar::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46' fill='none' stroke='%231b1e1c' stroke-width='2'%3E%3Cpath d='M19 16l-7 7 7 7M27 16l7 7-7 7'/%3E%3C/svg%3E") center/contain}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp:has(input:focus-visible){outline:3px solid var(--green);outline-offset:-3px}
+.cmp span{position:absolute;bottom:0;padding:9px 16px;background:var(--plaster);font-size:15px;line-height:1.3;pointer-events:none}
+.cmp .l{left:0}.cmp .r{right:0}
+
+.lead{min-height:236px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,90px);align-items:center;padding-block:30px}
+h1{font-size:clamp(42px,6.1vw,96px);line-height:1;letter-spacing:-.035em}
+.lead p{max-width:27em;margin-bottom:20px}
+
+h2{font-size:clamp(34px,4.2vw,62px);line-height:1.08;letter-spacing:-.025em}
+.proj{padding-block:clamp(72px,12vh,130px)}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,5vh,52px)}
+.fl{display:flex;flex-wrap:wrap;gap:4px 24px}
+.fl button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 0;cursor:pointer}
+.fl button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.fl button:hover{border-color:var(--line)}.fl button[aria-pressed=true]:hover{border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(44px,7vh,76px) clamp(18px,2.4vw,40px);align-items:start}
+.p{grid-column:span 7}.p.nar{grid-column:span 5}
+.p figure{aspect-ratio:3/2;overflow:hidden;background:var(--slab)}
+.p.nar figure{aspect-ratio:1/1}
+.p h3{font-size:clamp(22px,1.9vw,28px);line-height:1.25;letter-spacing:-.01em;margin:18px 0 12px}
+.p dl{display:flex;flex-wrap:wrap;gap:8px 30px;font-size:16px;line-height:1.4}
+.p dt{color:var(--mute);font-size:14px}
+.p[hidden]{display:none}
+.one .p{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);column-gap:clamp(24px,4vw,60px);grid-template-rows:auto 1fr}
+.one .p figure{grid-row:1/3;aspect-ratio:3/2}.one .p h3{margin-top:0}.one .p dl{flex-direction:column;align-content:start;gap:16px}
+.one .p[hidden]{display:none}
+
+.work{background:var(--green);color:#eef1ec;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.work figure{min-height:100%;position:relative}.work figure img{position:absolute;inset:0}
+.work>div{padding:clamp(64px,11vh,120px) var(--g)}
+#fitout{scroll-margin-top:calc(var(--head) + 40px)}
+.work p{margin-top:20px;max-width:34em}
+.work .m{margin-top:clamp(64px,11vh,110px);padding-top:clamp(40px,7vh,64px);border-top:1px solid rgba(255,255,255,.28)}
+.gt{margin-top:38px}
+.gt h3{font-size:18px;margin-bottom:14px}
+.gt li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:16px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.18);font-size:16px;line-height:1.35}
+.gt .t{position:relative;height:24px}
+.gt .t i{position:absolute;top:0;bottom:0;left:calc((var(--s) - 1)/11*100%);width:calc(var(--w)/11*100%);background:#cfdccf;color:var(--ink);font-style:normal;font-size:14px;line-height:24px;padding-inline:8px;white-space:nowrap}
+.gt .t i.out{color:#eef1ec}.gt .t i.out span{position:absolute;right:calc(100% + 8px)}
+
+.about{padding-block:clamp(80px,14vh,150px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,90px)}
+.about p{font-size:clamp(20px,1.9vw,27px);line-height:1.5;letter-spacing:-.005em}
+
+.con{background:var(--slab);padding-block:clamp(72px,12vh,130px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,90px)}
+.con p{margin:20px 0 26px;max-width:26em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+label{display:block;font-size:16px}label.w{grid-column:1/-1}
+input:not([type=range]),select,textarea{display:block;width:100%;margin-top:7px;padding:13px 14px;background:#fff;border:1px solid #8b908c;border-radius:0;font-size:17px;line-height:1.4;min-height:52px}
+.said{grid-column:1/-1;min-height:1.6em}
+.wa.off{visibility:hidden}
+.wa{position:fixed;right:18px;bottom:18px;z-index:15;box-shadow:0 0 0 3px var(--plaster)}
+
+.memo{background:#fff;padding-block:clamp(64px,10vh,110px);line-height:1.9}
+.memo h2{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:clamp(22px,2.1vw,29px);line-height:1.5;letter-spacing:0}
+.memo div{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4vw,60px)}
+.memo h3{font-weight:700;font-size:18px;line-height:1.6}.memo p{margin-top:8px;font-size:16px}
+footer{background:var(--ink);color:#c5c8c3;font-size:15px;padding-block:28px 92px}
+
+@media(max-width:1020px){
+.menu{display:block}
+nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:4px;padding:18px var(--g) 28px;background:var(--plaster);border-bottom:1px solid var(--line);font-size:20px;visibility:hidden}
+.menu[aria-expanded=true]+nav{visibility:visible}nav .btn{margin-top:12px;padding:14px 24px}
+}
+@media(max-width:760px){
+:root{--head:60px}
+.cmp{height:47svh;min-height:300px}
+.lead{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:28px 34px;min-height:0}
+.lead p{margin-bottom:18px}
+.fl{gap:4px 15px}.fl button{font-size:16px}
+.p,.p.nar{grid-column:1/-1}.p.nar figure{aspect-ratio:4/5}
+.one .p{display:block}.one .p h3{margin-top:18px}.one .p dl{flex-direction:row;gap:8px 30px}
+.work,.about,.con,.memo div{grid-template-columns:minmax(0,1fr)}
+.work figure{min-height:0;aspect-ratio:4/3}
+.gt li{grid-template-columns:minmax(0,1fr);gap:6px}
+form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="note pad" lang="ja">架空の内装会社のデザイン見本です。実績と数字は仮の内容で、画像は生成したイメージです。</p>
+<header class="pad"><a class="logo" href="#top">Tarn &amp; Ledger</a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#projects">Projects</a><a href="#fitout">Design &amp; Fit-Out</a><a href="#care">Maintenance &amp; Repair</a><a href="#about">About Us</a><a class="btn" href="#contact">Request a quote</a></nav></header>
+<main id="top">
+<div class="cmp" id="cmp"><img src="after.webp" alt="The finished office: oak wall panels, a stone reception counter and a black-framed glass meeting room" width="1536" height="1024" fetchpriority="high"><img class="b" src="before.webp" alt="The same floor as an empty concrete shell, before the work" width="1536" height="1024" fetchpriority="high"><div class="bar"></div><span class="l">Bare shell</span><span class="r">Finished</span><input type="range" min="0" max="100" value="50" step="1" aria-label="Compare the bare shell with the finished office"></div>
+<div class="lead pad"><h1>From bare shell to opening day</h1><div><p>Tarn &amp; Ledger is an interior design and <span style="white-space:nowrap">fit-out</span> company. We also maintain the offices, shops, restaurants and homes we build.</p><a class="btn" href="#contact">Request a quote</a></div></div>
+
+<section class="proj pad" id="projects"><div class="ph"><h2>Projects</h2><div class="fl" role="group" aria-label="Show projects by type"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="office">Offices</button><button aria-pressed="false" data-f="shop">Shops</button><button aria-pressed="false" data-f="food">Restaurants</button><button aria-pressed="false" data-f="home">Homes</button></div></div>
+<div class="grid" id="grid">
+<article class="p" data-t="office"><figure><img src="after.webp" alt="Office floor with oak panelling and a long stone counter" loading="lazy" width="1536" height="1024"></figure><h3>Harbour Street Office</h3><dl><div><dt>Location</dt><dd>Harbour district</dd></div><div><dt>Area</dt><dd>620 m²</dd></div><div><dt>Duration</dt><dd>11 weeks</dd></div><div><dt>Our part</dt><dd>Design, build, furniture</dd></div></dl></article>
+<article class="p nar" data-t="home"><figure><img src="home.webp" alt="Living room with built-in oak shelves and linen curtains" loading="lazy" width="1024" height="1536"></figure><h3>Family Apartment</h3><dl><div><dt>Location</dt><dd>Mill Lane</dd></div><div><dt>Area</dt><dd>94 m²</dd></div><div><dt>Duration</dt><dd>7 weeks</dd></div><div><dt>Our part</dt><dd>Design, build</dd></div></dl></article>
+<article class="p nar" data-t="food"><figure><img src="dining.webp" alt="Restaurant with a green tiled counter and oak stools" loading="lazy" width="1536" height="1024"></figure><h3>Tiled Counter Restaurant</h3><dl><div><dt>Location</dt><dd>Old town</dd></div><div><dt>Area</dt><dd>58 m²</dd></div><div><dt>Duration</dt><dd>6 weeks</dd></div><div><dt>Our part</dt><dd>Build, kitchen services</dd></div></dl></article>
+<article class="p" data-t="shop"><figure><img src="shop.webp" alt="Shop with a long oak table and plaster shelves of ceramics" loading="lazy" width="1536" height="1024"></figure><h3>Ceramics Shop</h3><dl><div><dt>Location</dt><dd>Low Quay</dd></div><div><dt>Area</dt><dd>140 m²</dd></div><div><dt>Duration</dt><dd>5 weeks</dd></div><div><dt>Our part</dt><dd>Design, build, joinery</dd></div></dl></article>
+</div></section>
+
+<section class="work"><figure><img src="joint.webp" alt="Oak panel, pale stone and black metal trim meeting at a corner" loading="lazy" width="1024" height="1536"></figure><div>
+<div id="fitout"><h2>Interior Design &amp; Fit-Out</h2><p>One team draws the space, prices it and builds it. You see the drawings, the cost and the opening date together before any work starts.</p>
+<div class="gt"><h3>Harbour Street Office, week by week</h3><ol>
+<li>Survey and design<div class="t" style="--s:1;--w:3"><i>1–3</i></div></li>
+<li>Strip-out and services<div class="t" style="--s:3;--w:4"><i>3–6</i></div></li>
+<li>Walls, floors, ceilings<div class="t" style="--s:5;--w:4"><i>5–8</i></div></li>
+<li>Joinery and furniture<div class="t" style="--s:7;--w:4"><i>7–10</i></div></li>
+<li>Checks and handover<div class="t" style="--s:10;--w:2"><i>10–11</i></div></li></ol></div></div>
+<div class="m" id="care"><h2>Maintenance &amp; Repair</h2><p>The people who built your space keep it working: planned visits, small repairs and changes to the layout. You deal with the same contact person as during the build.</p></div>
+</div></section>
+
+<section class="about pad" id="about"><h2>About Us</h2><p>We are designers, site managers and joiners working from one studio. Clients opening their first branch abroad receive drawings and reports in English, and we run site meetings in English too.</p></section>
+
+<section class="con pad" id="contact"><div><h2>Request a quote</h2><p>Tell us the type of space, its size and when you need to open. Prefer to send photos? Message us on WhatsApp.</p><button class="btn line" data-wa>Send photos on WhatsApp</button></div>
+<form id="form"><label>Name<input name="n" autocomplete="off" required></label><label>Email<input type="email" name="e" autocomplete="off" required></label><label>Type of space<select name="t"><option>Office</option><option>Shop</option><option>Restaurant</option><option>Home</option></select></label><label>Floor area (m²)<input name="a" inputmode="numeric"></label><label class="w">What do you need, and by when?<textarea name="m" rows="4"></textarea></label><div class="w"><button class="btn">Send request</button></div><p class="said" id="said" role="status" style="margin:0;max-width:none"></p></form></section>
+
+<section class="memo pad" lang="ja"><h2>このトップページで考えた事</h2><div><section><h3>最初の画面で、仕事の中身を見せる</h3><p>写真の白い線を左右に動かすと、工事の前と後が入れ替わります。海外のお客さまに、長い説明を読まずに伝えるためです。</p></section><section><h3>実績は、同じ項目でそろえる</h3><p>どの実績にも、場所・広さ・工期・担当した範囲を載せています。上のボタンで用途を絞ると、自分の計画に近い例だけが残ります。</p></section><section><h3>見積もりの入口は、いつも画面の中に</h3><p>最初の画面のボタンは見積もりだけです。読み進めると、WhatsAppのボタンが右下に出て、最後まで残ります。フォームとWhatsAppは見本のため、送信はされません。</p></section></div></section>
+</main>
+<footer class="pad">Tarn &amp; Ledger is a fictional company made for this design sample.</footer>
+<button class="btn wa off" data-wa>WhatsApp</button>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const c=$('#cmp'),r=$('input',c),set=v=>c.style.setProperty('--x',v+'%');
+let run=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+r.addEventListener('input',()=>{run=false;set(r.value)});
+if(run){set(100);setTimeout(()=>{if(run){run=false;set(50)}},4200);Promise.all($$('img',c).map(i=>i.decode().catch(()=>{}))).then(()=>{const t0=performance.now()+500,d=1900;(function f(t){if(!run)return;const k=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-k,4);set(100-50*e);if(k<1)requestAnimationFrame(f);else run=false})(performance.now())})}
+const m=$('.menu');m.onclick=()=>{const o=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',o);m.textContent=o?'Close':'Menu'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.getAttribute('aria-expanded')==='true'){m.click();m.focus()}});
+$$('nav a').forEach(a=>a.addEventListener('click',()=>{m.setAttribute('aria-expanded',false);m.textContent='Menu'}));
+$$('.fl button').forEach(b=>b.onclick=()=>{$$('.fl button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$('#grid').classList.toggle('one',f!=='all');$$('.p').forEach(p=>p.hidden=f!=='all'&&p.dataset.t!==f)});
+new IntersectionObserver(e=>$('.wa').classList.toggle('off',e[0].isIntersecting||e[0].boundingClientRect.top>0),{rootMargin:'-90px 0px 0px'}).observe($('.lead'));
+$('#form').onsubmit=e=>{e.preventDefault();$('#said').textContent='This is a design sample, so nothing was sent.'};
+$$('[data-wa]').forEach(b=>b.onclick=()=>{const o=b.textContent;if(b.dataset.on)return;b.dataset.on=1;b.textContent='Design sample only';setTimeout(()=>{b.textContent=o;delete b.dataset.on},2600)});
+</script>
+</body></html>
