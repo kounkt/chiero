@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>陸上クラブの会員アプリ 試作（仮のデータ）</title>
+<style>
+:root{--ink:#17313a;--sub:#48616a;--teal:#0f5d6b;--pale:#e2f1f3;--line:#cdd8dc;--soft:#eef3f4;--hot:#c8401c;--gold:#fff1c9}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;background:#e9eef0;color:var(--ink);line-height:1.6;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+header{max-width:900px;margin:0 auto;padding:22px 16px 14px}
+h1{font-size:22px;line-height:1.4;text-wrap:balance}
+header p{font-size:14px;color:var(--sub);margin-top:6px}
+.side{display:flex;gap:6px;max-width:430px;margin:0 auto 12px;padding:0 12px}
+.side button{flex:1;min-height:46px;border:2px solid var(--teal);background:#fff;border-radius:12px;font-weight:700;font-size:15px;color:var(--teal)}
+.side [aria-pressed=true]{background:var(--teal);color:#fff}
+.two{display:flex;justify-content:center;gap:36px;padding:0 12px 32px}
+.col{width:100%;max-width:410px}
+.cap{display:none;font-weight:700;margin-bottom:8px}
+.ph{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;height:640px}
+.bar{background:var(--teal);color:#fff;padding:12px 16px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:58px}
+.bar select{background:#fff;color:var(--ink);border:0;border-radius:8px;padding:6px 8px;font-size:16px;min-height:44px;max-width:100%}
+.bd{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}
+.kids{display:flex;gap:8px;margin-bottom:14px}
+.kids button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700}
+.kids [aria-pressed=true]{border-color:var(--teal);background:var(--pale)}
+label.l{display:block;font-size:14px;font-weight:700;margin:12px 0 4px}
+.f{width:100%;min-height:50px;padding:10px 12px;font-size:17px;border:1px solid #8fa3aa;border-radius:10px;background:#fff}
+.big{width:100%;margin-top:16px;min-height:58px;font-size:19px;font-weight:700;border:0;border-radius:14px;background:var(--hot);color:#fff}
+.msg{margin-top:14px;padding:14px;border-radius:14px;background:var(--soft);text-align:center;font-weight:700}
+.msg.pb{background:var(--gold)}
+.msg b{display:block;font-size:32px;line-height:1.3;font-variant-numeric:tabular-nums}
+.pb b{animation:pop .45s ease-out}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:none}}
+h2{font-size:18px;line-height:1.4;margin-bottom:8px}
+.card+.card{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.k{display:inline-block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .f{padding:10px 8px;font-size:16px}
+.undo{margin-top:10px;min-height:44px;padding:0 18px;border:1px solid #8fa3aa;border-radius:10px;background:#fff;font-weight:700;font-size:15px}
+.small{font-size:14px;color:var(--sub)}
+.ch{display:flex;gap:8px;margin:10px 0 20px}
+.ch button{flex:1;min-height:58px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:700}
+.ch [aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ev{display:grid;gap:8px;margin:12px 0}
+.ev button{min-height:54px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:16px;text-align:left;padding:0 16px;display:flex;justify-content:space-between;align-items:center}
+.ev [aria-pressed=true]{border-color:var(--teal);background:var(--pale)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 4px;border-bottom:1px solid #dde5e8;text-align:left}
+th{font-size:14px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.sum{display:flex;gap:8px;margin:12px 0}
+.sum div{flex:1;background:var(--soft);border-radius:12px;padding:8px 2px;text-align:center;font-size:14px}
+.sum b{display:block;font-size:24px;line-height:1.3;font-variant-numeric:tabular-nums}
+.out{width:100%;min-height:50px;border:2px solid var(--teal);background:#fff;color:var(--teal);font-weight:700;border-radius:12px;margin-top:12px}
+.out:disabled{border-color:var(--line);color:var(--sub);cursor:default}
+nav{display:flex;border-top:1px solid var(--line);background:#fff}
+nav button{flex:1;min-height:62px;border:0;background:none;font-size:13px;font-weight:700;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-top:3px solid transparent}
+nav [aria-pressed=true]{color:var(--teal);border-top-color:var(--teal)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{max-width:900px;margin:0 auto;padding:0 16px 32px;font-size:14px;color:var(--sub)}
+@media(max-width:859px){.ph{height:auto;overflow:clip}.bd{overflow:visible;min-height:calc(100dvh - 330px)}nav{position:sticky;bottom:0;z-index:2}#msg{scroll-margin-bottom:84px}header{padding:16px 16px 12px}h1{font-size:20px}header p{line-height:1.5}}
+@media(min-width:860px){.side{display:none}.two .col[hidden]{display:block!important}.cap{display:block}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.pb b{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1><span class="k">子どもが押すと、</span><span class="k">運営の集計が</span><span class="k">その場で変わります</span></h1>
+<p>試作の画面です。選手名・クラブ名・記録・大会はすべて仮の物で、入れた内容はページを閉じると消えます。LINEにはつないでいません。</p>
+</header>
+<div class="side" role="group" aria-label="見る画面"><button data-side="m" aria-pressed="true">会員の画面</button><button data-side="a" aria-pressed="false">運営の画面</button></div>
+<main class="two">
+<section class="col" id="colm" aria-label="会員の画面"><p class="cap">会員の画面（子ども・保護者）</p>
+<div class="ph"><div class="bar">あおぞら陸上クラブ（仮）</div>
+<div class="bd" id="mbd"><div class="kids" id="kids"></div>
+<div id="t-rec"><div class="pair"><div><label class="l" for="ev">しゅもく</label><select class="f" id="ev"></select></div><div><label class="l" for="dt">ひづけ</label><input class="f" id="dt" type="date"></div></div><label class="l" for="val" id="ul"></label><input class="f" id="val" inputmode="decimal" autocomplete="off"><button class="big" id="save">きろくする</button><div id="msg" aria-live="polite"></div></div>
+<div id="t-gra" hidden></div><div id="t-att" hidden></div><div id="t-meet" hidden></div></div>
+<nav aria-label="会員のメニュー">
+<button data-t="rec" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>きろく</button>
+<button data-t="gra" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16M8 15l4-5 3 3 5-7"/></svg>グラフ</button>
+<button data-t="att" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v4M16 3v4M8 13l3 3 5-5"/></svg>しゅっけつ</button>
+<button data-t="meet" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></svg>しあい</button></nav></div></section>
+<section class="col" id="cola" aria-label="運営の画面" hidden><p class="cap">運営の画面</p>
+<div class="ph"><div class="bar"><select id="tenant" aria-label="クラブを切り替える"></select></div><div class="bd" id="abd"></div></div></section>
+</main>
+<footer>運営の画面でクラブを切り替えると、選んだクラブの会員だけが出ます。</footer>
+<script>
+const EV={'100m':{u:'秒',low:1,min:9,max:40},'走幅跳':{u:'m',low:0,min:.5,max:9},'ジャベリックボール投':{u:'m',low:0,min:1,max:90}};
+const DB={clubs:[{id:'c1',name:'あおぞら陸上クラブ（仮）'},{id:'c2',name:'みなと陸上クラブ（仮）'}],
+kids:[['k1','c1','f1','はると','小5'],['k2','c1','f1','ゆい','小3'],['k3','c1','f2','そうた','小6'],['k4','c1','f3','めい','中1'],['k5','c1','f5','れん','小4'],['k6','c2','f4','りく','小5'],['k7','c2','f6','ひな','小6']].map(([id,club,fam,n,g])=>({id,club,fam,n,g})),
+rec:[['k1','100m','2026-05-10',16.42],['k1','100m','2026-07-05',16.05],['k1','100m','2026-09-13',16.11],['k1','100m','2026-11-03',15.78],['k2','100m','2026-07-05',18.64],['k2','100m','2026-11-03',18.2],['k3','100m','2026-11-03',14.9],['k4','100m','2026-11-03',13.92],['k5','100m','2026-11-03',17.35],['k6','100m','2026-11-03',15.1],['k7','100m','2026-11-03',14.72],['k1','走幅跳','2026-09-13',3.28],['k1','走幅跳','2026-11-03',3.42],['k3','走幅跳','2026-11-03',3.87],['k3','ジャベリックボール投','2026-11-03',31.4]],
+prac:[{id:'p1',t:'1/9（土）9:00 練習',w:'市営競技場　持ち物：スパイク、水筒'},{id:'p2',t:'1/10（日）9:00 練習',w:'中央公園　持ち物：運動ぐつ、水筒'}],
+att:{'k3|p1':'欠席','k4|p1':'出席','k6|p1':'出席'},
+meet:{n:'春の記録会（仮）',d:'3/21（日）',w:'市営競技場',e:'2/28（日）まで'},ent:{'k4':['100m'],'k3':['100m','走幅跳'],'k7':['100m']}};
+const ME='c1',FAM='f1';let kid='k1',club='c1',tab='rec',rank='100m',note={},entMsg='',last=null;
+const $=i=>document.getElementById(i);
+// 名簿と記録の読み出しは、必ずクラブを通す
+const kidsOf=c=>DB.kids.filter(k=>k.club===c);
+const recs=(c,k,e)=>kidsOf(c).some(x=>x.id===k)?DB.rec.filter(r=>r[0]===k&&r[1]===e).sort((a,b)=>a[2]<b[2]?-1:a[2]>b[2]?1:0):[];
+const best=(l,e)=>l.length?(EV[e].low?Math.min:Math.max)(...l.map(r=>r[3])):null;
+const show=(v,e)=>v.toFixed(2)+EV[e].u;
+function graph(l,e){const v=l.map(r=>r[3]),b=best(l,e),a=Math.min(...v),z=Math.max(...v),x=i=>l.length<2?160:36+i*(248/(l.length-1)),y=q=>{const t=z===a?.5:(q-a)/(z-a);return EV[e].low?46+t*112:158-t*112};
+return `<svg viewBox="0 0 320 200" width="100%" role="img" aria-label="${e}の記録の移り変わり。自己ベストは${show(b,e)}"><polyline fill="none" stroke="#0f5d6b" stroke-width="3" points="${l.map((r,i)=>x(i)+','+y(r[3])).join(' ')}"/>${l.map((r,i)=>{const p=r[3]===b,m=l.length<=6||p||i===l.length-1;return `<circle cx="${x(i)}" cy="${y(r[3])}" r="${p?8:5}" fill="${p?'#c8401c':'#0f5d6b'}"/>${m?`<text x="${x(i)}" y="${y(r[3])-15}" text-anchor="middle" font-size="14" font-weight="700" fill="#17313a" stroke="#fff" stroke-width="4" paint-order="stroke">${r[3].toFixed(2)}</text><text x="${x(i)}" y="190" text-anchor="middle" font-size="13" fill="#48616a">${+r[2].slice(5,7)}/${+r[2].slice(8)}</text>`:''}`}).join('')}</svg>`}
+function member(){const ks=kidsOf(ME).filter(k=>k.fam===FAM),me=ks.find(k=>k.id===kid),e=$('ev').value;
+$('kids').innerHTML=ks.map(k=>`<button data-k="${k.id}" aria-pressed="${k.id===kid}">${k.n}（${k.g}）</button>`).join('');
+$('ul').textContent=`きろく（${EV[e].u}）`;$('val').placeholder=EV[e].low?'れい 15.61':'れい '+(e==='走幅跳'?'3.50':'28.00');
+for(const t of ['rec','gra','att','meet'])$('t-'+t).hidden=t!==tab;
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+const l=recs(ME,kid,e),b=best(l,e);
+$('t-gra').innerHTML=`<label class="l" for="ev2" style="margin-top:0">しゅもく</label><select class="f" id="ev2">${Object.keys(EV).map(x=>`<option${x===e?' selected':''}>${x}</option>`).join('')}</select><h2 style="margin-top:16px">${me.n}の${e}</h2>`+(l.length?'<p class="small">上にいくほど、いい記録です</p>'+graph(l,e)+`<table><tr><th>ひづけ</th><th class="n">きろく</th><th></th></tr>${[...l].reverse().map(r=>`<tr><td>${r[2].replaceAll('-','/')}</td><td class="n">${show(r[3],e)}</td><td>${r[3]===b?'自己ベスト':''}</td></tr>`).join('')}</table>`:'<p class="msg">まだ記録がありません。「きろく」から入れてみてください。</p>');
+$('t-att').innerHTML=DB.prac.map(p=>`<h2 style="margin-bottom:2px">${p.t}</h2><p class="small">${p.w}</p><div class="ch" role="group" aria-label="${p.t}の出欠">${[['出席','いく'],['欠席','やすむ'],['遅刻','おくれる']].map(([a,w])=>`<button data-a="${a}" data-p="${p.id}" aria-pressed="${DB.att[kid+'|'+p.id]===a}">${w}</button>`).join('')}</div>`).join('');
+const m=DB.meet,my=DB.ent[kid]||[];
+$('t-meet').innerHTML=`<h2 style="margin-bottom:2px">${m.n}</h2><p class="small">${m.d}　${m.w}<br>申込は${m.e}</p><p style="margin-top:14px;font-weight:700">${me.n}が出る種目をえらぶ</p><p class="small">押すと申し込み。もう一度押すと取り消しです。</p><div class="ev">${Object.keys(EV).map(x=>`<button data-e="${x}" aria-pressed="${my.includes(x)}"><span>${x}</span><span>${my.includes(x)?'出る':''}</span></button>`).join('')}</div><p class="msg" aria-live="polite">${my.length?my.length+'種目を申し込んでいます':'まだ申し込んでいません'}</p>`}
+function admin(){const all=kidsOf(club),en=all.filter(k=>(DB.ent[k.id]||[]).length);
+const rk=all.map(k=>[k,best(recs(club,k.id,rank),rank)]).filter(x=>x[1]!==null).sort((a,b)=>EV[rank].low?a[1]-b[1]:b[1]-a[1]);
+$('abd').innerHTML=DB.prac.map(p=>{const ct=a=>all.filter(k=>DB.att[k.id+'|'+p.id]===a).length,no=all.filter(k=>!DB.att[k.id+'|'+p.id]);return `<div class="card"><h2>${p.t}の出欠</h2><div class="sum">${['出席','欠席','遅刻'].map(a=>`<div>${a}<b>${ct(a)}</b></div>`).join('')}<div>未回答<b>${no.length}</b></div></div><p class="small">${no.length?'未回答：'+no.map(k=>k.n).join('、'):'全員が回答しました'}</p><button class="out" data-rem="${p.id}"${no.length?'':' disabled'}>未回答の人へお知らせする</button><p class="small" style="margin-top:8px" aria-live="polite">${note.id===p.id?note.x:''}</p></div>`}).join('')+`
+<div class="card"><h2>${DB.meet.n}の申込</h2>${en.length?`<table><tr><th>名前</th><th>学年</th><th>種目</th></tr>${en.map(k=>`<tr><td>${k.n}</td><td>${k.g}</td><td>${DB.ent[k.id].join('、')}</td></tr>`).join('')}</table><button class="out" id="csv">申込の一覧をCSVで書き出す</button>`:'<p class="small">まだ申込がありません。</p>'}<p class="small" style="margin-top:8px" aria-live="polite">${entMsg}</p></div>
+<div class="card"><h2>自己ベストの一覧</h2><select class="f" id="rk" aria-label="一覧の種目">${Object.keys(EV).map(x=>`<option${x===rank?' selected':''}>${x}</option>`).join('')}</select>${rk.length?`<table style="margin-top:8px"><tr><th>名前</th><th>学年</th><th class="n">自己ベスト</th></tr>${rk.map((r,i)=>`<tr><td>${i+1}. ${r[0].n}</td><td>${r[0].g}</td><td class="n">${show(r[1],rank)}</td></tr>`).join('')}</table>`:'<p class="small" style="margin-top:10px">この種目の記録はまだありません。</p>'}</div>`}
+const draw=()=>{member();admin()};
+function say(h,pb){$('msg').innerHTML=`<div class="msg${pb?' pb':''}">${h}</div>`;$('msg').scrollIntoView({block:'nearest'})}
+const U='<br><button class="undo" id="undo">まちがえた記録を消す</button>';
+function save(){const e=$('ev').value,E=EV[e],d=$('dt').value,raw=$('val').value.replace(/[,，、]/g,'.').replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).trim(),v=Math.round(Number(raw)*100)/100;
+if(!raw||!Number.isFinite(v))return say('きろくを数字で入れてください');
+if(v<E.min||v>E.max)return say(`${e}は ${E.min}〜${E.max}${E.u} の数字で入れてください`);
+if(!d||d>$('dt').max)return say('ひづけは今日までの日を入れてください');
+const p=best(recs(ME,kid,e),e),pb=p===null||(E.low?v<p:v>p);last=[kid,e,d,v];DB.rec.push(last);draw();
+say(pb?`自己ベスト更新！<b>${show(v,e)}</b>${p===null?'はじめての記録':'前のベスト '+show(p,e)}${U}`:`きろくしました<b>${show(v,e)}</b>自己ベストは ${show(p,e)}${U}`,pb);$('val').value=''}
+function csv(){const q=s=>'"'+String(s).replaceAll('"','""')+'"',rows=[['大会','名前','学年','種目','自己ベスト']];
+kidsOf(club).forEach(k=>(DB.ent[k.id]||[]).forEach(e=>{const b=best(recs(club,k.id,e),e);rows.push([DB.meet.n,k.n,k.g,e,b===null?'':b.toFixed(2)])}));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download='moushikomi_mihon.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);entMsg=`${rows.length-1}行を書き出しました。`;admin()}
+{const t=new Date();$('dt').value=$('dt').max=[t.getFullYear(),t.getMonth()+1,t.getDate()].map(x=>String(x).padStart(2,'0')).join('-')}
+$('ev').innerHTML=Object.keys(EV).map(e=>`<option>${e}</option>`).join('');
+$('tenant').innerHTML=DB.clubs.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ev'){$('msg').innerHTML='';member()}if(t.id==='ev2'){$('ev').value=t.value;$('msg').innerHTML='';member();$('ev2').focus()}if(t.id==='tenant'){club=t.value;note={};entMsg='';admin()}if(t.id==='rk'){rank=t.value;admin();$('rk').focus()}});
+$('val').addEventListener('keydown',e=>{if(e.key==='Enter')save()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const s=t.dataset;
+if(s.side){for(const x of ['m','a'])$('col'+x).hidden=x!==s.side;document.querySelectorAll('.side button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+else if(s.t){tab=s.t;member();$('mbd').scrollTop=0}
+else if(s.k){kid=s.k;$('msg').innerHTML='';member();document.querySelector(`[data-k="${s.k}"]`).focus()}
+else if(s.a){DB.att[kid+'|'+s.p]=s.a;note={};draw();document.querySelector(`[data-p="${s.p}"][data-a="${s.a}"]`).focus()}
+else if(s.e){const l=DB.ent[kid]||[];DB.ent[kid]=l.includes(s.e)?l.filter(x=>x!==s.e):Object.keys(EV).filter(x=>x===s.e||l.includes(x));entMsg='';draw();document.querySelector(`[data-e="${s.e}"]`).focus()}
+else if(t.id==='save')save();else if(t.id==='csv')csv();
+else if(s.rem){const n=kidsOf(club).filter(k=>!DB.att[k.id+'|'+s.rem]).length;note={id:s.rem,x:`見本のため送っていません。本番では、この${n}人の保護者のLINEへ届きます。`};admin()}
+else if(t.id==='undo'){DB.rec=DB.rec.filter(r=>r!==last);last=null;draw();say('いまの記録を消しました');$('val').focus()}});
+draw();
+</script>
+</body>
+</html>
