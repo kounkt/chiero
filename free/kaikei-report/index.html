@@ -1,0 +1,669 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>町内会 会計報告書テンプレート｜明細1つで総会の読み上げ原稿まで</title><meta name="description" content="町内会・自治会の明細を費目別に集計。実際の残高との差を調べ、会計報告書、監査用紙、総会で読む原稿、明細をA4で印刷できます。無料・登録不要。エクセルにも保存できます。">
+<link rel="canonical" href="https://chiero.jp/free/kaikei-report/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="町内会の会計報告書と読み上げ原稿">
+<meta property="og:description" content="明細を貼って残高を確認。監査用紙も印刷できます。">
+<meta property="og:url" content="https://chiero.jp/free/kaikei-report/">
+<meta property="og:image" content="https://chiero.jp/free/kaikei-report/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/kaikei-report/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="町内会の会計報告書と読み上げ原稿。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="町内会の会計報告書と読み上げ原稿">
+<meta name="twitter:description" content="明細を貼って残高を確認。監査用紙も印刷できます。">
+<meta name="twitter:image" content="https://chiero.jp/free/kaikei-report/og.jpg">
+<meta name="twitter:image:alt" content="町内会の会計報告書と読み上げ原稿。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/kaikei-report/#app","name":"町内会の会計報告書と読み上げ原稿","url":"https://chiero.jp/free/kaikei-report/","description":"町内会・自治会の明細を費目別に集計。実際の残高との差を調べ、会計報告書、監査用紙、総会で読む原稿、明細をA4で印刷できます。無料・登録不要。エクセルにも保存できます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/kaikei-report/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"町内会の会計報告書と読み上げ原稿","item":"https://chiero.jp/free/kaikei-report/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/kaikei-report/#faq","mainEntity":[{"@type":"Question","name":"町内会の会計報告はどう読み上げますか？","acceptedAnswer":{"@type":"Answer","text":"年度と繰越金、収支の合計、次年度に残す額の順に読みます。予算と違った理由は分かる範囲で補ってください。"}},{"@type":"Question","name":"予算がない場合は？","acceptedAnswer":{"@type":"Answer","text":"空欄で作れます。報告書の予算と差の列を省きます。"}},{"@type":"Question","name":"明細はどこに残りますか？","acceptedAnswer":{"@type":"Answer","text":"計算は端末内で行い、ページを閉じると入力は消えます。エクセルでは明細の金額を直すと残高と既存の費目の合計が変わります。行の追加や費目の変更はこのページで行ってください。保存したファイルには明細の内容も入るので、配布前にご確認ください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:white}.main:hover{background:#113f89}button:disabled{background:#ddd;color:#555;cursor:default}textarea{display:block;width:100%;line-height:1.55;font-family:inherit;font-size:16px;padding:9px;border-radius:8px;border:1px solid #859bb4}
+summary,main a,footer a{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}summary:before{content:"＋ ";margin-right:6px}details[open]>summary:before{content:"− "}
+details{border-top:1px solid #ccd5e0;padding:6px 0}
+.chips{display:flex;list-style:none;gap:8px;flex-wrap:wrap;padding:0}.chips li{background:#def0ee;color:#10564f;padding:3px 10px;border-radius:20px;font-size:14px}
+#status,#note{white-space:pre-line;color:#814112}#total{background:#eaf1fa;padding:10px;color:#16385e;font-weight:bold}
+#mini{overflow:hidden;background:#eff3f8;margin:14px 0}#mini article{transform-origin:top left}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden;width:190mm}
+article{width:190mm;background:white;color:#152b44;font:6mm/1.19 "Hiragino Sans",sans-serif;overflow-wrap:anywhere;print-color-adjust:exact}
+article h4{font-size:7mm;background:#16385e;color:white;padding:2mm;margin:0 0 2mm}article p{margin:2mm 0;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{border:1px solid #94a5b7;padding:0 .8mm;text-align:right}th,.sum{background:#eaf1fa}td:first-child,th:first-child{text-align:left}
+.num{white-space:nowrap}.stamp{display:inline-block;border:1px solid;border-radius:50%;width:13mm;line-height:12mm;text-align:center}
+.line{border-bottom:1px solid #789;min-height:16mm}.speech{white-space:pre-wrap;line-height:1.55}
+#text,#list{white-space:pre-wrap}#actions{display:flex;gap:8px;flex-wrap:wrap}button{max-width:100%}
+@media(max-width:800px){.tool{display:flex;flex-direction:column;gap:0}.card{width:100%}.preview{order:-1}.two{display:block}}
+@page{size:A4;margin:10mm}
+@media print{body{background:#fff}body>*:not(#paper){display:none!important}#paper{position:static;visibility:visible}article+article{break-before:page}}
+.report{font:3.7mm/1.22 "Hiragino Sans",sans-serif;display:flow-root}
+.report h4{text-align:center;font-size:7mm;position:relative;padding:2mm 13mm}
+.report small{position:absolute;right:2mm;top:3mm;font-size:3.5mm}
+.report p{text-align:center}.report table{table-layout:fixed;margin-top:2mm}
+.report caption{text-align:left;font-weight:bold;font-size:4.3mm;padding-bottom:1mm}
+.report tr{height:var(--rh)}.report .num{font-size:3.5mm}
+.report .memo :is(th,td):last-child,article:not(.report) :is(th,td):nth-child(2){text-align:left}
+.report .equation{border:0.5mm solid #16385e;padding:2mm 1mm;font-weight:bold;line-height:1.6}
+.report .line{display:inline-block;vertical-align:top;margin:2mm;min-width:54mm;max-width:180mm}
+#summaryOn{width:20px;height:20px;min-height:0;vertical-align:middle}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>明細を貼ると、</span><span>町内会の会計報告書と</span><span>読み上げ原稿が</span><span>できます。</span></h1>
+<p>通帳と現金の合計が帳簿と違うときは、差額から見直す行を探せます。監査用紙も一緒に印刷できます。</p>
+<ul class="chips"><li>無料</li><li>登録不要</li><li>A4印刷</li><li>エクセル</li></ul>
+<div class="tool" data-entry="/go/t034/">
+<section class="card" id="form"><h2 id="t1">明細を貼る</h2>
+<label class="f">日付・費目・内容・収入・支出の5列、または下の例のように1行ずつ（500行まで）
+<textarea id="raw" rows="5" placeholder="4/10 会費 120,000 収入&#10;5月2日 清掃用品 ▲3,280"></textarea></label>
+<p>表はタブ区切りかCSVで貼れます。金額は1欄9桁までです。収入は＋、支出は−でも指定できます。未納者の名前や連絡先は入れないでください。</p>
+<p id="note" role="status"></p>
+<label class="f">会の名前<input type="text" id="club"></label>
+<div class="two"><label class="f">年度の始まり<input type="date" id="start"></label><label class="f">終わり<input type="date" id="end"></label></div>
+<label class="f">年度の呼び方（始まりの日から自動入力・変更可）<input type="text" id="fiscal"></label>
+<label class="f" style="display:flex;align-items:center;gap:8px;min-height:46px"><input type="checkbox" id="summaryOn" style="width:20px;height:20px" checked>報告書に摘要を出す</label>
+<label class="f">前年度からの繰越金（円）<input type="text" id="carry" placeholder="なければ0"></label>
+<label class="f">年度末の通帳と現金の合計（円・照合におすすめ）<input type="text" id="actual"></label>
+<label class="f">予算（任意）<textarea id="budget" rows="3" placeholder="会費 120000&#10;清掃用品 4000"></textarea></label>
+<p>明細にない費目や収支両方にある費目は、区分も入れてください。例　収入 会費 120000 ／ 支出 印刷費 3000</p>
+<details><summary>報告日・役員名・監査の文（任意）</summary>
+<label class="f">報告日<input type="date" id="day"></label>
+<label class="f">会長<input type="text" id="chair"></label><label class="f">会計<input type="text" id="account"></label>
+<label class="f">監査（複数なら改行・20人まで）<textarea id="names" rows="2"></textarea></label>
+<p>監査する方が資料を確認し、ご自身の判断で書いてください。文例「帳簿、領収書と残高を照合し、適正と認めます。」</p>
+<label class="f">監査の結果（空欄なら手書き）<textarea id="audit" rows="4"></textarea></label></details>
+<a href="#t2">集計と原稿を見る ↑</a></section>
+<section class="card preview"><h2 id="t2">できあがり</h2>
+<a href="#t1">自分の明細を貼る・直す</a>
+<p id="total"></p><p id="status" role="status"></p>
+<div id="actions"><button class="main" id="xlsx">エクセルで保存</button><button id="print">A4印刷</button></div>
+<label>印刷するもの<select id="kind"><option>会計報告書</option><option>会計監査報告書</option><option>読み上げ原稿</option><option>明細</option><option>すべて</option></select></label>
+<div id="mini"></div><p id="msg"></p>
+<details open><summary>予算と1割以上違う費目と理由</summary><div id="why"></div></details>
+<details open><summary>総会で読む原稿</summary><p id="text"></p></details>
+<details><summary>日付順の明細と残高</summary><div id="list"></div></details>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">会の帳簿に合わせて集計する道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">班別の会費や行事ごとの支出を、毎年の総会で使う書式にまとめたいときにご相談ください。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t034c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t034s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<section class="card"><h2>目次</h2><a href="#how">使い方</a>　<a href="#diff">間違えやすい所</a>　<a href="#faq">よくある質問</a>
+<h2 id="how">自治会の会計報告書の作り方</h2>
+<ol><li>明細を貼り、会の名前と年度、繰越金を入れます。</li><li>通帳と手元の現金を足して入力し、差が出たら領収書と照らします。</li><li>予算との差を説明する欄に理由を書き、印刷する紙を選びます。</li></ol>
+<h2 id="diff">間違えやすい所</h2><p>例えば、900円の支出を収入にすると残高が1,800円多くなります。差額と同じ行のほか、半額の行も候補に出します。金額は自動で直しません。</p>
+<p>この書式は町内会、PTA、子ども会、同好会向けです。NPO・会社など法人の決算、税の申告、補助金の実績報告には使えません。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>町内会の会計報告はどう読み上げますか？</h3><p>年度と繰越金、収支の合計、次年度に残す額の順に読みます。予算と違った理由は分かる範囲で補ってください。</p>
+<h3>予算がない場合は？</h3><p>空欄で作れます。報告書の予算と差の列を省きます。</p>
+<h3>明細はどこに残りますか？</h3><p>計算は端末内で行い、ページを閉じると入力は消えます。エクセルでは明細の金額を直すと残高と既存の費目の合計が変わります。行の追加や費目の変更はこのページで行ってください。保存したファイルには明細の内容も入るので、配布前にご確認ください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷のどれかをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='kaikei-report';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const $=id=>document.getElementById(id),norm=v=>v.normalize('NFKC').replace(/−/g,'-').trim(),fmt=n=>(n<0?'△':'')+Math.abs(n).toLocaleString('ja-JP'),yen=n=>fmt(n)+'円';
+const fail=m=>{throw Error(m)},I='収入',O='支出';
+function money(v,where,signed=false){
+ if(/\p{N}/u.test(v.replace(/[0-9０-９]/g,'')))fail(where+'は半角か全角の数字で入れてください。');
+ let t=norm(v).replace(/^([+▲△-]?)\s*[¥\\]?\s*/,'$1').replace(/\s*円$/,'');
+ if(!/^[+▲△-]?(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(t))fail(where+'は金額を整数の円で入れてください。');
+ const n=Number(t.replace(/[▲△]/,'-').replaceAll(',',''));
+ if(Math.abs(n)>999999999||(!signed&&n<0))fail(where+'は9桁以内の'+(signed?'':'0以上の')+'金額にしてください。');
+ return n
+}
+function lines(raw){
+ let out=[],v='',q=false,at=1,n=1;
+ for(const c of raw.replace(/\r\n?/g,'\n')+'\n'){
+  if(c==='"')q=!q;
+  if(c==='\n'&&!q){if(v.trim())out.push([at,v]);v='';at=n+1}else v+=c;
+  if(c==='\n')n++
+ }
+ if(q)fail(at+'行目の引用符を閉じてください。');
+ return out
+}
+function cells(v,sep){
+ let q=false,t='',a=[];
+ for(const c of v+sep){
+  if(c==='"')q=!q;
+  if(c===sep&&!q){a.push(t.trim().replace(/^"([\s\S]*)"$/,'$1').replaceAll('""','"').trim());t=''}else t+=c
+ }
+ return a
+}
+const contact=/\S+@\S+|(?:0\d{1,4}[-ー ]?\d{1,4}[-ー ]?\d{3,4})/g;
+const totalLabel=x=>/(計|合計\d+名?)$/.test(norm(x))&&!/(会計|時計|設計|統計|家計|生計|温度計|体温計|血圧計|雨量計|電力計|重量計|水道計|寒暖計|放射温度計|電池残量計|高度計|気温計|流速計|風向風速計|線量計|残量計|水位計|熱中症指数計|振動計|光度計|電気計|積算計|電力量計|集計|再設計|推計|歩数計|万歩計|距離計|体重計|湿度計|気圧計|騒音計|速度計|心拍計|血糖計|照度計|流量計|日射計|風速計|電圧計|電流計|圧力計|砂時計)$/.test(norm(x));
+// 合計・残高・繰越の行：言い切れる物だけ外し、似た言葉は止めて聞く（黙って足さない・黙って外さない）
+const bare=x=>norm(x||'').replace(/\s/g,'').replace(/[（(](?:[^()（）]*(?:円|年度?|月分?|期|税込み?|税抜き?)|[\d.\/〜~-]+)[)）]/g,'').replace(/[:：]+$/,'');
+const strictTotal=x=>/^(?:.*(?:合計|小計|総計)(?:金額|額|高)?|計|総額|.*累計(?:金額|額)?|(?:期首|期末|月末|年度末|年末|手元)(?:の?(?:現金|預金|現預金))|(?:収入|支出|収支|支払い?|入金|出金|経費|全体|当期|年度|\d+月分?|今年度|前年度)の?計|(?:収支)?(?:差額|差し?引き?額?)|(?:収入|支出|収支)の?(?:総額|差額|差し?引き?額?)|(?:差し?引き?|現金|預金|通帳|帳簿|口座|実際の?|年度末|月末|期末|当月|現在|\d+月末?の?)*残(?:高|金|額)(?:合計)?|(?:収入|支出)の部)(?:\d+名?)?$/.test(bare(x));
+const nextCarry=x=>/^(?:次|翌|来)(?:年度?|期|月)(?:への?|の|分)?(?:繰り?越し?|持ち?越し?|引き?継ぎ?)(?:金額|金|額|高|分)?$/.test(bare(x));
+const brought=x=>/^(?:(?:前|昨|一昨)(?:年度?|期|月)|(?:令和|平成|R|H)(?:\d+|元)年度?|\d{4}年度?|前任者?|前会計|先月)?(?:末|より|から|の|への?|決算|分)*(?:繰り?越し?|持ち?越し?|剰余|引き?継ぎ?|残(?=[高金額]))(?:金額|金|額|残高|残金|高|分)*$/i.test(bare(x))&&!/^残/.test(bare(x));
+const sumLike=x=>/合計|総計(?!画)|小計(?!算|画)|総額|累計|残高|残金|差引|剰余金|繰り?越|持ち?越/.test(bare(x))&&!/証明|手数料|通知/.test(bare(x));
+const special=x=>totalLabel(x)||strictTotal(x)||nextCarry(x)||brought(x)||sumLike(x);
+// 合計の行なら、その言葉を返す。繰越の行は返さない（brought で見る）
+function totalRow(w,k,c,t,ks){
+ const ask=x=>fail(w+'の「'+x+'」は、合計・残高・繰越の行なら消してください。品物や費用なら「'+x.replace(/[:：]+$/,'')+'の代金」のように書いてください。');
+ for(const x of [k,c,t]){
+  if(!x||brought(x))continue;
+  const plain=x===c&&k&&!special(k);
+  if(strictTotal(x)||nextCarry(x)){
+   // 内容の欄の「電池 3個合計」は品物かもしれないので聞く
+   if(plain&&/\d+(?:個|本|枚|袋|箱|人|名|冊|台|回|点)/.test(norm(x)))ask(x);
+   return x
+  }
+  if(totalLabel(x)){
+   const stem=bare(x).replace(/の?計$/,'');
+   if(ks.some(z=>bare(z)===stem)||x===c&&stem.length>1&&(bare(k).startsWith(stem)||bare(k)&&stem.includes(bare(k))))return x;
+   if(!plain)ask(x)
+  }else if(sumLike(x)&&(!plain||/繰り?越|持ち?越|剰余金/.test(x)))ask(x)
+ }
+}
+function compareTotal(notes,w,label,k,d,v,rows){
+ if(nextCarry(label)||/残(?:高|金|額)|差額|差し?引|の部$/.test(bare(label))){notes.push(w+'の「'+label+'」は、合計・残高の行として外しました。');return}
+ const stem=bare(label).replace(/の?(?:合計|小計|総計|総額|計)(?:金額|額|高)?\d*名?$/,'').trim();
+ const key=k&&!totalLabel(k)&&![I,O].includes(k)?k:[I,O,'','全体'].includes(stem)?'':stem;
+ const mon=norm(stem).match(/^(\d+)月分?$/),whole=/^(?:当期|今年度|年度|収支)の?$/.test(norm(stem));
+  const pool=rows.filter(r=>mon?!r.t||+r.t.slice(5,7)===+mon[1]:whole||!key||norm(r.k)===norm(key));
+ if(!d&&pool.some(r=>r.d===I)&&pool.some(r=>r.d===O)){
+  const by=dir=>pool.filter(r=>r.d===dir).reduce((n,r)=>n+r.v,0);
+  notes.push(w+'は合計の行として外しました。記載額は'+yen(v)+'、収入は'+yen(by(I))+'、支出は'+yen(by(O))+'、差引は'+yen(by(I)-by(O))+'です。区分を確認してください。');return
+ }
+ const sum=pool.filter(r=>!d||d===r.d).reduce((n,r)=>n+r.v,0);
+ notes.push(w+'は合計の行として外しました。'+(sum===v?'':'記載額は'+yen(v)+'、直前までの'+(whole?d||'明細':key||d||'明細')+'は'+yen(sum)+'で、差は'+yen(Math.abs(sum-v))+'です。'))
+}
+function names(v,notes,kind="監査"){
+ const a=[];let seq=1,col=-1,job=-1;
+ const input=lines(v);
+ const roles=input.map(([,r])=>cells(r,r.includes('\t')?'\t':',').find(x=>/^(会長|会計|監査|監事)$/.test(x))||r.trim().match(/^(会長|会計|監査|監事)[\s：:]/)?.[1]||r.trim().match(/[\s（(](会長|会計|監査|監事)[）)]?$/)?.[1]);
+ if(roles.some(Boolean)){
+  const wrong=input.filter((_,j)=>roles[j]&&(roles[j]==='監事'?'監査':roles[j])!==kind);
+  if(wrong.length)fail(kind+wrong.map(([i])=>i+'行目').join('、')+'の役職が異なります。'+kind+'の方だけを入れてください。')
+ }
+ for(const [i,r] of input){
+  const cols=cells(r,r.includes('\t')?'\t':',').map(x=>{
+   if(!norm(x).match(contact))return x;
+   notes.push(kind+i+'行目の連絡先を外しました。');
+   return norm(x).replace(contact,'').trim()
+  });
+  const count=cols.map(norm).find(x=>/^(?:合計|小計|総計|計)\s*\d*名?$/.test(x));
+  if(count&&count!=='計'){
+   notes.push(kind+i+'行目は合計の行として外しました。記載は'+count+'、直前までの名前は'+a.length+'名です。');continue
+  }
+  if(!cols.some(Boolean))fail(kind+i+'行目の名前を入れてください。');
+  const h=cols.findIndex(x=>/^(?:生徒|児童|監査|監事|役員|担当者)?(?:お?名前|氏名|名)$/.test(x));
+  if(h>=0){job=cols.findIndex(x=>/^(役職|役名|区分|肩書き?)$/.test(x));col=cols.length>1?h:-1;notes.push(kind+'の見出しを外しました。');continue}
+  const role=/^(?:会長|会計|監査|監事|役員|役職|役名|役割|区分|肩書き?)$/;
+  if(job<0&&cols.length>1&&cols.some(x=>/^(会計|会長|監査|監事)$/.test(x)&&x!==kind&&!(kind==='監査'&&x==='監事')))fail(kind+i+'行目の役職が異なります。名前を確認してください。');
+  if(job>=0&&cols[job]&&!['役員',kind,...(kind==='監査'?['監事']:[])].includes(cols[job]))fail(kind+i+'行目の役職が異なります。'+kind+'の方だけを入れてください。');
+  if(col<0){const rest=cols.filter(x=>x&&!role.test(x)&&!/^\d+$/.test(norm(x)));if(rest.length>1&&(cols.some(x=>role.test(x))||rest.some(x=>/(?:班|組|丁目|番地|地区|号室?|区|歳|年)$/.test(x))))fail(kind+i+'行目は、どれが名前か分かりません。名前だけを1行に1人ずつ入れてください。')}
+  let s=col>=0?cols[col]:cols.filter(x=>x&&!role.test(x)).join(r.includes('\t')?'\t':',');
+  if(col>=0&&!s)fail(kind+i+'行目の名前を入れてください。');
+  if(!s&&cols.length>1&&cols.some(x=>/^(会長|会計|監査|監事)$/.test(x)))fail(kind+i+'行目の名前を入れてください。');
+  if(!s&&cols.every(x=>role.test(x)||!x||/^\d+$/.test(norm(x)))){notes.push(kind+i+'行目の役職・番号を外しました。');continue}
+  if(!s)fail(kind+i+'行目の名前を入れてください。');
+  s=s.replace(/^([0-9０-９]+),/,'$1 ');
+
+  const number=s.match(/^([0-9０-９]+)[.)．）\s]+|^([①-⑳])/);
+  if(number){
+   if(+norm(number[1]||number[2])!==seq++)fail(kind+i+'行目の番号を外してください。');
+   notes.push(kind+i+'行目の番号を外しました。')
+  }
+  if(/^(?:(?:生徒|児童)?(?:お?名前|氏名|名)|参加者|no\.?|番号|ふりがな|フリガナ|学年)(?:\t.*)?$/i.test(norm(s))){notes.push(kind+'の見出しを外しました。');continue}
+  s=s.replace(/^[①-⑳]/,'').replace(/^[0-9０-９]+[.)．）\s]+/,'').trim();
+  if(norm(s).match(contact)){s=norm(s).replace(contact,'').trim();notes.push(kind+i+'行目の連絡先を外しました。')}
+  s=s.replace(/^(?:会長|会計|監査|監事|役員)[\s:：・]+/,'').replace(/\s+(?:会長|会計|監査|監事|役員)$/,'');
+  if(s.includes('\t')||(!/[a-z]/i.test(s)&&s.split(/\s+/).length>2))fail(kind+i+'行目は名前だけを1行に1人ずつ入れてください。');
+  for(let p of s.split(/[,、，]/)){
+   p=p.trim().replace(/^(?:会長|会計|監査|監事|役員)[\s:：・]*/,'').replace(/[\s（(]*(?:会長|会計|監査|監事|役員)[）)]?$/,'').trim().replace(/さん$/,'').trim();
+   if(norm(p).match(contact)){p=norm(p).replace(contact,'');notes.push(kind+i+'行目の連絡先を外しました。')}
+   if(/^\d+$/.test(norm(p)))fail(kind+i+'行目に番号が残っています。1人ずつ改行してください。');
+   if(!p.trim()||p.length>28)fail(kind+i+'行目の名前を1〜28字で入れてください。');
+   if(a.some(z=>z.replace(/さん$/,'')===p.trim().replace(/さん$/,'')))notes.push(kind+i+'行目に同じ名前があります。両方の印欄を作ります。');
+   a.push(p.trim())
+  }
+ }
+ return a
+}
+function budgets(v,notes,group=new Map()){
+ const a=[],ll=lines(v);let seq=1;
+ for(let [i,r] of ll){
+  const w='予算'+i+'行目';
+  if(r.includes('\t')){const z=cells(r,'\t');if(!z[0]&&z.some(x=>/\d/.test(norm(x))))fail(w+'は費目がありません。例　印刷費 3000')}
+   let s=r.trim(),d=s.match(/^(収入|支出)[\s,]+/);
+  if(d){
+   s=s.slice(d[0].length);
+   if(/^[¥￥+＋\d０-９,，]+円?$/.test(s))fail(w+'は費目がありません。例　支出 印刷費 3000')
+  }
+
+  if(/^\d+$/.test(norm(s))&&+norm(s)===seq&&r.includes('\t'))seq++;
+  const no=s.match(/^([0-9０-９]+)[.．]?[\s,]+/);
+  if(no&&+norm(no[1])===seq&&ll.length>1){seq++;s=s.slice(no[0].length)}
+  if(/^[¥\d,]+円?$/.test(norm(s))&&!(/^\d+$/.test(norm(s))&&+norm(s)<=ll.length))fail(w+'は費目がありません。例　印刷費 3000');
+   if(/^\d+$/.test(norm(s))||s==='休憩'){notes.push(w+'を外しました。');continue}
+  if(!a.length&&/^(?:社員番号|No\.?|曲順|氏名|名前|曲名|お名前|費目|科目|10月分)(?:[\s,]+)/i.test(s)&&!/\d/.test(norm(s).split(/[\s,]+/).at(-1))){notes.push(w+'の見出しを外しました。');continue}
+  let m=s.includes('\t')?cells(s,'\t').filter(Boolean):null;
+  if(!m){
+   let z=s.match(/^(.+?)(?:\s+|[：:]\s*|(?=[¥￥]))([¥￥]?\s*[0-9０-９,，]+\s*円?)$/);
+   if(!z&&/[0-9０-９],[0-9０-９]{3}$/.test(s))fail(w+'は費目と金額を空白で区切ってください。');
+   m=z?z.slice(1):cells(s,',')
+  }
+  if(m.length!==2||!m[0]||/\s[0-9０-９]+(?:$|[\s、，・])/.test(m[0]))fail(w+'は費目と金額を1組ずつ入れてください。');
+  if(brought(m[0])){notes.push(w+'の「'+m[0].trim()+'」は繰越の行として外しました。繰越金は「前年度からの繰越金」の欄で足します。');continue}
+   if(totalRow(w,m[0].trim(),'','',a.map(z=>z[0]))){compareTotal(notes,w,m[0],'',d?.[1],money(m[1],w),a.map(([k,v,d])=>({k,v,d})));continue}
+  const k=m[0].trim(),dirs=[I,O].filter(z=>group.has(z+'・'+k));
+  a.push([k,money(m[1],w),d?.[1]||(dirs.length===1?dirs[0]:undefined),w])
+ }
+ return a
+}
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function date(v,a,b,w){
+ v=norm(v).replace(/\s*\([月火水木金土日](?:曜日?)?\)$/,'').replace(/^(?:令和|R)\s*(\d+|元)[年.\/-]/i,(_,n)=>2018+(n==='元'?1:+n)+'/');
+ const m=v.match(/^(?:(\d{4})[年\/.-])?(\d{1,2})[月\/.-](\d{1,2})日?$/);
+ if(!m)fail(w+'の日付が読めません。「4/10」か「2026/4/10」の形にしてください。');
+ let y=+(m[1]||a.slice(0,4)),md=String(m[2]).padStart(2,'0')+'-'+String(m[3]).padStart(2,'0');
+ if(!m[1]&&md<a.slice(5))y++;
+ const t=y+'-'+md;
+ if(isNaN(Date.parse(t))||new Date(t).toISOString().slice(0,10)!==t)fail(w+'の日付を確かめてください。');
+ if(t<a||t>b)fail(w+'は年度外です。年度か日付を直してください。');
+ return t
+}
+function jp(t){
+ const [y,m,d]=t.split('-').map(Number);
+ return y+'年'+m+'月'+d+'日（'+'日月火水木金土'[new Date(t).getUTCDay()]+'）'
+}
+function ledger(raw,a,b,notes,carry){
+ const out=[],seen=new Map();let map=null,width=5,balCol=-1;
+ for(const [i,r] of lines(raw)){
+  let w='明細'+i+'行目',t,k,c='',d,v;
+  let f=r.includes('\t')?cells(r,'\t'):cells(r,',');
+  if(/^(日付|年月日|取引日|月日)$/.test(f[0])&&!/\d/.test(norm(r))){
+    const h=f.map(x=>norm(x).replace(/\s|\(円\)/g,'').replace(/^(収入|支出|入金|出金|支払)い?(?:金額|額|金)$/,'$1')),find=re=>h.findIndex(x=>re.test(x));
+    const kc=find(/^(費目|科目|項目|勘定科目)$/),cc=h.findIndex((x,n)=>n!==kc&&/^(内容|摘要|備考|適用)$/.test(x));
+    map=[0,kc<0?cc:kc,kc<0?-1:cc,find(/^(収入|入金)$/),find(/^(支出|出金|支払)$/)];
+    const other=h.filter((x,n)=>x&&!map.includes(n)&&!/^(残高|差引残高|差引|番号|No\.?|領収書(?:番号)?|証憑(?:番号)?|備考|担当者?|確認)$/i.test(x));
+    if(map[1]<0||map[3]<0||map[4]<0||other.length)fail(w+'の見出しは、日付・費目・内容・収入・支出（在れば残高）にしてください。'+(other.length?'「'+other.join('・')+'」は読めません。':''));
+    width=f.length;balCol=find(/^(残高|差引残高|差引)$/);
+    if(kc<0)notes.push('費目の列が無いので、'+f[cc]+'を費目にしました。同じ費目にまとめたい時は、同じ言葉にそろえてください。');
+    notes.push(w+'の見出しを外しました。');continue}
+  if(map&&(r.includes('\t')||f.length>=4)){
+   if(f.length>width&&f.slice(width).some(Boolean)||!r.includes('\t')&&f.length!==width)fail(w+'の列の数が見出しと違います。CSVで桁区切りを使う場合は「"1,000"」のように囲んでください。');
+   const rest=balCol<0?'':f[balCol]||'';
+   f=map.map(n=>n<0?'':f[n]||'');
+   // 出納帳の「前年度繰越」は、残高の列だけに金額が在る
+   if(!f[3]&&!f[4]&&rest&&f.slice(0,3).some(brought)){const z=money(rest,w,true);f[z<0?4:3]=String(Math.abs(z))}
+  }
+  const short=f.length<4&&r.trim().match(/^([^\s,]+?)[\s,]+([+＋▲△−－-]?[\d０-９,，]+円?)$/);
+  if(short&&special(short[1])){
+   k=short[1];v=money(short[2],w,true);d=v<0?O:k.startsWith(O)?O:k.startsWith(I)?I:null;v=Math.abs(v)
+  }else
+  if(f.length>=4||r.includes('\t')&&f.length!==1){
+   if(f.length<5||(!r.includes('\t')&&f.length>5))fail(w+'は5列にしてください。CSVで桁区切りを使う場合は「"1,000"」のように囲んでください。');
+   if(f.slice(5).some(Boolean))fail(w+'は日付・費目・内容・収入・支出の5列にしてください。残高の列が在る時は、見出しの行も一緒に貼ってください。');
+   [t,k,c]=f;
+   const x=f[3]?money(f[3],w):null,y=f[4]?money(f[4],w):null;
+   const sumLabel=totalRow(w,k,c,t,out.map(z=>z.k));
+   if(sumLabel&&(r.includes('\t')||!/^0\d\d$/.test(norm(f[4]).replace(/\s*円$/,'')))){
+    if(x!==null)compareTotal(notes,w,sumLabel,k,I,x,out);
+    if(y!==null)compareTotal(notes,w,sumLabel,k,O,y,out);
+    if(x===null&&y===null)notes.push(w+'は合計の行として外しました。');
+    continue
+   }
+   if(!r.includes('\t')&&x!==null&&y!==null&&/^0\d\d$/.test(norm(f[4]).replace(/\s*円$/,'')))fail(w+'の列を確認してください。CSVの桁区切りは「"1,000"」のように囲んでください。');
+   if(x===null&&y===null||x!==null&&y!==null&&!!x===!!y||/^[+＋]/.test(f[4]||''))fail(w+'を確かめるため、収入か支出の片方だけに金額を入れてください。');
+   d=x||y===null?I:O;v=d===I?x:y
+  }else{
+   let s=r.trim(),dt=s.match(/^(\S+)\s+/);
+   if(!dt)fail(w+'は日付・費目・金額を空白で分けてください。');
+   t=dt[1];s=s.slice(dt[0].length);
+   const tags=[];
+   s=s.replace(/(?:^|\s)(収入|支出|入金|出金)(?=\s|$)/g,(_,z)=>{tags.push(/収入|入金/.test(z)?I:O);return ' '}).trim();
+   const m=s.match(/^(?:(.*?)\s+)?([+＋▲△−－-]?\s*[¥￥\\]?\s*[0-9０-９,，]+\s*円?)$/);
+   if(!m||/\s[0-9０-９,，]+$/.test(m[1]||'')||/^[0-9０-９,，]+$/.test(m[1]||''))fail(w+'は金額を1つだけ入れてください（例 5/2 お茶代 ▲300）。');
+   k=(m[1]||'').trim();
+   if(/(?:^|\s)[+▲△¥-]?\d[\d,]*円?(?:\s|$)|[+▲△¥-]\d|[0-9]円/.test(norm(k)))fail(w+'は日付と費目の後に金額を1つだけ入れてください。');
+   let z=norm(m[2]);
+   if(/^[+▲△-]/.test(z))tags.push(z[0]==='+'?I:O);
+   if(!tags.length&&special(k))tags.push(k.startsWith(I)?I:k.startsWith(O)?O:null);
+   if(new Set(tags).size!==1)fail('確かめる　'+w+'の金額に収入なら＋、支出なら−を付け、区分と符号をそろえてください。');
+   d=tags[0];v=Math.abs(money(z,w,true))
+  }
+  const label=totalRow(w,k,c,t||'',out.map(z=>z.k));
+  if(label){compareTotal(notes,w,label,k,d,v,out);continue}
+  if([k,c,t||''].some(brought)){
+   const value=d===O?-v:v;
+   if(carry!==null&&out.length&&value===carry+out.reduce((n,z)=>n+(z.d===I?z.v:-z.v),0)){notes.push(w+'の「'+[k,c,t||''].find(brought)+'」は、そこまでの残高と同額のため外しました。');continue}
+   if(carry===null)fail(w+'は繰越です。繰越金欄に'+yen(value)+'を入れてください。');
+   if(carry!==value)fail(w+'の繰越は'+yen(value)+'、繰越金欄は'+yen(carry)+'です。金額を確認してください。');
+   notes.push(w+'の繰越は繰越金欄と同額のため外しました。');continue
+  }
+  t=date(t,a,b,w);
+
+  if([k,c].some(x=>norm(x).match(contact)))fail(w+'の費目や内容から電話番号・メールを外してください。');
+  if(!k){k='未分類';notes.push(w+'は未分類です。費目を補ってください。')}
+  // 言葉で分からない合計・残高・繰越の行は、額が同じ事で気づく。前に同じ費目が在る行は、ふつうの明細なので言わない
+  if(v&&!out.some(z=>z.k===k)){
+   const same=out.filter(z=>z.d===d),sum=a=>a.reduce((n,z)=>n+z.v,0),bal=(carry||0)+sum(out.filter(z=>z.d===I))-sum(out.filter(z=>z.d===O));
+   const why=d===I&&carry===v?'繰越金':same.length&&sum(same)===v?'そこまでの'+d+'の合計':out.length&&bal===v?'そこまでの残高':'';
+   if(why)notes.push('確かめてください　'+w+'の「'+k+'」は、'+why+'と同じ額（'+yen(v)+'）です。'+(why==='繰越金'?'前年度からのお金':'合計や残高の行')+'なら、この行を消してください。')
+  }
+  const key=JSON.stringify([t,k,c,d,v]);
+  if(seen.has(key))notes.push(w+'は'+seen.get(key)+'行目と重複しています。両方を計上しています。');
+  seen.set(key,i);out.push({i,t,k,c,d,v})
+ }
+ if(!out.length)fail(notes.join(' ')+'明細を1行以上入れてください。');
+ if(out.length>500)fail('明細が'+(out.length-500)+'行多いので500行までにしてください。');
+ return out.sort((x,y)=>x.t.localeCompare(y.t))
+}
+function fiscalName(start){
+ if(!start)return '';
+ const y=Number(start.slice(0,4));
+ return (start>='2019-05-01'?'令和'+(y===2019?'元':y-2018):y)+'年度'
+}
+function calc(f){
+ let {club,start,end,carry,actual,day,account,chair,audit,example}=f;
+ const notes=[],group=new Map(),people=names(f.names,notes);
+ for(const k of ['account','chair','club'])if(norm(f[k]).match(contact))fail('会名・役員名から連絡先を外してください。');
+ if(!example&&!f.raw.trim())fail('明細を貼ってください。');
+ if(!club||!start||!end)fail('入力してください　'+[!club&&'会の名前',!start&&'年度の始まり',!end&&'終わり',!carry&&'繰越金'].filter(Boolean).join('・'));
+ if(!/^\d{4}-\d\d-\d\d$/.test(start)||!/^\d{4}-\d\d-\d\d$/.test(end)||start>end||Date.parse(end)>=Date.parse(start.slice(0,4)*1+1+start.slice(4)))fail('年度の終わりは始まりから1年以内にしてください。');
+ carry=carry?money(carry,'繰越金',true):null;actual=actual?money(actual,'実際の残高',true):null;
+ const rows=ledger(f.raw,start,end,notes,carry);
+ if(carry===null)fail('繰越金を入力してください。なければ0を入れます。');
+ const officer=(v,role)=>{const ns=names(v,notes,role);if(ns.length>1)fail(role+'は1人だけ入れてください。');return ns[0]||''};
+ account=officer(account,'会計');chair=officer(chair,'会長');
+ if(people.length>20)fail('監査の名前は20人までです。'+(people.length-20)+'人分を別紙にしてください。');
+ let inc=0,exp=0,balance=carry;
+ function get(d,k){
+  const key=d+'・'+k;
+  if(!group.has(key))group.set(key,{key,d,k,v:0,b:null,entries:[]});
+  return group.get(key)
+ }
+ for(const r of rows){
+  const g=get(r.d,r.k);g.v+=r.v;
+  if(r.c)g.entries.push(r.c.replace(/\s+/g,' '));
+  if(r.d===I)inc+=r.v;else exp+=r.v;
+  r.bal=balance=carry+inc-exp
+ }
+ for(let [k,b,d,w] of budgets(f.budget,notes,group)){
+  const ds=[I,O].filter(z=>group.has(z+'・'+k));
+  if(!d&&ds.length!==1)fail(w+'に区分を付けてください（例　収入 会費 120000）。');
+  const g=get(d||ds[0],k);
+  if(g.b!==null)fail(w+'の予算が重複しています。1行にまとめてください。');
+  g.b=b
+ }
+ const groups=[...group.values()].sort((x,y)=>Number(x.d===O)-Number(y.d===O));
+ const diff=actual===null?null:actual-balance;
+ if(diff){
+  const gap=Math.abs(diff),match=(n,d)=>rows.filter(r=>r.v===n&&(!d||r.d===d)).map(r=>r.i+'行目').join('、')||'該当なし';
+  notes.push('実際の残高が'+yen(gap)+(diff>0?'多い':'少ない')+'です。','同じ額　'+match(gap),'収支の取り違え（半額）　'+match(gap/2,diff>0?O:I));
+  if(gap%9===0)notes.push('差が9で割れます。桁の入れ違いも確かめてください。')
+ }
+ return {fiscal:f.fiscal||fiscalName(start),summary:f.summary!==false,club:(example?'見本　':'')+club,period:jp(start)+'〜'+jp(end),day:day?jp(day):'　　年　月　日',account,chair,audit,people,notes,rows,groups,carry,actual,inc,exp,balance,diff,issues:groups.filter(g=>g.b!==null&&g.b!==g.v&&Math.abs(g.b-g.v)*10>=g.b)}
+}
+function readMoney(n){
+ const a=Math.abs(n);
+ return (n<0?'マイナス':'')+[1e8,1e4,1].map((u,i)=>{let q=Math.floor(a/u)%10000;return q?fmt(q)+['億','万',''][i]:''}).join('')+(a?'':'0')+'円'
+}
+const check=s=>s.diff===null?'実残高は未照合':s.diff?'要確認　実残高との差 '+yen(s.diff)+'（実際−帳簿）':'実残高と一致';
+function speech(s,memos){
+ const m=readMoney;
+ return [s.fiscal+'、'+s.club+'の会計報告をいたします。対象期間は'+s.period.replace('〜','から')+'までです。お手元の会計報告書をご覧ください。',
+ '前年度からの繰越金は'+m(s.carry)+'です。まず、収入の部をご覧ください。今年度の収入は繰越金を除いて、合計'+m(s.inc)+'です。',
+ '続いて支出の部をご覧ください。支出は合計'+m(s.exp)+'です。今年度の収入から支出を引くと、'+m(s.inc-s.exp)+'となります。',
+ 'これに前年度からの繰越金を加えた差引残高は'+m(s.balance)+'です。この金額を次年度に繰り越します。',
+ ...(s.actual!==null?['通帳と現金の合計は'+m(s.actual)+'です。'+(s.diff?'帳簿と'+m(Math.abs(s.diff))+'の差があります。':'帳簿の残高と一致しています。')]:[]),
+ ...(s.issues.length>6?['予算との差が大きい費目については、原稿の末尾の一覧をご覧ください。','以上で会計報告を終わります。ご質問がありましたら、お願いいたします。','【補足資料・読み上げはここまで】']:[]),
+ ...s.issues.map(g=>g.d+'の'+g.k+'は、予算'+m(g.b)+'に対し決算は'+m(g.v)+'です。'+(memos.get(g.key)||'［理由　　　　　　　　　］')),
+ ...(s.issues.length>6?[]:['以上で会計報告を終わります。ご質問がありましたら、お願いいたします。'])].join('\n\n')
+}
+const sign=(role,n)=>'<div class="line">'+role+'　'+X(n)+'　　 <span class="stamp">印</span></div>';
+function blocks(s,index,memos){
+ const head=(...a)=>'<tr>'+a.map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ const tr=(...a)=>'<tr>'+a.map(v=>'<td'+(typeof v==='number'?' class="num"':'')+'>'+(typeof v==='number'?fmt(v):X(v))+'</td>').join('')+'</tr>';
+ const foot=s.diff===null?'':'<p>'+check(s)+'</p>';
+ if(index===0){
+  const has=s.groups.some(g=>g.b!==null),parts=[],memo=s.summary&&s.groups.some(g=>g.entries.length);
+  const widths=has?(memo?[19,19,19,20,23]:[31,23,23,23]):(memo?[28,25,47]:[60,40]);
+  for(const d of [I,O]){
+   const a=s.groups.filter(g=>g.d===d);
+   const h='<caption>'+d+'の部</caption><colgroup>'+widths.map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup>'+head('費目',...(has?['予算','決算','差']:['決算']),...(memo?['摘要']:[]));
+   const line=(k,b,v,entries=[])=>{
+    const text=entries.slice(0,3).join('、')+(entries.length>3?' ほか'+(entries.length-3)+'件':'');
+    return tr(k,...(has?[b??'―',v,b===null?'―':v-b]:[v]),...(memo?[text]:[]))
+   };
+   const sum=a.some(g=>g.b!==null)?a.reduce((t,g)=>t+(g.b||0),0):null;
+   parts.push([h,[...a.map(g=>line(g.k,g.b,g.v,g.entries)),line(d+'合計',sum,d===I?s.inc:s.exp).replace('<tr>','<tr class="sum">')]])
+  }
+  const seals=[['会計',s.account],['会長',s.chair],...s.people.map(n=>['監査',n])].filter(([,n])=>n).map(([r,n])=>sign(r,n)).join('');
+  return [parts,'<p class="equation">収入合計 '+yen(s.inc)+' − 支出合計 '+yen(s.exp)+' ＋ 前年度繰越 '+yen(s.carry)+' ＝ 次年度繰越 '+yen(s.balance)+'</p>'+(has&&s.groups.some(g=>g.b===null)?'<p>予算が「―」の費目は予算なし。合計の差には、その決算も入ります。</p>':'')+foot+(s.day.trim().startsWith('年')?'':'<p>報告日　'+s.day+'</p>')+seals,has?'円・差＝決算−予算':'円']
+ }
+ if(index===1)return [[],(s.chair?X(s.chair)+' 会長殿':'')+'<p>帳簿上の差引残高　'+yen(s.balance)+'</p>'+foot+'<p>確認した資料　□ 帳簿　□ 領収書　□ 通帳　□ 現金</p><h4>監査結果（監査担当者が記入）</h4><p class="speech">'+X(s.audit)+'</p>'+'<div class="line"></div>'.repeat(s.audit?1:4)+'<p>監査日　　　　年　　　月　　　日</p>'+(s.people.length?s.people:['']).map(n=>sign('監査',n)).join(''),'']
+ if(index===2)return [[],speech(s,memos).split('\n\n').map(v=>'<p class="speech">'+X(v)+'</p>').join(''),'']
+ const c=s.rows.some(r=>r.c);
+ return [[[head('日付','費目'+(c?'・内容':''),I,O,'残高'),s.rows.map(r=>tr(jp(r.t),r.k+(r.c?'・'+r.c:''),r.d===I?r.v:'',r.d===O?r.v:'',r.bal))]],'','円']
+}
+function pages(s,index,memos){
+ const [parts,end,unit]=blocks(s,index,memos),title=['会計報告書','会計監査報告書','読み上げ原稿','明細'][index];
+ let height=8;
+ const open=index===0?'<article class="report" style="--rh:8mm"><h4>'+X(s.fiscal+'　'+s.club).replaceAll('@','&#64;')+'　会計報告書<small>@@</small></h4><p>'+s.period+'　（単位　'+unit+'）</p>':'<article><h4>'+X(s.club).replaceAll('@','&#64;')+'　'+title+'　@@</h4><p>'+s.period+'　'+unit+'</p>';
+ const items=parts.flatMap(([h,a])=>a.map(r=>[h,r]));
+ for(const m of end.matchAll(/<(p|div|h4|b)\b[^>]*>.*?<\/\1>|[^<]+/gs))items.push(['',m[0]]);
+ function render(a){
+  let h='',v=open.replace('--rh:8mm','--rh:'+height+'mm');
+  for(const [k,r] of a){if(k!==h){if(h)v+='</table>';if(k)v+=(k.includes('<th>摘要')?'<table class="memo">':'<table>')+k;h=k}v+=r}
+  return v+(h?'</table>':'')+'</article>'
+ }
+ const p=$('paper'),fit=a=>{
+  p.innerHTML=render(a).replace('@@','99/99');
+  const e=p.firstChild;
+  return e.offsetHeight<=1040&&e.scrollWidth<=e.clientWidth+1
+ };
+ if(index===0){
+  for(height of [8,7,6,5.2])if(fit(items))return [render(items).replace('@@','1/1')];
+ }
+ const result=[];
+ while(items.length){
+  let lo=0,hi=Math.min(items.length,40)+1;
+  while(hi-lo>1){let mid=(lo+hi)>>1;if(fit(items.slice(0,mid)))lo=mid;else hi=mid}
+  if(!lo)fail(title+'の'+(result.length+1)+'枚目の「'+items[0][1].replace(/<[^>]*>/g,' ').trim().slice(0,32)+'」が収まりません。長い名前・内容・金額を確認してください。');
+  if(index===0&&items.length>lo&&Math.ceil(items.length/2)<=lo&&fit(items.slice(Math.ceil(items.length/2))))lo=Math.ceil(items.length/2);
+  else if(items.length>lo&&items.length-lo<=2&&lo>4)lo=Math.ceil(items.length/2);
+  result.push(render(items.splice(0,lo)))
+ }
+ return result.map((v,i)=>v.replace('@@',i+1+'/'+result.length))
+}
+function workbook(s){
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane xSplit="2" ySplit="1" topLeftCell="C2" activePane="bottomRight" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+breaks+'</worksheet>';
+ }
+
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const names=['報告書','明細','集計'],ids=[1,2,3],n=s.rows.length+1;
+ function tab(data,widths){
+  return sheet(data.map((a,i)=>row(i+1,a.map((v,j)=>{
+    let [x,f]=Array.isArray(v)?v:[v,''];
+    if(x==='')return '';
+    return cell(L[j]+(i+1),x,i===0?11:typeof x==='number'?26:25,f)
+  }).join(''),Math.max(30,...a.map((v,j)=>Array.isArray(v)?0:Math.ceil(String(v).split('\n').reduce((a,b)=>a+Math.max(1,Math.ceil(b.length*2.8/widths[j])),0)*23))))).join(''),widths)
+ }
+ const detail=[['日付','費目','内容',I,O,'残高']];
+ const report=[['項目','金額（円）','会の名前','会計期間'],['前年度繰越',s.carry,s.club,s.fiscal+'　'+s.period],
+ [I,[s.inc,"SUM('明細'!D2:D"+n+")"]],[O,[s.exp,"SUM('明細'!E2:E"+n+")"]],
+ ['当期収支',[s.inc-s.exp,'B3-B4']],['差引残高',[s.balance,'B2+B5']],['次年度繰越',[s.balance,'B6']],
+ ['実際の残高',s.actual??''],['実際−帳簿',s.diff===null?'':[s.diff,'B8-B6']],['報告日',s.day],['会計',s.account],['会長',s.chair],['区分','費目','決算','予算','決算−予算']];
+ const agg=[['区分','費目','決算','予算','決算−予算']];
+ s.rows.forEach((r,i)=>{
+  const j=i+2;
+  detail.push([jp(r.t),r.k,r.c,r.d===I?r.v:'',r.d===O?r.v:'',[r.bal,(i?'F'+(j-1):"'報告書'!B2")+'+D'+j+'-E'+j]])
+ });
+ s.groups.forEach((g,i)=>{
+  const j=i+2,l=g.d===I?'D':'E',k=i+14;
+  agg.push([g.d,g.k,[g.v,"SUMPRODUCT(--EXACT('明細'!B2:B"+n+",B"+j+"),'明細'!"+l+"2:"+l+n+")"],g.b??'',g.b===null?'':[g.v-g.b,'C'+j+'-D'+j]]);
+  report.push([g.d,g.k,[g.v,"'集計'!C"+j],g.b===null?'':[g.b,"'集計'!D"+j],g.b===null?'':[g.v-g.b,'C'+k+'-D'+k]])
+ });
+ const sheets=[tab(report,[25,34,25,35,18]),tab(detail,[32,24,26,17,17,18]),tab(agg,[14,34,20,20,20])];
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' shrinkToFit="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="3"><numFmt numFmtId="166" formatCode="#,##0;&quot;△&quot;#,##0;0"/><numFmt numFmtId="164" formatCode="d"/><numFmt numFmtId="165" formatCode="d(ddd)"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="27">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',fit)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',wrap)+xf(166,0,0,1,'right','center')+
+    '</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$1,\''+n+'\'!$A:$B</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rId99" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+function sample(){
+ // 見本は、今の年度（4月から翌年3月）
+ const n=new Date(),y=n.getFullYear()-(n.getMonth()<3?1:0);
+ return {example:true,club:'青葉町内会',start:y+'-04-01',end:(y+1)+'-03-31',day:(y+1)+'-04-10',carry:'20000',actual:'131720',account:'青木',chair:'',names:'田中',audit:'',budget:'会費 120000\n清掃用品 4000\n会場費 5000',
+ raw:'4/10 会費 +80000\n5/2 清掃用品 ▲3280\n6/14 会場費 -5000\n8/20 寄付 +2000\n10/10 会費 +40000\n12/5 印刷費 -2000'}
+}
+let current=null,example=true;
+let memos=new Map();const archives=new Map(),fields=['club','start','end','day','carry','actual','account','chair','names','audit','budget','raw'];
+function reasons(){
+ const box=$('why');box.replaceChildren();
+ const keys=new Set(current?.issues.map(g=>g.key));
+ for(const [label,old] of archives)if(old!==memos)for(const [key,v] of old)if(v){
+  const p=document.createElement('p');p.textContent='外したメモ　'+JSON.parse(label).filter(Boolean).join(' ')+'　'+key+'　'+v;box.append(p);
+  if(keys.has(key)&&!memos.get(key)){
+   const b=document.createElement('button');b.textContent='この理由を使う';b.onclick=()=>{memos.set(key,v);reasons();$('text').textContent=speech(current,memos)};box.append(b)
+  }
+ }
+ for(const key of new Set([...keys,...memos.keys()])){
+  const label=document.createElement('label'),input=document.createElement('textarea');
+  const g=current?.issues.find(g=>g.key===key);
+  label.textContent=g?key+'　予算'+yen(g.b)+' → 決算'+yen(g.v):'外したメモ（同じ区分・費目で条件が戻ると再掲）　'+key;
+  input.rows=2;input.value=memos.get(key)||'';input.placeholder='分かっている理由だけ記入';
+  input.oninput=()=>{memos.set(key,input.value);if(current)$('text').textContent=speech(current,memos)};
+  label.append(input);box.append(label)
+ }
+ if(!box.children.length)box.textContent=current?'該当する費目はありません。':'集計後に表示します。'
+}
+function scale(){
+ const m=$('mini'),p=m.firstChild;if(!p)return;
+ const z=m.clientWidth/p.offsetWidth;p.style.transform='scale('+z+')';m.style.height=Math.ceil(p.offsetHeight*z)+'px'
+}
+function update(e){
+ if(e?.target===$('start')&&(!$('fiscal').value||$('fiscal').value===$('fiscal').defaultValue)){
+  $('fiscal').value=$('fiscal').defaultValue=fiscalName($('start').value)
+ }
+ if(e){
+  if(example){example=false;memos.clear();archives.clear()}
+  dispatchEvent(new Event('tool-start'))
+ }
+ current=null;
+ for(const id of ['total','status','note','list','text','msg','mini','paper'])$(id).replaceChildren();
+ $('mini').style.height='0px';
+ try{
+  const f=example?sample():Object.fromEntries(fields.map(id=>[id,$(id).value]));
+  for(const k of fields)if(k!=='raw'&&k!=='budget'&&k!=='names')f[k]=f[k].trim();
+  f.fiscal=$('fiscal').value.trim();f.summary=$('summaryOn').checked;
+  const s=calc(f);
+  const key=JSON.stringify([s.club,s.period]);
+  if(!archives.has(key))archives.set(key,new Map());
+  memos=archives.get(key);
+  const pp=pages(s,0,memos);
+  $('mini').innerHTML=pp[0];scale();
+  $('total').textContent=s.club+'　'+yen(s.balance)+'を繰り越し　'+check(s);
+  $('status').textContent=$('note').textContent=[...(example?['見本の6行です。入力を始めると見本は消えます。']:[]),...s.notes].join('\n');
+  $('msg').textContent='会計報告書 '+pp.length+'枚中の1枚目。差は決算から予算を引いた額です。― は予算未入力です。';
+  $('text').textContent=speech(s,memos);
+  $('list').textContent=s.rows.map(r=>jp(r.t)+' '+r.k+' '+r.c+' '+r.d+yen(r.v)+'　残高 '+yen(r.bal)).join('\n');
+  current=s
+ }catch(err){$('status').textContent=$('note').textContent=err.message}
+ reasons();$('print').disabled=$('xlsx').disabled=!current;
+}
+function prepare(){
+ try{
+  if(!current)fail($('status').textContent);
+  const k=$('kind').selectedIndex;
+  const html=(k===4?[0,1,2,3]:[k]).flatMap(i=>pages(current,i,memos)).join('');
+  $('paper').innerHTML=html;return true
+ }catch(e){$('paper').textContent=$('msg').textContent=e.message;return false}
+}
+$('summaryOn').onchange=()=>update();
+$('fiscal').oninput=update;
+for(const id of fields)$(id).addEventListener('input',update);
+addEventListener('resize',scale);
+addEventListener('beforeprint',prepare);
+$('print').onclick=()=>{if(prepare()){window.print();dispatchEvent(new Event('tool-export'))}};
+$('xlsx').onclick=()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(workbook(current));
+ a.href=url;a.download=(example?'見本_':'')+'会計報告書.xlsx';document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);dispatchEvent(new Event('tool-export'))
+};
+update();
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
