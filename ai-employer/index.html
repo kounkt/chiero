@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月曜の朝、AIに採点表を渡す。昼は最初の1行で合否と、あなたが決める事</title>
+<meta name="description" content="ひとり社長のための、AIに集計を頼む前の採点表。予約表を例に、任せる範囲、止める操作、合格の3条件を記入できます。">
+<link rel="canonical" href="https://chiero.jp/ai-employer/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://chiero.jp/ai-employer/"><meta property="og:title" content="月曜の朝、AIに採点表を渡す。昼は最初の1行で合否と、あなたが決める事"><meta property="og:description" content="ひとり社長のための、AIに集計を頼む前の採点表。予約表を例に、任せる範囲、止める操作、合格の3条件を記入できます。"><meta property="og:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png"><meta property="og:image:secure_url" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png"><meta property="og:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png"><meta name="twitter:image:alt" content="AIが働く時代に、あなたは何をしたいですか。株式会社CHIERO">
+<link rel="icon" href="/assets/renewal/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="lp.css">
+<style>
+:root{--ink:#17191e;--text:#252830;--accent:#b52034;--blue:#9d1b2b;--bg-page:#f3f1ec;--pad:22px}
+body{background:#f3f1ec;letter-spacing:0;line-height:1.8}
+article{max-width:1060px;margin:auto;background:white}
+header,section,nav,footer{padding:40px 22px}header{padding-top:22px;border-top:6px solid var(--accent)}
+.kicker,.time{color:#a51b2e;font-size:14px;font-weight:700;display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";display:inline-block;width:21px;height:12px;border-left:4px solid;border-bottom:4px solid;transform:rotate(-45deg);margin:0 2px 5px}
+h1{margin:15px 0 18px;font-size:36px;line-height:1.32;letter-spacing:-.025em}
+.ln{display:block}h1 span:last-child{color:var(--accent)}h2{font-size:25px;letter-spacing:0;margin:6px 0 14px}p{margin:10px 0}
+.ticket{padding:16px 18px;background:#faf8f3;border-top:2px solid #232329;border-bottom:2px solid #232329;margin:18px 0 20px}
+.ticket p{margin:2px 0}.ticket hr{margin:12px 0;border:0;border-top:1px dashed #989188}
+.go,.sub{display:flex;align-items:center;justify-content:center;min-height:64px;font-weight:700;text-decoration:none;border-radius:9px;text-align:center}
+.go{background:#b52034;color:white;padding:12px;font-size:17px;gap:14px}.go:after{content:"↗"}.sub{min-height:50px;text-decoration:underline;text-underline-offset:5px;color:#252830}
+a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible{outline:3px solid #28629c;outline-offset:3px}
+nav{display:flex;align-items:center;flex-wrap:wrap;background:#202127;color:white;padding:20px 22px}nav a{display:inline-flex;align-items:center;color:white;min-height:46px;margin-right:15px;font-size:15px;text-underline-offset:5px}
+.white{background:#fff}.warm{background:#f8f5ef}.pink{background:#fff2f1}
+.vs{margin:22px 0 8px;border-collapse:collapse;width:100%;font-size:16px}.vs th,.vs td{text-align:left;border-bottom:1px solid #c5c1bb;padding:8px 6px}.vs th{background:#edeae4}.vs td:last-child{font-weight:700}
+.conditions{margin:20px 0;padding:0;list-style:none}.conditions li{border-left:3px solid #ac2436;padding:6px 0 6px 15px;margin-bottom:13px}.conditions b{display:block;color:#9f1a2e}
+figure{margin:22px 0}figure img{width:100%;box-shadow:0 8px 27px #211a141a}figcaption{font-size:14px;margin-top:12px}
+details{border-bottom:1px solid #aaa7a1}summary{cursor:pointer;font-weight:700;padding:15px 0}details div,details p{padding-bottom:12px}footer{padding-top:24px}.minor{font-size:14px;color:#494952}strong{color:#9f1a2e}
+@media(max-width:360px){h1{font-size:30px}header,section,nav,footer{padding-left:16px;padding-right:16px}.go{font-size:16px}}
+@media(min-width:760px){header,section,nav,footer{padding:52px 8%}header,.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}header{padding-top:56px}h1{font-size:42px}.ticket{margin-top:0}nav{padding-top:16px;padding-bottom:16px}nav a{margin-left:20px}section:not(.pair)>*,footer>*{max-width:675px;margin-left:auto;margin-right:auto}figure{margin:0}.go,.sub{max-width:430px}h2{font-size:29px}}
+@media(min-width:1000px){h1{font-size:49px}}
+.links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:18px;margin-top:18px;font-size:14px}.links a{display:inline-flex;align-items:center;min-height:44px;color:#252830}
+</style></head>
+<body><article>
+<header><div><div class="kicker">AIを雇う人の仕事術　／　ひとり社長へ</div>
+<h1><span class="ln">月曜の朝、AIに</span><span class="ln">採点表を渡す。</span><span class="ln">昼は最初の1行で</span><span class="ln">合否と、<br>あなたが決める事</span></h1>
+<p>一度で通った資料もあれば、自分で書き直したほうが早かった資料もある。そんなとき、次の仕事で試せる1枚です。</p></div>
+<div><div class="ticket"><div class="time">朝　あなたが渡す条件の例</div>
+<p>予約表から人数を集計。空欄は未定のまま。店には連絡しない。</p><hr>
+<div class="time">昼　AIの自己採点の例</div>
+<p><b>合格｜合計行を除外｜B組は要確認</b></p></div>
+<a class="go" data-sheet="top" href="sheet/">無料の採点表を開く（A4・1枚）</a>
+<a class="sub" href="#note">有料noteの採点表5種を確認する</a></div></header>
+<nav aria-label="目次"><b>目次</b>　<a href="#empty">空欄の意味</a><a href="#sample">記入例</a><a href="#next">次の仕事</a><a href="#faq">よくある質問</a></nav>
+<section id="empty" class="white pair"><div><div class="time">予約人数を集計する例</div><h2>「合計5人」で、<br>席を予約しますか？</h2>
+<p>次の表は練習用です。A組とC組を足せば、たしかに5人。ところが、<strong>B組の返事がまだです。</strong></p>
+<p>ここで店に5人と伝えると、あとで席を増やせないかもしれません。返事を待つか、先に席を押さえるかは、あなたが決めます。</p></div>
+<table class="vs"><thead><tr><th>組</th><th>参加人数</th><th>扱い</th></tr></thead><tbody><tr><td>A</td><td>2人</td><td>確定</td></tr><tr><td>B</td><td>空欄</td><td><strong>未定</strong></td></tr><tr><td>C</td><td>3人</td><td>確定</td></tr><tr><td>合計</td><td>5人</td><td>照合用</td></tr></tbody></table></section>
+<section class="warm pair" id="sample"><div><div class="time">無料の採点表</div>
+<h2>どこまで任せるか、<br>朝のうちに決める</h2>
+<ol class="conditions"><li><b>任せる範囲</b>参加人数の下書きと検算まで。</li><li><b>越えない線</b>元の表は変えず、店への連絡は自分で。</li><li><b>合格の3条件</b>確定した組だけを足す。未定の組を挙げる。式を表の合計と照らす。</li></ol>
+<p>AIには根拠も添えてもらいます。昼は判定を1行で読み、連絡前に元の表で確かめます。</p>
+<a class="go" data-sheet="sample" href="sheet/">記入欄とAIに渡す文を開く</a></div>
+<figure><img src="sheet.png" width="1026" height="1450" loading="lazy" alt="無料の採点表の紙面。範囲、禁止する操作、条件3つの記入欄と、差し戻す文が並ぶ"><figcaption>記入用の実物。入力も手書きもできます。</figcaption></figure></section>
+<section class="white" id="next"><h2>次の仕事で、何を残す？</h2>
+<p>たとえばB組を「欠席」と書いた下書きなら、<b>「②の空欄は未定です。直して3条件をもう一度見てください」</b>と返します。</p>
+<p>次回も使う表には「空欄を欠席にしない」と残します。案内文を頼む日は、人数の検算を「読んだ人が次にすることを指せるか」に替えます。</p></section>
+<section class="pink" id="note"><div class="time">有料note　／　収録内容（準備中・近日）</div><h2>仕事が変わったら、<br>採点表も選び直す</h2>
+<p><b>集計だけなら無料の1枚</b>で試せます。別の仕事にも使う方には、判断に迷う箇所を仕事ごとに書き分けた5種を用意しました。</p>
+<ol class="conditions"><li><b>人数の集計・案内文・原稿の分量</b>対象の行、案内する手順、数える範囲を確認。</li><li><b>ページの修正・動作の検査</b>表示の変化と検査の終了記録を確認。</li></ol>
+<p>人の判断に戻す操作の一覧と、同じ見落としを次の仕事で確かめる記録例も付けています。</p>
+<p class="minor">現在は内容の紹介のみです。販売は始まっていません。</p></section>
+<section class="warm"><h2>「合格」を誰が確かめるか</h2>
+<p>当社では、AIが作ったものを別の担当が調べます。途中で止まった検査をAIが合格と報告し、別の担当が誤りを見つけたことがあります。</p>
+<p>そこで、失敗の表示がなくても、<b>最後まで検査した記録</b>が残っているかを確かめるようにしました。この見落としを採点表に加えました。</p></section>
+<section class="white" id="faq"><h2>よくある質問</h2>
+<details><summary>自己採点が合格なら送れますか？</summary><div>送るかどうかは人が決めます。宛先、人数、日付、約束の内容を、元の資料と照らしてから判断してください。</div></details>
+<details><summary>AIに元の表を渡せないときは？</summary><p>列の見出しと練習用の行で、頼み方を試せます。名前や連絡先、社外に出せない内容は入れません。</p></details>
+<details><summary>表をAIに作ってもらってもいい？</summary><p>はい。前回あなたが直した箇所を一つ選び、それを検出できるか試してください。無料の1枚には、社内で実際に差し戻した3つの型を添えました。</p></details></section>
+<footer><a class="go" data-sheet="footer" href="sheet/">無料の採点表を開いて書き込む</a><a class="sub" href="#note">有料noteの収録内容を読む</a><div class="links"><a href="https://chiero.jp/">株式会社CHIERO</a><a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a><a href="https://chiero.jp/privacy/">プライバシーポリシー</a><a href="mailto:info@chiero.jp">info@chiero.jp</a></div></footer>
+</article>
+<script defer src="/assets/ga.js"></script>
+<script>addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-sheet]');if(!a||!window.__chieroGA)return;(function(){window.dataLayer.push(arguments)})('event','sheet_open',{link_position:a.dataset.sheet})},true)</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
