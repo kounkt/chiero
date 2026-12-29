@@ -1,0 +1,429 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金種表 エクセルで自動計算｜200人分の配る表を無料で印刷</title>
+<meta name="description" content="名前と金額を貼ると、200人分までの金種表を無料で作れます。使うお札と500円玉の上限を選んでA4で印刷。エクセルで金額を直すと枚数も変わります。集金のおつりも計算できます。">
+<link rel="canonical" href="https://chiero.jp/free/cash-count/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="金種計算｜封筒ごとの内訳と両替表">
+<meta property="og:description" content="200人まで。使うお札と500円玉の上限を選べます。">
+<meta property="og:url" content="https://chiero.jp/free/cash-count/">
+<meta property="og:image" content="https://chiero.jp/free/cash-count/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/cash-count/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="金種計算と両替表。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="金種計算｜封筒ごとの内訳と両替表">
+<meta name="twitter:description" content="200人まで。使うお札と500円玉の上限を選べます。">
+<meta name="twitter:image" content="https://chiero.jp/free/cash-count/og.jpg">
+<meta name="twitter:image:alt" content="金種計算と両替表。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/cash-count/#app","name":"金種計算と両替表","url":"https://chiero.jp/free/cash-count/","description":"名前と金額を貼ると、200人分までの金種表を無料で作れます。使うお札と500円玉の上限を選んでA4で印刷。エクセルで金額を直すと枚数も変わります。集金のおつりも計算できます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/cash-count/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"金種計算と両替表","item":"https://chiero.jp/free/cash-count/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/cash-count/#faq","mainEntity":[{"@type":"Question","name":"同じ名前が2行あるときは？","acceptedAnswer":{"@type":"Answer","text":"別々の封筒として、貼った順に並べます。「さん」の有無にかかわらず同じ名前があればお知らせします。"}},{"@type":"Question","name":"エクセルで金額を直せますか？","acceptedAnswer":{"@type":"Answer","text":"「配る表」のB列に整数を入れると、枚数と合計が変わります。おつりの目安は保存時の値です。値段を変えるときはこのページで計算し直してください。"}},{"@type":"Question","name":"入力した名前や金額は残りますか？","acceptedAnswer":{"@type":"Answer","text":"外へ送りません。ページを閉じると入力は消えます。必要な表は先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick label{position:relative}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;min-width:44px;text-align:center;border:1px solid #9fb2ca;border-radius:9px;padding:8px 12px;line-height:1.6;background:#fff}
+.pick input:checked+span{background:#16385e;border-color:#16385e;color:#fff;font-weight:700}
+.pick input:focus-visible+span{outline:3px solid #276bcb;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#err,#err2{color:#952b15;font-weight:700;margin:12px 0 0;background:#fdeeea;border-radius:9px;padding:12px}#msg{color:#0b614c;margin:12px 0 0;font-weight:700}#err:empty,#err2:empty,#msg:empty{display:none}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+#paper{display:none}
+[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}.chips li{background:#e3ebf6;color:#153967;border-radius:99px;padding:3px 12px;font-weight:700}
+.more{border:1px solid #c0ccdb;border-radius:12px;margin:0;padding:0 14px}.more summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-weight:700;cursor:pointer;list-style:none;padding:9px 0}.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"＋";color:#1751ad;font-size:20px;line-height:1}.more[open] summary::before{content:"−"}.more summary small{font-weight:400}.more[open]{padding-bottom:16px}
+#err:empty,#err2:empty{display:none}
+textarea{display:block;width:100%;resize:vertical;padding:10px;border:1px solid #8b9db5;border-radius:9px;font-weight:400;font-family:inherit;font-size:16px;line-height:1.5;color:inherit;background:#fbfcfe}
+.preview{position:static}.pick span{min-height:44px}
+summary{min-height:44px;cursor:pointer}
+.tool{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:800px){body{padding-bottom:92px}.tool{grid-template-columns:minmax(0,1fr)}.preview{order:-1}#form{margin-top:0}}
+@media(max-width:430px){h1{font-size:6.4vw}.acts button{padding-inline:4px;font-size:15px}}
+h1{max-width:22em;text-wrap:balance}h1 span{white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{border:1px solid #bccbd9;padding:5px;text-align:right}
+th{background:#eaf1fa}tr>:first-child{text-align:left}
+tr:nth-child(even){background:#f6f9fc}
+#tip{font-weight:bold;color:#16385e}
+#mini{background:#dfe9f5;padding:10px;margin:14px 0}
+#frame{overflow:hidden;box-shadow:0 2px 6px #3453;background:white}
+.sheet{width:276mm;font-size:6mm;line-height:1.23;background:white;color:#152f4e;transform-origin:top left;overflow-wrap:normal}
+.sheet h2{font-size:7mm;background:#16385e;color:white;border-left:3mm solid #47b49b;padding:2mm 4mm;margin:0;print-color-adjust:exact}
+.sheet .bank tbody tr{height:var(--bank-height,12mm)}.sheet .pieces{font-variant-numeric:tabular-nums}.sheet td{overflow-wrap:anywhere}.sheet p{margin:2mm 0}.sheet th,.sheet td{padding:1mm;border:.3mm solid #94a9bf;text-align:center}
+.sheet table{table-layout:fixed}.sheet b{width:39mm;display:inline-block;white-space:nowrap;font-weight:500;margin:0 1mm}
+.sheet .pieces{text-align:left}.sheet .line{margin-top:4mm}
+#book{max-height:380px;overflow:auto;font-size:14px}
+#book td{text-align:left}#book th{min-width:4em}#book b{display:inline-block;margin-right:8px}
+#book thead{position:sticky;top:0}
+summary,nav a{display:inline-flex;align-items:center;min-height:44px;margin-right:10px}
+details summary{color:#1751ad;font-weight:bold}
+@media(max-width:800px){body{padding:0}.preview{order:0}.tool{gap:0}.card{margin:12px 0}h1{margin-top:12px}}
+p{text-wrap:pretty}
+.sheet .dist :is(td,th){font-size:4.1mm;line-height:1.15;padding:.35mm .55mm;text-align:right;white-space:nowrap}
+.sheet .dist tr>:nth-child(2){text-align:left;white-space:normal}
+.sheet .dist th{font-size:3.8mm}.sheet .dist td.long{font-size:3.1mm;padding-inline:.2mm}.sheet .dist.big td{font-size:5.6mm;padding-inline:1mm}.sheet .dist.big th{font-size:4.2mm}.sheet .dist.big td.long{font-size:4.6mm}
+.sheet .dist tr>:last-child{text-align:center}
+.sheet .bank tr>:nth-child(n+2),#book .bank td,#book table:not(.bank) td{text-align:right}
+@page{size:A4 landscape;margin:9mm}
+@media print{body{background:white}body>*:not(#paper){display:none!important}#paper{display:block}.sheet{break-after:page;break-inside:avoid}.sheet:last-child{break-after:auto}}
+</style></head><body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>名前と金額を貼ると、</span><span>封筒ごとに必要な</span><span>札と硬貨の</span><span>枚数が分かる。</span></h1>
+<p>銀行で用意する枚数も分かります。集金には「おつりの用意」を選べます。</p>
+<ul class="chips"><li>無料</li><li>登録不要</li><li>200人まで</li><li>A4横</li></ul>
+<div class="tool" data-entry="/go/t024/">
+<section class="card" id="form"><h2>現金の使い方</h2>
+<div class="pick"><label><input name="use" type="radio" checked id="give"><span>渡す</span></label><label><input name="use" type="radio" id="change"><span>おつりの用意</span></label></div>
+<div id="pay"><label class="f">名前と金額の2列を貼る<textarea id="names" rows="4" spellcheck="false" autocomplete="off"></textarea></label>
+<p class="hint">1行に1人、名前は28字まで。タブ、カンマ、空白で区切ります。入力は端末内で処理します。</p></div>
+<div id="shop" hidden>
+<div class="two"><label>最低額（円）<input type="text" id="low" value="650" inputmode="numeric"></label><label>最高額（任意）<input type="text" id="high" inputmode="numeric" placeholder="幅がある時"></label>
+<label>値段の刻み<select id="step"><option value="1">1円</option><option value="10">10円</option><option value="50">50円</option><option value="100">100円</option></select></label>
+<label>人数<input id="people" type="text" inputmode="numeric" value="20"></label>
+<label>預かる額<select id="paid"><option value="1000">千円</option><option value="5000">五千円</option><option value="10000">一万円</option></select></label></div>
+<p class="hint">全員から同じ額を預かります。最低額と最高額を入れると、両方を割り切れる最大の刻みを選びます。お店の値段に合わせて変更できます。<a href="#method">計算方法</a></p></div>
+<details class="more"><summary>使うお札と硬貨を変える</summary>
+<div class="pick" id="bills"></div>
+<label>500円玉の上限（全員の合計）<input type="text" id="cap" inputmode="numeric" placeholder="空欄なら制限なし"></label>
+<label class="check"><input type="checkbox" id="ones" checked>1円玉を使う</label>
+<p class="hint">大きい金種から順に使います。500円玉は表の上から割り当て、足りない分は100円玉に替えます。</p></details>
+<label class="f">用意する日（任意）<input type="date" id="day"></label>
+<p role="status" id="notice"></p></section>
+<section class="card preview"><h2>できあがり</h2><p id="tip" role="status"></p>
+<div id="mini"><div id="frame"></div></div>
+<p id="warn"></p><div class="acts"><button class="main" id="xlsx">エクセルで保存</button><button id="print">A4で印刷</button><button id="next">次の紙を見る</button></div>
+<p id="msg" role="status"></p><div id="book" tabindex="0" role="region" aria-label="金種別の合計と配る順番"></div>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">経理用に封筒と両替表を印刷する道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">給与や返金の明細を読み込み、宛名入りの封筒と銀行に持っていく両替表をまとめて印刷できます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t024c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t024s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<nav aria-label="目次">目次　<a href="#how">使い方</a><a href="#care">間違えやすい所</a><a href="#faq">よくある質問</a></nav>
+<section class="card" id="how"><h2>金種表の作り方</h2>
+<ol><li>見本を選択して、名前と金額の2列を貼り付けます。見本はクリックすると全行を選べます。</li><li>使うお札を選びます。見本の先頭の5,000円は、五千円札を外すと千円札5枚に変わります。</li><li>両替表を銀行へ持って行き、配る表の順に封筒に入れて□に印を付けます。</li></ol>
+<h3 id="method">おつりはどのくらい用意する？</h3><p>650円の品を20人が千円札で買うと、1人に350円を返します。100円玉60枚と50円玉20枚です。受け取ったお金は使い回しません。</p>
+<p>幅を指定すると、選んだ刻みで最低額から最高額までの値段を試し、金種ごとに最も多い枚数に人数を掛けます。別々の値段で必要な枚数を合わせるため、実際に返す総額より多めになります。500円玉の上限を超えた分は1枚につき100円玉を5枚足します。</p></section>
+<section class="card" id="care"><h2>間違えやすい所</h2><p>5,000円ずつ2人に渡すとき、合計は1万円でも必要なのは五千円札2枚です。両替表では封筒ごとに数えてから足します。手数料は銀行で確認できます。</p>
+<p>名前欄が「合計」「小計」などで終わる行は集計から外します。カンマ区切りで桁区切りも使う場合は、金額を「"12,300"」のように引用符で囲んでください。負の額、小数は使えません。1人0〜999,999円です。おつりは1〜200人分で、預かる額までの値段を指定できます。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>同じ名前が2行あるときは？</h3><p>別々の封筒として、貼った順に並べます。「さん」の有無にかかわらず同じ名前があればお知らせします。</p>
+<h3>エクセルで金額を直せますか？</h3><p>「配る表」のB列に整数を入れると、枚数と合計が変わります。おつりの目安は保存時の値です。値段を変えるときはこのページで計算し直してください。</p>
+<h3>入力した名前や金額は残りますか？</h3><p>外へ送りません。ページを閉じると入力は消えます。必要な表は先に保存してください。</p></section>
+<p class="hint" style="margin-top:20px">作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p>
+</main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷のどれかをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='cash-count';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const D=[10000,5000,2000,1000,500,100,50,10,5,1],fmt=n=>n.toLocaleString('ja-JP'),yen=n=>fmt(n)+'円',sum=a=>a.reduce((x,y)=>x+y,0),amount=a=>sum(a.map((v,i)=>v*D[i]));
+const sample='佐藤\t5,000\n鈴木\t5,000\n高橋\t12,300\n田中\t8,750\n伊藤\t3,580\n渡辺\t6,045\n加藤\t2,198\n小林\t9,500';
+function number(raw,label,max=999999){
+ const v=raw.normalize('NFKC').trim();
+ if(!v)throw Error(label+'を入れてください。');
+ if(!/^(?:¥\s*)?(?:\d+|\d{1,3}(?:,\d{3})+)\s*円?$/.test(v)||label.includes('枚')&&/[¥円]/.test(v)||label==='人数'&&/[¥円]/.test(v))throw Error(label+'は負の額や小数を使わず、整数で入れてください。');
+ const n=+v.replace(/[¥,円\s]/g,'');
+ if(n>max)throw Error(label+'は'+fmt(max)+'以下にしてください。');
+ return n
+}
+function cells(text){
+ const rows=[];let line=1,start=1,row=[],value='',quoted=false,closed=false;
+ text=text.replace(/\r\n?/g,'\n').replace(/[ 　]+$/gm,'').replace(/([0-9０-９])[ 　]+(?=円)/g,'$1').replace(/([¥￥])[ 　]+(?=[0-9０-９])/g,'$1');
+ const sep=text.includes('\t')||/^[^,\n]+[ 　:：¥￥][0-9０-９]{1,3}(?:,[0-9０-９]{3})+円?$/m.test(text)?'\t':',';
+ for(const ch of text+'\n'){
+  if(quoted){if(ch==='"'){quoted=false;closed=true}else value+=ch}
+  else if(ch===sep||ch==='\n'){
+   row.push(value.trim());value='';closed=false;
+   if(ch==='\n'){if(row.some(Boolean))rows.push([start,row]);row=[];start=line+1}
+  }else if(ch==='"'&&(closed||!value)){if(closed)value+='"';quoted=true;closed=false}
+  else if(closed||ch==='"')throw Error(start+'行目の引用符を確認してください。');
+  else value+=ch;
+  if(ch==='\n')line++
+ }
+ if(quoted)throw Error(start+'行目の引用符を閉じてください。');
+ const used=new Set();
+ for(const [,row] of rows)row.forEach((v,i)=>{if(v)used.add(i)});
+ return rows.map(([line,row])=>{
+  const a=row.filter((_,i)=>used.has(i));
+  while(a.length>1&&!a.at(-1))a.pop();
+  if(a.length===1){
+   const m=a[0].match(/^(.+?)(?:[ 　]+|[:：][ 　]*|(?=[¥￥]))([¥￥]?[0-9０-９,，]+円?)$/);
+   if(m)return [line,[m[1].replace(/[ 　:：]+$/,''),m[2]],true]
+  }
+  if(sep===','&&a.length===2&&/[0-9０-９]$/.test(a[0])&&/^[0-9０-９]{3}円?$/.test(a[1]))throw Error(line+'行目は、名前と金額の間に空白かタブを入れてください。');
+  return [line,a]
+ })
+}
+function parse(text,notes){
+ const rows=cells(text),norm=v=>v.normalize('NFKC').trim();
+ let serial=1,numbered=false;
+ const out=[],head=/^(?:(?:生徒|児童|参加者|社員|担当者|受講者)?(?:お?名前|氏名|名)|参加者|番号|no\.?|学年|ふりがな|フリガナ|金額(?:\(円\))?|支払額|額|謝礼|担当|時間\(分\)|内容|分数|せりふ|台本|セリフ)$/i;
+ for(const [line,a,spaced] of rows){
+  const tag=line+'行目',first=norm(a[0]),last=norm(a.at(-1));
+  if(a.length===1&&(/^\d+[.)]?$/.test(first)||first==='休憩')){
+   if(parseInt(first)===serial)serial++;
+   continue
+  }
+  if(a.length>=3&&/^\d+$/.test(first)&&a[1]&&!/^\d+$/.test(norm(a[1]))){
+   if(+first===serial||numbered)a.shift();
+   else a.splice(0,2,a[0]+' '+a[1]);
+   serial++
+  }
+  const key=norm(a[0]).replace(/\s/g,'').replace(/[:：]$|\(.*\)$/,'');
+  if(/^(?:(?!.*会計$).+計|合計金額|総額|合計額|合計\d+[人名]|total)$/i.test(key)){notes.push(tag+'の合計欄を外しました。');continue}
+  if(a.filter(Boolean).every(v=>head.test(norm(v)))||
+    (line===rows[0][0]&&a.length>=2&&/^[\p{L}]+(?:\(.+\))?$/u.test(last)&&!/^(?:未定|免除|不明|欠席|な[しい]|無し|無料|後日|[〇零一二三四五六七八九十百千万]+円?)$/.test(last)&&!(/^\d+$/.test(first))&&rows.some(([,r])=>/\d/.test(norm(r.at(-1)))))||
+    (line===rows[0][0]&&a.length===1&&rows.length>1&&/^(?:\d{1,2}月分?)?\D*[ 　]\D*(?:額|費|金|代|名|円|分|\(円\))$/.test(first))){
+   numbered=/^(社員番号|番号|no\.?)(?:$|[ 　])/i.test(first);
+   notes.push(tag+'の見出しを外しました。');continue
+  }
+  if(a.length===2&&/^\d+$/.test(first)&&+first===serial&&!/^[¥￥０-９0-9]/.test(a[1])){a.shift();serial++}
+  if(a.length>2)throw Error(tag+'は名前と金額の2列にしてください。桁区切りにはタブ区切りの表を使えます。');
+  if(!a[0])throw Error(tag+'に名前を入れてください。');
+  if(a.length===1&&!/[A-Za-z]/.test(a[0])&&a[0].split(/\s+/).length>2)throw Error(tag+'は1人ずつ改行し、右に金額を入れてください。');
+  const names=a.length===1?a[0].split(/[、，,]/):[a[0]];
+  for(let name of names){
+   const prefix=name.match(/^(?:[0-9０-９]+(?:[.．)）]|\s+)|[①-⑳])\s*/);
+   if(prefix&&(parseInt(norm(prefix[0]))===serial||numbered&&spaced)){name=name.slice(prefix[0].length);serial++}
+   name=name.trim();
+   if(spaced&&/[ 　][¥￥]?[0-9０-９][0-9０-９,，]*円?(?:[ 　、，,・／/]|$)/.test(name))throw Error(tag+'は1人ずつ改行し、名前と金額だけにしてください。');
+   if(!name||/^[ー─━=_＿-]+$/.test(name)||[...name].length>28||/[\x00-\x09\x0b-\x1f]/.test(name))throw Error(tag+'の名前は1〜28字にしてください。');
+   out.push({name,line,n:a[1]?number(a[1],tag+'の金額'):null})
+  }
+ }
+ if(out.length>200)throw Error('201人目からは表を分けてください。');
+ const names=out.map(r=>r.name.replace(/さん$/,'').trim());
+ if(new Set(names).size<names.length)notes.push('同じ名前も行ごとに分けました。');
+ return out
+}
+function split(n,on,cap,line){
+ const a=D.map((d,i)=>{const k=on[i]?Math.min(Math.floor(n/d),i===4?cap:Infinity):0;n-=k*d;return k});
+ if(n)throw Error(line+'は残り'+yen(n)+'を作れません。1円玉を使ってください。');
+ return a
+}
+function calc(rows,on,cap,shop){
+ const totals=D.map(()=>0);let money=0;
+ if(shop){
+  const {lo,hi,p,count,step}=shop;
+  if(![100,50,10,1].includes(step)||(hi-lo)%step)throw Error('最低額と最高額の差を割り切れる刻みを選んでください。');
+  if(!count||lo>hi||hi>p)throw Error('人数は1〜200人、値段は最低額、最高額、預かる額の順に同額か高くしてください。');
+  for(let price=lo;price<=hi;price+=step)split(p-price,on,Infinity,yen(price)+'のとき').forEach((v,j)=>totals[j]=Math.max(totals[j],v*count));
+  const extra=Math.max(0,totals[4]-cap);totals[4]-=extra;totals[5]+=extra*5;
+  money=lo===hi?(p-lo)*count:amount(totals)
+ }else for(const r of rows){
+  r.a=split(r.n,on,cap,r.line+'行目');cap-=r.a[4];money+=r.n;
+  r.a.forEach((v,j)=>totals[j]+=v);
+  if(amount(r.a)!==r.n)throw Error('内訳を確認してください。')
+ }
+ if(money!==amount(totals))throw Error('合計が一致しません。');
+ return {rows,totals,money,shop}
+}
+const shown=n=>n.endsWith('さん')?n:n+'さん';
+const pieces=a=>a.map((v,j)=>v?'<b>'+yen(D[j])+'×'+v+'</b>':'').join('')||'なし';
+function bank(s){
+ return '<table class="bank" style="--bank-height:'+Math.min(22,132/(1+s.totals.filter(Boolean).length))+'mm"><thead><tr><th>金種</th><th>枚数</th><th>金額</th></tr></thead><tbody>'+s.totals.map((v,i)=>v?'<tr><td>'+yen(D[i])+'</td><td>'+fmt(v)+'枚</td><td>'+yen(v*D[i])+'</td></tr>':'').join('')+'<tr><th>合計</th><th>'+fmt(sum(s.totals))+'枚</th><th>'+yen(s.money)+'</th></tr></tbody></table>'
+}
+function papers(s){
+ const label=s.title+'　'+s.date,groups=[];
+ const lines=s.rows.map((r,i)=>({r,i,name:X(shown(r.name).replace(/\n/g,' '))}));
+ const count=Math.ceil(lines.length/23),used=D.map((d,j)=>j).filter(j=>s.rows.some(r=>r.a[j]));
+ for(let i=0;i<count;i++){
+  groups.push(lines.slice(Math.ceil(i*lines.length/count),Math.ceil((i+1)*lines.length/count)))
+ }
+ const page=(i,t,c)=>'<section class="sheet"><h2>'+t+'　'+(i+1)+' / '+(groups.length+1)+'</h2><p>'+s.context+'</p>'+c+'<p class="line">担当　＿＿＿＿＿＿＿＿　　　確認　＿＿＿＿＿＿＿＿</p></section>';
+ return [page(0,label,bank(s)),...groups.map((g,i)=>page(i+1,(s.example?'見本　':'')+'配る表　'+s.date,
+ '<table class="dist'+(g.length<=12?' big':'')+'"><colgroup><col style="width:12mm"><col style="width:'+(g.length<=12?78:88)+'mm"><col style="width:'+(g.length<=12?31:23)+'mm">'+used.map(()=>'<col>').join('')+'<col style="width:10mm"></colgroup><thead><tr><th>順</th><th>名前</th><th>金額</th>'+used.map(j=>'<th>'+(D[j]>=1e4?'1万円':D[j]>=1e3?(D[j]>1e3?D[j]/1e3:'')+'千円':yen(D[j]))+'</th>').join('')+'<th>確認</th></tr></thead><tbody>'+
+ g.map(o=>'<tr style="height:'+Math.min(22,135/g.length)+'mm"><td>'+(o.i+1)+'</td><td'+([...shown(o.r.name)].length>(g.length<=12?13:21)?' class="long"':'')+'>'+o.name+'</td><td>'+yen(o.r.n)+'</td>'+used.map(j=>'<td>'+(o.r.a[j]?fmt(o.r.a[j]):'')+'</td>').join('')+'<td>□</td></tr>').join('')+'</tbody></table>'))]
+}
+function workbook(s){
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+breaks+'</worksheet>';
+ }
+
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const names=[s.shop?'おつりの目安':'配る表'],ids=[1],sheets=[];
+ const headings=s.shop?['金種','枚数','金額']:['名前','金額（円）',...D.map(yen),'枚数から復元','確認'];
+ let r=row(1,cell('A1',s.title+'　'+s.date+'　'+(s.shop?s.context:'B列に金額を入力　□は金額一致'),1),s.shop?78:32)+row(2,headings.map((v,i)=>cell(L[i]+2,v,11)).join(''),25);
+ const breaks=[];
+ if(s.shop){
+  s.totals.forEach((v,i)=>{const n=i+3;r+=row(n,cell('A'+n,D[i])+cell('B'+n,v)+cell('C'+n,v*D[i],13,'A'+n+'*B'+n),26)});
+  r+=row(13,cell('A13','合計',11)+cell('B13',sum(s.totals),11,'SUM(B3:B12)')+cell('C13',s.money,11,'SUM(C3:C12)'),26)
+ }else{
+  s.rows.forEach(({name,n:v,a},i)=>{
+   const n=i+3,b='B'+n;
+   if(i&&i%20===0)breaks.push(n-1);
+   let cells=cell('A'+n,shown(name),25)+cell(b,v,25),used=[];
+   D.forEach((d,j)=>{
+    let expr='INT(('+b+(used.length?'-'+used.join('-'):'')+')/'+d+')';
+    if(j===4&&isFinite(s.cap))expr='MIN('+expr+',MAX(0,'+s.cap+(i?'-SUM(G3:G'+(n-1)+')':'')+'))';
+    cells+=cell(L[j+2]+n,a[j],13,s.on[j]?expr:'0');used.push(L[j+2]+n+'*'+d)
+   });
+   r+=row(n,cells+cell('M'+n,v,13,used.join('+'))+cell('N'+n,'□',13,'IF(AND(ISNUMBER('+b+'),'+b+'>=0,'+b+'<=999999,'+b+'=M'+n+'),"□","要確認")'),30)
+  });
+  const n=s.rows.length+3;
+  r+=row(n,cell('A'+n,'合計',11)+[s.money,...s.totals,s.money].map((v,j)=>cell(L[j+1]+n,v,11,'SUM('+L[j+1]+'3:'+L[j+1]+(n-1)+')')).join('')+cell('N'+n,'一致',11,'IF(COUNTIF(N3:N'+(n-1)+',"□")='+(n-3)+',"一致","要確認")'),27)
+ }
+ const br=breaks.length?'<rowBreaks count="'+breaks.length+'" manualBreakCount="'+breaks.length+'">'+breaks.map(i=>'<brk id="'+i+'" max="16383" man="1"/>').join('')+'</rowBreaks>':'';
+ sheets.push(sheet(r,s.shop?[36,34,36]:[42,19,...D.map(()=>12),18,12],'<mergeCells count="1"><mergeCell ref="A1:'+(s.shop?'C':'N')+'1"/></mergeCells>',true,br));
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' shrinkToFit="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="2"><numFmt numFmtId="164" formatCode="d"/><numFmt numFmtId="165" formatCode="d(ddd)"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="26">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',fit)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',fit)+
+    '</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$2,\''+n+'\'!$A:$A'+'</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rId99" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+
+const $=id=>document.getElementById(id);
+let editedDay=false,lastRange="",current=null,preview=[],index=0,roster=[],usedShop=false;
+const then=new Date();then.setDate(then.getDate()+28+(6-then.getDay()+7)%7);
+const initial=[then.getFullYear(),String(then.getMonth()+1).padStart(2,'0'),String(then.getDate()).padStart(2,'0')].join('-');
+$('day').value=initial;$('names').value=sample;
+$('names').onfocus=()=>{if($('names').value===sample)$('names').select()};
+$('names').onclick=()=>{if($('names').value===sample)$('names').select()};
+$('bills').innerHTML=D.slice(0,4).map((d,i)=>'<label><input id="bill'+i+'" type="checkbox" '+(i===2?'':'checked')+'><span>'+yen(d)+'</span></label>').join('');
+function resize(){
+ const box=$('frame'),page=box.firstElementChild;
+ if(!page)return;
+ const k=box.clientWidth/page.offsetWidth;page.style.transform='scale('+k+')';box.style.height=Math.ceil(page.offsetHeight*k)+'px'
+}
+function show(){
+ $('frame').innerHTML=preview[index]||'';resize();
+ $('next').disabled=preview.length<2;$('next').textContent=index===preview.length-1?'最初の紙へ':'次の紙を見る'
+}
+function update(){
+ current=null;roster=[];index=0;preview=[];
+ const change=$('change').checked,notes=[];
+ if(!change&&$('names').value!==sample&&$('day').value===initial&&!editedDay)$('day').value='';
+ $('pay').hidden=change;$('shop').hidden=!change;
+ $('msg').textContent=$('warn').textContent=$('book').innerHTML=$('tip').textContent='';
+ try{
+  let shop=null,rows=[];
+  if(change){
+   const lo=number($('low').value,'値段',10000),hi=$('high').value.trim()?number($('high').value,'最高額',10000):lo;
+   const range=lo+'-'+hi;
+   if(range!==lastRange)$('step').value=String([100,50,10,1].find(n=>lo%n===0&&hi%n===0));
+   lastRange=range;
+   shop={lo,hi,step:+$('step').value,count:number($('people').value,'人数',200),p:+$('paid').value}
+  }else{
+   rows=parse($('names').value,notes);roster=rows.map(r=>r.name);
+   if(!rows.length)throw Error('名前と金額を2列で貼ってください。');
+   const missing=rows.find(r=>r.n===null);
+   if(missing)throw Error(missing.line+'行目の名前の右に金額を入れてください。')
+  }
+  const on=D.map((d,i)=>i<4?$('bill'+i).checked:i===9?$('ones').checked:true),cap=$('cap').value.trim()?number($('cap').value,'500円玉の枚数',400000):Infinity;
+  
+  const s=calc(rows,on,cap,shop),dt=$('day').valueAsDate;
+  if($('day').value&&(!dt||dt.getUTCFullYear()>9999))throw Error('用意する日を入れてください。');
+  const date=!$('day').value?'日付　　年　月　日':dt.getUTCFullYear()+'年'+(dt.getUTCMonth()+1)+'月'+dt.getUTCDate()+'日（'+'日月火水木金土'[dt.getUTCDay()]+'）';
+  const example=change?!usedShop:$('names').value===sample,title=(example?'見本　':'')+(change?'おつりの目安':'両替表');
+  const context=shop?yen(shop.lo)+(shop.lo===shop.hi?'':'〜'+yen(shop.hi))+'・'+shop.count+'人・1人'+yen(shop.p)+'を預かる'+(shop.lo===shop.hi?'':'・'+yen(shop.step)+'刻み')+'。返す総額は多くても'+yen((shop.p-shop.lo)*shop.count)+(shop.lo===shop.hi?'':'。どの値段にも返せるように多めに用意します'):rows.length+'人分　'+yen(s.money)+'　枚数から計算した金額と一致';
+  Object.assign(s,{on,cap,date,example,title,context});
+  preview=papers(s);current=s;
+  $('tip').textContent=title+'　準備する額 '+yen(s.money)+'（'+fmt(sum(s.totals))+'枚）';
+  $('warn').textContent=(!example&&$('day').value===initial?'用意する日は見本のままです。':'')+date+'　全'+preview.length+'枚';
+  $('book').innerHTML='<p>'+context+'</p>'+bank(s)+(shop?'':'<h3>配る表</h3><table><thead><tr><th>順・名前</th><th>金額と枚数</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><th>'+(i+1)+' '+X(shown(r.name))+'</th><td>'+yen(r.n)+'<br>'+pieces(r.a)+' □</td></tr>').join('')+'</tbody></table>')
+ }catch(e){notes.push(e.message)}
+ $('notice').textContent=notes.join(' ');$('mini').hidden=!current;
+ $('print').disabled=$('xlsx').disabled=!current;show();printView()
+}
+function printView(){$('paper').innerHTML=current?preview.join(''):X($('notice').textContent)}
+addEventListener('beforeprint',printView);addEventListener('resize',resize);
+$('form').oninput=e=>{
+ if(e.target===$('day'))editedDay=true;
+ if($('shop').contains(e.target))usedShop=true;
+ dispatchEvent(new Event('tool-start'));update()
+};
+$('next').onclick=()=>{index=(index+1)%preview.length;show()};
+$('print').onclick=()=>{if(current){dispatchEvent(new Event('tool-export'));window.print()}};
+$('xlsx').onclick=()=>{
+ if(!current)return;
+ const a=document.createElement('a');a.href=URL.createObjectURL(workbook(current));a.download=current.title+'.xlsx';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);dispatchEvent(new Event('tool-export'));$('msg').textContent='保存先で「'+a.download+'」を確認してください。'
+};
+update();
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
