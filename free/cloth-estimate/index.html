@@ -1,0 +1,640 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【何メートル必要？】クロスの平米から92cm巾の長さを計算</title><meta name="description" content="部屋の寸法と窓やドアの大きさから、壁と天井に貼るクロスの平米を計算。面積から求めた長さと、柄や切りしろを含む割り付けを比べられます。30室までの内訳書をエクセルとA4で。無料・登録不要。">
+<link rel="canonical" href="https://chiero.jp/free/cloth-estimate/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="【何メートル必要？】クロスの平米から92cm巾の長さを計算">
+<meta property="og:description" content="必要な長さを2通りで比較。自分の単価で内訳書を作れます。">
+<meta property="og:url" content="https://chiero.jp/free/cloth-estimate/">
+<meta property="og:image" content="https://chiero.jp/free/cloth-estimate/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/cloth-estimate/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="クロスの平米計算と内訳書。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="【何メートル必要？】クロスの平米から92cm巾の長さを計算">
+<meta name="twitter:description" content="必要な長さを2通りで比較。自分の単価で内訳書を作れます。">
+<meta name="twitter:image" content="https://chiero.jp/free/cloth-estimate/og.jpg">
+<meta name="twitter:image:alt" content="クロスの平米計算と内訳書。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/cloth-estimate/#app","name":"クロスの平米計算と内訳書","url":"https://chiero.jp/free/cloth-estimate/","description":"部屋の寸法と窓やドアの大きさから、壁と天井に貼るクロスの平米を計算。面積から求めた長さと、柄や切りしろを含む割り付けを比べられます。30室までの内訳書をエクセルとA4で。無料・登録不要。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/cloth-estimate/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"クロスの平米計算と内訳書","item":"https://chiero.jp/free/cloth-estimate/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/cloth-estimate/#faq","mainEntity":[{"@type":"Question","name":"窓の面積はどれだけ引きますか？","acceptedAnswer":{"@type":"Answer","text":"部屋ごとに全体、半分、引かない、の3通りから選べます。窓を2枚入れるときは1枚の寸法と数を入れてください。"}},{"@type":"Question","name":"尺で測ったときは？","acceptedAnswer":{"@type":"Answer","text":"部屋の単位を尺にして数字だけを入れます。1尺を10/33mとして計算します。単位を替えると開口も含めて換算します。単位だけを訂正する場合は「数字はそのままで単位だけ替える」を選びます。"}},{"@type":"Question","name":"エクセルで採寸を直せますか？","acceptedAnswer":{"@type":"Answer","text":"各室のシートで寸法をメートルで直すと、内訳書の数量と金額も変わります。有効巾、切りしろ、柄の間隔、余りは内訳書の下で全室分をまとめて変更できます。"}},{"@type":"Question","name":"入力内容は保存されますか？","acceptedAnswer":{"@type":"Answer","text":"計算は端末内で行います。画面を閉じる前にエクセルを保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+summary,.go,nav a,#editLink{cursor:pointer;min-height:46px;padding:9px 0;color:#1751ad;font-weight:bold}
+nav a,.go,#editLink{display:inline-block;margin-right:12px}
+details{border-top:1px solid #ccd5e0;margin-top:12px}
+footer{padding:24px 0;font-size:14px}
+.tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#result{grid-column:2;grid-row:1}
+#inputs{grid-column:1;grid-row:1}
+@media(max-width:840px){.tool{display:block}}
+h1{max-width:22em;text-wrap:balance}
+h1 span{white-space:nowrap}@media(max-width:550px){h1 span{display:block}}
+input,select{max-width:100%}input[type=date]{min-inline-size:0}button{max-width:100%}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+.room{margin:14px 0;padding:10px;background:#f2f6fc;border-radius:10px}
+.metric{background:#16385e;color:white;padding:14px;border-radius:10px;margin-bottom:14px}
+.metric b{display:block;font-size:1.25em}
+#notice,.hint{color:#784100}
+#preview{container-type:inline-size;margin:14px 0;background:white;box-shadow:0 3px 18px #16385e24}
+.page{font-size:3.05cqw;line-height:1.45;padding:5cqw;min-height:141cqw;font-variant-numeric:tabular-nums}
+.page strong{display:block;font-size:1.35em;border-top:.35em solid #1751ad;padding:.5em 0}
+.page div{border-bottom:1px solid #a3b4c8;padding:.24em 0}
+table{width:100%;border-collapse:collapse;margin:1em 0}
+td,th{padding:.32em .15em;text-align:right;border-bottom:1px solid #a3b4c8}
+th{background:#eaf1fa}td:first-child,th:first-child{text-align:left}
+#paper{display:none}
+@page{size:A4 portrait;margin:9mm}
+@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}body>*{display:none!important}#paper{display:block!important}.page{font-size:6mm;padding:0;min-height:0}.page div{padding:.1em 0}.page{line-height:1.32}.page table{margin:.6em 0}.page td,.page th{padding:.22em .1em}.page strong{padding:.32em 0}}
+.letter{display:grid;grid-template-columns:43% 54%;gap:3%;align-items:center}
+.letter b,.letter span span{display:block;border-bottom:1px solid #59738f;padding:.15em 0}
+.letter b{font-size:1.15em;text-align:right;white-space:nowrap}.letter.long{display:block}.letter.long b{text-align:left;font-size:1em}.letter.long>span+span{display:flex;flex-wrap:wrap;gap:0 1em}
+.page .amount{font-size:1.6em;text-align:right;color:#16385e;border-width:.1em}
+.quantity{table-layout:fixed}
+.quantity th:first-child{width:19%}.quantity th:nth-child(2){width:29%}
+.quantity :is(td,th):nth-child(-n+2){text-align:left;text-wrap:balance;white-space:pre-line}
+.quantity tr{break-inside:avoid}
+.page+.page{break-before:page;border-top:1px solid #ccd5e0}
+.page{line-height:1.2}.page table{margin:.35em 0}.page td,.page th{padding:.12em .06em}
+.page strong{padding:.2em 0}.page div{padding:.08em 0}
+@media print{.page{width:192mm;line-height:1.15}.page+.page{border:0}.page table{margin:.25em 0}.page td,.page th{padding:.09em .05em}}
+#measure{display:block!important;visibility:hidden;position:fixed;left:-300mm;top:0;width:192mm;pointer-events:none}
+:is(#measure,#paper) .page{display:flow-root;width:192mm;font-size:6mm;line-height:1.15;padding:0;min-height:0;border:0}
+:is(#measure,#paper) .page table{margin:.25em 0}
+:is(#measure,#paper) .page :is(td,th){padding:.09em .05em}
+.quantity th:nth-last-child(-n+2){white-space:pre-line;text-wrap:balance}
+.quantity th:first-child{width:20%}.quantity th:nth-child(2){width:32%}
+.page .quantity th:nth-last-child(-n+2){overflow-wrap:normal;word-break:keep-all}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+#editLink::before{content:"← "}@media(max-width:840px){#editLink::before{content:"↓ "}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><b>無料・登録不要　｜　A4・エクセル</b>
+<h1><span>部屋の寸法から、</span><span>クロスの平米と長さを</span><span>計算し内訳書を作れます。</span></h1>
+<p>有効巾は92cmから変更できます。窓やドアの分を引いた面積と、巾ごとに切る場合の長さを比べられます。単価を入れると金額も出ます。</p>
+<div class="tool">
+<section class="card" id="result"><h2 id="t1">内訳書の仕上がり</h2>
+<div id="totals" class="metric"></div>
+<p id="notice" role="status"></p>
+<p role="status" id="undoBox" hidden><span id="undoText"></span>（<button id="undo" type="button">戻す</button>）</p>
+<button id="xlsx" class="main">エクセルで保存</button> <button id="print">A4で印刷</button>
+<a href="#inputs" id="editLink">寸法を入力する</a>
+
+<div id="preview"></div>
+<p>割り付けでは開口を引かず、端の細い部分にもクロスを1巾使うので、面積から求めた長さと差が出ます。</p>
+<div id="breakdown"></div></section>
+<section class="card" id="inputs"><h2 id="t2">部屋の寸法と単価</h2>
+<button id="fresh" class="main">見本を消して1室から入力</button>
+<p id="guide">見本の寸法を直すと、その部屋の寸法だけが残ります。</p>
+<details><summary>エクセルの表を貼る</summary>
+<label>部屋名・縦・横・高さの4列をコピーして貼り付けます。<textarea id="roomTable" rows="5" style="display:block;width:100%;font:inherit" placeholder="部屋名　縦　横　高さ"></textarea></label>
+<p>単位がなければmとして読みます。cm・mm・尺は数字の後か見出しに付けてください。見本は入れ替え、入力済みの部屋には追加します。</p>
+<button id="importRooms">表の部屋を取り込む</button><p id="pasteNote" role="status"></p></details>
+<label class="f">単位を替えるとき<select id="conversion"><option>寸法を換算する</option><option>数字はそのままで単位だけ替える</option></select></label><div id="rooms"></div><button id="add">＋ 部屋を追加</button>（30室まで）
+<h3>クロスの寸法と余り</h3><div id="settings"></div>
+<p>入力例　上下に5cmずつ足すなら切りしろは0.1、柄が64cmごとなら間隔は0.64、余りを5%取るなら5と入力します。余りは長さにだけ加えます。</p>
+<h3>内訳と単価（円）</h3><p>壁と天井はm²単価だけを入力できます。単価が空の項目は合計に含みません。</p>
+<div id="charges"></div><details><summary>ほかの項目を足す</summary><div id="extras"></div></details><div id="options"></div>
+<details><summary>宛名・工事名・日付など（任意）</summary><div id="meta"></div></details>
+<p id="help" role="status"></p><a class="go" href="#result">内訳書を確認して保存 ↑</a>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">内装工事の見積もりに使う道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">現場で測った寸法と自社の単価表から、いつもの書式で内訳書を出せるようにします。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t028c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t028s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<section class="card"><h2>目次</h2><nav><a href="#use">使い方</a><a href="#math">計算式と注意点</a><a href="#faq">よくある質問</a></nav>
+<h2 id="use">使い方</h2><ol><li>単位を選び、部屋の縦・横・高さを入れます。</li><li>窓やドアの寸法と数を入れ、開口をどれだけ引くか選びます。</li><li>平米単価などを入れ、内訳書を印刷するかエクセルで保存します。</li></ol>
+<h2 id="math">間違えやすい所と計算式</h2>
+<p>壁の平米＝（縦＋横）×2×高さ−開口の合計面積×引く割合。壁の一部やL字の部屋は、貼る壁の長さの合計に高さを掛けます。天井は縦×横です。傾いた天井は対象の外です。</p>
+<p>面積から求める長さ＝（壁＋天井の平米）÷有効巾。割り付けは壁の合計長さ÷有効巾を整数に切り上げ、各巾に高さ＋切りしろを使います。天井は横を巾で割り、縦に沿って貼ります。柄がある場合は1枚の長さを柄の繰り返しの倍数に切り上げます。どちらの長さにも最後に余りを足します。</p>
+<p><b>例　幅3m、高さ2.4mの壁に92cm巾を貼るとき</b><br>開口・切りしろ・柄・余りがなければ、7.2m²÷0.92mで約7.83m。割り付けでは4巾×2.4mで9.6mです。</p>
+<p>内訳書の数量は項目ごとに合計して小数第2位まで四捨五入します。金額は数量×単価です。各行の金額と消費税の1円未満を選んだ方法で処理します。最後の数量は現場で測って確かめてください。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>窓の面積はどれだけ引きますか？</h3><p>部屋ごとに全体、半分、引かない、の3通りから選べます。窓を2枚入れるときは1枚の寸法と数を入れてください。</p>
+<h3>尺で測ったときは？</h3><p>部屋の単位を尺にして数字だけを入れます。1尺を10/33mとして計算します。単位を替えると開口も含めて換算します。単位だけを訂正する場合は「数字はそのままで単位だけ替える」を選びます。</p>
+<h3>エクセルで採寸を直せますか？</h3><p>各室のシートで寸法をメートルで直すと、内訳書の数量と金額も変わります。有効巾、切りしろ、柄の間隔、余りは内訳書の下で全室分をまとめて変更できます。</p>
+<h3>入力内容は保存されますか？</h3><p>計算は端末内で行います。画面を閉じる前にエクセルを保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></main>
+<footer>入力した内容は送信しません。使い始めた事と、保存か印刷をした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a></footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='cloth-estimate';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const $=id=>document.getElementById(id),round=n=>Math.round((n+1e-9)*100)/100,ceil=n=>Math.ceil(n-1e-10)
+const items=['壁','天井','巾木','下地の直し','はがし','処分','諸経費'],units=['m²','m²','m','m²','m²','式','式'],meta=['宛名','工事名','日付','有効期限','会社名']
+const room=(name='',v='',w='',h='',holes=[])=>({name,v,w,h,holes,u:'m',mode:'四方',roof:'貼る',len:'',off:'引く'})
+const blank=()=>({rooms:[room()],q5:1,q6:1,width:0.92,cut:0,repeat:0,loss:0,tax:'税抜で出す',rule:'切り捨て'})
+function sampleDate(){
+ const now=new Date()
+ return new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()+27-now.getDay())).toISOString().slice(0,10)
+}
+function demo(){
+ const d=blank(),door=()=>({kind:'ドア',x:.8,y:2,num:1})
+ d.rooms=[room('6畳',3.6,2.7,2.4,[door(),{kind:'窓',x:1.6,y:1.2,num:1}]),room('LDK',5,4,2.4,[{kind:'窓',x:1.8,y:2,num:2}]),room('廊下',4,.9,2.4,[door()]),room('トイレ',1.6,.9,2.4,[door()])]
+ return {...d,example:true,p0:100,p1:100,m1:'クロス張り替え',m2:sampleDate()}
+}
+function number(a,label,max,min=0,int=false){
+ const t=String(a??'').normalize('NFKC').trim()
+ if(!t)throw Error(label+'を入れてください。')
+ if(!/^\d+(\.\d{1,8})?$/.test(t)||int&&!Number.isInteger(+t))throw Error(label+'の「'+t.slice(0,16)+'」は読めません。'+(int?'整数':'数字（小数8桁まで）')+'だけで入れてください。')
+ if(+t<min||+t>max)throw Error(label+'は'+min+'〜'+max+'で入れてください。')
+ return +t
+}
+function dateJP(s){
+ const d=new Date(s+'T00:00:00Z')
+ if(!/^\d{4}-\d\d-\d\d$/.test(s)||isNaN(d)||d.toISOString().slice(0,10)!==s)throw Error('日付を確認してください。')
+ return d.getUTCFullYear()+'年'+(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日（'+'日月火水木金土'[d.getUTCDay()]+'）'
+}
+function recipient(value){
+ const name=value.trim()
+ return /(?:御中|殿|先生)$/.test(name)?name:name.replace(/(?:さん|様)$/,'').trimEnd()+' 様'
+}
+function calculate(d){
+ if(!d.rooms.length||d.rooms.length>30)throw Error('部屋を1〜30室にしてください。')
+ const b=number(d.width,'有効巾',5,.01),c=number(d.cut,'切りしろ',5),r=number(d.repeat,'柄の繰り返し',10),q=number(d.loss,'余り',100),k=1+q/100
+ const rooms=d.rooms.map((a,i)=>{
+ const tag=(i+1)+'室目の',scale={m:1,cm:.01,mm:.001,尺:10/33}[a.u]
+ function dim(x,n,max=100){
+ const v=number(x,tag+n,1000000,.000001)*scale
+ if(v>max+1e-9)throw Error(tag+n+x+a.u+'は大きすぎます。単位を確認してください（上限'+max+'m）。')
+ return v
+ }
+ const rect=a.mode==='四方',roof=a.roof==='貼る'
+ if(a.roof==='傾斜')throw Error(tag+'傾いた天井は対象の外です。「貼らない」を選んでください。')
+ const v=rect||roof?dim(a.v,'縦'):0,w=rect||roof?dim(a.w,'横'):0,h=dim(a.h,'高さ',15),l=rect?2*(v+w):dim(a.len,'壁の長さ',200)
+ if(h<1-1e-9&&rect)throw Error(tag+'高さが1m未満です。単位と寸法を確認してください。壁の一部なら「貼る壁」で合計長さを選べます。')
+ const holes=a.holes.map((o,j)=>{
+ const key='開口'+(j+1)+'の',x=dim(o.x,key+'幅'),y=dim(o.y,key+'高さ'),n=number(o.num,tag+key+'数',100,1,true)
+ if(y>h+1e-9||x>l+1e-9)throw Error(tag+key+'寸法が壁を超えます。幅と高さを確認してください。')
+ return {x,y,n,kind:o.kind,area:x*y*n}
+ })
+ const open=holes.reduce((s,o)=>s+o.area,0),off={'引く':1,'半分だけ引く':.5,'引かない':0}[a.off]
+ if(open>l*h+1e-9)throw Error(tag+'開口が壁より大きいので、寸法と数を確認してください。')
+ const wall=Math.max(0,l*h-open*off),top=roof?v*w:0,strip=z=>r?ceil((z+c)/r)*r:z+c
+ return {name:a.name||'部屋'+(i+1),rect,roof,v,w,h,l,holes,open,off,wall,top,area:(wall+top)/b*k,layout:(ceil(l/b)*strip(h)+(roof?ceil(w/b)*strip(v):0))*k}
+ })
+ const sum=x=>rooms.reduce((s,o)=>s+o[x],0),wall=round(sum('wall')),top=round(sum('top')),area=round(sum('area')),layout=round(sum('layout'))
+ const fn=d.rule==='四捨五入'?'ROUND':'ROUNDDOWN',yen=n=>fn==='ROUND'?Math.round(n+1e-7):Math.floor(n+1e-7)
+ if((wall===0&&sum('wall')>1e-8)||(top===0&&sum('top')>1e-8))throw Error('面積が0.01m²未満です。部屋の単位と寸法を確認してください。')
+ const lines=items.map((name,i)=>{
+ const price=String(d['p'+i]??'').trim(),num=String(d['q'+i]??'').trim()
+ const qty=i===0?wall:i===1?top:num||price?number(num,name+'の数量',99999):''
+ if(i>1&&qty!==''&&round(qty)!==qty)throw Error(name+'の数量は小数第2位までで入れてください。')
+ const p=price?number(price,name+'の単価',9999999,0,true):''
+ return {name,qty,p,unit:units[i],cost:p===''?'':yen(qty*p)}
+ })
+ const priced=lines.some(o=>o.p!==''),sub=lines.reduce((s,o)=>s+Number(o.cost),0),tax=d.tax==='10%を足す'?yen(sub/10):0
+ if(sub+tax>999999999)throw Error('金額が9桁を超えます。数量と単価を確認してください。')
+ if(d.m2&&d.m3&&d.m2>d.m3)throw Error('有効期限は内訳書の日付以降にしてください。')
+ const info=meta.map((n,i)=>d['m'+i]?.trim()?n+'　'+(i===2||i===3?dateJP(d['m'+i]):i===0?recipient(d.m0):d['m'+i]):'')
+ return {title:(isSample(d)?'見本　':'')+'クロス工事 内訳書',info,rooms,lines,wall,top,area,layout,b,c,r,q,fn,sub,tax,total:sub+tax,priced,add:d.tax==='10%を足す',example:d.example,sampleRooms:d.sampleRooms}
+}
+function conditions(s){
+ return '有効巾 '+s.b+' m　柄の間隔 '+s.r+' m　'+(!s.c&&!s.q?'切りしろ0・余り0で計算':'切りしろ '+s.c+' m・余り '+s.q+'%で計算')
+}
+function workbook(s){
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane xSplit="1" ySplit="'+(widths[0]===26?7:1)+'" topLeftCell="B'+(widths[0]===26?8:2)+'" activePane="bottomRight" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+breaks+'</worksheet>';
+ }
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const names=['内訳書',...s.rooms.map((_,i)=>'部屋'+(i+1))],ids=names.map((_,i)=>i+1)
+ const line=(n,arr,style=13)=>row(n,arr.map((o,i)=>Array.isArray(o)?cell(L[i]+n,o[0],o[2]||13,o[1]):cell(L[i]+n,o,style)).join(''),26)
+ const sheets=s.rooms.map((a,i)=>{
+ const pair=(n,label,v,f)=>line(n,[label,[v,f,n>=12?26:f?3:13]])
+ const cut=z=>'IF(B10=0,'+z+'+B9,ROUNDUP(ROUND(('+z+'+B9)/B10,10),0)*B10)'
+ const count=z=>'ROUNDUP(ROUND('+z+'/B8,10),0)'
+ let t=top([a.name,'寸法はm','白い欄で寸法を修正','数','面積（m²）'])
+ t+=pair(2,'縦',a.v)+pair(3,'横',a.w)+pair(4,'高さ',a.h)+pair(5,'貼る壁の長さ',a.l,a.rect?'2*(B2+B3)':'')
+ t+=pair(6,'天井あり＝1',+a.roof)+pair(7,'開口を引く割合',a.off)+['有効巾','切りしろ','柄の繰り返し','余り（%）'].map((label,j)=>pair(8+j,label,[s.b,s.c,s.r,s.q][j],"'内訳書'!$B$"+(22+j))).join('')
+ t+=pair(12,'開口合計（m²）',a.open,a.holes.length?'SUM(E18:E'+(17+a.holes.length)+')':'0')
+ t+=pair(13,'壁（m²）',a.wall,'IF(OR(B4<=0,B5<=0,B12>B4*B5+0.000000001),NA(),MAX(0,B4*B5-B12*B7))')
+ t+=pair(14,'天井（m²）',a.top,'B2*B3*B6')
+ t+=pair(15,'面積から（m）',a.area,'(B13+B14)/B8*(1+B11/100)')
+ t+=pair(16,'割り付け（m）',a.layout,'('+count('B5')+'*'+cut('B4')+'+B6*'+count('B3')+'*'+cut('B2')+')*(1+B11/100)')
+ t+=line(17,['開口','幅','高さ','数','面積（m²）'],11)
+ a.holes.forEach((o,j)=>{const n=j+18;t+=line(n,[o.kind,o.x,o.y,o.n,[o.area,'IF(OR(B'+n+'>B5,C'+n+'>B4),NA(),B'+n+'*C'+n+'*D'+n+')',3]])})
+ return sheet(t,[32,20,25,12,18])
+ })
+ const sum=n=>'ROUND(SUM('+s.rooms.map((_,i)=>"'部屋"+(i+1)+"'!B"+n).join(',')+'),2)'
+ let t=row(1,cell('A1',s.title,1),36)
+ s.info.forEach((v,i)=>t+=row(i+2,cell('A'+(i+2),v||meta[i],24),24))
+ t+=line(7,['項目','数量','単位',s.example?'例の単価（円）':'単価（円）','金額（円）'],11)
+ s.lines.forEach((o,i)=>{
+ const n=i+8
+ t+=line(n,[o.name,i<2?[o.qty,sum(i+13),3]:o.qty,o.unit,o.p,[o.cost,'IF(OR(B'+n+'="",D'+n+'=""),"",'+s.fn+'(ROUND(B'+n+'*D'+n+',6),0))',3]])
+ })
+ t+=line(15,['小計','','','',[s.sub,'SUM(E8:E14)']])
+ if(s.add)t+=line(16,['消費税 10%','','','',[s.tax,s.fn+'(E15/10,0)']])
+ t+=line(17,[s.add?'税込合計':'税抜合計','','','',[s.total,s.add?'E15+E16':'E15',3]])
+ t+=line(18,['面積から（m）',[s.area,sum(15)]])+line(19,['割り付け（m）',[s.layout,sum(16)]])
+ t+=row(20,cell('A20',s.example?'見本の単価は計算例です。相場を示すものではありません。':'単価が空の項目は合計に含みません。',24),26)
+ t+=line(21,['全室の設定','入力値'],11)
+ ;['有効巾（m）','切りしろ（m）','柄の間隔（m）','余り（%）'].forEach((label,j)=>t+=line(22+j,[label,[s.b,s.c,s.r,s.q][j]]))
+ t+=row(26,cell('A26',conditions(s),24,'"有効巾 "&B22&" m　柄の間隔 "&B24&" m　"&IF(AND(B23=0,B25=0),"切りしろ0・余り0で計算","切りしろ "&B23&" m・余り "&B25&"%で計算")'),26)
+ sheets.unshift(sheet(t,[26,16,10,20,20],'<mergeCells count="8">'+[1,2,3,4,5,6,20,26].map(n=>'<mergeCell ref="A'+n+':E'+n+'"/>').join('')+'</mergeCells>'))
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' shrinkToFit="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="3"><numFmt numFmtId="164" formatCode="d"/><numFmt numFmtId="165" formatCode="d(ddd)"/><numFmt numFmtId="166" formatCode="0.00"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="27">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',fit)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',fit)+
+    xf(166,3,3,1,'center','center')+'</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$'+(i?1:7)+',\''+n+'\'!$A:$A</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rId99" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+let state=demo(),current,backup
+const isSample=d=>Boolean(d.example||d.sampleRooms)
+const getObj=path=>path.split('.').slice(0,-1).reduce((o,k)=>o[k],state)
+function field(path,label,type='num',limit=18){
+ const example=state.example&&['p0','p1','m1','m2'].includes(path),v=example?'':getObj(path)[path.split('.').at(-1)]??'',attr=' data-path="'+path+'" id="ce_'+path.replaceAll('.','_')+'"'
+ if(path.endsWith('.name')&&/[\r\n]/.test(v))return '<label>'+label+'<textarea style="width:100%;font:inherit;min-height:46px" maxlength="16"'+attr+'>'+X(v)+'</textarea></label>'
+ return '<label>'+label+(Array.isArray(type)?'<select'+attr+'>'+type.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select>':'<input autocomplete="off" type="'+(type==='date'?'date':'text')+'"'+(type==='num'?' inputmode="decimal"':' maxlength="'+limit+'"')+attr+(example?' placeholder="'+(path.startsWith("p")?"例 100":"見本のみ")+'"':'')+' value="'+X(v)+'">')+'</label>'
+}
+const two=(...a)=>'<div class="two">'+a.join('')+'</div>'
+function draw(){
+ $('fresh').hidden=!isSample(state)
+ $('guide').textContent=isSample(state)?'見本の寸法を直すと、その部屋の寸法だけが残ります。':'各室の寸法と開口を確認してください。'
+ const opened=new Set([...document.querySelectorAll('#rooms details[open]')].map(e=>e.id))
+ $('rooms').innerHTML=state.rooms.map((a,i)=>{
+ const f=(k,...args)=>field('rooms.'+i+'.'+k,...args),rect=a.mode==='四方'
+ return '<article class="room"><b>'+(i+1)+'室目</b>'+two(f('name','部屋名','text',16),f('u','部屋の単位',['m','cm','mm','尺']))+
+ (rect||a.roof==='貼る'?two(f('v','縦'),f('w','横')):'')+
+ two(f('h','高さ'),rect?'':f('len','貼る壁の合計'))+
+ '<div id="calc'+i+'"></div><details id="room'+i+'" '+(opened.has('room'+i)?'open':'')+'><summary>壁の一部・天井・開口（'+a.holes.length+'種類）</summary>'+
+ f('mode','貼る壁',['四方','合計長さで入力（L字・一部）'])+f('roof','天井',['貼る','貼らない','傾斜'])+f('off','開口面積',['引く','引かない','半分だけ引く'])+
+ a.holes.map((o,j)=>{const g=(k,l)=>f('holes.'+j+'.'+k,l);return '<h3>開口'+(j+1)+'　'+o.kind+'</h3>'+two(g('x','幅'),g('y','高さ'),g('num','数'))+'<button data-act="del" data-i="'+i+'" data-j="'+j+'">開口'+(j+1)+'を外す</button>'}).join('')+
+ '<p>寸法は追加後に変更できます。</p>'+['ドア','窓','収納','自由入力'].map((n,j)=>'<button data-act="hole" data-i="'+i+'" data-j="'+j+'">＋ '+n+[' 80×200cm',' 160×120cm',' 180×200cm',''][j]+'</button> ').join('')+
+ '<p><button data-act="remove" data-i="'+i+'">'+(i+1)+'室目を削除</button></p></details></article>'
+ }).join('')
+ $('add').disabled=state.rooms.length>=30
+ $('settings').innerHTML=two(field('width','有効巾（m）'),field('cut','切りしろ（m）'),field('repeat','柄の間隔（m）'),field('loss','余り（%）'))
+ const charges=items.map((n,i)=>two(i<2?'<span id="qty'+i+'">'+n+'</span>':field('q'+i,n+'（'+units[i]+'）'),field('p'+i,n+'の単価')))
+ $('charges').innerHTML=charges.slice(0,2).join('')
+ $('extras').innerHTML=charges.slice(2).join('')
+ $('options').innerHTML=field('tax','消費税',['税抜で出す','10%を足す'])+field('rule','円未満',['切り捨て','四捨五入'])
+ $('meta').innerHTML=meta.map((n,i)=>field('m'+i,n,i===2||i===3?'date':'text',20)).join('')
+ update()
+}
+function paginate(n,fits){
+ const groups=[]
+ for(let from=0;from<n;){
+ let lo=from,hi=n
+ while(lo<hi){
+ const end=Math.ceil((lo+hi)/2)
+ if(fits(from,end,groups.length))lo=end
+ else hi=end-1
+ }
+ if(lo===from&&groups.length)throw Error('1室の開口が紙に収まりません。開口をまとめてください。')
+ groups.push([from,lo]);from=lo
+ }
+ if(groups.length>1){
+ const last=groups.at(-1),prev=groups.at(-2)
+ while(n-last[0]<3&&last[0]>prev[0]+(groups.length===2?0:1)&&fits(last[0]-1,n,groups.length-1)){
+ last[0]--;prev[1]--
+ }
+ }
+ return groups
+}
+function paper(s,measure){
+ const cost=n=>n===''?'':n.toLocaleString('ja-JP')
+ const tr=(a,t='td')=>'<tr>'+a.map(v=>'<'+t+'>'+X(v)+'</'+t+'>').join('')+'</tr>'
+ const quantity=rows=>'<table class="quantity"><thead>'+tr(['部屋／開口','縦×横×高さ（m）','壁 m²','天井 m²','面積\nから m','割り\n付け m'],'th')+'</thead><tbody>'+
+ rows.map(a=>tr([a.name+(a.holes.length?'\n'+({'0':'引かない','0.5':'半分引く','1':'全て引く'}[a.off]):''),(a.rect||a.roof?[a.v,a.w,a.h].map(dimText).join('×'):'壁'+dimText(a.l)+'×高'+dimText(a.h))+a.holes.map(o=>'\n'+o.kind+' '+dimText(o.x)+'×'+dimText(o.y)+'m '+o.n+'枚').join(''),...['wall','top','area','layout'].map(k=>round(a[k]).toFixed(2))])).join('')+'</tbody></table>'
+ const [to,job,date,until,company]=s.info
+ const head='<section class="letter'+(to.length>13?' long':'')+'"><span><b>'+X(to?to.slice(3):'　　　　　　　　様')+'</b><br>'+X(job||'工事名　')+'</span><span>'+
+ [company||'会社名',date||'日付',until||'有効期限'].map(v=>'<span>'+X(v)+'</span>').join('')+'</span></section>'
+ const first=head+
+ '<table>'+tr(['項目','数量','単位',...(s.priced?[s.example?'例の単価':'単価','金額']:[])],'th')+s.lines.filter((o,i)=>i<2||o.qty!==''&&(i<5||o.p!==''||o.qty!==1)).map(o=>tr([o.name,o.qty,o.unit,...(s.priced?[cost(o.p),cost(o.cost)]:[])])).join('')+'</table>'+
+ (s.priced?(s.add?'小計 '+cost(s.sub)+'円　消費税 '+cost(s.tax)+'円':'')+'<strong class="amount">'+(s.add?'税込':'税抜')+'合計　'+cost(s.total)+'円</strong>':'')+
+ '<div>面積から '+s.area+'m　割り付け '+s.layout+'m</div><div>'+conditions(s)+'</div>'+
+ (s.example?'単価は計算例です。相場を示すものではありません。':s.priced?'単価が空の項目は合計に含みません。':'')
+ const page=(from,end,i,total)=>'<article class="page"><strong>'+s.title+'　'+(i+1)+'/'+total+'</strong>'+
+ (i?X(job||'工事名　')+'　数量の内訳':first)+(end>from?quantity(s.rooms.slice(from,end)):'')+'</article>'
+ const box=!measure&&typeof document!=='undefined'&&document.createElement?document.createElement('div'):null
+ if(box){box.id='measure';box.setAttribute('aria-hidden','true');document.body.append(box)}
+ try{
+ const fits=(from,end,i)=>{
+ const html=page(from,end,i,30)
+ if(measure)return measure(html)<=279
+ if(!box)return true
+ box.innerHTML=html
+ return box.firstElementChild.getBoundingClientRect().height<=279*96/25.4
+ }
+ const groups=paginate(s.rooms.length,fits)
+ return groups.map(([a,b],i)=>page(a,b,i,groups.length)).join('')
+ }finally{box?.remove()}
+}
+const dimText=x=>Number(x.toFixed(8))
+function update(){
+ let msg=''
+ try{current=calculate(state)}catch(e){current=null;msg=e.message}
+ const s=current
+ $('notice').textContent=msg||(s.sampleRooms?'見本の部屋が入っています。寸法を直すか、表を取り込んでください。':s.example?s.rooms.length+'室の見本です。単価は計算例で、相場を示すものではありません。':s.priced?'単価を入れた項目だけ集計します。':'単価を入れる前でも数量を保存できます。')
+ $('help').textContent=msg
+ $('xlsx').disabled=$('print').disabled=!s
+ $('totals').innerHTML=s?'壁 '+s.wall+'m²　天井 '+s.top+'m²<b>面積から '+s.area+'m</b><b>割り付け '+s.layout+'m</b>'+conditions(s)+(s.priced?'<b>'+(s.add?'税込':'税抜')+'合計 '+s.total.toLocaleString('ja-JP')+'円</b>':''):'入力を確認してください'
+ try{$('paper').innerHTML=$('preview').innerHTML=s?paper(s):''}
+ catch(e){$('paper').innerHTML=$('preview').innerHTML='';$('notice').textContent=e.message;$('print').disabled=true}
+ $('breakdown').innerHTML=s?'<h3>部屋ごとの計算</h3>'+s.rooms.map(o=>'<p><b>'+X(o.name)+'</b>　壁 '+round(o.wall).toFixed(2)+'m²・天井 '+round(o.top).toFixed(2)+'m²<br>面積から '+round(o.area).toFixed(2)+'m／割り付け '+round(o.layout).toFixed(2)+'m</p>').join(''):''
+ state.rooms.forEach((a,i)=>{$('calc'+i).textContent=s?'壁 '+round(s.rooms[i].wall).toFixed(2)+'m²　天井 '+round(s.rooms[i].top).toFixed(2)+'m²':msg.startsWith((i+1)+'室目')?msg:''})
+ for(let i=0;i<2;i++)$('qty'+i).textContent=items[i]+(s?' '+s.lines[i].qty+'m²':'')
+}
+const sampleFields=['p0','p1','m1','m2']
+function switchRooms(i,clean=false){
+ if(!isSample(state))return false
+ const returning=backup&&!isSample(backup)
+ if(!returning)backup=structuredClone(state)
+ const example=state.example
+ const count=state.rooms.length-(i==null?0:1)
+ state.rooms=i==null?[]:[state.rooms[i]]
+ state.sampleRooms=false
+ state.example=false
+ if(example)for(const k of sampleFields)state[k]=''
+ if(!clean&&i!=null)state.rooms[0].sampleDetails=true
+ if(clean){
+ const a=state.rooms[0]
+ Object.assign(a,room('',a.v,a.w,a.h),{u:a.u})
+ }
+ state.removed=clean?'見本の部屋名とドア・窓を外しました':i==null?'見本の'+count+'室を外しました':'見本の寸法と開口を確認してください'
+ $('undoText').textContent=state.removed+(returning?'。前に入力した部屋に戻せます':'')
+ $('undoBox').hidden=false
+ return true
+}
+function start(){
+ dispatchEvent(new Event('tool-start'))
+ if(!state.example)return
+ state.sampleRooms=!!state.rooms.length
+ state.example=false
+ for(const k of sampleFields){state[k]='';$('ce_'+k).removeAttribute('placeholder')}
+ $('fresh').hidden=!state.sampleRooms
+ $('guide').textContent='見本の部屋が残っています。寸法を直すか、表を取り込んでください。'
+}
+function parseRooms(text){
+ const src=text.replace(/\r\n?/g,'\n'),sep=src.includes('\t')?'\t':','
+ let line=1,startLine=1,quoted=false,cell='',row=[],rows=[]
+ for(let i=0;i<=src.length;i++){
+ const c=src[i]??'\n'
+ if(quoted){
+ if(c==='"'){if(src[i+1]==='"'){cell+='"';i++}else quoted=false}
+ else cell+=c
+ }else if(c==='"'&&!cell)quoted=true
+ else if(c===sep||c==='\n'||(sep===','&&'、，'.includes(c))){
+ row.push(cell.trim());cell=''
+ if(c==='\n'){
+ if(row.some(Boolean))rows.push([startLine,row])
+ row=[];startLine=line+1
+ }
+ }else cell+=c
+ if(c==='\n')line++
+ }
+ const errors=[],failed=[],totals=[]
+ let unitHeader=0
+ const norm=x=>x.normalize('NFKC').toLowerCase().replace(/\s/g,'')
+ const rooms=[],headers=[],defaults=['m','m','m']
+ const data=rows.map(([n,a])=>{
+ if(a.length===1){
+ const p=a[0].split(/\s+/)
+ if(p.length>=4){a=p;a.spaced=true}
+ }
+ return [n,a]
+ })
+ const active=new Set()
+ for(const [,a] of data)if(!a.spaced)a.forEach((v,i)=>{if(v)active.add(i)})
+ const serial=x=>/^\d+[.)]?$/.test(norm(x||''))
+ const head=x=>/^(no\.?|社員番号|曲順|番号|連番|通番|順番|#)$/.test(norm(x||''))
+ const total=x=>! /^(設計|時計|会計|集計|統計|経理会計)$/.test(norm(x))&&/^(?:.*(?:合計|総計|小計)(?:\d+(?:名|室|人)?)?|.+計)$/.test(norm(x))
+ const cleaned=data.map(([n,a])=>{
+ const spaced=a.spaced
+ if(!spaced)a=a.filter((_,i)=>active.has(i))
+ while(a.length&&!a.at(-1))a.pop()
+ a.spaced=spaced
+ return [n,a]
+ })
+ const numbered=cleaned.filter(([,a])=>serial(a[0])&&(a.length>=5||a.length===1))
+ const sequence=numbered.length&&numbered.every(([,a],i)=>parseInt(norm(a[0]))===i+1)
+ let orderError=false
+ for(const [n,fields] of cleaned){
+ const a=fields.slice()
+ const fail=msg=>{throw Error(n+'行目　'+msg)}
+ try{
+ if(!a.length||a.length===1&&(serial(a[0])||a[0]==='休憩'))continue
+ if(a.length>=5&&(head(a[0])||serial(a[0])&&sequence||!a[0]))a.shift()
+ if(!a[0]&&a.length===2&&total(a[1])){totals.push(n);continue}
+ if(total(fields.spaced&&a.length>4?a.slice(0,-3).join(" "):a[0])||serial(a[0])&&total(a[1]||'')){totals.push(n);continue}
+ if(a.length>4){
+ if((!fields.spaced&&!serial(a[0]))||a.slice(1,-3).some(v=>/^\d+(?:\.\d+)?(?:mm|cm|m|尺)?$/.test(norm(v))))fail('部屋名と寸法3つを1行ずつ貼ってください。')
+ a.splice(0,a.length-3,a.slice(0,-3).join(' '))
+ }
+ const cells=a
+ if(cells.length!==4)fail('部屋名・縦・横・高さの4列を選んでください。')
+ const dims=cells.slice(1).map(norm)
+ const labels=dims.map(x=>x.replace(/\(?(mm|cm|m|尺)\)?$/,''))
+ if(/^(縦|たて|奥行き?|長さ)$/.test(labels[0])&&/^(横|よこ|幅|巾)$/.test(labels[1])&&/^(高さ|天井高|高)$/.test(labels[2])){
+ dims.forEach((x,j)=>defaults[j]=x.match(/(mm|cm|m|尺)\)?$/)?.[1]||'m')
+ orderError=false;unitHeader=defaults.some(x=>x!=='m')?n:0;headers.push(n);continue
+ }
+ if(labels.every(x=>x&&!/[0-9]/.test(x)&&!/^(不明|未定|未入力|なし|×|[?ー-]+)$/.test(x))&&n===rows[0][0]){
+ orderError=labels.some(x=>/^(縦|横|高さ|天井高|間口|奥行き?|幅)$/.test(x))
+ if(orderError)fail('列を縦・横・高さの順にしてください。')
+ headers.push(n);continue
+ }
+ if(orderError)fail('列の順を確認してください。')
+ const name=cells[0]
+ if(name.length>16)fail('部屋名を16文字以内にしてください。')
+ const parts=dims.map((x,j)=>{
+ const raw=cells[j+1].normalize('NFKC').trim().toLowerCase().replace(/\s+(?=mm$|cm$|m$|尺$)/,'')
+ const value=/^\d{1,3}(,\d{3})+(\.\d+)?(mm|cm|m|尺)?$/.test(raw)?raw.replaceAll(',',''):raw
+ const m=value.match(/^(\d+(?:\.\d{1,8})?)(mm|cm|m|尺)?$/)
+ if(!m)fail(['縦','横','高さ'][j]+'を数字で入れてください。例 2.4m、240cm')
+ return [+m[1],m[2]||defaults[j]]
+ })
+ const u=parts.every(a=>a[1]===parts[0][1])?parts[0][1]:'m'
+ const scale={m:1,cm:.01,mm:.001,尺:10/33}
+ const parsed=room(name,...parts.map(([x,v])=>u===v?x:dimText(x*scale[v])))
+ parsed.u=u
+ try{calculate({...blank(),rooms:[parsed]})}catch(e){fail(e.message.replace(/^1室目の/,''))}
+ rooms.push(parsed)
+ }catch(e){errors.push(e.message);if(unitHeader&&!failed.includes(unitHeader))failed.push(unitHeader);failed.push(n)}
+ }
+ if(quoted){errors.push(startLine+'行目の引用符を閉じてください。');failed.push(startLine)}
+ const notice=(headers.length?'見出しを除きました。':'')+(totals.length?'合計・小計を除きました。':'')+errors.join(' ')
+ if(!rooms.length)throw Error(notice||'部屋の寸法を含む4列を貼ってください。')
+ const lines=src.split('\n')
+ const retry=failed.map(n=>lines.slice(n-1,(rows.find(([k])=>k>n)?.[0]??(quoted&&startLine>n?startLine:lines.length+1))-1).join('\n')).join('\n')
+ return {rooms,headers,notice,retry}
+}
+function importRooms(){
+ const note=$('pasteNote')
+ try{
+ const {rooms,notice,retry}=parseRooms($('roomTable').value)
+ const old=isSample(state)?[]:state.rooms
+ const keep=old.length===1&&JSON.stringify(old[0])===JSON.stringify(room())?[]:old
+ if(keep.length===30)throw Error('すでに30室あります。不要な部屋を削除してから取り込んでください。')
+ if(keep.length+rooms.length>30)throw Error('合計30室までです。取り込む部屋を'+(30-keep.length)+'室以内にしてください。')
+ switchRooms();start();state.sampleRooms=false;state.rooms=keep.concat(rooms);draw()
+ $('roomTable').value=retry
+ note.textContent=notice+rooms.length+'室を取り込みました。合計'+state.rooms.length+'室です。'
+ $('guide').textContent='各室の寸法を確認し、窓やドアを追加してください。'
+ }catch(e){note.textContent=e.message}
+}
+function convertRoom(a,u){
+ const units={m:1,cm:100,mm:1000,尺:3.3}
+ const changes=[]
+ for(const obj of [a,...a.holes]){
+ for(const key of obj===a?['v','w','h','len']:['x','y']){
+ if(obj[key]==='')continue
+ const n=number(obj[key],'換算する寸法',1000000)
+ changes.push([obj,key,dimText(n*units[u]/units[a.u])])
+ }
+ }
+ for(const [obj,key,n] of changes)obj[key]=n
+}
+function bind(){
+ $('importRooms').onclick=importRooms
+ $('undo').onclick=()=>{
+ if(!backup)return
+ ;[state,backup]=[backup,state]
+ $('undoText').textContent=isSample(state)?'見本に戻しました。入力した部屋に切り替えられます':state.removed||'入力した部屋に戻しました'
+ if(!isSample(state)){backup=null;$('undoBox').hidden=true}
+ draw()
+ }
+ if(typeof window!=='undefined')window.addEventListener('beforeprint',()=>{$('paper').innerHTML=current&&!$('print').disabled?paper(current):X($('notice').textContent)})
+ $('inputs').oninput=e=>{
+ const path=e.target.dataset.path
+ if(!path)return
+ const value=e.target.value,key=path.split('.').at(-1)
+ const obj=getObj(path),index=path.startsWith('rooms.')?Number(path.split('.')[1]):null
+ const convert=key==='u'&&$('conversion').value!=='数字はそのままで単位だけ替える'
+ if(convert){
+ try{convertRoom(obj,value)}catch(err){e.target.value=obj.u;$('help').textContent=$('notice').textContent=err.message;return}
+ }
+ const setting=convert||['tax','rule','width','cut','repeat','loss'].includes(path)
+ let changed=!setting&&index!==null&&switchRooms(index,['v','w','h','len','name','u'].includes(key))
+ if(index!==null&&obj.sampleDetails&&['v','w','h','name'].includes(key)){
+ const custom=obj.holes.filter(o=>o.edited)
+ Object.assign(obj,room('',obj.v,obj.w,obj.h,custom),{u:obj.u,sampleDetails:false})
+ state.removed='見本の部屋名とドア・窓を外しました'
+ $('undoText').textContent=state.removed
+ changed=true
+ }
+ if(path.includes('.holes.'))obj.edited=true
+ if(setting)dispatchEvent(new Event('tool-start'))
+ else start()
+ obj[key]=value
+ if(changed||['mode','roof','u'].includes(key)){
+ const id=changed&&index!==null&&state.rooms.length===1?e.target.id.replace(/^ce_rooms_\d+_/,'ce_rooms_0_'):e.target.id
+ const opened=changed&&$('room'+index).open,pos=e.target.selectionStart
+ draw()
+ if(opened)$('room'+(state.rooms.length===1?0:index)).open=true
+ $(id).focus({preventScroll:true})
+ if(pos!=null)$(id).setSelectionRange(pos,pos)
+ }else update()
+ }
+ $('inputs').onclick=e=>{
+ let {act,i,j}=e.target.dataset
+ if(!act&&!['fresh','add'].includes(e.target.id))return
+ if(act==='remove'&&isSample(state)){
+ state.rooms.splice(+i,1);if(!state.rooms.length){start();state.sampleRooms=false}draw();return
+ }
+ if(switchRooms(i)&&i!=null)i=0
+ start()
+ if(e.target.id==='fresh')state.rooms=[room()]
+ const a=state.rooms[i]
+ if(e.target.id==='add'&&state.rooms.length<30)state.rooms.push(room())
+ if(act==='remove')state.rooms.splice(+i,1)
+ if(act==='del')a.holes.splice(+j,1)
+ if(act==='hole'){
+ const scale={m:1,cm:100,mm:1000,尺:3.3}[a.u],conv=n=>n?+(n*scale).toFixed(8):''
+ a.holes.push({edited:true,kind:['ドア','窓','収納','自由入力'][j],x:conv([.8,1.6,1.8,0][j]),y:conv([2,1.2,2,0][j]),num:1})
+ }
+ draw()
+ if(act==='del')$('room'+i).open=true
+ if(act==='hole'){$('room'+i).open=true;$('ce_rooms_'+i+'_holes_'+(a.holes.length-1)+'_x').focus()}
+ else if(!act)$('ce_rooms_'+(state.rooms.length-1)+'_name').focus()
+ else $('add').focus({preventScroll:true})
+ }
+ const exported=()=>{dispatchEvent(new Event('tool-start'));dispatchEvent(new Event('tool-export'))}
+ $('print').onclick=()=>{if(current){window.print();exported()}}
+ $('xlsx').onclick=()=>{
+ if(!current)return
+ const a=document.createElement('a'),url=URL.createObjectURL(workbook(current))
+ a.href=url;a.download=current.title+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);exported()
+ }
+ draw()
+}
+bind()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
