@@ -1,0 +1,637 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>駅伝 オーダー 組み方｜速い人を先に置くと合計も速い？4案で比較</title><meta name="description" content="持ちタイムと区間の距離から、駅伝の走順4案の予想タイムを秒単位で比べられます。たすきの受け取り時刻を選手別に印刷。無料・登録不要。">
+<link rel="canonical" href="https://chiero.jp/free/ekiden-order/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="駅伝 オーダー表｜走順4案の予想タイムを比較">
+<meta property="og:description" content="たすきの受け取り時刻と1kmごとの通過時刻をカードに。">
+<meta property="og:url" content="https://chiero.jp/free/ekiden-order/">
+<meta property="og:image" content="https://chiero.jp/free/ekiden-order/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/ekiden-order/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="駅伝 オーダー表。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="駅伝 オーダー表｜走順4案の予想タイムを比較">
+<meta name="twitter:description" content="たすきの受け取り時刻と1kmごとの通過時刻をカードに。">
+<meta name="twitter:image" content="https://chiero.jp/free/ekiden-order/og.jpg">
+<meta name="twitter:image:alt" content="駅伝 オーダー表。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/ekiden-order/#app","name":"駅伝 オーダー表","url":"https://chiero.jp/free/ekiden-order/","description":"持ちタイムと区間の距離から、駅伝の走順4案の予想タイムを秒単位で比べられます。たすきの受け取り時刻を選手別に印刷。無料・登録不要。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/ekiden-order/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"駅伝 オーダー表","item":"https://chiero.jp/free/ekiden-order/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/ekiden-order/#faq","mainEntity":[{"@type":"Question","name":"予想はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"持ちタイムから別の距離のタイムを見積もる「リーゲルの式」 T2＝T1×(D2÷D1)^1.06 を使います。T1は持ちタイム、D1はその距離、D2は区間の距離です。補正秒を足して区間ごとに四捨五入し、合計します。目安です。コース・天気・体調で変わります。"}},{"@type":"Question","name":"速い順はどう決めますか？","acceptedAnswer":{"@type":"Answer","text":"区間指定を守り、5km換算の速い人から順に前か後ろへ入れます。記録が2つなら計算する距離に近い方、同じ差なら先の記録を使います。同じ距離の区間で入れ替えても合計は同じです。"}},{"@type":"Question","name":"決定後に欠席が出たら？","acceptedAnswer":{"@type":"Answer","text":"「走者を入れ替える」で補欠を選ぶと、ほかの人はそのままです。保存・印刷・コピーでも走順が決まります。変更後は新しい表を配り直してください。"}},{"@type":"Question","name":"記録は残りますか？","acceptedAnswer":{"@type":"Answer","text":"この端末で計算します。画面を閉じると入力は消えます。必要な表はエクセルで保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+textarea,input,select{width:100%;max-width:100%;font:inherit;color:inherit;padding:8px;border:1px solid #91a6bf;border-radius:8px;background:#fbfcff;min-height:46px}
+textarea{resize:vertical}label,summary{font-weight:700;margin-top:10px}summary,main a,footer a{min-height:44px;display:inline-flex;align-items:center}summary{cursor:pointer;color:#1751ad}summary:before{content:"＋ ";margin-right:6px}details[open]>summary:before{content:"− "}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips b{padding:4px 10px;background:#dfeafa;border-radius:20px;font-size:14px}
+#result{grid-column:2;grid-row:1}#form{grid-column:1;grid-row:1}
+@media(max-width:800px){.tool{display:flex;flex-direction:column;gap:0}.tool section{width:100%}}
+#mini{max-height:410px;overflow:auto;border:1px solid #cddaea;margin-top:14px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #a3b6ce;text-align:center;padding:4px;line-height:1.45}th{background:#e8f0fb}thead th,.band{background:#16385e;color:white;padding:6px}#mini table{font-size:14px;min-width:270px}#mini thead{position:sticky;top:0}#status{white-space:pre-line;max-height:170px;overflow:auto;color:#92391a}
+#paper{position:absolute;left:-10000px;top:0;visibility:hidden;width:190mm}
+.page{width:190mm;font:6mm/1.17 sans-serif;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}.page:last-child{break-after:auto}
+#rules{white-space:pre-line}.page td,.page th{padding:.55mm;line-height:1.06;font-size:6mm}.page td{font-weight:600}.page p{margin:2mm 0 0}.page table{height:var(--fill,auto)}.page .band{line-height:1.2}.page .band{margin-bottom:3mm}.cards{display:grid;grid-template-columns:repeat(2,95mm);grid-auto-rows:54mm}.nm{display:inline-block}.ticket{border:1px dashed #657994;padding:1.5mm;font-size:5mm;line-height:1.25}.ticket strong{font-size:7mm;line-height:1.3}.ticket b{display:block;background:#e8f0fb;border-left:2mm solid #1751ad;padding-left:1mm}
+@page{size:A4;margin:10mm}
+@media print{body>*:not(#paper){display:none!important}body{background:white}#paper{position:static;visibility:visible}}
+.leg,.runner,.rec{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:end}
+.runner,.leg{padding:9px 0;border-top:1px solid #cbd6e3}.wide,.rec,.runner details{grid-column:1/-1}
+.rec{grid-template-columns:1.6fr 1fr 1fr}input,select,.rec>*{min-width:0}input,select{padding:6px}#mini table{min-width:0;font-size:clamp(11px,3vw,15px)}
+#mini td,#mini th{padding:4px 1px}#mini,.page,.plans{font-variant-numeric:tabular-nums}
+.plans button{display:grid;grid-template-columns:1fr auto auto;gap:8px;width:100%;text-align:left;margin:5px 0;padding:9px;font-size:14px}
+.plans button[aria-pressed=true]{background:#16385e;color:white}
+.go,#jump{background:#1751ad;color:white;padding:7px 14px;border-radius:8px}
+#jump{position:fixed;inset:auto 0 0;justify-content:center;border-radius:0;height:46px;z-index:2}footer{padding-bottom:80px}
+.page .band{padding:2mm}.page td{font-weight:500}.page th{padding:1mm 0}.page td,.ticket{font-family:'Hiragino Sans',sans-serif;font-variant-numeric:tabular-nums}
+.cards{grid-auto-rows:91mm}.ticket{font-size:6mm;line-height:1.13;padding:2mm}.ticket b{margin:1mm 0}.ticket div{border-top:1px solid #9fb2ca}
+#note,#feedback{white-space:pre-line}summary{max-width:100%}.read{color:#1751ad;font-size:14px}
+@media(max-width:400px){.card{padding:12px}.two{grid-template-columns:1fr}h1{font-size:24px}}
+[hidden],#jump[hidden],.read:empty{display:none!important}
+.leg,.runner{align-items:center;gap:4px;padding:5px 0;font-size:14px}
+.leg{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr) 44px}
+.runner{grid-template-columns:auto minmax(0,1fr) 44px}
+.remove{width:44px;padding:0;font-size:20px}
+.leg label,.runner label{display:flex;align-items:center;gap:2px;margin:0}
+.leg input,.runner input,.runner select{margin:0;padding:4px;font-size:16px;min-height:44px}
+.leg label:last-of-type,.runner>label{margin-right:6px}
+.rec{grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr));gap:4px}
+.runner summary{margin:0;flex-wrap:wrap}.runner summary span{margin-left:6px;color:#172a42}
+.runner details>label{display:block;margin-bottom:6px}
+#undoRow{width:100%}
+.leg label,.runner label{white-space:nowrap}.leg input{min-width:0}
+.page tbody td:nth-child(3){font-size:8mm}
+.ticket{padding:1.5mm;line-height:1.1;font-size:6mm}
+.ticket header{display:block;width:auto;padding:0;font-size:4mm;line-height:5mm;white-space:nowrap}
+.ticket b{font-size:8mm;line-height:10mm;margin:0}
+.ticket strong{display:block;font-size:7mm;line-height:9mm}
+.ticket .window{line-height:8mm;font-size:6.3mm}
+.ticket .summary{line-height:8mm}
+.ticket .splits{display:grid;grid-template-columns:1fr 1fr;line-height:6.6mm;letter-spacing:-.13mm}
+.splits span{white-space:nowrap;font-family:Arial,sans-serif;text-align:center}
+.splits span.long{font-size:4.6mm}
+.ticket .place{line-height:7mm}.ticket .splits:has(span:nth-child(11))+.place{display:none}
+h1 span{display:block}
+@media(max-width:400px){h1{font-size:min(24px,7.6vw)}}
+.runner{grid-template-columns:auto minmax(0,1fr) auto 44px}
+.runner .more{font-size:13px;color:#1751ad;padding:0 2px;margin-right:6px;line-height:1.35;max-width:136px}
+.more:before{content:"＋"}.more[aria-expanded=true]:before{content:"−"}.more span{display:block;color:#172a42}
+.extra label{margin:4px 0}
+@media(max-width:420px){.runner .more{max-width:108px;font-size:12px;letter-spacing:-.4px}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>駅伝のオーダーの組み方</span><span>速い人を先に置くと、</span><span>合計は何秒変わる？</span></h1>
+<p>持ちタイムと区間の距離で4案を比べます。たすきを受ける時刻を、選手ごとのカードに印刷できます。</p>
+<div class="chips"><b>無料・登録不要</b><b>12区・20人まで</b><b>A4・エクセル</b></div>
+<a href="#form">自分の記録を入れる ↓</a>
+<div class="tool" data-entry="/go/t042/">
+<section class="card" id="result"><h2 id="t2">走順ごとの予想タイム</h2>
+<p id="answer"></p>
+<div class="plans" id="plans"></div><div id="status" role="status"></div>
+<p id="note"></p>
+<div class="acts"><button class="main" id="order">オーダー表を印刷</button><button id="cards">カードを印刷</button><button id="xlsx">エクセル保存</button></div>
+<div id="mini" tabindex="0"></div><p id="warning"></p>
+<button id="lock">決定にする</button> <button id="reset">組み直す</button>
+<p id="state"></p>
+<details><summary>走者を入れ替える</summary><p>走者を選ぶと、今の案を自分の案に写して交替します。別の区間の人なら、その人と入れ替えます。</p><div id="swap"></div></details>
+<details><summary>予想に使った記録と通過時刻</summary><div id="times"></div></details>
+<label>LINEで送る文<textarea id="line" rows="6" readonly></textarea></label><button id="copy">文をコピー</button><p role="status" id="feedback"></p>
+</section>
+<section class="card" id="form"><h2 id="t1">大会と走者の記録</h2>
+<label>大会名（任意）<input id="race" placeholder="駅伝"></label>
+<div class="two"><label>日付（任意）<input type="date" id="date"></label><label>スタート（時:分）<input id="start" value="8:05"></label></div>
+<h3>区間の距離（合計50kmまで）</h3>
+<label>区間を貼る<textarea id="course" rows="2" placeholder="1区 3km&#10;2区 5.0"></textarea></label>
+<button id="applyL">区間を表に入れる</button><p id="msgL"></p>
+<div id="legs"></div><button id="addL">区間を追加</button>
+<h3>走者と補欠の持ちタイム</h3>
+<label>名簿を貼る（距離は単位なしならm）<textarea id="roster" rows="3" placeholder="佐藤 5000m 16:30&#10;鈴木 3km 10分20秒&#10;原 1500 4:50"></textarea></label>
+<p>名前と「5000m 16:30」の2列か、名前・距離・タイムの3列を貼れます。16:30は16分30秒です。</p>
+<button id="applyR">名簿を表に入れる</button><button id="clear">空の名簿で始める</button>
+<p id="msgR"></p><div id="people"></div><button id="addR">走者を追加</button>
+<details><summary>長い距離で落ちる割合</summary><label>指数（1.00〜1.15）<input id="exponent" value="1.06"></label></details>
+<div id="archive"></div><a href="#result" id="jump" hidden>結果を見る ↑</a>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">チーム専用の道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">練習の記録から大会ごとの名簿や中継所の集合表を作れるようにします。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t042c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t042s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<section class="card"><h2>目次</h2><a href="#how">使い方</a>　<a href="#tips">間違えやすい所</a>　<a href="#faq">よくある質問</a>
+<h2 id="how">駅伝オーダー表の作り方</h2><ol><li>日付とスタート時刻を入れ、区間ごとの距離を直します。坂などで遅れる分は秒で足します。</li><li>名簿を貼るか、空の名簿に記録を入れます。各走者の欄で区間を指定できます。</li><li>見本の「先に速い人」を押し、1区と2区を入れ替えて秒差を確かめてください。配る案を選んで印刷します。</li></ol>
+<h2 id="tips">間違えやすい所</h2><p>スタートの8:05は午前8時5分です。カードの幅はスタートから受け取りまでの予想時間の±3%です。早めに中継所へ来てください。大会に出すときは主催者の用紙に写してください。</p>
+<span id="faq"></span><h2>よくある質問</h2>
+<h3>予想はどう計算しますか？</h3><p>持ちタイムから別の距離のタイムを見積もる「リーゲルの式」 T2＝T1×(D2÷D1)^1.06 を使います。T1は持ちタイム、D1はその距離、D2は区間の距離です。補正秒を足して区間ごとに四捨五入し、合計します。目安です。コース・天気・体調で変わります。</p>
+<h3>速い順はどう決めますか？</h3><p>区間指定を守り、5km換算の速い人から順に前か後ろへ入れます。記録が2つなら計算する距離に近い方、同じ差なら先の記録を使います。同じ距離の区間で入れ替えても合計は同じです。</p>
+<h3>決定後に欠席が出たら？</h3><p>「走者を入れ替える」で補欠を選ぶと、ほかの人はそのままです。保存・印刷・コピーでも走順が決まります。変更後は新しい表を配り直してください。</p>
+<h3>記録は残りますか？</h3><p>この端末で計算します。画面を閉じると入力は消えます。必要な表はエクセルで保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='ekiden-order';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+const $=id=>document.getElementById(id),norm=x=>String(x??'').normalize('NFKC').trim(),fail=m=>{throw Error(m)}
+const pad=x=>String(x).padStart(2,'0'),dur=t=>Math.floor(t/60)+':'+pad(t%60)
+function clock(t){return (t>=86400?(t<172800?'翌日':Math.floor(t/86400)+'日後'):'')+Math.floor(t/3600)%24+':'+pad(Math.floor(t/60)%60)+':'+pad(t%60)}
+function dateText(d){if(!d)return '日付未定'
+ const t=new Date(d+'T00:00:00Z')
+ if(!/^\d{4}-\d\d-\d\d$/.test(d)||!+d.slice(0,4)||isNaN(t)||t.toISOString().slice(0,10)!==d)fail('日付を確認してください。')
+ return +d.slice(0,4)+'年'+ +d.slice(5,7)+'月'+ +d.slice(8)+'日（'+'日月火水木金土'[t.getUTCDay()]+'）'}
+const phone=/[\w.+-]+@[\w.-]+|(?:\+81[- ]?|0)\d{1,4}[- ]?\d{1,4}[- ]?\d{4}/g
+const clean=s=>norm(s).replace(phone,'').trim(),key=n=>norm(n).replace(/さん$/,'').replace(/\s/g,'')
+function cells(raw){
+ let rows=[],a=[],s='',q=false,l=1,at=1
+ for(const c of raw.replace(/\r\n?/g,'\n')+'\n'){
+ if(c==='"'){q=!q;s+=c}
+ else if(!q&&/[\t,，\n]/.test(c)){a.push(norm(s.replace(/^"([\s\S]*)"$/,'$1').replace(/""/g,'"')));s=''
+ if(c==='\n'){if(a.some(Boolean))rows.push({at,a});a=[];at=l+1}}
+ else s+=c
+ if(c==='\n')l++
+ }
+ if(q)fail(at+'行目の引用符を閉じてください。')
+ const cols=Array.from({length:Math.max(0,...rows.map(r=>r.a.length))},(_,j)=>j).filter(j=>rows.some(r=>r.a[j]))
+ return rows.map(({at,a})=>({at,a:cols.map(j=>a[j]||'')}))
+}
+function parse(raw,leg=false){
+ // 16'30" と 16′30″ は分と秒。桁の後に続く記号だけを直す。
+ raw=raw.replace(/([0-9０-９]{1,3})\s*['’′＇]\s*([0-9０-９]{2})\s*(?:["”″＂]|''|’’)?(?![0-9０-９'’′＇])/g,'$1分$2秒')
+ if(leg){const ls=raw.split(/\r?\n/),t=ls.filter(x=>x.trim());if(t.length&&t.every(x=>/^\s*\d+(?:\.\d+)?\s*(?:km|キロ)\s*$/i.test(norm(x)))){let n=0;raw=ls.map(x=>x.trim()?++n+'区 '+norm(x).replace(/キロ/,'km'):x).join('\n')}}
+ const comma=leg&&raw.split(/\r?\n/).findIndex(x=>/^\s*\d{1,2}[,，]\d{3}\s*m?\s*$/i.test(norm(x)))
+ if(leg&&comma>=0)fail(comma+1+'行目は「1,500m」のような桁の区切りと、区の番号を見分けられません。「1区 1.5km」の形で書いてください。')
+ let rows=cells(raw.replace(/^([ \t]*)([①-⑳])(?=\S)/gm,'$1$2 ')),out=[],notes=[],map,unit='',num=1
+ const head=x=>/^(?:氏名|名前|お名前|走者名?|選手名?|参加者|(?:生徒|児童|部員|参加者)(?:氏名|名))$/.test(x)?'n':/^(?:記録|持ちタイム|時間|タイム)(?:\(分:秒\))?$/.test(x)?'t':/^(?:区間|種目|記録)?距離(?:\((km|m)\)|km|m)?$|^種目$/i.test(x)?'d':/^(?:No\.?|番号|#|区間|区)$/i.test(x)?'i':/^(学年|ふりがな|フリガナ)$/.test(x)?'other':''
+ const data=rows.filter(({a})=>!a.every(x=>head(x)||!x)&&!/^(合計|小計|総計)/.test(a[0]))
+ const numbered=data.length>1&&data.every(({a},i)=>a[0]===String(i+1)||new RegExp('^'+(i+1)+'(?:[.)、]|\\s+)').test(a[0])||a[0].startsWith(String.fromCharCode(0x2460+i)))
+ for(let {a,at} of rows){
+ const raw=a.join(' ｜ '),tag=at+'行目',bad=()=>out.push({raw,at})
+ if(a.length===1&&a[0].includes(' ')&&a[0].split(/\s+/).every(head))a=a[0].split(/\s+/)
+ if(!out.length&&a.some(head)&&a.every(c=>head(c)||!/\d/.test(c))){
+ const h=a.map(head)
+ if(!leg&&a.some(x=>/^(区間|区)$/.test(x)))fail(tag+'の「区間」列を外し、名前,距離,タイム の順で貼ってください。区間は各走者の欄で指定します。')
+ if(leg&&h.some(c=>c!=='d'&&c!=='i'))fail(tag+'は区間,距離(km) の2列にしてください。')
+ if(h.includes('')||new Set(h).size<h.length)fail(tag+'の見出し「'+raw+'」を確認してください。'+(leg?'区間,距離(km)':'名前,距離,タイム'))
+ if(h.includes('d')||h.includes('t')){map=h;unit=a[h.indexOf('d')]?.match(/(km|m)\)?$/i)?.[1]||''}
+ notes.push(tag+'の見出し「'+raw+'」を外しました。');continue}
+ if(/^(?:合計|小計|総計)(?:\s*\d+名?)?$/.test(a[0])||/^.+(?:合計|小計|総計)$/.test(a[0])){notes.push(tag+'の合計を外しました。');continue}
+ if(!leg&&a.filter(Boolean).length===1&&/^\d+$/.test(a[0])&&((map&&map[0]==='i')||(!map&&a.length===1))){notes.push(tag+'の番号を外しました。');continue}
+ if(map){let get=k=>a[map.indexOf(k)]||''
+ if(a.slice(map.length).some(Boolean)||get('i')&&(!leg&&!/^\d+$/.test(get('i'))||+get('i').replace(/区$/,'')!==num)){bad();continue}
+ a=leg?[get('i')||String(num),get('d')]:[get('n'),get('d'),get('t')]
+ if(!leg&&!map.includes('d'))a=[a[0],a[2]]
+ }else if(!leg&&numbered){
+ if(a.length>=3&&a[0]===String(num))a.shift()
+ else a[0]=a[0].replace(new RegExp('^'+num+'(?:[.)、]|\\s+)\\s*(?=\\D)'),'').replace(new RegExp('^'+String.fromCharCode(0x2460+num-1)),'')
+ }
+ num++
+ if(leg){
+ const m=a.join(' ').match(/^(\d+)(?:区\s*|\s+)(\d+(?:\.\d{1,3})?)\s*(km|m)?$/i)
+ if(!m||+m[1]!==out.length+1||a.length>2||a.some(x=>!x)){bad();continue}
+ out.push({km:+m[2]/((m[3]||unit).toLowerCase()==='m'?1000:1),at});continue}
+ let n=a[0],v=a.slice(1).join(' ')
+ if(a.length===1){let m=n.match(/^(.+?)\s+(\d+(?:\.\d+)?\s*(?:km|m)?\s+\d.*)$/i);if(!m){bad();continue}n=m[1];v=m[2]}
+ if(clean(n)!==n)notes.push(tag+'の連絡先を外しました。')
+ n=clean(n)
+ let m=v.trim().match(/^(\d+(?:\.\d{1,3})?)\s*(km|m)?\s+(\d+)(?::(\d{2})|分(\d{1,2})秒)$/i)
+ if(!n||/^\d+[\s.)、]|^[\d:]+$|[、,\n]|(?:^|\s)\d+(?:km|m)?$|[:：]/i.test(n)||!m||a.length>3||a.some(x=>!x)||+(m[4]||m[5])>59){bad();continue}
+ let d=+m[1]*((m[2]||unit).toLowerCase()==='km'?1000:1)
+ if((!Number.isInteger(+d.toFixed(6))&&d!==21097.5)||!d||d>50000){bad();continue}
+ out.push({n,d:d===21097.5?d:Math.round(d),m:+m[3],s:+(m[4]||m[5]),at})
+ }
+ if(!out.length)fail(leg?'1区 3km のように入れてください。':'佐藤 5000m 16:30 のように入れてください。')
+ return {out,notes}
+}
+function record(d,m,s,label){
+ if((!/^\d+$/.test(d)&&String(d)!=='21097.5')||+d<1||+d>50000||!/^\d+$/.test(m)||!/^\d{1,2}$/.test(s)||+s>=60)fail(label+'の距離（1〜50000m）・分・秒（0〜59）を確認してください。例 5000m 16分30秒')
+ const t=m*60+ +s
+ if(t*1000<150*d||t*1000>600*d)fail(label+'は1kmあたり2分30秒〜10分の範囲を外れます。距離とタイムは合っていますか？')
+ return {d:+d,t}
+}
+function predict(p,d,e){
+ const r=p.recs.reduce((a,b)=>Math.abs(a.d-d)<=Math.abs(b.d-d)?a:b)
+ return {r,v:r.t*(d/r.d)**e}
+}
+// 走者を一度ずつ処理し、埋めた区間の集合ごとに最小値を保持する。
+function optimal(cost){
+ let N=1<<cost[0].length,D=new Float64Array(N).fill(Infinity),path=Array(N)
+ D[0]=0
+ cost.forEach((row,j)=>{
+ for(let mask=N-1;mask>=0;mask--)if(isFinite(D[mask])){
+ for(let i=0;i<row.length;i++)if(!(mask&1<<i)){
+ const next=mask|1<<i,v=D[mask]+row[i]
+ if(v<D[next]){D[next]=v;path[next]={j,i,prev:path[mask]}}
+ }}
+ })
+ if(!isFinite(D[N-1]))fail('1区を走れる人があと1人必要です。区間指定を見直してください。')
+ let a=[];for(let q=path[N-1];q;q=q.prev)a[q.i]=q.j
+ return a
+}
+const labels=['合計が最短','先に速い人','後に速い人','自分の案']
+function solve(P,L,e,base){
+ if(P.length<L.length)fail('全'+L.length+'区にあと'+(L.length-P.length)+'人必要です。')
+ let fixed=L.map((l,i)=>P.findIndex(p=>p.rule===i+1))
+ P.forEach((p,j)=>{if(p.rule>0&&fixed[p.rule-1]!==j)fail(p.rule+'区の指定が重複するか、区間がありません。'+p.n+'さんの指定を確認してください。')})
+ const C=P.map((p,j)=>L.map(({d,adj},i)=>{
+ if(fixed[i]>=0&&fixed[i]!==j||p.rule>0&&p.rule!==i+1||p.rule===-1&&!i)return Infinity
+ let t=Math.round(predict(p,d,e).v+adj)
+ if(t<1)fail((i+1)+'区の補正で'+p.n+'さんが1秒未満です。引く秒数を減らしてください。')
+ return t}))
+ const best=optimal(C),speed=P.map(p=>predict(p,5000,e).v)
+ function greedy(reverse){
+ let a=fixed.slice(),pool=P.map((_,i)=>i).filter(i=>!a.includes(i)).sort((x,y)=>speed[x]-speed[y])
+ let ix=L.map((_,i)=>i);if(reverse)ix.reverse()
+ for(const i of ix)if(a[i]<0){
+ let k=pool.findIndex(j=>isFinite(C[j][i])&&(!i||a[0]>=0||pool.some(h=>h!==j&&isFinite(C[h][0]))))
+ a[i]=pool.splice(k,1)[0]}
+ return a}
+ let manual=best.slice()
+ if(base){
+ const pins=L.map((_,i)=>P.findIndex(p=>p.id!=null&&p.id===base.ids[i]))
+ if(pins.some((j,i)=>j>=0&&!isFinite(C[j][i])))fail('決めた走順と区間指定が重なっています。指定を戻すか「組み直す」を押してください。')
+ manual=optimal(C.map((r,j)=>r.map((c,i)=>pins[i]>=0&&pins[i]!==j?Infinity:c)))
+ }
+ return [best,greedy(false),greedy(true),manual].map(a=>({a,total:a.reduce((v,j,i)=>v+C[j][i],0)}))
+}
+function snapshot(P,a){return {ids:a.map(j=>P[j].id)}}
+function discardOrder(){
+ const notice=locked?'前の決定は新しい名簿に使えません。もう一度決めてください':manual?'名簿を替えたため、自分の案を解除しました。':''
+ base=manual=null;locked=false;sel=0
+ return notice
+}
+function make(P,L,e,start,title,plans,sel){
+ let t=0
+ const rows=plans[sel].a.map((j,i)=>{
+ const p=P[j],{d,adj}=L[i],{r,v}=predict(p,d,e),sec=Math.round(v+adj),from=t,w=Math.round(t*.03)
+ t+=sec
+ const splits=Array.from({length:Math.floor(d/1000)},(_,k)=>(k+1)+'km '+clock(start+from+Math.round(sec*(k+1)*1000/d)))
+ return {i,j,n:p.n,d,adj,r,sec,sum:t,get:clock(start+from),range:w?clock(start+from-w)+'〜'+clock(start+from+w):'',end:clock(start+t),splits}
+ })
+ const spare=P.filter((p,j)=>!plans[sel].a.includes(j)).map(p=>p.n)
+ return {P,L,e,start,title,plans,sel,rows,spare,total:t}
+}
+const diff=(s,p)=>p.total===s.plans[0].total?'同じ':'+'+(p.total-s.plans[0].total)+'秒'
+const used=r=>r.d+'m '+dur(r.t),bench=s=>s.spare.join('・')||'なし'
+function line(s){return [s.title+'　'+labels[s.sel],...s.rows.map(r=>(r.i+1)+'区 '+r.d/1000+'km '+r.n+'　'+(r.i?'たすきを受ける ':'出発 ')+r.get+' '+r.range+' → '+r.end+'（区間 '+dur(r.sec)+'／累計 '+dur(r.sum)+'）\n'+r.splits.join('、')),'合計 '+dur(s.total)+'　補欠 '+bench(s),'時刻は目安です。早めに中継所へ来てください。'].join('\n')}
+
+function workbook(s){
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>'+breaks+'</worksheet>';
+ }
+
+
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+ const names=['オーダー表','走順の比較','持ちタイム'],ids=[1,2,3],time=(sec,f)=>({sec,f})
+ function page(head,widths,rows){
+ let data=row(1,cell('A1',s.title+'　'+labels[s.sel]+'　指数 '+s.e,1),34)+row(2,head.map((h,i)=>cell(L[i]+2,h,11)).join(''),26)
+ rows.forEach((a,k)=>{data+=row(k+3,a.map((v,i)=>typeof v==='object'?cell(L[i]+(k+3),v.sec/86400,26,v.f):cell(L[i]+(k+3),v,i===0?25:13)).join(''),32)})
+ return sheet(data,widths,'<mergeCells count="1"><mergeCell ref="A1:'+L[head.length-1]+'1"/></mergeCells>',true)}
+ const sheets=[
+ page(['走者','区','km','予想','累計','たすきを受ける・出発','渡す・着','使用記録','補正秒'],[26,6,10,12,12,28,17,20,10],
+ [...s.rows.map((r,i)=>[r.n,i+1,r.d/1000,time(r.sec),time(r.sum,'SUM(D3:D'+(i+3)+')'),r.get,r.end,used(r.r),r.adj]),['合計','','',time(s.total,'SUM(D3:D'+(2+s.rows.length)+')')],...s.spare.map(n=>[n,'補欠'])]),
+ page(['区間','最短','先に速い人','後に速い人','自分の案'],[16,29,29,29,29],[...s.rows.map((r,i)=>[i+1+'区',...s.plans.map(p=>s.P[p.a[i]].n)]),['合計',...s.plans.map(p=>time(p.total))],['最短との差',...s.plans.map(p=>diff(s,p))]]),
+ page(['名前','距離(m)','タイム','距離2(m)','タイム2','指定'],[32,14,16,14,16,18],s.P.map(p=>[p.n,p.recs[0].d,time(p.recs[0].t),p.recs[1]?.d||'',p.recs[1]?time(p.recs[1].t):'',ruleText(p.rule)]))]
+
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' shrinkToFit="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="2"><numFmt numFmtId="164" formatCode="[m]:ss"/><numFmt numFmtId="165" formatCode="d(ddd)"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="27">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',fit)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',fit)+xf(164,0,0,1,'center','center')+
+    '</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$'+2+",'"+n+"'!$A:$A"+'</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rId99" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+
+
+const ruleText=v=>v===-1?'1区以外':v?v+'区':'指定なし'
+function table(s,mini=false){
+ return '<div class="band">'+X(s.title)+'　'+labels[s.sel]+'　合計 '+dur(s.total)+'</div><table><colgroup>'+[9,14,22,15,16,24].map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><thead><tr>'+['区','km','走者','予想','累計','渡す・着'].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+s.rows.map(r=>'<tr>'+[r.i+1,r.d/1000,r.n,dur(r.sec),dur(r.sum),r.end].map(x=>'<td>'+X(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p>出発 '+clock(s.start)+'　補欠 '+X(bench(s))+'</p><p>補正（秒） '+s.L.map((l,i)=>l.adj?i+1+'区 '+(l.adj>0?'+':'')+l.adj:'').filter(Boolean).join('・') .replace(/^$/,'全区間 0')+'</p>'+(mini?'':'<p>連絡事項 _____________________</p><p class="comparison">4つの並びの差 '+s.plans.map((p,i)=>(i===s.sel?'●':'')+['最短','先','後','自分'][i]+(i?diff(s,p):'0秒')).join(' ')+'</p>')
+}
+function tickets(s){
+ const list=[],head='<section class="ticket"><header>'+X(s.title)+'</header>'
+ for(const r of s.rows){
+ const parts=r.splits.length?r.splits:['1km未満']
+ for(let k=0;k<parts.length;k+=12){
+ const checkpoints=parts.slice(k,k+12).map(v=>'<span class="'+(v.length>13||/翌日|日後/.test(v)?'long':'')+'">'+v+'</span>').join('')
+ list.push(head+'<b>'+(r.i+1)+'区 '+X(r.n)+'　'+r.d/1000+'km</b><strong>'+(r.i?'たすきを受ける ':'出発 ')+r.get+'</strong><div class="window">'+(r.range?'前後の目安 '+r.range:'スタート時刻')+'</div><div class="summary">区間 '+dur(r.sec)+'　着 '+r.end+'</div><div class="splits">'+checkpoints+'</div><div class="place">集合 ________</div></section>')
+ }
+ }
+ for(const n of s.spare)list.push(head+'<b>補欠　'+X(n)+'</b>出発 '+clock(s.start)+'<div>集合 ________</div></section>')
+ return list
+}
+function paper(s,cards){
+ const el=$('paper');el.innerHTML=''
+ if(!cards){
+ el.innerHTML='<div class="page">'+table(s)+'</div>'
+ let page=el.firstChild,tab=page.querySelector('table'),max=275*96/25.4
+ if(page.offsetHeight>max)fail('表がA4を超えます。大会名や長い名前を短くしてください。')
+ page.style.setProperty('--fill',(tab.offsetHeight+max-page.offsetHeight-6)+'px')
+ if(page.offsetHeight>max)page.style.removeProperty('--fill')
+ }else{
+ let list=tickets(s)
+ while(list.length){let n=6
+ el.insertAdjacentHTML('beforeend','<div class="page cards">'+list.splice(0,n).join('')+'</div>')}
+ for(let b of el.querySelectorAll('.ticket'))if(b.scrollHeight>b.clientHeight+1||b.scrollWidth>b.clientWidth+1)fail('カードに収まりません。大会名か「'+b.querySelector('b').textContent+'」の名前を短くしてください。')
+ }
+}
+const field=(k,label,v='',numeric=true)=>'<label><input aria-label="'+label+'" placeholder="'+label+'" data-k="'+k+'" '+(numeric?'inputmode="decimal"':'')+' value="'+X(v)+'">'+(numeric?label:'')+'</label>'
+function rec(p,suffix=''){
+ const ds=[800,1500,3000,5000,10000,21097.5],d=norm(p.d),custom=d!==''&&!ds.includes(+d)
+ const dist='<select aria-label="記録の距離"><option value="">距離</option>'+ds.map(v=>'<option value="'+v+'" '+(+d===v?'selected':'')+'>'+(v===21097.5?'ハーフ':v+'m')+'</option>').join('')+'<option value="other" '+(custom?'selected':'')+'>その他</option></select>'
+ return '<div class="rec">'+dist+field('m'+suffix,'分',p.m)+field('s'+suffix,'秒',p.s)+'<label class="wide custom" '+(custom?'':'hidden')+'><input aria-label="その他の距離" data-k="d'+suffix+'" inputmode="numeric" value="'+X(d)+'">m</label></div>'
+}
+function undoClear(){document.querySelector('#undoRow')?.remove()}
+function removeRow(el,k){
+ undoClear()
+ const b=document.createElement('button'),saved=manual
+ const removedIndex=rows(k).indexOf(el)
+ b.id='undoRow';b.textContent='元に戻す'
+ el.replaceWith(b)
+ const lost=k==='R'&&locked?base.ids.indexOf(el.dataset.id):-1
+ if(lost>=0){
+ locked=false;base=null;sel=3
+ $('msgR').textContent=(lost+1)+'区の走者を外したため、決定を解除しました。交替する人を確認してもう一度決めてください。'
+ }else if(k==='R'&&!locked&&manual&&(manual.ids.includes(el.dataset.id)||rows('R').length<rows('L').length)){
+ manual=null;sel=0;b.textContent='走者を外したため自分の案を解除しました。元に戻す'
+ }
+ if(k==='L'&&manual)manual={ids:manual.ids.filter((_,i)=>i!==removedIndex)}
+ const changed=manual
+ const restore=!manual&&saved
+ b.onclick=()=>{b.replaceWith(el);if(k==='L'&&manual===changed&&!locked)manual=saved;if(lost>=0)$('msgR').textContent='走者を戻しました。走順を確認してください。';if(restore&&!locked&&!manual){manual=saved;sel=3}change(k)}
+ change(k)
+}
+let base=null,current=null,sel=0,locked=false,example=true,trialDate=true,trialStart=true,dirty=new Set(),manual=null
+const container=k=>$(k==='R'?'people':'legs'),rows=k=>Array.from(container(k).children).filter(el=>el.id!=='undoRow')
+let nextId=0
+function add(k,p={}){
+ const el=document.createElement('div'),runner=k==='R'
+ if(p.trial)el.dataset.trial='1'
+ el.className=runner?'runner':'leg'
+ const rule='<label>区間指定<select data-k="rule">'+Array.from({length:14},(_,j)=>'<option value="'+(j-1)+'" '+((p.rule??0)==j-1?'selected':'')+'>'+ruleText(j-1)+'</option>').join('')+'</select></label>'
+ const remove='<button class="remove" aria-label="この行を外す">×</button>'
+ el.innerHTML=(p.raw?'<div class="wide">「'+X(p.raw)+'」を読めません。下の空欄に入れ直してください。</div>':'')+'<b></b>'+(runner?
+ field('n','名前',p.n,false)+'<button class="more" aria-expanded="false">指定・別の記録<span></span></button>'+remove+rec(p)+'<section hidden class="extra wide">'+rule+rec({d:p.d2,m:p.m2,s:p.s2},'2')+'</section>':
+ field('km','km',p.km)+'<span>補正</span>'+field('adj','秒',p.adj??0)+remove)+'<div class="read wide"></div>'
+ el.querySelector('.remove').onclick=()=>removeRow(el,k)
+ el.querySelectorAll('.rec').forEach(row=>{
+ const select=row.querySelector('select'),other=row.querySelector('.custom'),input=other.querySelector('input')
+ select.oninput=()=>{other.hidden=select.value!=='other';input.value=other.hidden?select.value:'';if(!other.hidden)input.focus()}
+ })
+ if(runner){
+ const more=el.querySelector('.more'),extra=el.querySelector('.extra')
+ more.onclick=()=>{extra.hidden=!extra.hidden;more.setAttribute('aria-expanded',String(!extra.hidden))}
+ el.dataset.id=p.id||String(++nextId)
+ el.dataset.owner=p.owner||p.n||''
+ const check=document.createElement('div');check.className='wide identity';check.hidden=true
+ check.innerHTML='<span></span><button>名前の訂正（記録を残す）</button><button>別の人（記録と指定を外す）</button>'
+ el.prepend(check)
+ check.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+ if(i){saveOld('R');delete el.dataset.trial;el.querySelectorAll('.rec select').forEach(x=>{x.value='';x.oninput()});for(const x of el.querySelectorAll('[data-k]'))if(x.dataset.k!=='n')x.value=x.dataset.k==='rule'?'0':''}
+ el.dataset.owner=clean(values(el).n);change('R')})
+ }
+ if(p.at)el.dataset.at=p.at
+ container(k).append(el)
+}
+function values(el){return Object.fromEntries(Array.from(el.querySelectorAll('[data-k]'),x=>[x.dataset.k,norm(x.value)]))}
+function saveOld(k){
+ const old=rows(k).map(el=>({...values(el),at:el.dataset.at,id:el.dataset.id,trial:el.dataset.trial,owner:el.dataset.owner,raw:el.querySelector('div.wide:not(.read,.identity)')?.textContent}))
+ if(!old.length)return
+ const b=document.createElement('button'),was=example
+ b.textContent='外した'+(k==='R'?'名簿':'区間')+'を戻す（'+(old[0].n||old[0].km||'空欄')+'ほか・全'+old.length+'行）'
+ b.onclick=()=>{saveOld(k);container(k).replaceChildren();old.forEach(p=>add(k,p));b.remove();undoClear();if(k==='R'){example=was;$('msgR').textContent=discardOrder()}change(k)}
+ $('archive').prepend(b)
+}
+function read(k){
+ let errors=[],all=rows(k).map((el,i)=>{
+ const p=values(el),label=(i+1)+(k==='R'?'人目':'区')+(el.dataset.at?'（貼付'+el.dataset.at+'行目）':'')
+ el.querySelector('b').textContent=(i+1)+(k==='R'?'':'区')
+ el.querySelector('.remove').setAttribute('aria-label',label+'を外す')
+ if(k==='R')el.querySelector('.more span').textContent=[+p.rule>0?p.rule+'区に固定':+p.rule<0?'1区以外':'',p.d2||p.m2||p.s2?(p.d2||'未入力')+'m '+(p.m2||'—')+'分'+(p.s2||'—')+'秒':''].filter(Boolean).join('・')
+ let msg=el.querySelector('.read')
+ try{
+ if(k==='L'){
+ if(!/^\d+(\.\d{1,3})?$/.test(p.km)||+p.km<=0||+p.km>50||!/^[-+]?\d+$/.test(p.adj)||Math.abs(+p.adj)>86400)fail(label+'は距離を0.001〜50km、補正を±86400秒以内の整数で入れてください。')
+ msg.textContent='';return {d:Math.round(p.km*1000),adj:+p.adj}}
+ let n=clean(p.n)
+ const id=el.querySelector('.identity'),owner=el.dataset.owner
+ id.hidden=!owner||!n||key(owner)===key(n)
+ if(!id.hidden){id.querySelector('span').textContent=owner+'さんの記録をどうしますか？';fail(label+'は名前の訂正か走者の交替かを選んでください。')}
+ if(!key(n)||/^[\d:]+$|@|[、,]/.test(n)||n.length>28)fail(label+'の名前を1人分、28字以内で入れてください。')
+ if(!owner&&document.activeElement!==el.querySelector('[data-k=n]'))el.dataset.owner=n
+ let recs=[record(p.d,p.m,p.s,label)]
+ if(p.d2||p.m2||p.s2||el.querySelector('.extra .rec select').value==='other')recs.push(record(p.d2,p.m2,p.s2,label+'の2つ目'))
+ msg.textContent=n!==p.n?'連絡先を除外。'+n:''
+ return {n,recs,rule:+p.rule,id:el.dataset.id}
+ }catch(e){msg.textContent=e.message;errors.push(e.message)}
+ })
+ if(errors.length)fail(errors.join('\n'))
+ return all
+}
+function update(){
+ current=null;$('feedback').textContent=''
+ try{
+ if(dirty.size)fail('貼った'+[...dirty].map(k=>k==='R'?'名簿':'区間').join('と')+'を表に入れるか、貼り付け欄を空にしてください。')
+ const P=read('R'),L=read('L'),e=norm($('exponent').value),a=norm($('start').value).match(/^(\d{1,2}):([0-5]\d)$/)
+ if(!L.length)fail('あと1区追加してください。');if(L.length>12)fail(L.length+'区あります。あと'+(L.length-12)+'区減らしてください。')
+ if(P.length>20)fail('走者をあと'+(P.length-20)+'人減らしてください。')
+ let sum=L.reduce((v,l)=>v+l.d,0)
+ if(sum>50000)fail('合計50kmを'+(sum-50000)/1000+'km超えています。')
+ if(!a||+a[1]>23)fail('スタートを 8:05 のように入れてください。')
+ if(!/^1(\.\d{1,2})?$/.test(e)||+e>1.15)fail('指数を1.00〜1.15で入れてください。')
+ P.forEach((p,i)=>{if(P.findIndex(q=>key(q.n)===key(p.n))!==i)fail((i+1)+'人目の「'+p.n+'」が重複しています。名前に区別できる字を足してください。')})
+ if($('date').validity?.badInput)fail('日付を最後まで入れてください。')
+ let title=(example?'見本　':'')+(clean($('race').value)||'駅伝')+'　'+dateText($('date').value)
+ const plans=solve(P,L,+e,base||manual)
+ if(!locked&&manual&&manual.ids.length!==L.length)manual=snapshot(P,plans[3].a)
+ current=make(P,L,+e,+a[1]*3600+a[2]*60,title,plans,sel)
+ show(current);$('status').textContent=''
+ }catch(e){$('status').textContent=e.message+($('mini').textContent?'　下は変更前の表です。':'');$('line').value='';$('times').textContent='';$('warning').textContent='';$('note').textContent='';$('answer').textContent='';$('plans').replaceChildren();$('swap').replaceChildren();current=null}
+ for(const id of ['order','cards','xlsx','copy'])$(id).disabled=!current
+ $('state').textContent=locked?(sel===3?'決定済み。変更後は新しい表を配り直してください。':'比較中です。決定した走順は「自分の案」です。表示中の案を保存・印刷・コピーすると決定が変わります。'):manual&&current&&manual.ids.some(id=>!current.P.some(p=>p.id===id))?'走者を外した区間に補欠を入れた案です。交替を確認してもう一度決めてください。':manual?'手で入れ替えた走順は自分の案に残ります。':'決定前は条件の変更で走順を組み直します。'
+ $('lock').textContent=locked?'決定を解除':'決定にする';$('lock').disabled=!current&&!locked
+ $('jump').textContent=current?'結果 '+dur(current.total)+' ↑':'入力を確認 ↑'
+}
+function show(s){
+ $('note').textContent=(example?'見本の走者を含みます。自分の名簿を貼るか、空の名簿で始めてください。':'')+(trialDate&&!example?'見本の日付です。':'')+(!s.title.includes('日付未定')?'':'日付は未定です。')+'　'+s.title
+ if(!example){
+ const legs=rows('L').flatMap((el,i)=>el.dataset.trial?[i+1]:[])
+ if(legs.length)$('note').textContent+='　'+legs.join('・')+'区の距離は見本のままです。'
+ if(trialStart)$('note').textContent+='　開始時刻は見本の8:05です。'
+ }
+ const gap=s.plans[1].total-s.plans[0].total
+ $('answer').textContent='先に速い人を置くと、最短'+(gap?'より'+gap+'秒遅い':'と同じ')+'予想です。'
+ $('plans').innerHTML=s.plans.map((p,i)=>'<button aria-pressed="'+(i===sel)+'">'+labels[i]+'<span>'+dur(p.total)+'</span><span>'+(i===3&&!manual&&example?'まだ入れ替えていません':i?diff(s,p):'基準')+'</span></button>').join('')
+ Array.from($('plans').children).forEach((b,i)=>b.onclick=()=>{sel=i;update();$('plans').children[i].focus({preventScroll:true})})
+ $('mini').innerHTML=table(s,true);$('line').value=line(s)
+ $('warning').textContent=s.rows.filter(r=>r.d>3*r.r.d).map(r=>r.n+'さんの'+(r.i+1)+'区は持ちタイムの距離の3倍を超えます。'+r.d+'mに近い記録があれば「指定・別の記録」に足してください。').join(' ')
+ $('times').innerHTML=s.rows.map(r=>'<p>'+X(r.n)+'　'+used(r.r)+' → '+dur(r.sec)+'<br>'+r.splits.join(' ／ ')+'</p>').join('')
+ $('swap').innerHTML=s.rows.map(r=>'<label>'+(r.i+1)+'区<select>'+s.P.map((p,j)=>'<option value="'+j+'" '+(r.j===j?'selected':'')+'>'+X(p.n)+'</option>').join('')+'</select></label>').join('')
+ $('swap').querySelectorAll('select').forEach((el,i)=>el.onchange=()=>{
+ const a=s.plans[sel].a.slice(),j=+el.value,k=a.indexOf(j)
+ if(k>=0)a[k]=a[i];a[i]=j
+ const temp=snapshot(s.P,a)
+ try{solve(s.P,s.L,s.e,temp)}catch(e){el.value=s.rows[i].j;$('feedback').textContent='区間指定があるので交替できません。';$('status').textContent=$('feedback').textContent;return}
+ manual=temp;if(locked)base=temp;sel=3;update()
+ })
+}
+
+
+function syncRoster(){
+ const hasSample=rows('R').some(el=>el.dataset.trial)
+ if(example&&!hasSample)own()
+ example=hasSample
+}
+function courseChanged(count){
+ if(locked&&base.ids.length!==count){
+ locked=false;base=null;sel=3
+ $('msgL').textContent+=' 区間数が変わったため、決定を解除しました。走順を確認してもう一度決めてください。'
+ }
+}
+function change(k){
+ if(k==='R')syncRoster()
+ if(k==='L')courseChanged(rows('L').length)
+ if(locked&&k)sel=3
+ else if(k)sel=manual?3:0
+ dispatchEvent(new Event('tool-start'));update()
+}
+function own(){example=false;if(trialDate){$('date').value='';trialDate=false}}
+for(const k of ['R','L']){
+ const box=$(k==='R'?'roster':'course')
+ box.oninput=()=>{if(box.value.trim())dirty.add(k);else dirty.delete(k);update()}
+ $('apply'+k).onclick=()=>{
+ try{
+ const {out,notes}=parse(box.value,k==='L')
+ const old=rows(k).map(values)
+ if(k==='R'){
+ if(!example&&old.some(q=>q.rule!=='0'||q.d2||q.m2||q.s2))notes.push('以前の指定や別の記録は引き継ぎません。以前の表は下から戻せます。')
+ }else out.forEach((p,i)=>{if(+old[i]?.km===p.km)p.adj=old[i].adj;else if(+old[i]?.adj)notes.push((i+1)+'区の補正を外しました。以前の表は下から戻せます。')})
+ saveOld(k);undoClear();if(k==='R'){own();notes.unshift(discardOrder())}container(k).replaceChildren();out.forEach(p=>add(k,p))
+ $('msg'+k).textContent=notes.join(' ')+' '+out.length+'行を表に入れました。'
+ box.value='';dirty.delete(k);change(k)
+ const fix=rows(k).find(el=>el.querySelector('div.wide:not(.read,.identity)'))
+ if(fix)fix.scrollIntoView()
+ }catch(e){$('msg'+k).textContent=e.message}
+ }
+ $('add'+k).onclick=()=>{add(k);change(k);rows(k).at(-1).querySelector('input').focus()}
+ container(k).oninput=e=>{
+ if(k==='L'&&e.target.dataset.k==='km')delete e.target.closest('.leg').dataset.trial
+ if(k==='R'&&example&&e.target.dataset.k==='n'&&trialDate){$('date').value='';trialDate=false}
+ change(k)}
+}
+$('clear').onclick=()=>{saveOld('R');undoClear();own();$('msgR').textContent=discardOrder();$('roster').value='';dirty.delete('R');$('people').replaceChildren();add('R');change('R')}
+for(const id of ['race','date','start','exponent'])$(id).oninput=()=>{if(id==='date')trialDate=false;if(id==='start')trialStart=false;change(id==='exponent'?'L':'')}
+function lock(){
+ if(!current)return
+ rows('R').forEach((el,i)=>el.dataset.owner=current.P[i].n)
+ $('msgR').textContent='';$('msgL').textContent='';base=manual=snapshot(current.P,current.plans[sel].a);locked=true;sel=3;update()
+}
+$('lock').onclick=()=>{if(locked){base=null;locked=false;update()}else lock()}
+$('reset').onclick=()=>{base=manual=null;locked=false;sel=0;update()}
+function exported(){dispatchEvent(new Event('tool-start'));dispatchEvent(new Event('tool-export'));lock()}
+let cardMode=false,ready=false
+function prepare(){
+ try{if(!current)fail($('status').textContent)
+ paper(current,cardMode);return true}
+ catch(e){$('paper').textContent=e.message;$('feedback').textContent=e.message;return false}
+}
+addEventListener('beforeprint',()=>{if(!ready&&prepare())exported()})
+addEventListener('afterprint',()=>{cardMode=ready=false})
+for(const id of ['cards','order'])$(id).onclick=()=>{cardMode=id==='cards'
+ if(prepare()){ready=true;exported();window.print()}else cardMode=false}
+$('xlsx').onclick=()=>{if(!current)return
+ const a=document.createElement('a');a.href=URL.createObjectURL(workbook(current));a.download='駅伝オーダー表.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);exported()}
+$('copy').onclick=async()=>{const s=current
+ try{await navigator.clipboard.writeText(line(s));if(current===s){exported();$('feedback').textContent='コピーしました。'}}
+ catch{$('line').select();$('feedback').textContent='文を選択しました。端末のコピーを使ってください。'}}
+function init(){
+ const d=new Date();d.setDate(d.getDate()+27-d.getDay())
+ $('date').value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
+ ;[3,5,2,4,3,5].forEach(km=>add('L',{km,trial:true}))
+ parse('青山 5000m 17:15\n森 3km 10:16\n川上 3000 10:07\n原田 5km 18:25\n中川 3km 11:35\n小林 5000m 19:05\n石井 3km 12:10').out.forEach(p=>add('R',{...p,trial:true}))
+ update()
+}
+function positionJump(){
+ const box=$('result').getBoundingClientRect()
+ $('jump').hidden=box.bottom>0&&box.top<innerHeight
+}
+addEventListener('scroll',positionJump,{passive:true})
+addEventListener('resize',positionJump)
+new ResizeObserver(positionJump).observe($('result'))
+init()
+positionJump()
+</script><datalist id="dist"><option>800</option><option>1000</option><option>1500</option><option>3000</option><option>5000</option><option>10000</option></datalist>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
