@@ -1,0 +1,750 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配車表 テンプレート 少年野球｜返事から3枚のシートを作成</title><meta name="description" content="保護者の返事を貼ると、行き・帰り・返事の一覧の3シートをエクセルで保存できます。配車表と点呼カードを印刷し、未定の人をLINE用の文で確認できます。">
+<link rel="canonical" href="https://chiero.jp/free/team-carpool/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="配車表 テンプレート 少年野球｜返事から3枚のシートを作成">
+<meta property="og:description" content="行きと帰りの配車表、返事の一覧をエクセルで保存できます。">
+<meta property="og:url" content="https://chiero.jp/free/team-carpool/">
+<meta property="og:image" content="https://chiero.jp/free/team-carpool/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/team-carpool/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="少年野球・サッカーの配車表。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="配車表 テンプレート 少年野球｜返事から3枚のシートを作成">
+<meta name="twitter:description" content="行きと帰りの配車表、返事の一覧をエクセルで保存できます。">
+<meta name="twitter:image" content="https://chiero.jp/free/team-carpool/og.jpg">
+<meta name="twitter:image:alt" content="少年野球・サッカーの配車表。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/team-carpool/#app","name":"少年野球・サッカーの配車表","url":"https://chiero.jp/free/team-carpool/","description":"保護者の返事を貼ると、行き・帰り・返事の一覧の3シートをエクセルで保存できます。配車表と点呼カードを印刷し、未定の人をLINE用の文で確認できます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/team-carpool/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"少年野球・サッカーの配車表","item":"https://chiero.jp/free/team-carpool/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/team-carpool/#faq","mainEntity":[{"@type":"Question","name":"帰りだけ迎えに来る人は？","acceptedAnswer":{"@type":"Answer","text":"「原 帰りなし」と追加すると、原さんの家族と車を帰りの配車から外します。帰りだけ乗る場合は「原 行きなし」と書きます。"}},{"@type":"Question","name":"空席があるのに未定になるのはなぜ？","acceptedAnswer":{"@type":"Answer","text":"家族全員が乗れる車がない場合や、指定が重なる場合があります。車ごとの空きと指定を見直してください。"}},{"@type":"Question","name":"返事は残りますか？","acceptedAnswer":{"@type":"Answer","text":"ページを閉じると消えます。エクセルには行き、帰り、読み取った返事の一覧が残ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+.preview{position:sticky;top:12px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.acts .main{grid-column:1/-1}
+#text{width:100%;min-height:230px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:12px;font:inherit;color:inherit;resize:vertical;margin:6px 0 10px}
+.offer{background:#edf4fc;border-color:#bcd2ea}.offer a.go{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+.next{display:grid;gap:4px;padding:0;list-style:none;margin:0}.next a{display:inline-flex;align-items:center;min-height:44px}
+footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-height:44px}
+#paper{display:none}
+[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:14px}.chips li{background:#e3ebf6;color:#153967;border-radius:99px;padding:3px 12px;font-weight:700}
+.more{border:1px solid #c0ccdb;border-radius:12px;margin:0;padding:0 14px}.more summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-weight:700;cursor:pointer;list-style:none;padding:9px 0}.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"＋";color:#1751ad;font-size:20px;line-height:1}.more[open] summary::before{content:"−"}.more summary small{font-weight:400}.more[open]{padding-bottom:16px}
+textarea{display:block;width:100%;resize:vertical;padding:10px;border:1px solid #8b9db5;border-radius:9px;font-weight:400;font-family:inherit;font-size:16px;line-height:1.5;color:inherit;background:#fbfcfe}
+.tool{grid-template-columns:repeat(2,minmax(0,1fr))}summary,nav a{display:inline-flex;align-items:center;min-height:46px;margin-right:12px}details{margin-top:12px!important}
+#read,#status,#view{white-space:pre-line}#read{max-height:10em;overflow:auto}#status{font-weight:700;color:#8e4211}
+#mini{background:#eef3fa;padding:10px;overflow:hidden;border-radius:8px}#mini .sheet{zoom:var(--scale);margin:auto;min-height:274mm}
+#view{border-left:4px solid #14776f;padding-left:10px}button{margin-block:3px}
+.sheet{width:188mm;background:white;color:#153655;font:6mm/1.35 "Hiragino Sans",sans-serif;line-break:strict;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.band{color:white;background:#16385e;padding:3mm;font-weight:bold}.row{padding:2mm;border-bottom:.3mm solid #a8bfd5;white-space:pre-line}.car{background:#e1f2ef;color:#10534c;font-weight:bold}.trip{font-size:7mm;font-weight:bold}.sheet span{display:inline-block;max-width:100%;text-wrap:balance}.memo{border-bottom:.35mm dashed #59738c;padding:4mm 0}
+#paper{display:block;position:absolute;left:-5000px;top:0;visibility:hidden;width:188mm}
+@media(max-width:800px){.tool,.acts,.two{grid-template-columns:minmax(0,1fr)}.tool{gap:0}h1{margin-top:12px}.card{margin-top:12px}.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@page{size:A4;margin:10mm}
+@media print{body{background:white}body>*:not(#paper){display:none!important}#paper{position:static;visibility:visible}.sheet+.sheet{break-before:page}}
+ .fleet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin:2mm 0;align-items:start}
+.vehicle{border:.45mm solid #487386;border-radius:2mm;overflow:hidden;overflow-wrap:anywhere}
+.driver{font:bold 6mm/1.25 sans-serif;background:#d7efee;padding:2mm}
+.calc{font-size:4mm;padding:1mm 2mm;background:#f1f6fa}
+.rider,.tick{padding:1mm 2mm;font-size:6mm;border-top:.25mm solid #bdd0d9;overflow-wrap:anywhere}
+.tick{display:grid;grid-template-columns:minmax(0,1fr) 39mm 39mm;padding:2mm;font-size:6mm}
+.tick b{text-align:center}.sheet{overflow-wrap:anywhere}.fleet .wide{grid-column:1/-1}
+#fix:not(:empty){border:2px solid #b45309;border-radius:10px;padding:12px;margin:10px 0;background:#fffaf0}#fix .quote{margin:6px 0;overflow-wrap:anywhere;font-weight:600}#fix{scroll-margin-top:12px}#fix p{margin:6px 0}#fix select,#fix input{display:block;width:100%;min-height:46px;font-size:16px;margin:4px 0 8px}#fix .warn{color:#9a3412}</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>少年野球の配車表</span><span>テンプレート　返事から</span><span>3枚のシートを作成</span></h1>
+<p>保護者の返事を貼ると、行き・帰り・返事の一覧をエクセルで保存できます。運転手と荷物の分を引き、乗る車が未定の人をお知らせします。</p>
+<ul class="chips"><li>無料・登録不要</li><li>12台・80人まで</li><li>入力は端末内だけ</li></ul>
+<div class="tool" data-entry="/go/t041/"><section class="card"><h2 id="t1">保護者の返事</h2>
+<button id="clear">見本を消して始める</button>
+<label>LINEの返事を貼ってください。運転手は同乗人数に含めません。<textarea id="reply" rows="5" placeholder="佐藤 車出せます 7人乗り 荷物1&#10;鈴木 子2 親1"></textarea></label>
+<div id="fix"></div><div id="read" tabindex="0" class="hint"></div><a class="check" href="#t2" id="jump">配車を見る</a>
+<details class="more"><summary>選手の名簿を追加する</summary><label>名前だけで1人ずつ追加（28字まで）<textarea id="names" rows="3"></textarea></label></details>
+<details class="more"><summary>同じ車・別の車・帰りの変更</summary>
+<p>返事の欄にも書けます。運転手の家族は、定員や指定が許す限り自分の車に乗ります。「ジュニア」は子ども全員に印を付けます。</p>
+<label>指定を1行ずつ（名字で指定）<textarea id="rules" rows="4" placeholder="同じ 鈴木 原&#10;別 原 森&#10;原 帰りなし&#10;森 帰りは高橋車"></textarea></label>
+<p>「森 行きは佐藤車」で行きだけ指定できます。指定した名前を直すときは両方を書き換えてください。</p></details>
+<details class="more"><summary>チーム名・日付・行き先・集合</summary>
+<label>チーム名<input type="text" id="team"></label><label>日付<input type="date" id="day"></label><label>行き先<input type="text" id="dest"></label><label>集合時刻<input type="text" placeholder="7:30" id="time"></label><label>集合場所（施設名）<input type="text" id="place"></label></details>
+<p class="hint">住所・電話・車の番号は貼らないでください。読み取った人数と名前を確認してから共有してください。</p></section>
+<section class="card"><h2 id="t2">往復の配車表</h2><div id="status" role="status"></div>
+<div class="acts"><button class="main" id="copy">LINE用の文をコピー</button><button id="print">A4配車表</button><button id="cards">点呼カード</button><button class="main" id="xlsx">エクセルを保存</button></div>
+<p id="msg" role="status"></p><div id="mini" aria-label="配車表の1枚目"></div>
+<p id="view"></p><label>LINE用の文<textarea id="text" readonly></textarea></label>
+<button id="mark">決定にする</button> <button id="redo">組み直す</button>
+<p class="hint">決定・保存・コピー・印刷後は、条件が許す限り同じ車に残します。案内後に変更したら新しい表を送り直してください。</p>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">チーム専用の配車の道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">出欠の返事と車出しの当番をまとめて、試合ごとに配車を決められるようにします。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t041c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t041s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<nav class="card">目次　<a href="#how">使い方</a><a href="#note">注意点</a><a href="#faq">よくある質問</a></nav>
+<section class="card" id="how"><h2>使い方</h2><ol><li>見本を消し、車と乗る人の返事を貼ります。例は「佐藤 7人乗り 荷物1」「鈴木 子どもだけお願いします」「森 コーチ1」です。読めない返事には選ぶ欄が出るので、人数などを選んで「この内容に直す」を押します。</li><li>集合の欄を開き、日時と場所を入れます。帰りが違う人だけ指定します。</li><li>未定の人と空席を確認し、案内文をコピーします。運転手には車ごとの点呼カードを渡します。</li></ol>
+<h3>7人乗りに何人乗せられますか？</h3><p>見本の佐藤さんの車は、運転手1人と荷物1席を引いて5人です。荷物が2席分なら「荷物2」と書きます。</p>
+<h2 id="note">間違えやすいところ</h2><p>運転手のお子さんも乗るときは「佐藤 7人乗り 子1」と書きます。同姓の別の家族は下の名前で区別してください。シートの用意などはチームの決まりを確かめてください。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>帰りだけ迎えに来る人は？</h3><p>「原 帰りなし」と追加すると、原さんの家族と車を帰りの配車から外します。帰りだけ乗る場合は「原 行きなし」と書きます。</p>
+<h3>空席があるのに未定になるのはなぜ？</h3><p>家族全員が乗れる車がない場合や、指定が重なる場合があります。車ごとの空きと指定を見直してください。</p>
+<h3>返事は残りますか？</h3><p>ページを閉じると消えます。エクセルには行き、帰り、読み取った返事の一覧が残ります。</p></section>
+<p class="hint">作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='team-carpool';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+function dateLabel(v){
+ if(!v)return '';
+ const t=new Date(v+'T12:00:00');
+ if(!/^\d{4}-\d\d-\d\d$/.test(v)||isNaN(t)||t.getDate()!==+v.slice(-2))fail('開催日を確認してください。');
+ return t.getFullYear()+'年'+(t.getMonth()+1)+'月'+t.getDate()+'日（'+'日月火水木金土'[t.getDay()]+'）'
+}
+// 共通の部品（頁の中に写して使う）：決定した時の名簿の名前の並び old と、今の並び now を渡すと、
+// 「字を直しただけの人・同じ場所で入れ替わった人」の Map（前の名前→今の名前）を返す。返らない前の名前＝抜けた人、返らない今の名前＝新しい人。
+// 使い方：前の名前が今も在る人→同じ席。Map に在る人→前の人の席。新しい人→空きへ。ほかの人は動かさない。
+// 案内した時の名簿と今の名簿を上から照らし、同じ場所で名前だけ変わった人は同じ席に残す。
+function renamed(old,now){
+ const n=old.length,m=now.length,L=Array.from({length:n+1},()=>Array(m+1).fill(0)),to=new Map();
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=old[i]===now[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,out=[],inn=[];
+ const flush=()=>{
+  const a=out.filter(x=>!now.includes(x)),b=inn.filter(x=>!old.includes(x));
+  // 字の似た人どうしを先に組にし、残りは同じ人数の時だけ上から順に当てる。
+  const like=(x,y)=>[...x].filter(c=>c.trim()&&y.includes(c)).length;
+  for(const x of a.slice()){const y=b.slice().sort((p,q)=>like(x,q)-like(x,p))[0];if(y&&like(x,y)){to.set(x,y);a.splice(a.indexOf(x),1);b.splice(b.indexOf(y),1)}}
+  if(a.length===b.length)a.forEach((x,k)=>to.set(x,b[k]));out=[];inn=[]
+ };
+ while(i<n||j<m){
+  if(i<n&&j<m&&old[i]===now[j]){flush();i++;j++}
+  else if(j>=m||i<n&&L[i+1][j]>=L[i][j+1])out.push(old[i++]);else inn.push(now[j++])
+ }
+ flush();return to
+}
+
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),fail=m=>{throw Error(m)},norm=s=>s.normalize('NFKC').trim(),pad=n=>String(n).padStart(2,'0')
+const clean=s=>{
+ const v=s.normalize('NFKC')
+ const safe=v.replace(/(?:電話|携帯|TEL)?[ :]*(?:\+81|0)(?:[\s.()ー‐‑−‒–—―・/-]*\d){9,11}(?!\d)|[^\s,]+@[^\s,]+|(?:住所|連絡先|ナンバー|車番|車両番号|〒)[: ]*\S+|車は\d{4}(?:です)?|[^\s,]*(?:丁目|番地)\S*|[^\s,]*\d+[-ー]\d+[-ー]\d+\S*|(?:[一-龥]{1,6}\s*)?\d{3}\s*[ぁ-ん]\s*[・\d-]{1,5}|\d{2}[-ー]\d{2}(?!\d)|[^\s,]*(?:都|道|府|県|市|区|町|村)[^\s,]*\d+[-丁目番][^\s,]*/gi,' ')
+ return safe===v?s:safe
+}
+const honor=n=>/(さん|様|先生|さま|くん|ちゃん|氏|殿|御中|コーチ|監督)$/.test(n)?n:n+'さん'
+const circle=z=>z<=20?String.fromCodePoint(0x245f+z):z<=35?String.fromCodePoint(0x323c+z):z<=50?String.fromCodePoint(0x328d+z):'（'+z+'番）'
+function parse(reply,names='',rules=''){
+ const cars=[],people=[],requests=[],notes=[],log=[],errors=[],read=[]
+ for(const [label,raw] of [['返事',reply],['名簿',names],['指定',rules]]){
+ let columns=null,seq=1
+ const rows=[];let line=1,start=1,quoted=false,tmp=''
+ for(const c of raw.replace(/\r\n?/g,'\n')+'\n'){
+ if(quoted&&/[,，、\t]/.test(c))tmp+='※'
+ if(c==='"')quoted=!quoted
+ if(c==='\n'&&!quoted){rows.push([start,tmp]);tmp='';start=line+1}else if(c!=='"')tmp+=c==='\n'?' ':c
+ if(c==='\n')line++
+ }
+ if(quoted){errors.push(label+start+'行目の引用符を閉じてください。例「"青木"」');read.push(errors.at(-1))}
+ const greet=x=>x.replace(/(?:どうぞ)?よろしく(?:お願い(?:いたします|致します|します))?|お願い(?:いたします|致します|します)|ありがとうございます|お疲れ(?:さま|様)です|了解(?:です|しました)|承知しました|すみません(?=[、,。\s])|こんにちは|こんばんは|おはようございます/g,' ').replace(/[。！!]|(?![❌❓✅🚫🈲✖🙅❎🔺🔻⛔🆖❔🤔🛑])\p{Extended_Pictographic}|[\u200d\ufe0f]|\p{Emoji_Modifier}/gu,' ').trim()
+ const body=/^(?:車|子|選手|こども|親|保護者|大人|コーチ|\d+\s*[人名]乗|帰り|行き|欠席|息子|本人|乗せて|ノア|ヴォクシー|セレナ|ステップワゴン|アルファード|運転手|荷物)/
+ if(label==='返事')for(let r=0;r<rows.length;r++){
+ const v=norm(rows[r][1])
+ const pc=v.match(/^(?:[01]?\d|2[0-3]):[0-5]\d\t([^\t]+)\t(.+)$/)
+ const m=v.match(/^(?:([01]?\d|2[0-3]):[0-5]\d\s+(\S+)|(\S+)\s+(?:[01]?\d|2[0-3]):[0-5]\d)$/)
+ const separate=/^\S+$/.test(v)&&/^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(norm(rows[r+1]?.[1]||''))
+ const next=pc?r:r+(separate?2:1)
+ const text=greet(pc?pc[2]:norm(rows[next]?.[1]||''))
+ const bare=/^[一-龥々ぁ-んァ-ヶa-zA-Z]+$/.test(v)&&greet(v)&&!headLike(v)
+ function headLike(x){return /名簿|一覧|名前|氏名|選手名|返事|担当|欠席|行き|帰り|^子$|^親$/.test(x)}
+ if(!text||!(pc||m||separate||bare&&(body.test(text)||/^[一-龥々ぁ-んァ-ヶ]{1,10}です\s/.test(text))))continue
+ const name=pc?pc[1]:m?m[2]||m[3]:v
+ const own=!body.test(text)||/^[一-龥々ぁ-んァ-ヶ]{1,10}です\s/.test(text)
+ rows[next][1]=own?text:name+' '+text
+ read.push('返事'+rows[r][0]+'行目　送信者 '+name+(own?'。本文の名前を使います。':''))
+ if(!pc){rows[r][1]='';if(separate)rows[++r][1]=''}
+ }
+ for(let [i,original] of rows){
+ if(!original.trim())continue
+ const at=label+i+'行目',bad=(m='名前と人数を確かめてください。例「鈴木 子1」「佐藤 7人乗り」')=>fail(at+'　'+m)
+ const begin=log.length,note=notes.length
+ try{
+ let s=clean(original)
+ if(s!==original)notes.push(at+'の連絡先・番号などを外しました。')
+ if(s.includes('※'))bad('連絡先だけの行や引用符の中の区切りを確認してください。例「青木 子1」')
+ if(!s.trim())bad('連絡先を外すと名前が残りません。名前を書いてください。')
+ s=s.trim().replace(/(?:[。！!🙏😊🚗🙇⚾️👍]|\s)+$/,'').replace(/[０-９]/g,c=>norm(c))
+ if(/^(?:(?!会計)[^\s,，\d]+計|(?:合計|総計|小計|計)\s*\d+\s*[人名])(?:[\s,，]|$)/.test(s)||s==='休憩'){notes.push(at+'の合計・休憩を外しました。');continue}
+ if(/^(?:(?:本日|遠征|大会|試合|往復|配車|乗車|参加|チーム|選手|部員|保護者|児童|生徒|参加者|乗車者|同乗者|メンバー|出席者|子ども|選手名|氏名|名前)(?:の)?){0,3}(?:一覧表?|名簿|リスト|名一覧|氏名一覧|名簿一覧)[,，\t ]*$/.test(s)){notes.push(at+'の見出し「'+s+'」を外しました。');continue}
+ let a=s.split(/[\t,，]/).map(x=>x.trim())
+ const head=/^(?:氏名|お?名前|選手名|生徒名|児童名|参加者名?|同乗者名?|乗車者名?|出席者名?|メンバー名?|生徒氏名|児童氏名|部員名|園児名|会員名|選手氏名|保護者名|担当|フリガナ|ふりがな|学年|番号|No\.?|返事|内容|定員|子|親|コーチ|荷物|子供|子ども|保護者)$/i
+ if(a.length===1&&head.test(s.split(/\s/)[0])&&s.includes(' '))a=s.split(/\s+/)
+ const isName=h=>/^(?:氏名|お?名前|選手名|生徒名|児童名|参加者名?|同乗者名?|乗車者名?|出席者名?|メンバー名?|生徒氏名|児童氏名|部員名|園児名|会員名|選手氏名|保護者名)$/.test(h)
+ if(a.some(isName)||a.length===1&&head.test(a[0])&&!/^(子|親|コーチ|荷物|子供|子ども|保護者|担当)$/.test(a[0])){
+ if(a.filter(isName).length>1||a.filter(Boolean).length!==new Set(a.filter(Boolean)).size)bad('同じ見出しが複数あります。名前の列は1列にしてください。')
+ if(label==='名簿'&&a.some(x=>/^(子|子ども|子供|親|保護者|コーチ|定員|荷物|返事|内容)$/.test(x)))bad('人数や車のある表は返事欄に貼ってください。')
+ if(a.some(x=>x&&!head.test(x)))bad('見出し「'+a.find(x=>x&&!head.test(x))+'」を確認してください。例「名前,子,親」')
+ columns=a.length>1?a:null;notes.push(at+'の見出しを外しました。');continue
+ }
+ if(/^\d+$/.test(s)){if(s.length>=4)bad();if(+s!==seq++)bad();notes.push(at+'の番号を外しました。');continue}
+ if(columns){
+ if(a.length===1)a=s.split(/\s+/)
+ while(a.length>columns.length&&!a.at(-1))a.pop()
+ if(a.length>columns.length)bad('見出しと列の数をそろえてください。')
+ let name='',parts=[]
+ columns.forEach((h,k)=>{
+ const x=a[k]||''
+ if(x&&/^(学年|ふりがな|フリガナ)$/.test(h)&&!(/学年/.test(h)?/^(?:小|中|高|小学|中学|高校)?[1-6一二三四五六](?:年生?)?$/.test(x):/^[ぁ-んァ-ヶー 　]+$/.test(x)))bad('「'+h+'」の中身を確かめてください。例「名前,子」「青木,1」')
+ if(h==='担当'&&x)bad('担当「'+x+'」は人数が分かる列に移してください。例「名前,コーチ,子」「木下,1,1」')
+ else if(isName(h))name=x
+ else if(/^(返事|内容)$/.test(h))parts.push(x)
+ else if(/^(子|子ども|子供|親|保護者|コーチ|定員|荷物)$/.test(h)&&x){if(!/^\d+$/.test(x))bad();if(h==='定員')parts.unshift(x+'人乗り');else parts.push(h+x)}
+ else if(!h&&x)bad()
+ else if(/番号|no/i.test(h)&&x&&+x!==seq++)bad('番号は1から順にしてください。')
+ })
+ if(!name&&a.filter(Boolean).length===1&&/^\d+$/.test(a[0])&&/^(番号|No\.?)$/i.test(columns[0])){notes.push(at+'の番号を外しました。');continue}
+ if(!name)bad()
+ s=[name,...parts].join(' ').trim()
+ }else{
+ const m=s.match(/^(?:(\d+)(?:[.．)）]|[\s,，]+)|([①-⑳]))\s*(.+)$/)
+ if(m&&+norm(m[1]||m[2])===seq){seq++;s=m[3]}
+ }
+ const check=n=>{
+ n=n.trim().replace(/さん$/,'').trim()
+ const fields=n.replace(/[（()）【】［\]｛｝「」\[\]・]/g,' ').trim()
+ if(/(?:^|\s)(?:不在|欠|直帰(?:します|です)?|乗らず|乗らん|乗車なし|先に帰る|途中合流|途中参加|早退|不参加|未参加|休|休み|お休み|欠席|欠席予定|欠席です|病欠|遅|欠席連絡|体調不良|欠席者|出席者|欠席します|出席します|自家用車|自家用|自家|自車|同行|送迎あり|父|母|行きのみ|帰りのみ|往路|復路|片道|不要|未定|未返信|回答待ち|出欠確認|配車不要|出|欠|参加|不参|出席|出欠|休|欠席者|可|否|見学|応援|送迎|見送り|往復|保留|乗車|留守番|遅れ|なし|行かない|自走|辞退|迎え|不要|同伴|別行動|OK|NG|有|無|欠場|欠員|欠航|欠乗|乗らない|現地集合|現地解散|[〇◯○◎×△✕])(?:\s|$)/i.test(fields)||/[×✕△◎〇○◯☓✖❌✅❓🚫]|欠席|不在|不参加|休み|乗りません|辞退|送迎|キャンセル|自力|現地|別便|別車|自家用|子供連れ|要確認/.test(n))bad('出欠や送迎の記号を外し、乗る人だけを書いてください。例「青木」')
+ if(label==='名簿'&&(/[（(]/.test(n)&&!/^.+[（(](?:講師|監督|コーチ|先生|選手)[）)]$/.test(n)||/[【】[\]［］「」!?！？★☆]|名簿$|リスト$|一覧$|^\d+$|[0-9]+年生|学年|背番号|出欠|[0-9]+組|[0-9]+班/.test(n)))bad('名簿の名前と補足を分けてください。例「青木」（乗る人だけを1行に1人）')
+ if(/キャンセル|欠席|遅刻|早退|辞退|不参加|参加します|行け|休み|予定|多分|たぶん|不確定|無理|かも|お願い|未回答|調整中|検討中|中止|不可|希望|不要|不明|保留|未定|確定|場合|だけ|のみ|なし|あり|難し|ません|です|ます|[×△○]|[0-9]\s*(名|席|台|人)|(?:子ども|子供|こども|子|親|コーチ|大人|保護者|運転|選手)\s*\d|^(?:子ども|子供|こども|子|親|コーチ|大人|保護者|運転|選手)$/.test(n))bad('参加する人の名前を確かめ、人数は返事欄に「青木 子2 親1」と書いてください。')
+ if(/[※/／]|付き添|付添|引率|同乗|応援|送迎|[^\s]\s+\S*\d+$/.test(n)||!n||[...n].length>28||!/[ぁ-んァ-ヶ一-龥々a-z]/i.test(n)||/[<>@:=：!?、,，\t]|住所|丁目|番地|車出|人乗|不明|未定|欠席|お願いします|[0-9]時|[0-9]分|[0-9]人|荷物|帰り|行き|[0-9]{4}|[ 　]\d+$/.test(n)||(!/[a-z]/i.test(n)&&n.split(/\s+/).length>2))bad('名前を確かめてください。1人28字までです。')
+ return n
+ }
+ const add=(n,k,p,c,j)=>{
+ n=check(n)
+ if(people.some(x=>honor(x.n)===honor(n)))bad(n+'さんが重複しています。別の家族なら下の名前も入れてください。')
+ if(k+p+c<1||k+p+c>80||j&&!k)bad()
+ const riders=[]
+ for(const [role,count] of [['子',k],['親',p],['コーチ',c]])for(let z=1;z<=count;z++)riders.push(honor(n)+' '+role+(count>1?circle(z):'')+(role==='子'&&j?'・ジュニア':''))
+ people.push({n,riders,size:riders.length,at})
+ log.push([n,[k&&'子'+k,p&&'親'+p,c&&'コーチ'+c,j&&'ジュニア'].filter(Boolean).join(' ')])
+ }
+ if(label==='名簿'){
+ s=s.replace(/(?:[,，、\t]\s*)+$/,'')
+ if(/\t/.test(s)||/^(?:.*\s)?(?:子|親|コーチ)\d+$/.test(s))bad('名簿には名前だけを貼ってください。')
+ const namesOnly=s.replace(/(?:[,，、]\s*)+$/,'').split(/[、,，]/)
+ if(namesOnly.length>1)notes.push(at+'を'+namesOnly.length+'人の名前として読みます。全員が乗るか確認してください。')
+ for(const n of namesOnly)add(n,1,0,0,false)
+ continue
+ }
+ if(label==='返事'){
+ s=greet(s).replace(/^・\s*/,'').replace(/^([^\s、,]+?)です(?=\s|、|,|車|子|親|帰り|行き|欠席)/,'$1 ').trim()
+ if(!s){notes.push(at+'のあいさつを外しました。');continue}
+ if(/^(うちも|今回は|車出し不可)|親子|あと\s*\d+\s*人乗/.test(s))bad('名前、子と親の人数、車の定員を分けてください。例「佐藤 子1 親1」「佐藤 7人乗り」')
+ s=s.replace(/([^\s])\s+(?:ノア|ヴォクシー|セレナ|ステップワゴン|アルファード|シエンタ|フリード|エスクァイア)\s*(?=\d+\s*[人名]乗)/g,'$1 ')
+ }
+ const rawName=s
+ s=s.replace(/[\s,，、:：]+/g,' ').trim()
+ let m=s.match(/^(同じ|別|分ける)\s+(\S+)\s+(\S+)$/)
+ if(m){requests.push([m[1],check(m[2]),check(m[3]),at]);log.push([m[2],m[1]+' '+m[3]]);continue}
+ const first=rawName.match(/^(.+?)[\s,，、:：]+((?:\d+\s*(?:人|名)乗|車|子|こども|選手|親|保護者|大人|コーチ|運転|荷物|道具|行き|帰り|ジュニア|本人|欠席|息子|娘|父|母|乗せて|乗ります).*)$/)
+ if(first)first[2]=first[2].replace(/[,，、:：]/g,' ')
+ if(!first)bad()
+ if(/\s/.test(first[1])&&!/^(?:\d+\s+\S+|[一-龥々]{1,4}[ 　]+[一-龥々]{1,3}|[a-zA-Z]+(?: +[a-zA-Z]+)+)$/.test(first[1]))bad('名前と説明を区別できません。姓名を続けて書いてください。例「田中太郎 子1」')
+ if(/\s/.test(first[1])&&/(?:^|\s)(?:NG|OK|[0-9]+人|行|休|送迎|欠|出席|付き添い|行ける|行く|同乗|同車|別車|車|父|母|兄|妹|姉|弟|幼児|応援|荷物|運転手|大丈夫|可能)$/i.test(first[1]))bad()
+ if(/不明|未定|不可|無理|なし|あり|欠席|お願い|参加|断り|希望|でき|ません|難し|[×、,，\t]|荷物|道具|運転\d|コーチ\d|車出|子\d|親\d/.test(first[1]))bad()
+ const n=check(first[1])
+ let phrase=norm(first[2]).replace(/です(?=\s|$)/g,' ').trim()
+ // 人数の直後に定員が来ても、別の数として読む。
+ phrase=phrase.replace(/(?<=\d)\s+(?=\d+\s*[人名]乗)/g,'人')
+ let rest=phrase.replace(/(?<=\d)\s+(?=\d)/g,'?').replace(/\s+/g,'').replace(/(?<=[\d人名])(?:と|\+)(?=親|大人|子|保護者|コーチ)/g,'')
+ if(/\d+[人名]乗車/.test(rest))bad('「'+rest.match(/\d+[人名]乗車/)[0]+'」は、車の定員か乗る人数かを書き分けてください。例「'+n+' 7人乗り」（車を出す）「'+n+' 子2」（乗る）')
+ if(/^欠席(?:します|です)?$/.test(rest)){
+ notes.push(honor(n)+'は欠席のため配車に含めません。');log.push([n,'欠席']);continue
+ }
+ rest=rest.replace(/(?:です|で)$/,'').replace(/(?:子ども|子供|こども|子)(?:も乗ります|も乗る)/g,'子1').replace(/運転手の子1/g,'子1')
+ .replace(/(?:息子|娘)(?=\d)/g,'子').replace(/(?:息子|娘)(?!\d|たち|達|と|・)を?|本人のみ/g,'子1').replace(/と?(?:私|母|父)(?!\d)/g,'親1')
+ .replace(/(\d+[人名]乗り)(?:の?車)?(?:を|で|が)?出(?:せます|します|せる)/g,'$1').replace(/(\d+人乗り)\(運転手含む\)/g,'$1')
+ .replace(/(\d+人乗り)の車を出します/g,'$1').replace(/車1台出せます/g,'車出せます')
+ .replace(/荷物なし/g,'荷物0').replace(/車出し不可/g,'車不可')
+ .replace(/\(帰りは迎えに(?:行きます|来ます|行く|来る)\)|帰りは別|行き(?:のみ|だけ)(?![^車]*車)/g,'帰りなし')
+ .replace(/帰り(?:のみ|だけ)(?![^車]*車)/g,'行きなし')
+ if(/(?:子ども|子供|こども|子)\d+/.test(rest))rest=rest.replace(/子ども込み/g,'')
+ if(/(?:コーチ|監督)$/.test(n)&&/^(?:乗せてください|乗ります)?$/.test(rest))rest='コーチ1'
+ if(rest.includes('運転手含む'))bad('運転手は定員に含め、親の人数から外してください。例「'+n+' 5人乗り 子1 親0」')
+ if(/(?:荷物|道具)多め/.test(rest))bad('荷物が使う席数を数字で書いてください。例「'+n+' 5人乗り 荷物2」')
+ const skip=rest.match(/(?:行き|帰り)なし/)
+ if(skip){
+ const a=rest.slice(0,skip.index),b=rest.slice(skip.index+skip[0].length)
+ if(/^\D{0,2}\d/.test(b)&&!/^\d+[人名]乗/.test(b)&&!/^(?:子|親|コーチ|荷物|大人)/.test(b))bad('行き帰りが違う人を分けてください。例「'+n+' 子1」「'+n+'の子 子1 帰りなし」')
+ rest=a+(/\d$/.test(a)&&/^\d+[人名]乗/.test(b)?'人':'')+b+skip[0]
+ }
+ const change=rest.match(/(帰り|行き)(?:は|だけ)?(なし|[^ ]+?車)$/)
+ if(change){
+ const target=change[2]==='なし'?'':check(change[2].slice(0,-1))
+
+ requests.push([change[1],n,target,at]);log.push([n,change[0]])
+ rest=rest.slice(0,change.index)
+ if(!rest)continue
+ }
+ if(label==='指定')bad('例「同じ 原 森」「別 原 森」「森 帰りは高橋車」')
+ if(/(?:子ども|子供|こども|子|選手|親|保護者|大人|コーチ)(?:だけ|のみ)?(?:人|名)/.test(rest))bad()
+ let seen={},k=0,p=0,c=0,j=false,cap=0,bags=0
+ const take=(key,num)=>{if(seen[key]||num>80)bad();seen[key]=true;return num}
+ while(rest){
+ let t
+ if(t=rest.match(/^(\d+)(?:人|名)乗(?:り)?/))cap=take('車',+t[1])
+ else if(t=rest.match(/^車不可/))take('不可',1)
+ else if(t=rest.match(/^車(?:を)?出(?:せます|します|せる)|^車出し可/))take('提供',1)
+ else if(t=rest.match(/^運転(?:手)?1(?:人|名)?/))take('運転',1)
+ else if(t=rest.match(/^(?:荷物|道具)(\d+)(?:席)?/))bags=take('荷物',+t[1])
+ else if(t=rest.match(/^(子ども|子供|こども|子|選手|親|保護者|大人|コーチ)(\d+|だけ|のみ)?(?:人|名)?/)){
+ const count=t[2]&&/^\d+$/.test(t[2])?+t[2]:1
+ if(/親|保護者|大人/.test(t[1]))p=take('親',count)
+ else if(t[1]==='コーチ')c=take('コーチ',count)
+ else k=take('子',count)
+ }else if(t=rest.match(/^ジュニア(?:シート)?/))j=take('印',1)
+ else if(t=rest.match(/^(?:です|ます|で|乗せてください|お願いします|でお願いします)$/)){}
+ else bad('「'+rest+'」を確かめてください。例「鈴木 子1 親1」「佐藤 7人乗り 荷物1」')
+ rest=rest.slice(t[0].length)
+ }
+ if(seen.不可&&(seen.車||seen.提供||seen.運転))bad()
+ if(seen.車||seen.提供||seen.運転||seen.荷物){
+ if(cap<1||cap>12||bags>=cap)bad('運転手1人と荷物が収まる定員を1〜12人で入れてください。例「佐藤 7人乗り 荷物1」')
+ if(cars.some(x=>honor(x.n)===honor(n)))bad('同じ運転手の車が2台あります。名前を区別してください。')
+ cars.push({n,cap,bags,free:cap-1-bags})
+ log.push([n,cap+'人乗り 運転1 荷物'+bags+' 空き'+(cap-1-bags)+'席'])
+ }
+ if(cap&&!seen.子&&!(sample&&reply===demo.reply))notes.push(honor(n)+'のお子さんは乗りますか（乗るなら「'+n+' '+cap+'人乗り'+(bags?' 荷物'+bags:'')+' 子1」）')
+ if(cap&&j&&!k)bad()
+ if(k+p+c||j||!cap)add(n,k,p,c,j)
+ }catch(e){
+ const hint=label==='名簿'?'例「青木」（1行に1人）':label==='指定'?'例「別 青木 森」':'例「青木 子1 親1」'
+ const msg=e.message+(/例|「青木 子2/.test(e.message)?'':' '+hint)
+ errors.push(msg);read.push(msg)
+ }finally{
+ read.push(...notes.slice(note))
+ if(log.length>begin)read.push(at+'　'+log.slice(begin).map(([n,t])=>honor(n)+' '+t).join('／'))
+ }
+ }
+ }
+ for(const [n,t] of log)if(t==='欠席'&&[...cars,...people].some(x=>x.n===n)){
+ const msg=read.find(x=>x.includes(honor(n)+' 欠席'))+' と参加が重複しています。欠席なら例「'+n+' 欠席します」の行だけ残してください。'
+ errors.push(msg);read.push(msg)
+ }
+ if(errors.length)throw Object.assign(Error(errors.join('\n')),{read})
+ if(cars.length>12||people.reduce((a,b)=>a+b.size,0)>80)fail('車12台、乗る人80人までです。')
+ return {cars,people,requests,notes,log,read}
+}
+
+
+function plan(data,base){
+ const {cars,people,requests}=data,ids=people.map(p=>p.n),drivers=cars.map(c=>c.n)
+ const fixes=[new Map(),new Map()],links=[]
+ for(const [kind,n,t,at] of requests){
+ if(!ids.includes(n)&&!(drivers.includes(n)&&!t))fail(at+'　乗る人に'+honor(n)+'がいません。名前か指定を直してください。')
+ if(['行き','帰り'].includes(kind)){
+ const f=fixes[+(kind==='帰り')]
+ if(t&&!drivers.includes(t)||f.has(n))fail(at+'　車の名前と指定の重複を確認してください。例「森 帰りは高橋車」')
+ f.set(n,t)
+ }else{
+ if(!ids.includes(t)||n===t)fail(at+'　別の2人を指定してください。例「同じ 原 森」')
+ links.push([kind,n,t])
+ }
+ }
+ const aliases=base?renamed(base.people.map(p=>p.n),ids):new Map()
+ const legs=[]
+ for(let h=0;h<2;h++){
+ const f=fixes[h],groups=new Map(),pref=new Map()
+ if(base)for(const [n,d] of base.legs[h].map){
+ const name=aliases.get(n)||n
+ if(d!=='未定')pref.set(name,d)
+ }
+ for(const p of people)if(f.get(p.n)!=='')groups.set(p.n,[p])
+ for(const [kind,a,b] of links)if(kind==='同じ'&&groups.has(a)&&groups.has(b)&&groups.get(a)!==groups.get(b)){
+ const list=groups.get(a).concat(groups.get(b));for(const p of list)groups.set(p.n,list)
+ }
+ const units=[...new Set(groups.values())].map(list=>{
+ const fixed=new Set(list.map(p=>f.get(p.n)).filter(Boolean))
+ return {list,size:list.reduce((a,p)=>a+p.size,0),fixed,avoid:new Set()}
+ })
+ const unit=n=>units.find(u=>u.list===groups.get(n))
+ for(const [kind,a,b] of links)if(kind!=='同じ'&&groups.has(a)&&groups.has(b)){
+ unit(a).avoid.add(unit(b));unit(b).avoid.add(unit(a))
+ }
+ const slots=cars.filter(c=>f.get(c.n)!=='').map(c=>({...c,left:c.free,list:[],taken:new Set()})),map=new Map(),missing=[],issues=[]
+ const home=u=>u.list.some(p=>drivers.includes(p.n))
+ const weight=(u,s)=>u.list.reduce((a,p)=>a+(pref.get(p.n)===s.n?100000:0)+(h&&legs[0].map.get(p.n)===s.n?50:0)+(p.n===s.n?1000:0),0)
+ units.sort((a,b)=>b.fixed.size-a.fixed.size||Number(b.list.some(p=>pref.has(p.n)))-Number(a.list.some(p=>pref.has(p.n)))||Number(home(b))-Number(home(a))||b.avoid.size-a.avoid.size||b.size-a.size)
+ // 全員を先に探索。同じ残席でも、今後の同乗禁止と固定先が違う車は区別する。
+ const room=slots.reduce((a,c)=>a+c.free,0),total=units.reduce((a,u)=>a+u.size,0)
+ const upper=Array.from({length:11},(_,i)=>i+1).reduce((max,d)=>Math.min(max,slots.reduce((a,s)=>a+s.left-s.left%d,0)+units.reduce((a,u)=>a+u.size%d,0)),Math.min(room,total))
+ const path=[],memo=new Map(),limit=performance.now()+390
+ let visits=0,best=[],score=-1,bonus=-1,expired=false
+ const gain=(u,s)=>u.list.reduce((a,p)=>a+Number(pref.get(p.n)===s.n)*100+Number(p.n===s.n),0)
+ const potential=units.map(u=>Math.max(0,...slots.map(s=>gain(u,s))))
+ const remain=potential.map((_,i)=>potential.slice(i).reduce((a,b)=>a+b,0)).concat(0)
+ const optimal=()=>score===upper&&bonus===remain[0]
+ units.forEach((u,i)=>u.index=i)
+ const tail=units.map((_,i)=>units.slice(i).reduce((a,b)=>a+b.size,0))
+ const signature=(s,i)=>{
+ const blocked=[]
+ for(const v of s.taken)for(const x of v.avoid)if(x.index>=i)blocked.push(x.index)
+ return (units[i].fixed.size||remain[i]?s.n+'=':'')+s.left+':'+blocked.sort().join(',')
+ }
+ function search(i,count,partial,points=0){
+ if(expired||optimal())return
+ if(++visits%256===0&&performance.now()>limit){expired=true;return}
+ if(i===units.length){if(count>score||count===score&&points>bonus){bonus=points;score=count;best=path.slice()}return}
+ if(count+tail[i]<score||score===upper&&points+remain[i]<=bonus)return
+ const u=units[i],keys=new Map(slots.map(s=>[s,signature(s,i)]))
+ const key=i+'|'+[...keys.values()].sort().join('|')
+ if(memo.get(key)>=points)return
+ memo.set(key,points)
+ if(!partial&&u.size>1){
+ // 残りの大きな家族が入れる車の数を、人数別に先に確かめる。
+ for(let d=2;d<=11;d++){
+ let required=0
+ for(let j=i;j<units.length;j++)required+=Math.floor(units[j].size/d)
+ if(required>slots.reduce((sum,s)=>sum+Math.floor(s.left/d),0))return
+ }
+ }
+ const opts=slots.filter(s=>s.left>=u.size&&(!u.must||u.must===s.n)&&(!u.fixed.size||u.fixed.size===1&&u.fixed.has(s.n))&&!u.avoid.has(u)&&![...u.avoid].some(x=>s.taken.has(x)))
+ opts.sort((a,b)=>weight(u,b)-weight(u,a)||a.left-b.left)
+ const seen=new Set()
+ for(const s of opts){
+ if(seen.has(keys.get(s)))continue
+ seen.add(keys.get(s));path[i]=s;s.left-=u.size;s.taken.add(u)
+ search(i+1,count+u.size,partial,points+gain(u,s))
+ s.left+=u.size;s.taken.delete(u)
+ if(expired||optimal())return
+ }
+ if(partial&&!u.must&&count+tail[i]-u.size>=score){path[i]=null;search(i+1,count,true,points)}
+ }
+ if(total<=upper)search(0,0,false)
+ const unknown=expired
+ if(score<total){
+ for(const u of units){const d=u.list.find(p=>slots.some(s=>s.n===p.n&&s.free>=u.size)&&(!pref.has(p.n)||pref.get(p.n)===p.n));if(d&&!u.fixed.size)u.must=d.n}
+ memo.clear();expired=false;visits=0;search(0,0,true)
+ if(score<total)issues.push(unknown||expired?'時間内に全員が乗れるか調べ切れませんでした。':'この条件では全員が乗れる組み方がありません。')
+ }
+ units.forEach((u,i)=>{
+ const s=best[i]
+ if(s){s.list.push(...u.list);s.left-=u.size;if(s.left<0)fail('定員を超えました。')}
+ else{
+ missing.push(...u.list)
+ const target=slots.find(x=>u.fixed.has(x.n))
+ issues.push(()=>{
+ const family=u.list.map(p=>honor(p.n)).join('・')
+ if(u.fixed.size===1&&!target)return family+'の指定先の'+honor([...u.fixed][0])+'はこの便を運転しません。別の車に'+u.size+'席必要です。'
+ const other=slots.filter(x=>x!==target&&x.left>=u.size&&![...u.avoid].some(v=>x.taken.has(v))).sort((a,b)=>b.left-a.left)[0]
+ if(u.fixed.size>1||u.avoid.has(u))return family+'の同乗と別車の指定が重なっています。'+u.size+'人の指定を確認してください。'
+ const car=target||slots.slice().sort((a,b)=>b.left-a.left)[0]
+ const lack=u.size-(car?.left||0)
+ return family+'は'+u.size+'席必要です。'+(car?honor(car.n)+'の車は空き'+car.left+'席。':'')+(lack>0?'あと'+lack+'席不足です。':'同乗の指定を確認してください。')+(target&&other?honor(other.n)+'の車は'+other.left+'席空いています。':'')
+ })
+ }
+ for(const p of u.list)map.set(p.n,s?.n||'未定')
+ })
+ const warnings=cars.filter(c=>f.get(c.n)==='').map(c=>honor(c.n)+'は'+(h?'帰り':'行き')+'の運転なし')
+ for(const [n,d] of map)if(drivers.includes(n)&&d!==n&&d!=='未定'){
+ const u=unit(n)
+ warnings.push(honor(n)+'の家族は'+honor(d)+'の車です。'+(u.fixed.size?'車の指定を優先しました。':u.size>cars.find(c=>c.n===n).free?'一緒に乗る'+u.size+'人分の席が自家用車にありません。':expired?'時間内に同乗できる組み方を確認できませんでした。':'定員と同乗・別車の条件を守り、乗れる人数と決定済みの席を優先しました。'))
+ }
+ legs.push({warnings,title:h?'帰り':'行き',slots,map,missing,issues:issues.map(x=>typeof x==='function'?x():x),total,room,absent:people.filter(p=>!groups.has(p.n))})
+ }
+ return {...data,legs}
+}
+const who=list=>list.flatMap(p=>p.riders)
+const carTitle=c=>'運転 '+honor(c.n)+'　同乗'+who(c.list).length+'人　空き'+c.left+'席'
+const detail=c=>c.cap+'人乗り − 運転1 − 荷物'+c.bags+' ＝ '+c.free+'席'
+const summary=l=>l.title+'　同乗希望'+l.total+'人／'+l.room+'席'+(l.total>l.room?'　あと'+(l.total-l.room)+'席不足':'')
+const pending=l=>l.missing.length?[l.title+' まだ決まっていない人',...who(l.missing),...l.issues]:[]
+const dest=d=>d===undefined?'乗らない':d==='未定'?d:honor(d)+'の車'
+function changes(s){
+ const list=s.people.filter(p=>s.legs[0].map.get(p.n)!==s.legs[1].map.get(p.n))
+ const out=list.map(p=>honor(p.n)+' '+p.size+'人 → '+dest(s.legs[1].map.get(p.n)))
+ for(const c of s.cars){
+ const [a,b]=s.legs.map(l=>l.slots.some(x=>x.n===c.n))
+ if(a!==b)out.push(honor(c.n)+(b?'は帰りだけ運転します。':'は行きだけ運転します。'))
+ }
+ return out.length?out:['行きと同じです。']
+}
+function message(s){
+ const blocks=s.legs.map((l,i)=>[summary(l),...l.warnings,...(i?['帰りの変更',...changes(s)]:[]),
+ l.slots.map(c=>carTitle(c)+'\n'+(who(c.list).join('・')||'同乗なし')).join('\n\n')].join('\n'))
+ return [...s.legs.flatMap(pending),s.title,s.info,...blocks].filter(Boolean).join('\n')
+}
+function pages(s,cards=false,split=false){
+ const root=$('paper'),out=[]
+ const row=(t,cl='')=>'<div class="row '+cl+'">'+X(t)+'</div>'
+ for(const key of cards?s.cars.map(c=>c.n):[null]){
+ const title=cards?'点呼　運転 '+honor(key):'往復の配車表'
+ const render=(rows,i,n)=>'<section class="sheet"><div class="band">'+X(title)+'　'+i+' / '+n+'</div>'+(s.title.trim()==='配車表'?row(s.info,'trip'):row(s.title+'　'+s.info))+rows.join('')+'<div class="memo">確認者　　　　　　　　　</div></section>'
+ const chunks=[[]]
+ const fits=a=>{root.innerHTML=render(a,88,88);return root.firstElementChild.getBoundingClientRect().height<275*96/25.4}
+ function put(x){
+ const a=chunks.at(-1)
+ if(a.length&&!fits(a.concat(x)))chunks.push([x]);else a.push(x)
+ }
+ if(cards){
+ const sets=s.legs.map(l=>new Set(who(l.slots.find(c=>c.n===key)?.list||[])))
+ const tick=(n,values)=>'<div class="tick">'+X(n)+values.map(v=>'<b>'+X(v)+'</b>').join('')+'</div>'
+ const head=tick('乗る人',['行き','帰り'])
+ for(const p of s.people)for(const n of p.riders){
+ if(!sets.some(set=>set.has(n)))continue
+ const line=tick(n,sets.map(set=>set.has(n)?'乗った□':'―'))
+ const a=chunks.at(-1)
+ if(!a.length)a.push(head)
+ if(!fits([...a,line]))chunks.push([head])
+ chunks.at(-1).push(line)
+ }
+ if(!chunks[0].length)put(row('同乗なし'))
+ }
+ for(const l of s.legs){
+ if(split&&l===s.legs[1]&&chunks.at(-1).length)chunks.push([])
+ if(!l.slots.length&&!cards)put(row(summary(l),'car'))
+ for(const w of l.warnings)put(row(l.title+'　'+w))
+ if(l.missing.length){for(const n of who(l.missing))put(row(l.title+' まだ決まっていない人　'+n));for(const t of l.issues)put(row(t))}
+ const none=()=>{for(const n of who(l.absent))put(row(l.title+'なし　'+n))}
+ if(cards){none();continue}
+ const heading=row(summary(l),'car')
+ const frame=a=>heading+'<div class="fleet">'+a.join('')+'</div>'
+ let group=[]
+ for(const c of l.slots){
+ const box=(xs,wide=false)=>'<div class="vehicle'+(wide?' wide':'')+'"><div class="driver">'+X(l.title+'　運転 '+honor(c.n))+'<br>空き'+c.left+'席　同乗'+(c.free-c.left)+'人</div><div class="calc">'+X(detail(c))+'</div>'+xs.map(x=>'<div class="rider">'+X(x)+'</div>').join('')+'</div>'
+ const names=who(c.list)
+ let block=box(names)
+ if(!fits([frame([block])]))block=box(names,true)
+ if(group.length&&!fits([...chunks.at(-1),frame([...group,block])])){
+ if(!fits([frame([...group,block])])){put(frame(group));group=[]}
+ }
+ if(!fits([frame([block])])){
+ if(group.length){put(frame(group));group=[]}
+ for(let i=0;i<names.length;i+=5)put(frame([box(names.slice(i,i+5),true)]))
+ }else group.push(block)
+ }
+ if(group.length)put(frame(group))
+ none()
+ }
+ if(!cards&&!split&&chunks.length>1)return pages(s,false,true)
+ out.push(...chunks.map((a,i)=>render(a,i+1,chunks.length)))
+ }
+ return out
+}
+function matrix(s,j){
+ if(j===2)return [['名前','読み取った返事'],...s.log]
+ const l=s.legs[j]
+ return [['同乗者','運転手','同乗人数','空席','定員','荷物'],...who(l.missing).map(n=>[n,'未定']),...who(l.absent).map(n=>[n,l.title+'なし']),...l.slots.flatMap(c=>(c.list.length?who(c.list):['同乗なし']).map(n=>[n,honor(c.n),c.free-c.left,c.left,c.cap,c.bags]))]
+}
+
+function workbook(s){
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+breaks+'</worksheet>';
+ }
+
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+
+ const names=['行き','帰り','返事の一覧'],ids=[1,2,3]
+ const sheets=names.map((title,j)=>{
+ const data=matrix(s,j),width=j===2?[37,64]:[38,30,13,10,10,10],last=j===2?'B':'F'
+ const caption=s.title+' '+s.info+' '+(j===2?title:summary(s.legs[j]))
+ let r=row(1,cell('A1',caption,1),35*Math.ceil(caption.length/30)),br=[]
+ data.forEach((a,i)=>{
+ r+=row(i+2,a.map((v,k)=>cell(L[k]+(i+2),v,i?25:11)).join(''),i?26*Math.max(1,...a.map((v,k)=>Math.ceil(String(v).length*3.2/width[k]))):28)
+ if(i&&i%20===0&&i<data.length-1)br.push('<brk id="'+(i+2)+'" max="16383" man="1"/>')
+ })
+ return sheet(r,width,'<mergeCells count="1"><mergeCell ref="A1:'+last+'1"/></mergeCells>',true,br.length?'<rowBreaks count="'+br.length+'" manualBreakCount="'+br.length+'">'+br.join('')+'</rowBreaks>':'')
+ })
+
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' shrinkToFit="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="2"><numFmt numFmtId="164" formatCode="d"/><numFmt numFmtId="165" formatCode="d(ddd)"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="26">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',wrap)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',wrap)+
+    '</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$'+2+',\''+n+'\'!$A:$A'+'</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rId99" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+
+const today=new Date();today.setDate(today.getDate()+27-today.getDay())
+const demo={reply:'佐藤 車出せます 7人乗り 荷物1\n高橋 6人乗り 運転1\n鈴木 子2 親1\n森 子1 ジュニア\n原 子どもだけお願いします\n中村 コーチ1\n山田 子3\n別 鈴木 山田\n原 帰りなし\n森 帰りは高橋車',team:'青空クラブ',day:today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate()),time:'7:30',place:'学校正門',dest:'中央球場'}
+for(const [k,v] of Object.entries(demo))$(k).value=v
+let replaced=false
+$('reply').onbeforeinput=e=>{if(e.isComposing&&replaced)return;const a=$('reply');replaced=a.selectionStart===0&&a.selectionEnd===a.value.length}
+let whole=false,sample=true,current=null,base=null,mode=false,notice='',touched=new Set(),last=null
+const buttons=['print','cards','xlsx','copy','mark','redo']
+function scale(){ $('mini').style.setProperty('--scale',Math.min(0.59,($('mini').clientWidth-22)/711)) }
+const guess=t=>{
+ const v=norm(t).replace(/^(?:お疲れ(?:さま|様)です|了解です|了解しました|こんばんは|こんにちは)[!。、\s]*/,'')
+ const name=(v.match(/^([一-龥々ぁ-んァ-ヶa-zA-Z]{1,12}?)(?:です|さん|くん|→|子\d|[\s、。:(!])/)||[])[1]||''
+ const left=v.slice(name.length).replace(/車を?(?:出せます|出します)|\d+\s*[人名](?:乗り)?|\d+|子ども|子供|こども|息子|娘|子|よろしく|お願い(?:いた|致)?します|です|ます|[のをはがで、。,.!！\s]/g,'')
+ return {name:/^(?:車|出|乗|行|帰|下の|上の|子|息子|娘)|ます$|人$/.test(name)?'':name,adults:left?'?':0,coach:/コーチ|監督|先生/.test(v)?'?':0,bags:/荷物|道具/.test(v)?'?':null,seat:/ジュニア|チャイルド/.test(v)}
+}
+function drawFix(message=''){
+ const box=$('fix'),bad=[...new Set([...message.matchAll(/^返事(\d+)行目/gm)].map(m=>+m[1]))],lines=$('reply').value.split('\n')
+ box.textContent=''
+ const at=bad.find(n=>lines[n-1]?.trim()&&!/^\s*(?:同じ|別|分ける)\s/.test(lines[n-1]))
+ if(!at)return
+ const g=guess(lines[at-1]),above=norm(lines[at-2]||'')
+ if(!g.name&&/^[一-龥々ぁ-んァ-ヶa-zA-Z]{1,12}$/.test(above))g.name=above
+ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+ const pick=(label,list,value)=>{const l=el('label',label),x=el('select');for(const [v,t] of list){const o=el('option',t);o.value=v;x.append(o)}if(value==='?'){const o=el('option','選んでください');o.value='?';x.prepend(o)}x.value=String(value);if(x.selectedIndex<0)x.selectedIndex=0;l.append(x);box.append(l);return x}
+ const count=(max,zero)=>Array.from({length:max+1},(_,i)=>[String(i),i?i+'人':zero])
+ box.append(el('strong','読めない行があります（'+(bad.length>1?'あと'+bad.length+'行':'この1行')+'）'),Object.assign(el('p','「'+lines[at-1].trim()+'」','quote'),{tabIndex:-1}),el('p','返事を見て選び、下のボタンを押すと直ります。'))
+ const l=el('label','名前'),name=el('input');name.type='text';name.value=g.name;name.id='fixName';l.append(name);box.append(l)
+ const car=pick('車の定員',[['0','車は出さない'],...Array.from({length:11},(_,i)=>[String(i+2),i+2+'人乗り'])],'?'),kids=pick('乗る子ども',count(8,'0人'),'?'),adults=pick('乗る親（運転する人は除く）',count(4,'0人'),g.adults),coach=pick('乗るコーチ（運転する人は除く）',count(4,'0人'),g.coach)
+ const bags=g.bags===null?null:pick('荷物で使う席',Array.from({length:5},(_,i)=>[String(i),i+'席']),'?'),seat=g.seat?pick('ジュニアシート',[['ジュニア','要る'],['','要らない']],'?'):null
+ const way=pick('行き帰り（車を出す人は車も）',[['','往復'],['帰りなし','行きだけ'],['行きなし','帰りだけ']],'?'),info=el('p','','warn');info.setAttribute('role','status')
+ const set=text=>{const now=$('reply').value.split('\n');if(now[at-1]!==lines[at-1])return drawFix(message);if(text===null)now.splice(at-1,1);else now[at-1]=text;$('reply').value=now.join('\n');update({target:$('reply')});const next=$('fix').firstElementChild;(next?$('fix'):$('jump')).scrollIntoView({block:'start'});(next?$('fix').querySelector('.quote'):$('jump')).focus({preventScroll:true})}
+ const button=(text,run,main)=>{const b=el('button',text,main?'main':'');b.type='button';b.onclick=run;return b},row=el('div','','acts')
+ row.append(button('この内容に直す',()=>{
+ const n=name.value.trim()
+ if(!n){info.textContent='名前を入れてください。例「鈴木」';name.focus();return}
+ const rest=[...box.querySelectorAll('select')].find(x=>x.value==='?')
+ if(rest){info.textContent='「'+rest.parentElement.firstChild.textContent+'」を選んでください。';rest.focus();return}
+ if(+car.value+ +kids.value+ +adults.value+ +coach.value===0){info.textContent='車の定員か、乗る人数を選んでください。乗らない時は「この行を外す」を押します。';return}
+ set([n,+car.value&&car.value+'人乗り',+car.value&&bags&&'荷物'+bags.value,+kids.value&&'子'+kids.value,+adults.value&&'親'+adults.value,+coach.value&&'コーチ'+coach.value,+kids.value&&seat?.value,way.value].filter(Boolean).join(' '))
+ },true),button('この行を外す',()=>set(null)))
+ box.append(el('p','人によって行き帰りが違う時は、返事の欄で「池田 7人乗り」「池田の子 子1 帰りなし」のように2行に分けます。','hint'))
+ box.append(row,info)
+}
+function leftover(){const own=val('reply').split('\n').map(norm);return demo.reply.split('\n').filter(x=>own.includes(norm(x))).map(x=>'「'+x+'」').join('')}
+function update(e){
+ const id=e?.target?.id
+ $('msg').textContent=''
+ if(id){
+ dispatchEvent(new Event('tool-start'))
+ if(!e.isComposing){
+ touched.add(id)
+ if(id==='clear'||id==='reply'&&(replaced||!val('reply')))whole=true
+ if(sample&&['reply','names','clear'].includes(id)){
+ if(id==='reply'&&!touched.has('editedSample')&&$('reply').value.includes(demo.reply))$('reply').value=$('reply').value.replace(demo.reply,'')
+ if(id!=='reply'&&!touched.has('reply'))$('reply').value=''
+ if(id==='reply')touched.add('editedSample')
+ if(!val('reply')||id==='reply'&&(replaced||demo.reply.split('\n').filter(x=>val('reply').split('\n').includes(x)).length<2)||id==='clear'&&!touched.has('reply')){
+ sample=false;base=last=null;$('clear').hidden=true
+ for(const key of Object.keys(demo))if(key!=='reply'&&!touched.has(key))$(key).value=''
+ }
+ }
+ const el=$(id)
+ if(id!=='day'&&el.value!==undefined){
+ const safe=el.value.split('\n').map(x=>{const v=clean(x);return x.trim()&&!v.trim()&&['reply','rules','names'].includes(id)?'※':v}).join('\n')
+ if(safe!==el.value){if(safe!==el.value.replace(/[０-９]/g,c=>norm(c)))notice='連絡先や番号を外しました。名前と人数を確認してください。';el.value=safe}
+ }
+ }
+ if(id==='reply'&&!e.isComposing)replaced=false
+ }
+ current=null;$('read').textContent='';$('text').value='';$('view').textContent=''
+ try{
+ const d=parse($('reply').value,$('names').value,$('rules').value)
+ $('read').textContent=d.read.join('\n')
+ if(!d.cars.length)fail('車の定員を入れてください。例「佐藤 7人乗り」')
+ const time=norm(val('time'))
+ if(time&&!/^([01]?\d|2[0-3]):[0-5]\d$/.test(time))fail('集合時刻は「7:30」の形で入れてください。')
+ for(const k of ['team','dest','place'])if(val(k).length>28)fail('チーム名・行き先・集合場所は各28字までです。')
+ const key=JSON.stringify([d.cars,d.people.map(({n,riders})=>[n,riders]),d.requests.map(r=>r.slice(0,3))])
+ const reuse=id&&last?.key===key
+ const s=reuse?{...last,...d}:{...plan(d,base),key}
+ s.title=(sample?'見本　':'')+val('team')+' 配車表'
+ s.info=[dateLabel(val('day')),val('dest')&&'行き先 '+val('dest'),(time||val('place'))&&'集合 '+time+' '+val('place')].filter(Boolean).join('　')
+ $('status').textContent=[notice,...s.legs.flatMap(pending),...s.legs.flatMap(l=>[summary(l),...l.warnings]),sample&&id?'見本が残っています。自分の返事に入れ替えてください。':'',!sample&&!whole&&touched.has('editedSample')&&leftover()?'見本の行が残っています：'+leftover()+'。自分の返事でなければ消してください。':'',!sample&&!val('day')?'日付は未入力です。':'',!sample&&!base&&last&&!reuse?'組み直しました。案内済みなら新しい表を送ってください。':''].filter(Boolean).join('\n')
+ $('text').value=message(s)
+ $('view').textContent='帰りの変更\n'+changes(s).join('\n')+'\n'+s.legs.map(l=>l.title+'\n'+l.slots.map(c=>carTitle(c)+'\n'+who(c.list).join('・')).join('\n')).join('\n')
+ $('mini').innerHTML=pages(s)[0];scale()
+ current=last=s
+ }catch(err){
+ $('read').textContent=err.read?err.read.join('\n'):($('read').textContent||err.message)
+ $('status').textContent=notice+err.message+(last?' 下は変更前の表です。':'')
+ drawFix(err.message)
+ if(!last)$('mini').innerHTML=''
+ }
+ if(current)drawFix()
+ $('jump').textContent=current?'配車を見る　未定 '+current.legs.map(l=>l.title+who(l.missing).length+'人').join('・'):$('status').textContent
+ for(const k of buttons)$(k).disabled=!current
+ $('mark').textContent=base?'決定を解除':'決定にする'
+}
+function mark(s=current){if(!sample)base=s;$('mark').textContent=base?'決定を解除':'決定にする'}
+function exported(s){mark(s);dispatchEvent(new Event('tool-export'))}
+$('clear').onclick=()=>{if(touched.has('reply')){$('msg').textContent='編集済みです。返事を選択して貼り替えてください。';$('reply').select();return}update({target:$('clear')});$('reply').focus()}
+$('mark').onclick=()=>{if(sample){$('msg').textContent='見本を入れ替えてから決定してください。';return}mark(base?null:current)}
+$('redo').onclick=()=>{mark(null);update()}
+function prepare(){$('paper').innerHTML=current?pages(current,mode).join(''):X($('status').textContent)}
+addEventListener('beforeprint',()=>{prepare();if(current)mark()})
+addEventListener('afterprint',()=>mode=false)
+for(const k of ['print','cards'])$(k).onclick=()=>{mode=k==='cards';prepare();window.print();exported(current)}
+$('copy').onclick=async()=>{const s=current;try{await navigator.clipboard.writeText(message(s));exported(s);$('msg').textContent='案内文をコピーしました。'}catch{$('text').select();$('msg').textContent='選択した文をコピーしてください。'}}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(workbook(current));a.href=url;a.download='遠征配車表.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);exported(current)}
+for(const el of document.querySelectorAll('input,textarea:not([readonly])')){el.addEventListener('input',update);el.addEventListener('compositionend',update)}
+addEventListener('resize',scale);update()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
