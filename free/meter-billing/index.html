@@ -1,0 +1,452 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>子メーター 検針表｜100部屋までの料金を計算して明細を印刷</title><meta name="description" content="電気・水道・ガスの前回と今回の数字を貼ると、部屋ごとの使用量と金額、親メーターとの差が分かります。明細を切って配れます。翌月用の表もエクセルで保存できます。"> 
+<link rel="canonical" href="https://chiero.jp/free/meter-billing/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="子メーターの検針表と部屋別の明細">
+<meta property="og:description" content="100部屋まで。共用分と端数の差も確認できます。">
+<meta property="og:url" content="https://chiero.jp/free/meter-billing/">
+<meta property="og:image" content="https://chiero.jp/free/meter-billing/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/meter-billing/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="子メーターの検針表と明細。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="子メーターの検針表と部屋別の明細">
+<meta name="twitter:description" content="100部屋まで。共用分と端数の差も確認できます。">
+<meta name="twitter:image" content="https://chiero.jp/free/meter-billing/og.jpg">
+<meta name="twitter:image:alt" content="子メーターの検針表と明細。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/meter-billing/#app","name":"子メーターの検針表と明細","url":"https://chiero.jp/free/meter-billing/","description":"電気・水道・ガスの前回と今回の数字を貼ると、部屋ごとの使用量と金額、親メーターとの差が分かります。明細を切って配れます。翌月用の表もエクセルで保存できます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/meter-billing/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"子メーターの検針表と明細","item":"https://chiero.jp/free/meter-billing/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/meter-billing/#faq","mainEntity":[{"@type":"Question","name":"共用分はどれだけありますか？","acceptedAnswer":{"@type":"Answer","text":"親の使用量から各室の使用量の合計を引いた分です。各室で端数を処理するため、共用分を分けても金額に差が残ることがあります。"}},{"@type":"Question","name":"次の月はどうしますか？","acceptedAnswer":{"@type":"Answer","text":"エクセルの「次の月の元」で今回の欄を埋め、見出しから貼ります。前月の今回の値はすでに前回の欄に移っています。"}},{"@type":"Question","name":"部屋ごとに印刷できますか？","acceptedAnswer":{"@type":"Answer","text":"明細を選び、部屋を指定できます。全部屋なら、A4の1枚に3部屋ずつ、100部屋で34枚です。エクセルには全部屋が入ります。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+button,input,textarea,select,summary{font:inherit;color:inherit;min-height:44px;border:1px solid #8399b3;border-radius:8px;background:white;padding:6px;max-width:100%;min-width:0}
+input,textarea,select{display:block;width:100%}textarea{height:106px}
+button,summary{cursor:pointer;color:#164c94;font-weight:bold}button:disabled{opacity:.52;cursor:auto}
+button.primary{background:#1751ad;color:white}summary{list-style:none;font-size:14px}
+summary:before{content:"＋ "}details[open]>summary:before{content:"− "}
+label{display:block;font-size:14px;min-width:0}label input,label select{font-size:16px}
+[hidden]{display:none!important}.grid,.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+#forms section{border-top:1px solid #cad7e3;padding:6px 0}#forms summary{padding:3px 6px;line-height:36px}
+#mini{overflow:hidden;margin-top:12px;border:1px solid #ccd5e0}#mini article{transform-origin:top left}
+#paper{position:absolute;visibility:hidden;left:-5000px;top:0;width:190mm}
+article{display:flow-root;width:190mm;background:white;font:6mm/1.24 "Hiragino Sans",sans-serif;print-color-adjust:exact;font-variant-numeric:tabular-nums}
+article h4{margin:0 0 2mm;padding:2mm;background:#16385e;color:white;font-size:7mm}
+article p{margin:1.5mm 0}table{border-collapse:collapse;width:100%;table-layout:fixed}
+td,th{border:1px solid #9aafc6;padding:1mm;text-align:right}td:first-child,th:first-child{text-align:left}th,.tint{background:#eaf2fc}
+.slip{border-bottom:1px dashed #426182;padding:3mm 0;min-height:89mm}.slip strong{font-size:8mm;color:#164c94}
+#total{font-weight:bold;background:#eaf2fc;padding:10px}#note,#read,#issue{white-space:pre-line;color:#854200}
+#actions a,#add+a{display:inline-flex;align-items:center;min-height:44px}#actions,nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}nav a{padding:9px}
+.offer a{display:inline-block;min-height:44px}footer{padding:22px 0;font-size:14px}
+@media(max-width:800px){.tool{display:block}h1{font-size:clamp(21px,6.2vw,25px);margin-top:12px}.card{padding:12px;margin-top:10px}#mini{max-height:38vh;overflow:auto}}
+@page{size:A4 portrait;margin:10mm}
+@media print{body{background:white}body>*:not(#paper){display:none!important}#paper{position:static;visibility:visible}article+article{break-before:page}}
+</style></head><body>
+<header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>検針の数字を貼ると、</span><span>部屋ごとの金額と</span><span>渡す明細が出ます。</span></h1>
+<p>子メーターの電気・水道・ガスに対応。100部屋まで無料・登録不要です。</p>
+<div class="tool"><section class="card" id="result"><h2 id="heading">検針と金額</h2>
+<div id="total" aria-live="polite"></div>
+<label>印刷する紙<select id="kind"><option>検針と金額の一覧</option><option>明細（切って配る）</option><option>次回の検針表</option></select></label>
+<label id="pick" hidden>明細を出す部屋<select id="which"></select></label>
+<div id="note"></div><div id="actions"><button class="primary" id="save">エクセルを保存</button><button id="printBtn">A4で印刷</button><a href="#edit">検針表を貼る ↓</a></div>
+<div id="mini"></div></section>
+<section id="edit" class="card"><h2>検針表を貼る</h2>
+<label>部屋・前回・今回・倍率（省略可）<br>氏名は書かず、部屋の番号で
+<textarea id="text" placeholder="101 1234 1301&#10;102 231 272"></textarea></label>
+<div id="read"></div><button id="apply">表を読み込む</button> <button id="clear">手入力で始める</button>
+<button id="undo" hidden>前の表に戻す</button>
+<div id="settings">
+<label>何の検針ですか<select id="utility"><option>電気 kWh</option><option>水道 m³</option><option>ガス m³</option></select></label>
+<label>何月分ですか<input id="month" type="month"></label>
+<div class="grid"><label>検針した日<input type="date" id="day"></label><label>お知らせの日<input type="date" id="notice"></label></div>
+<label>料金の出し方<select id="method"><option value="B">B　親の請求額を分ける</option><option value="A">A　単価から計算する</option></select></label>
+<div id="fixed" class="grid"><label id="priceLabel"><span>単価（円）</span><input id="price" inputmode="decimal"></label><label>各室の基本額（円）<input id="base" inputmode="decimal" placeholder="0"></label></div>
+<div class="grid"><label>親の請求額（円）<input id="bill" inputmode="numeric"></label><label>親の使用量<input id="parentQty" inputmode="decimal"></label></div>
+<small id="optional">単価で計算する場合、親の数字は差を調べるときに入れます。</small>
+<label id="allocation">共用分の負担<select id="share"><option value="">選んでください</option><option value="owner">持ち主が持つ</option><option value="ratio">使用量の割合で分ける</option><option value="equal">同じ額で分ける</option></select></label>
+<label>1円未満<select id="rounding"><option>切り捨て</option><option>四捨五入</option><option>切り上げ</option></select></label></div>
+<h3>部屋ごとの数字</h3><div id="issue" role="status"></div><div id="forms"></div>
+<button id="more">残りを表示</button> <button id="add">部屋を追加</button> <a href="#result">結果を見る ↑</a>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">建物ごとの検針と集計に合わせて道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">複数の棟の検針表や、毎月使っている明細の書式についてご相談ください。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t047c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t047s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<nav aria-label="目次"><a href="#how">使い方</a><a href="#care">間違えやすい所</a><a href="#faq">よくある質問</a></nav>
+<section id="how" class="card"><h2>使い方</h2><ol><li>部屋、前回、今回の順で貼り、「表を読み込む」を押します。列を入れ替えた表には見出しを付けます。</li><li>検針の月と日を入れ、単価か親の請求額を使って計算します。</li><li>親との差と読み直しの印を確認します。明細を選んで印刷し、破線で切ります。</li></ol>
+<p class="tint">見本の101は（1301 − 1234）× 1 ＝ 67 kWh。先月の33.5 kWhの2倍なので、一覧に「※」が付きます。</p></section>
+<section id="care" class="card"><h2>間違えやすい所</h2><p>数字が小さくなったら「くわしく」で交換か一回りを選びます。9999の次に0に戻る計器なら、一周の値は10000です。倍率を掛けた使用量も小数第3位までです。</p>
+<p>メーターの種類と有効期限、契約での分け方は、管理会社や専門の窓口に確かめてください。</p></section>
+<section id="faq" class="card"><h2>よくある質問</h2>
+<h3>共用分はどれだけありますか？</h3><p>親の使用量から各室の使用量の合計を引いた分です。各室で端数を処理するため、共用分を分けても金額に差が残ることがあります。</p>
+<h3>次の月はどうしますか？</h3><p>エクセルの「次の月の元」で今回の欄を埋め、見出しから貼ります。前月の今回の値はすでに前回の欄に移っています。</p>
+<h3>部屋ごとに印刷できますか？</h3><p>明細を選び、部屋を指定できます。全部屋なら、A4の1枚に3部屋ずつ、100部屋で34枚です。エクセルには全部屋が入ります。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></main>
+<div id="measure"></div>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷のボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='meter-billing';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function workbook(pages){
+
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>'+breaks+'</worksheet>';
+ }
+
+
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+
+ const names=['一覧','明細','次の月の元'],ids=[1,2,3]
+ const sheets=pages.map(({title,head,rows},i)=>{
+ const widths=[[20,16,16,10,18,18,19],[20,50,18,50,18,22],[22,19,19,14,22]][i]
+ let r=row(1,cell('A1',title,1),58)+row(2,head.map((h,j)=>cell(L[j]+2,h,11)).join(''),32)
+ rows.forEach((a,k)=>r+=row(k+3,a.map((v,j)=>cell(L[j]+(k+3),v,j===0||j===1?25:13)).join(''),Math.max(52,...a.map((v,j)=>String(v).split('\n').reduce((s,z)=>s+Math.max(1,Math.ceil(z.length*3.7/widths[j])),0)*24))))
+ return sheet(r,widths,'<mergeCells count="1"><mergeCell ref="A1:'+L[head.length-1]+'1"/></mergeCells>',true)
+ })
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' wrapText="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="2"><numFmt numFmtId="164" formatCode="d"/><numFmt numFmtId="165" formatCode="d(ddd)"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="26">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',fit)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',wrap)+
+    '</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$'+2+",'"+n+"'!$A:$A"+'</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rIdStyles" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+
+const norm=v=>String(v??'').normalize('NFKC').trim()
+const fail=s=>{throw Error(s)}
+const fmt=n=>String(n/1000), yen=n=>n.toLocaleString('ja-JP')+'円'
+function num(v,label,unit=''){
+ let s=norm(v)
+ if(!s)fail(label+'を入れてください。例 1234')
+ if(unit)s=s.replace(new RegExp('\\s*'+unit+'$','i'),'')
+ if(!/^(?:\d{1,9}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,3})?$/.test(s))fail(label+'は整数9桁、小数3桁までです。例 1234.5')
+ let [a,b='']=s.replaceAll(',','').split('.')
+ return Number(a)*1000+Number(b.padEnd(3,'0'))
+}
+function parse(text){
+ const rows=[],ask=[],notes=[]
+ let keys,units=[],first=true,prevSum=0,curSum=0,line=1,start=1,str='',quoted=false
+ const aliases=[/^(部屋(名|番号|の名前|no\.?)?|号室|室名|室番号|名前)$/i,/^前回(値|指示数|検針値)?$/,/^今回(値|指示数|検針値)?$/,/^倍率$/,/^先月(の)?使用量$/,/^(no\.?|連番|番号)$/i]
+ function read(s,n){
+  if(!s.trim())return
+  const err=msg=>fail(n+'行目　'+msg+'。例「101 1234 1301」。表の列はタブで区切ってください。')
+  let sep=s.includes('\t')?'\t':/\s/.test(s.trim().replace(/"[^"]*"/g,''))?' ':','
+  let a=[],buf='',q=false
+  for(let i=0;i<s.length;i++){
+   const c=s[i]
+   if(c==='"'){if(q&&s[i+1]==='"'){buf+='"';i++}else{if(!q&&buf.trim())err('引用符の位置を確認してください');q=!q;if(!q&&s[i+1]&&!/[\s,、]/.test(s[i+1]))err('引用符の後を区切ってください')}}
+   else if(!q&&(sep===' '?/\s/.test(c):sep===','?/[、,]/.test(c):c===sep)){if(buf||sep!==' ')a.push(buf.trim());buf=''}
+   else buf+=c
+  }
+  a.push(buf.trim())
+  while(a.length&&!a.at(-1))a.pop()
+  if(!a.length)return
+  const heads=a.map(x=>aliases.findIndex(r=>r.test(x.replace(/\s*\((kWh|m3)\)$/i,''))))
+  if(first&&heads.some(h=>h===1||h===2)){
+   if(heads.includes(-1))err('見出し「'+a[heads.indexOf(-1)]+'」を確認してください')
+   if(new Set(heads).size!==a.length||![0,1,2].every(h=>heads.includes(h)))err('見出しは部屋・前回・今回を各1列にします')
+   units=a.map(v=>v.match(/\((kWh|m3)\)$/i)?.[1]||'')
+   keys=heads;notes.push(n+'行目の見出しを外しました。');first=false;return
+  }
+  first=false
+  const map=keys||[0,1,2,3], get=k=>a[map.indexOf(k)]||''
+  let name=get(0)
+  if(!keys&&a.length===4&&/^(?:0?1[.)]?|①)$/.test(name)&&!rows.length)err('先頭が連番なら「番号 部屋 前回 今回」、部屋なら「部屋 前回 今回 倍率」の見出しを付けてください')
+  if(/合計|小計|総計|合算|集計|総額|累計|計$|全室|^計\d|^親(?:機|計器)?$|(?:親|主|元)メーター|^(?:建物)?全体$/.test(name)||/^(合計|小計|総計|計)$/.test(a[0])){ask.push(n+'行目「'+s+'」');return}
+  if(keys&&sep===' '&&a.length<keys.length)err('空白では空の列を判別できません。倍率は1と書くか、空欄を残して表からコピーしてください')
+  if(keys&&sep===','&&a.length<keys.length&&map.slice(a.length).some(k=>k===1||k===2))err('前回または今回の列が足りません')
+  if(a.length>map.length)err('列が多すぎます。桁区切りを使う場合はタブ区切りにします')
+  if(keys&&sep===','){
+   const i=map.indexOf(1),j=map.indexOf(2),cut=k=>/^\d{1,3}$/.test(a[k]||'')&&/^\d{3}(?:\.\d+)?$/.test(a[k+1]||'')
+   if((cut(j)&&[3,4].includes(map[j+1]))||(map[i+1]===2&&cut(i)&&[3,4].includes(map[i+2])&&+a[i+2]>=+(a[i]+a[i+1])))err('桁区切りの「1,234」か、別の列かを区別できません。桁区切りのカンマを消してください')
+  }
+  if(map.includes(5)&&get(5)!==String(rows.length+1))err('連番は1から順に入れてください')
+  if(!keys&&sep===','&&a.length===4&&[1,2].some(i=>/^\d{1,3}$/.test(a[i])&&/^\d{3}(?:\.\d+)?$/.test(a[i+1])))err('桁区切りと倍率を区別できません')
+  if(!keys&&sep===' '&&a.length===4&&/^\d+[.、)]$/.test(name))err('連番には見出しを付けてください')
+  if(!keys&&a.length===4&&/^[\d,.]+$/.test(a[3])){const m=+a[3].replace(/,/g,''),u=+a[2].replace(/,/g,'')-+a[1].replace(/,/g,'');if(m!==1&&(m>200||m===u))err('4つ目の「'+a[3]+'」が倍率か使用量かを区別できません。「部屋 前回 今回 倍率」の見出しを付けるか、使用量なら消してください')}
+  if(!name||!get(1))err('部屋と前回の値が必要です')
+  if(!get(2)&&!map.includes(4))err('今回の値を入れてください')
+  for(const k of [1,2,3,4])if(get(k))num(get(k),n+'行目の'+['','前回','今回','倍率','先月の使用量'][k],k===3?'':'(?:kWh|m3)')
+  const prev=num(get(1),'前回','(?:kWh|m3)'),cur=get(2)?num(get(2),'今回','(?:kWh|m3)'):0
+  const row={units,cols:a.length,name,a:get(1),b:get(2),m:get(3),last:get(4),line:n}
+  if(rows.length>=2&&prev===prevSum&&cur===curSum&&(prev||cur)){
+   row.check=n+'行目「'+s+'」はここまでの合計と同じです。'
+   ask.push(row.check)
+  }
+  rows.push(row);prevSum+=prev;curSum+=cur
+ }
+ for(const c of (text.normalize('NFKC').replace(/\r\n?/g,'\n')+'\n')){
+  if(c==='"')quoted=!quoted
+  if(c==='\n'){line++;if(!quoted){read(str,start);str='';start=line;continue}}
+  str+=c
+ }
+ if(quoted)fail(start+'行目の引用符を閉じてください。例 "101",1234,1301')
+ if(!rows.length||rows.length>100)fail(rows.length?'100部屋を超えたため、あと'+(rows.length-100)+'行を別の表に分けてください。':'部屋の行を貼ってください。例 101 1234 1301')
+ return {rows,ask,notes}
+}
+function calc(input,c){
+ const names=new Set()
+ if(!input.length||input.length>100)fail('1〜100部屋を入れてください。')
+ let sum=0,total=0
+ const rows=input.map((r,i)=>{
+  const at=(r.line||i+1)+'行目　',name=norm(r.name)
+  if(r.units?.some(u=>u&&u.toLowerCase()!==norm(c.unit).toLowerCase()))fail(at+'見出しの単位と検針の種類を合わせてください。')
+  if(!name||[...name].length>28||/[@\n]|0\d{1,4}[- ]?\d{1,4}[- ]?\d{4}/.test(name))fail(at+'部屋番号を28字以内で入れてください。例 101')
+  const roomKey=name.replace(/\s*号?室$/,'').replace(/^0+(?=\d+$)/,'').toLowerCase()
+  if(names.has(roomKey))fail(at+name+' が重複しています。部屋番号を確認してください。')
+  names.add(roomKey)
+  const read=(k,l)=>num(r[k],at+l,c.unit==='kWh'?'kWh':'m3')
+  const a=read('a','前回'),b=read('b','今回'),m=norm(r.m)?num(r.m,at+'倍率'):1000
+  if(!m)fail(at+'倍率は0より大きい数です。例 1')
+  let d=b-a,expr=fmt(b)+' − '+fmt(a)
+  if(r.mode==='change'){
+   const old=read('old','外した時の値'),fresh=read('fresh','新しい計器の始まり')
+   if(old<a||fresh>b)fail(at+'外した値は前回以上、始まりは今回以下にしてください。')
+   d=old-a+b-fresh;expr=fmt(old)+' − '+fmt(a)+' ＋ '+fmt(b)+' − '+fmt(fresh)
+  }else if(r.mode==='wrap'){
+   const cap=read('cap','一周の値')
+   if(b>=a)fail(at+'今回が前回以上なので、一回りではありません。「くわしく」の計器の状態を通常に戻してください。')
+   if(cap<=Math.max(a,b)||!/^10+$/.test(fmt(cap)))fail(at+'一周の値は表示より大きい10の累乗です。例 10000')
+   d=cap-a+b;expr=fmt(cap)+' − '+fmt(a)+' ＋ '+fmt(b)
+  }else if(d<0||r.mode==='error')fail(at+'今回を読み直すか、「くわしく」で交換か一回りを選んでください。')
+  const product=BigInt(d)*BigInt(m)
+  if(product%1000n||product>999999999999000n)fail(at+'倍率を掛けた使用量は整数9桁、小数3桁までにしてください。')
+  const u=Number(product/1000n),last=norm(r.last)?read('last','先月の使用量'):null
+  sum+=u
+  return {name,a:fmt(a),b:fmt(b),m:fmt(m),u,formula:'（'+expr+'）× '+fmt(m),warn:last!==null&&u!==last&&(u>=last*2||u*2<=last)}
+ })
+ const fixed=c.method==='A',parent=fixed&&!norm(c.parentQty)?null:num(c.parentQty,'親の使用量',c.unit==='kWh'?'kWh':'m3'),bill=fixed&&!norm(c.bill)?null:num(c.bill,'親の請求額','円')
+ if(bill%1000)fail('親の請求額は1円単位で入れてください。')
+ if(parent===0)fail('親の使用量は0より大きい値を入れてください。')
+ if(parent!==null&&parent<sum)fail('子の合計が親より'+fmt(sum-parent)+' '+c.unit+'多いため、検針値と倍率を確認してください。')
+ const common=parent===null?null:parent-sum,N=rows.length
+ const price=fixed?num(c.price,'単価','円'):0,base=fixed&&norm(c.base)?num(c.base,'基本額','円'):0
+ if(!fixed&&!['owner','ratio','equal'].includes(c.share))fail('共用分の負担を選んでください。')
+ if(!fixed&&!sum&&c.share==='ratio')fail('各室の使用量がすべて0です。割合を計算できないため、共用分の負担を選び直してください。')
+ const rule=fixed?'単価'+fmt(price)+'円 ＋ 基本額'+fmt(base)+'円':({owner:'共用分は持ち主負担',ratio:'共用分は使用量で配分',equal:'共用分は均等に配分'})[c.share]
+ for(const r of rows){
+  let n,d
+  if(fixed){n=BigInt(price)*BigInt(r.u)+BigInt(base)*1000n;d=1000000n}
+  else{
+   const eq=c.share==='equal'
+   n=BigInt(bill/1000)*BigInt(eq?r.u*N+common:r.u)
+   d=BigInt(eq?parent*N:c.share==='ratio'?sum:parent)
+  }
+  r.cost=Number((n+(c.round===1?d/2n:c.round===2?d-1n:0n))/d)
+  r.how=fixed?fmt(price)+'円 × '+fmt(r.u)+' '+c.unit+(base?' ＋ 基本額'+fmt(base)+'円':''):yen(bill/1000)+' × '+(c.share==='equal'?'（'+fmt(r.u)+' ＋ 共用分'+fmt(common)+' ÷ '+N+'室）':fmt(r.u))+' ÷ '+(c.share==='ratio'?'各室の合計'+fmt(sum):'全体'+fmt(parent))+' '+c.unit
+  total+=r.cost
+  if(total>999999999999)fail('合計が12桁を超えました。単価と倍率を確認してください。')
+ }
+ return {...c,rows,sum,total,common,rule:rule+'・'+['切り捨て','四捨五入','切り上げ'][c.round],diff:bill===null?null:bill/1000-total}
+}
+const example=()=>[['101',1234,1301,1,33.5],['102',850,909],['103',810,872],['201',210,260,2],['202',330,400],['301',662,720],['302',711,775],['1階店舗',1210,1370]].map(([name,a,b,m='',last=''])=>({name,a,b,m,last}))
+function totals(s){
+ return '各室計 '+fmt(s.sum)+' '+s.unit+' ／ '+yen(s.total)+'　共用分 '+(s.common===null?'親の使用量未入力':fmt(s.common)+' '+s.unit)+'　親の請求額 − 各室計 '+(s.diff===null?'親の請求額未入力':yen(s.diff))
+}
+function book(s){
+ let head=s.title+'　検針 '+s.date
+ return workbook([
+ {title:head+'　'+s.rule,head:['部屋','前回','今回','倍率','使用量 '+s.unit,'金額（円）','確認'],rows:[...s.rows.map(r=>[r.name,+r.a,+r.b,+r.m,r.u/1000,r.cost,r.warn?'読み直してください':'']),['各室計','','','',s.sum/1000,s.total,''],['親','','','',s.common===null?'未入力':(s.common+s.sum)/1000,s.diff===null?'未入力':s.diff+s.total,''],['親との差','','','',s.common===null?'未入力':s.common/1000,s.diff===null?'未入力':s.diff,'']]},
+ {title:head+'　明細　'+s.rule,head:['部屋','使用量の式','使用量 '+s.unit,'金額の式','金額（円）','お知らせの日'],rows:s.rows.map(r=>[r.name,r.formula,r.u/1000,r.how,r.cost,s.sent])},
+ {title:s.title+' の次の月用　2行目の見出しから貼ってください',head:['部屋','前回','今回','倍率','先月の使用量'],rows:s.rows.map(r=>[r.name,+r.b,'',+r.m,r.u/1000])}])
+}
+// 操作画面
+const $=id=>document.getElementById(id),val=id=>$(id).value,put=(id,t)=>$(id).textContent=t
+const ids=['utility','month','day','notice','method','bill','parentQty','share','price','base','rounding']
+const now=new Date();now.setDate(now.getDate()+28)
+const iso=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+const jp=v=>v?new Date(v+'T12:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'}).replace(/\((.)\)/,'（$1）'):'＿＿年＿月＿日'
+let selectedRow=null,selectionLost=false
+let sample=true,rows=example(),state,backup,pending=false,expanded=false,parsed,confirmed=false
+const changed=new Set()
+for(const [k,v] of Object.entries({month:iso.slice(0,7),day:iso,notice:iso,bill:21000,parentQty:700,share:'owner'}))$(k).value=v
+function config(){
+ const [service,unit]=val('utility').split(' '),m=val('month')
+ if(m&&!/^\d{4}-(0[1-9]|1[012])$/.test(m))fail('対象月は年と月を入れてください。例 2027-01')
+ for(const k of ['day','notice'])if($(k).validity.badInput||val(k)&&!/^\d{4}-\d\d-\d\d$/.test(val(k)))fail('日付を確認してください。')
+ return {...Object.fromEntries(ids.map(k=>[k,val(k)])),unit,round:$('rounding').selectedIndex,title:(sample?'見本　':'')+service+'　'+(m?m.slice(0,4)+'年'+Number(m.slice(5))+'月分':'＿＿年＿月分'),date:jp(val('day')),sent:jp(val('notice'))}
+}
+function snapshot(){
+ backup={sample,rows:structuredClone(rows),values:ids.map(val),changed:[...changed]}
+ $('undo').hidden=false
+}
+function replace(next){
+ snapshot()
+ if(sample){selectedRow=null;selectionLost=false}
+ if(sample)for(const k of ['month','day','notice','bill','parentQty','share'])if(!changed.has(k))$(k).value=''
+ sample=false;expanded=true;rows=next;pending=false;$('text').value=''
+ put('read',(parsed&&next[0]===parsed.rows[0]?parsed.notes.join(''):'')+'表を入れ替えました。下の欄で直せます。');parsed=null;forms();update()
+}
+const more=r=>{const a=[norm(r.m)&&norm(r.m)!=='1'?'倍率'+norm(r.m):'',{change:'交換',wrap:'一回り',error:'修正待ち'}[r.mode]||'',norm(r.last)?'先月'+norm(r.last):''].filter(Boolean);return X('くわしく'+(sample?'（見本'+(a.length?'・'+a.join('・'):'')+'）':a.length?'（'+a.join('・')+'）':''))}
+function forms(){
+ const opened=[...$('forms').querySelectorAll('details')].map(d=>d.open)
+ $('forms').innerHTML=rows.slice(0,expanded?100:2).map((r,i)=>{
+ const field=(k,l)=>'<label>'+l+'<input '+(sample?'readonly ':'')+'aria-label="'+(i+1)+'行目 '+l+'" data-k="'+k+'" value="'+X(r[k]??'')+'" '+(k==='name'?'':'inputmode="decimal"')+'></label>'
+ return '<section data-i="'+i+'"><div class="trio">'+field('name','部屋')+field('a','前回')+field('b','今回')+'</div><details '+(opened[i]?'open':'')+'><summary>'+more(r)+'</summary><div class="grid">'+field('m','倍率（空なら1）')+field('last','先月の使用量')+'</div><label>計器の状態<select data-k="mode" '+(sample?'disabled':'')+'>'+['通常','交換','一回り','読み違い（修正待ち）'].map((v,j)=>{let k=['','change','wrap','error'][j];return '<option value="'+k+'" '+(r.mode===k?'selected':'')+'>'+v+'</option>'}).join('')+'</select></label><div class="grid" data-switch="change" '+(r.mode==='change'?'':'hidden')+'>'+field('old','外した時の値')+field('fresh','新しい計器の始まり')+'</div><div data-switch="wrap" '+(r.mode==='wrap'?'':'hidden')+'>'+field('cap','一周の値')+'</div>'+(sample?'':'<button data-remove="'+i+'">この部屋を外す</button>')+'</details></section>'
+ }).join('')
+ $('more').hidden=expanded||rows.length<=2;$('add').hidden=sample;$('clear').textContent=sample?'手入力で始める':'新しい表を作る'
+}
+function inspect(){
+ pending=true;confirmed=false;parsed=null
+ try{
+  parsed=parse(val('text'))
+  put('read',[...parsed.notes,...parsed.rows.map(r=>r.line+'行目 '+r.name+'　前回 '+r.a+' → 今回 '+(r.b||'未入力')+'　×'+(r.m||1)+(r.last?'　先月 '+r.last:''))].join('\n'))
+  for(const question of parsed.ask){
+   const row=parsed.rows.find(r=>r.check===question)
+   const pick=document.createElement('select')
+   pick.setAttribute('aria-label',question+' 集計行ですか')
+   pick.innerHTML='<option value="">集計の行ですか？</option><option value="skip">集計行として外す</option>'+(row?'<option value="keep">部屋として残す</option>':'')
+   pick.onchange=()=>{
+    if(row)row.skip=pick.value==='skip'
+    confirmed=[...$('read').querySelectorAll('select')].every(el=>el.value)
+    update()
+   }
+   $('read').append('\n'+question+(row?'':'　部屋なら表の名前を直してください。'),pick)
+  }
+ }catch(e){put('read',e.message)}
+ if(!val('text')){pending=false;put('read','')}
+ update()
+}
+function markup(s,part,page,kind){
+ const cap=s.title+'　'+['検針と金額','明細','次回の検針表'][kind]+'　'+page
+ if(kind===1)return part.map(r=>'<div class="slip"><h4>'+cap+'</h4><strong>'+X(r.name)+'　'+yen(r.cost)+'</strong><p>検針 '+s.date+'　お知らせ '+s.sent+'</p><p>'+r.formula+' ＝ '+fmt(r.u)+' '+s.unit+'</p><p>'+r.how+' ＝ '+yen(r.cost)+'</p><p>'+s.rule+'</p></div>').join('')
+ const next=kind===2
+ const h=next?['部屋','前回','今回（記入）']:['部屋','前回','今回','倍率',s.unit,'円']
+ return '<h4>'+cap+'</h4><p>'+(next?'前回の検針 '+s.date+'　今回 ＿＿年＿月＿日　'+s.unit:'検針 '+s.date+'　'+s.rule)+'</p><table><colgroup>'+(next?[30,30,40]:[19,17,17,11,17,19]).map(w=>'<col style="width:'+w+'%">').join('')+'</colgroup><tr>'+h.map(v=>'<th>'+v+'</th>').join('')+'</tr>'+part.map(r=>'<tr style="height:'+Math.min(22,Math.floor(168/part.length))+'mm">'+(next?[X(r.name),r.b,'']:[X(r.name)+(r.warn?' ※':''),r.a,r.b,r.m,fmt(r.u),yen(r.cost).slice(0,-1)]).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'+(next?'':'<p class="tint">全室　'+totals(s)+'</p>'+(part.some(r=>r.warn)?'<p>※ 先月の2倍以上か半分以下です。読み直してください。</p>':''))+'<p>確認者 ＿＿＿＿＿＿＿＿</p>'
+}
+function prepare(){
+ const p=$('paper'),k=$('kind').selectedIndex
+ p.replaceChildren();$('mini').replaceChildren()
+ if(!state){p.textContent=$('total').textContent;return}
+ const list=k===1&&val('which')!==''?[state.rows[+val('which')]]:state.rows
+ const groups=[]
+ function layout(a){
+  const test=document.createElement('article');p.append(test)
+  test.innerHTML=markup(state,a,'100 / 100',k)
+  const fits=test.offsetHeight<274*96/25.4;test.remove()
+  if(fits||a.length===1)groups.push(a)
+  else{let n=Math.ceil(a.length/2);layout(a.slice(0,n));layout(a.slice(n))}
+ }
+ const size=k===1?3:Math.ceil(list.length/Math.ceil(list.length/14))
+ for(let i=0;i<list.length;i+=size)layout(list.slice(i,i+size))
+ p.innerHTML=groups.map((a,i)=>'<article>'+markup(state,a,(i+1)+' / '+groups.length,k)+'</article>').join('')
+ const a=p.firstElementChild.cloneNode(true);$('mini').append(a)
+ const scale=$('mini').clientWidth/a.offsetWidth
+ a.style.transform='scale('+scale+')';$('mini').style.height=Math.ceil(a.offsetHeight*scale+3)+'px'
+}
+function update(){
+ const fixed=val('method')==='A'
+ $('fixed').hidden=!fixed;$('allocation').hidden=fixed;$('optional').hidden=!fixed
+ $('pick').hidden=$('kind').selectedIndex!==1
+ $('apply').disabled=!parsed||!!parsed.ask.length&&!confirmed
+ put('heading',(sample?'見本　':'')+'検針と金額');put('note','');put('issue','')
+ state=null
+ try{
+  if(pending)fail('貼った表を確認し、「表を読み込む」を押してください。')
+  state=calc(rows,config())
+  put('total',totals(state))
+  const idx=rows.indexOf(selectedRow);if(selectedRow&&idx<0)selectionLost=true
+  $('which').innerHTML='<option value="">全部屋</option>'+rows.map((r,i)=>'<option value="'+i+'">'+X(r.name)+'</option>').join('')
+  if(idx>=0){$('which').value=idx;selectionLost=false}
+  if(selectionLost){$('which').selectedIndex=-1;if($('kind').selectedIndex===1){state=null;fail('明細を印刷する部屋を選び直してください。')}}
+  const warnings=state.rows.filter(r=>r.warn).map(r=>r.name)
+  put('note',(val('notice')&&val('day')&&val('notice')<val('day')?'お知らせの日が検針日より前です。両方の日付を確かめてください。\n':'')+(!val('month')||!val('day')||!val('notice')?'空欄の月や日付は印刷後に記入してください。\n':'')+(warnings.length?'※ '+warnings.join('・')+' は先月の2倍以上か半分以下です。読み直してください。':''))
+ }catch(e){put('total',e.message);put('issue',e.message)}
+ $('printBtn').disabled=$('save').disabled=!state
+ prepare()
+}
+function eventCount(exported=false){dispatchEvent(new Event('tool-start'));if(exported)dispatchEvent(new Event('tool-export'))}
+$('text').oninput=inspect
+$('apply').onclick=()=>{if(parsed&&(!parsed.ask.length||confirmed))replace(parsed.rows.filter(r=>!r.skip))}
+$('clear').onclick=()=>replace([{}])
+$('undo').onclick=()=>{
+ const b=backup;snapshot();rows=b.rows;sample=b.sample;changed.clear();b.changed.forEach(k=>changed.add(k));ids.forEach((k,i)=>$(k).value=b.values[i]);expanded=!sample;forms();update()
+}
+$('settings').oninput=e=>{changed.add(e.target.id);update()}
+$('forms').oninput=e=>{
+ const el=e.target,sec=el.closest('section'),r=rows[sec.dataset.i]
+ r[el.dataset.k]=el.value
+ for(const d of sec.querySelectorAll('[data-switch]'))d.hidden=d.dataset.switch!==r.mode
+ sec.querySelector('summary').innerHTML=more(r)
+ update()
+}
+$('forms').onchange=e=>{const sec=e.target.closest('section');if(e.target.dataset.k==='name'&&/（/.test(more(rows[sec.dataset.i])))sec.querySelector('details').open=true}
+$('forms').onclick=e=>{const i=e.target.dataset.remove;if(i!=null){snapshot();rows.splice(+i,1);forms();update()}}
+$('more').onclick=()=>{expanded=true;forms()}
+$('add').onclick=()=>{if(rows.length>=100)return put('issue','100部屋までです。追加の部屋は別の表に分けてください。');rows.push({});forms();update();$('forms').lastElementChild.querySelector('input').focus()}
+$('kind').onchange=update;$('which').onchange=()=>{selectedRow=val('which')===''?null:rows[+val('which')];selectionLost=false;update()}
+$('save').onclick=()=>{if(!state)return;const a=document.createElement('a');a.href=URL.createObjectURL(book(state));a.download=state.title+' 検針と明細.xlsx';a.click();eventCount(true);setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('printBtn').onclick=()=>{if(state){eventCount(true);window.print()}}
+document.addEventListener('input',()=>eventCount())
+addEventListener('beforeprint',prepare);addEventListener('resize',prepare)
+forms();update()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
