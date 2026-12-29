@@ -1,0 +1,544 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作業報告書 写真付きテンプレート｜作業前後を並べて5MB以下のエクセルに</title><meta name="description" content="清掃や修理の写真を60枚までまとめて選び、作業前と作業後を並べた報告書を無料で作成。表紙と署名欄付きでA4に印刷できます。写真入りエクセルは5MB以下か10MB以下を選べます。登録不要です。">
+<link rel="canonical" href="https://chiero.jp/free/photo-report/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="写真付きの作業報告書｜作業前後を左右に並べてA4印刷">
+<meta property="og:description" content="写真を60枚まで選べます。エクセルは5MB以下か10MB以下に縮小。">
+<meta property="og:url" content="https://chiero.jp/free/photo-report/">
+<meta property="og:image" content="https://chiero.jp/free/photo-report/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/photo-report/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="写真付きの作業報告書。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="写真付きの作業報告書｜作業前後を左右に並べてA4印刷">
+<meta name="twitter:description" content="写真を60枚まで選べます。エクセルは5MB以下か10MB以下に縮小。">
+<meta name="twitter:image" content="https://chiero.jp/free/photo-report/og.jpg">
+<meta name="twitter:image:alt" content="写真付きの作業報告書。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/photo-report/#app","name":"写真付きの作業報告書","url":"https://chiero.jp/free/photo-report/","description":"清掃や修理の写真を60枚までまとめて選び、作業前と作業後を並べた報告書を無料で作成。表紙と署名欄付きでA4に印刷できます。写真入りエクセルは5MB以下か10MB以下を選べます。登録不要です。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/photo-report/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"写真付きの作業報告書","item":"https://chiero.jp/free/photo-report/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/photo-report/#faq","mainEntity":[{"@type":"Question","name":"写真の位置情報は残りますか？","acceptedAnswer":{"@type":"Answer","text":"画像を描き直すのでGPS情報は残りません。写真に写った表札や住所はそのままです。選ぶ前にご確認ください。"}},{"@type":"Question","name":"写真が多いときは？","acceptedAnswer":{"@type":"Answer","text":"1枚ずつ縮小して合計60枚まで入れられます。保存時に容量を超える場合は、さらに小さくします。細部を確認したいときは10MB以下を選んでください。"}},{"@type":"Question","name":"写真と入力内容はどこに残りますか？","acceptedAnswer":{"@type":"Answer","text":"この画面を閉じると消えます。先にエクセルかPDFを保存してください。"}},{"@type":"Question","name":"HEICが開けないときは？","acceptedAnswer":{"@type":"Answer","text":"写真をJPEGで書き出してください。次回からはカメラの保存形式で互換性を優先する設定を選べます。"}}]}]}</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.65 "Hiragino Sans","Yu Gothic Medium",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ccd5e0}
+a{color:#1751ad;display:inline-flex;align-items:center;min-height:44px}
+.brand{font-weight:800;letter-spacing:.14em;text-decoration:none}
+h1{font-size:clamp(24px,5vw,38px);line-height:1.4;margin:20px 0 8px}h1 span{display:inline-block}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:16px 0 4px}p{margin:5px 0 12px}
+.card{background:white;border:1px solid #d6dfe9;border-radius:16px;padding:clamp(14px,2vw,24px);margin-top:16px}
+.tool,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+label{display:block;font-weight:650;margin:8px 0}
+input,select,textarea,button,.go,summary{font:inherit;min-height:46px;padding:9px;border:1px solid #859bb7;border-radius:8px;background:white;color:#16385e;max-width:100%}
+input,select,textarea{display:block;width:100%;font-weight:400}
+button,summary,.go{font-weight:700;cursor:pointer}button:hover,summary:hover{background:#eaf1fa}
+.primary,.go,.primary:hover{background:#1751ad;color:white;text-align:center;text-decoration:none}
+button:disabled{opacity:.55;cursor:wait}
+details{margin:10px 0}summary{list-style:none}summary:before{content:'＋ '}details[open]>summary:before{content:'− '}
+#drop{border:2px dashed #779dcb;border-radius:10px;padding:12px;background:#f1f7ff}
+#files::file-selector-button{min-height:44px}
+#preview{width:min(100%,320px);margin:12px auto;box-shadow:0 3px 16px #16385e33;overflow:hidden}
+#cards img{width:100%;height:128px;object-fit:contain;background:#eef3f8}
+#cards article{border-top:2px solid #aec6de;padding:14px 0}
+small,footer{font-size:14px;color:#485e78}footer{padding:24px 0}
+#warning,#errors,#notice{white-space:pre-line;color:#844510}
+#paper{position:absolute;left:-300vw;top:0;visibility:hidden;width:190mm}
+.sheet{background:white;color:#16385e;width:190mm;height:275mm;font-size:6mm;line-height:1.32;white-space:pre-wrap;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sheet:last-child{break-after:auto}.band{padding:3mm 4mm;background:#16385e;color:white;font-weight:bold;display:flex;justify-content:space-between;margin-bottom:4mm}
+.block{padding:3mm 2mm;border-bottom:.4mm solid #9cb2c8}.block b{color:#1751ad;display:block}
+.signature{margin:12mm 0 0;padding-bottom:10mm;border-bottom:.5mm solid}
+.photos{display:grid;gap:4mm;grid-template-columns:1fr 1fr;border-bottom:.5mm solid #abc;padding:2mm 0}
+.photos img{display:block;width:100%;object-fit:contain;background:#f5f7fa;margin:1mm 0}
+.photos b{display:block;background:#eaf1fa;padding:1mm 2mm}.photos div+div b{background:#dcf3ed;color:#116454}
+@media(max-width:760px){.tool{display:block}#cards .pair{gap:8px}#cards button,#cards summary{font-size:14px;padding:6px}#cards img{height:90px}}
+@page{size:A4 portrait;margin:10mm}
+@media print{body{background:white}header,main,footer{display:none}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>写真を選ぶと、</span><span>作業前と作業後が並ぶ</span><span>報告書を作れます。</span></h1>
+<p>写真は端末の中で小さくします。表紙付きでA4に印刷したり、5MB以下のエクセルにまとめてメールに添えたりできます。</p>
+<strong>無料・登録不要　写真は外に送りません</strong>
+<div class="tool" data-entry="/go/t036/"><section class="card">
+<h2>1　写真を選ぶ</h2>
+<label id="drop">ここに写真を落とすか、まとめて選択<input type="file" multiple id="files" accept="image/jpeg,image/png,image/webp,.heic,.heif">JPEG・PNG・WebP　合計60枚まで</label>
+<p id="progress" role="status"></p><p id="errors" role="alert"></p>
+<label>撮影順で組み合わせる方法<select id="mode"><option value="half">前半が作業前・後半が作業後</option><option value="alt">交互（前、後、前、後）</option><option value="manual">自分で選ぶ（1枚ずつ開始）</option></select></label>
+<button id="regroup">この方法で組み直す</button>
+<p>最初の選択時に組を作ります。追加分は末尾に並びます。全体を組み直すと手動の並びは解除されます。</p>
+<a href="#edit">写真の順番と説明を直す ↓</a>
+</section><section class="card" id="out"><h2>2　できあがり</h2>
+<p id="count"></p><p id="warning" role="status"></p>
+<div class="row"><button class="primary" id="save">エクセルを保存</button><button id="print">A4印刷・PDF</button></div>
+<p id="size" role="status"></p>
+<label>エクセルの容量<select id="limit"><option value="5">5MB以下</option><option value="10">10MB以下</option></select></label>
+<label>表紙の次から、A4の1ページに<select id="layout"><option value="2">2組</option><option value="3">3組</option><option value="1">写真1枚を大きく</option></select></label>
+<label>撮影日時<select id="time"><option value="">入れない</option><option value="yes">入れる（記録がある写真だけ）</option></select></label>
+<div id="preview"></div><div class="row"><button id="prev">前の紙</button><span id="page"></span><button id="next">次の紙</button></div>
+</section></div>
+<section class="card" id="edit"><h2>現場と作業内容</h2><p>最初に入力すると、見本の情報と図をまとめて外します。</p>
+<div class="tool"><div><label>お客さまの名前（任意）<input id="client"></label><label>敬称<select id="honor"><option value="">おまかせ（会社は御中、個人は様）</option><option>様</option><option>御中</option><option value="-">付けない</option></select></label><p id="toName"></p><label>現場名<input id="site"></label><label>作業日<input type="date" id="day"></label><label>会社名<input id="company"></label><label>担当者（1行に1人）<textarea id="staff"></textarea></label><p id="namesMsg"></p></div>
+<div><label>作業の内容<textarea rows="5" id="work"></textarea></label><label>まとめ（任意）<textarea id="result"></textarea></label><label>次のご提案（任意）<textarea id="plan"></textarea></label></div></div></section>
+<section class="card"><h2>写真の場所と一言</h2><p>今の写真番号順に1枚1行で貼ります。場所と一言はタブか半角カンマで区切ってください。場所だけなら一言は変わりません。</p>
+<label>説明の表<textarea id="paste" placeholder="台所,油汚れあり&#10;台所,洗浄済み"></textarea></label>
+<button id="apply">表を写真に反映</button><p id="notice" role="status"></p>
+<details><summary>外したメモ（コピーして戻せます）</summary><textarea id="archive" aria-label="外したメモ" readonly></textarea></details>
+<a href="#out">保存・印刷に戻る ↑</a><div id="cards"></div><a href="#out">保存・印刷に戻る ↑</a></section>
+<section class="card"><h2>お客さまに送る文</h2><p id="mail" style="white-space:pre-wrap"></p><button id="copy">文をコピー</button><span id="copied" role="status"></span></section>
+<nav class="row"><b>目次</b><a href="#how">使い方</a><a href="#tips">間違えやすい所</a><a href="#faq">よくある質問</a></nav>
+<section class="card" id="how"><h2>使い方</h2><ol><li>写真を選び、現場名と作業日を入力します。</li><li>左右の場所が合うか見て、違う写真は「組を変更」で移します。</li><li>容量を選び、保存したエクセルをメールに添えます。紙で渡すときはA4印刷を選びます。</li></ol>
+<h3>台所と浴室を順に撮った例</h3><p>台所、浴室の順で作業前に2枚、作業後に2枚撮ったら「前半が作業前」を選びます。1枚目と3枚目、2枚目と4枚目が左右に並びます。</p>
+<h2 id="tips">間違えやすい所</h2><p>撮影日時がない写真はファイルの更新日時を使い、どちらもない写真は最後に名前順で並べます。コピーで日時が変わることがあります。片側しかない写真も残るので、保存前に組を確認してください。</p>
+<p>この報告書は公共工事の電子納品基準に対応していません。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>写真の位置情報は残りますか？</h3><p>画像を描き直すのでGPS情報は残りません。写真に写った表札や住所はそのままです。選ぶ前にご確認ください。</p>
+<h3>写真が多いときは？</h3><p>1枚ずつ縮小して合計60枚まで入れられます。保存時に容量を超える場合は、さらに小さくします。細部を確認したいときは10MB以下を選んでください。</p>
+<h3>写真と入力内容はどこに残りますか？</h3><p>この画面を閉じると消えます。先にエクセルかPDFを保存してください。</p>
+<h3>HEICが開けないときは？</h3><p>写真をJPEGで書き出してください。次回からはカメラの保存形式で互換性を優先する設定を選べます。</p>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></section>
+<div><section class="card"><h2>現場の書式に合わせたいとき</h2><p>決まった撮影箇所や確認項目があれば、相談の際にお知らせください。</p><!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">現場ごとの報告書を作る道具を御社用に作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">いつもの点検項目や写真の順番に合わせて、担当者が現場で入力し、お客さまに渡せる帳票にまとめます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t036c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t036s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside></main>
+<footer>入力内容は送信しません。使い始めたことと、保存・印刷・コピーをしたことを、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">お問い合わせ</a></footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='photo-report';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=typeof str==="string"?E.encode(str):str;let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+const $=id=>document.getElementById(id),val=id=>$(id).value.trim(),pause=()=>new Promise(r=>setTimeout(r,0))
+function dateText(d){return d?d.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,(_,y,m,n)=>y+'年'+m+'月'+n+'日（'+'日月火水木金土'[new Date(d+'T12:00').getDay()]+'）'):''}
+function exif(buf){
+ const v=new DataView(buf),b=new Uint8Array(buf)
+ for(let i=0;i<b.length-8;i++){
+ if(!((b[i]===73&&b[i+1]===73&&b[i+2]===42&&!b[i+3])||(b[i]===77&&b[i+1]===77&&!b[i+2]&&b[i+3]===42)))continue
+ try{
+ const little=b[i]===73,u=p=>v.getUint16(i+p,little),l=p=>v.getUint32(i+p,little)
+ function read(p,tag){for(let j=0;j<Math.min(512,u(p));j++){let a=p+2+j*12;if(u(a)===tag)return l(a+8)}}
+ let a=l(4),sub=read(a,34665),p=sub&&(read(sub,36867)||read(sub,36868))
+ if(!p)continue
+ let t=String.fromCharCode(...b.slice(i+p,i+p+19)).replace(':','-').replace(':','-').replace(' ','T')
+ if(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d$/.test(t)&&Number.isFinite(Date.parse(t))&&new Date(t).getDate()===+t.slice(8,10))return t
+ }catch{}
+ }return ''
+}
+function rows(text,names=false){
+ let notes=new Set(),data=[],a=[],s='',q=false,line=1,start=1
+ text=text.replace(/\r\n?/g,'\n')
+ const sep=text.includes('\t')?'\t':','
+ for(let i=0;i<=text.length;i++){
+ let c=text[i]??'\n'
+ if(c==='"'&&(q||!s)){if(q&&text[i+1]==='"'){s+='"';i++}else q=!q}
+ else if(!q&&(c===sep||c==='\n')){
+ a.push(s.trim());s=''
+ if(c==='\n'){if(a.some(Boolean)||(!names&&i<text.length))data.push({a,line:start});a=[];start=line+1}
+ }else s+=c
+ if(c==='\n')line++
+ }
+ const fail=(n,msg)=>{throw Error(n+'行目の'+msg)}
+ if(q)fail(start,'引用符を閉じてください。')
+ const norm=s=>s.normalize('NFKC'),head={who:/^(?:(?:生徒|児童|作業|施工|現場|工事|点検|清掃|担当|責任)*(?:者|員)?の?(?:お?名前|氏名|名)|(?:作業|施工|現場|工事|点検|清掃)?(?:責任者|担当者?|作業者|作業員|施工者|スタッフ|メンバー|参加者)名?|作業者|作業員|施工者|生徒名|児童名)$/,place:/^(?:撮影|作業|施工|現場|清掃|点検)*の?(?:場所|箇所|個所|部屋|部位|エリア|位置)名?$/,note:/^(?:作業|写真|撮影)?の?(?:一言|ひとこと|コメント|メモ|備考|説明|内容|状態|状況|様子)$/,num:/^(?:写真)?(?:番号|no\.?|順番?|#)$|^写真$|^(?:社員番号|曲順)$/i,off:/^(?:.*(?:電話|携帯|メール|連絡先|住所)(?:番号|アドレス)?|tel|e?-?mail|所属|部署|部門|役職|役割|会社名?|班|チーム|学年|ふりがな|フリガナ|時間\(分\)|分数|せりふ|台本|セリフ|曲名)$/i},isHead=x=>Object.values(head).some(q=>q.test(x))
+ let h=data[0]?.a.map(x=>norm(x).replace(/\s/g,''))||[],num=head.num.test(h[0])
+ let named=-1,placeCol=-1,noteCol=-1
+ const hasHead=h.some(Boolean)&&h.filter(Boolean).every(isHead)&&!(!names&&h.length===1&&!head.place.test(h[0])&&!head.note.test(h[0])&&data.length===1)
+ if(!hasHead&&names&&h.some(isHead))fail(data[0].line,'「'+data[0].a.filter(Boolean).join('・')+'」は見出しですか。見出しなら消して、担当者名だけを1行に1人ずつ入れてください。')
+ if(!hasHead&&!names&&data.length>1&&h.filter(Boolean).length>1&&h.some(x=>head.place.test(x)||head.num.test(x)))fail(data[0].line,'「'+data[0].a.filter(Boolean).join('・')+'」は見出しですか。見出しなら「場所」と「一言」にしてください。')
+ if(hasHead){
+ if(names){
+ named=h.findIndex(x=>head.who.test(x))
+ if(h.length>1&&named<0&&h.filter(Boolean).length>1)fail(data[0].line,'見出しから名前の列だけを選んでください。')
+ if(named>=0&&h.some(x=>/電話|携帯|メール|連絡|tel|mail/i.test(x)))notes.add('連絡先の列を外しました。')
+ }else{
+ placeCol=h.findIndex(x=>head.place.test(x))
+ noteCol=h.findIndex(x=>head.note.test(x))
+ if(placeCol>=0||noteCol>=0){
+ if(h.some((x,i)=>x&&i!==placeCol&&i!==noteCol&&!(num&&i===0)))fail(data[0].line,'見出しは写真番号・場所・一言だけにしてください。')
+ }
+ }
+ data.shift();notes.add('見出しを外しました。')
+ }else num=false
+ if(!names&&!hasHead&&(data.some(({a})=>a.length>=3&&/^\d+$/.test(norm(a[0])))||data.length&&data.every(({a},i)=>a.length>1&&/^(?:写真|no\.?)?\s*\d+$/i.test(norm(a[0]))&&+norm(a[0]).replace(/\D/g,'')===+norm(data[0].a[0]).replace(/\D/g,'')+i))){num=true;notes.add('1列目は写真の番号として読みました。')}
+ let out=[],idx=0
+ for(let {a,line} of data){
+ let v=norm(a[0]).replace(names?/^$/:/^(?:写真|no\.?)\s*(?=\d+$)/i,'')
+ if(!names){
+ if(!a.some(Boolean))fail(line,'空欄を埋めるか、空の行を削除してください。')
+ if(num&&(!/^\d+$/.test(v)||+v!==out.length+1||a.length===1))fail(line,'写真番号を確認し、1から順番に並べてください。')
+ if(placeCol>=0||noteCol>=0){
+ if(a.some((x,i)=>x&&i!==placeCol&&i!==noteCol&&!(num&&i===0)))fail(line,'場所と一言を見出しと同じ列にしてください。')
+ a=[placeCol<0||placeCol>=a.length?undefined:a[placeCol]||'',noteCol<0||noteCol>=a.length?undefined:a[noteCol]||'']
+ }else if(num)a.shift()
+ }else if(named>=0){
+ if(!a[named]){if(a.every(x=>!x||/^\d{1,3}$/.test(norm(x)))){notes.add('番号だけの行を外しました。');continue}fail(line,'担当者名を確認してください。')}
+ if(a.some((x,i)=>x&&!h[i]))fail(line,'担当者名を見出しの列に合わせてください。')
+ a=[a[named]]
+ }else if((num&&a.length>1&&(!v||/^\d+$/.test(v)))||(/^\d+$/.test(v)&&+v===idx+1&&a.length>1)){idx++;a.shift()}
+ else if(names&&/^[①-⑳㉑-㉟㊱-㊿]/.test(a[0])&&+norm(a[0][0])===idx+1){idx++;a[0]=a[0].slice(1).trim()}
+ else if(names)a[0]=a[0].replace(/^([0-9０-９]+)(?:[.．)）]\s*|\s+)/,(m,n)=>+norm(n)===idx+1?(idx++,''):m)
+ if(!a.some(Boolean)){if(!names)fail(line,'場所か一言を入れてください。');continue}
+ if(/(?:合計(?:\d+名)?|小計|総計|支払計)$/.test(norm(a[0]||''))){
+ if(!names&&line!==data.at(-1).line)fail(line,'合計行を外して、写真の順に並べてください。')
+ notes.add('合計行を外しました。');continue}
+ if(names){
+ let before=out.length
+ const cellsIn=a.filter(Boolean)
+ if(cellsIn.length>1&&cellsIn.some(x=>/(?:課|部|係|班|店|支店|営業所|会社|センター|チーム|主任|課長|部長|店長|リーダー)$/.test(norm(x))))fail(line,'どれが名前か分かりません。担当者名だけを1行に1人ずつ入れてください。')
+ for(let n of a.flatMap(x=>x.split(/[、，\n]/)).filter(Boolean)){
+ if(n.split(/　+/).length>2)fail(line,'担当者を1行に1人ずつ分けてください。')
+ let clean=n.replace(/[^\s@＠]+[@＠][^\s@＠]+|(?:[+＋][8８][1１]|[0０])[\d０-９()（）ー－\-.．・ 　]{8,}[\d０-９]/g,'').trim()
+ if(clean!==n){notes.add('連絡先を外しました。');clean=clean.replace(/[（(]\s*(?:(?:tel|電話|携帯|メール|mail)\s*[:：]?)?\s*[)）]/gi,'').replace(/[\s\/／・]*(?:tel|電話(?:番号)?|携帯|メール|e-?mail)?\s*[:：]?\s*$/i,'').trim()}
+ if(/(?:スタッフ|監督|作業員|点検員|係員|社員|職員|従業員|メンバー|チーム|事業部|課|係|支店|営業所|センター|株式会社)$|(?:工事|営業|管理|総務|技術|施工|清掃|業務|設備|サービス)部$|^株式会社|^(?:担当|作業|責任)者?(?:[\s:：]|$)/.test(norm(clean)))fail(line,'「'+clean+'」は名前ではなく、役や部署に見えます。担当者名だけを入れてください。')
+ if(!clean)continue
+ if(/^\d+$/.test(norm(clean))){notes.add('番号を外しました。');continue}
+ if(/^[─━ー=_-]+$/.test(clean))fail(line,'担当者名だけを入れてください。')
+ out.push(clean)
+ }
+ if(before===out.length&&!a.every(x=>/^\d{1,3}$/.test(norm(x))))fail(line,'担当者の名前を入れてください。')
+ }else{
+ if(a.slice(2).some(Boolean))fail(line,'場所と一言の2列だけを貼ってください。')
+ out.push(a.slice(0,2))
+ }
+ }
+ if(!names&&out.length&&out.every(x=>x.length===1||x[1]===undefined)&&out.some(x=>/[、，:：\t ]|　/.test(x[0]||'')))notes.add('場所と一言を分けるには、間に半角のカンマ「,」かタブを入れてください。')
+ return {out,note:[...notes].join('')}
+}
+function group(list,mode){
+ list=[...list].sort((a,b)=>a.key-b.key||a.name.localeCompare(b.name,'ja',{numeric:true}))
+ const n=Math.ceil(list.length/2)
+ return mode==='manual'?list.map(p=>[p,null]):Array.from({length:n},(_,i)=>mode==='alt'?[list[i*2],list[i*2+1]||null]:[list[i],list[n+i]||null])
+}
+function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function raster(pic,turn=0,max=1280,quality=.85){
+ let w=pic.width,h=pic.height,r=Math.min(1,max/Math.max(w,h)),a=Math.max(1,Math.round(w*r)),b=Math.max(1,Math.round(h*r))
+ let c=canvas(turn?b:a,turn?a:b),g=c.getContext('2d')
+ g.fillStyle='white';g.fillRect(0,0,c.width,c.height)
+ if(turn){g.translate(b,0);g.rotate(Math.PI/2)}
+ g.drawImage(pic,0,0,a,b)
+ return {url:c.toDataURL('image/jpeg',quality),w:c.width,h:c.height}
+}
+async function decode(url){const img=new Image();img.src=url;await img.decode();return img}
+let pairs=[],sample=true,serial=0,busy=false,saving=false,page=0,version=0,dirty=false,staff=[],bad='',pending=0
+const all=()=>pairs.flat().filter(Boolean),fields=['client','site','day','company','staff','work','result','plan']
+function example(){
+ let d=new Date();d.setDate(d.getDate()+28-d.getDay()+6)
+ const day=[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')
+ pairs=['台所','浴室','洗面所','玄関'].map((place,i)=>[0,1].map(side=>{
+ let c=canvas(720,440),g=c.getContext('2d')
+ g.fillStyle=['#cce0ea','#a4c9cb','#d4d6e6','#e3d8c7'][i];g.fillRect(0,0,720,440)
+ g.strokeStyle='#ffffff99';g.lineWidth=5
+ for(let j=0;j<8;j++){g.strokeRect(j*100,0,100,440);g.strokeRect(0,j*100,720,100)}
+ g.fillStyle='#506c80';g.beginPath();g.roundRect(120,55,480,330,44);g.fill()
+ g.fillStyle='#f7fafb';g.beginPath();g.roundRect(140,75,440,290,36);g.fill()
+ g.fillStyle='#8196a5';g.beginPath();g.arc(360,220,39,0,7);g.fill()
+ if(!side)for(let j=0;j<50;j++){g.fillStyle='#a47644aa';g.beginPath();g.arc(185+(j*153%350),110+(j*j*13%220),4+j%14,0,7);g.fill()}
+ g.fillStyle='#16385e';g.font='bold 30px sans-serif';g.fillText('見本 '+(i+1)+'　作業'+(side?'後':'前'),18,425)
+ let t=day+'T'+(side?'14':'09')+':'+i+'0:00'
+ return {...raster(c),id:++serial,place,note:side?'洗浄済み':'汚れあり',name:place+(side?'後':'前'),t,key:Date.parse(t)}
+ }))
+ return ['佐藤','さくら住宅',day,'みどり清掃','青木','台所、浴室、洗面所と玄関の排水口を洗浄しました。','4か所の水の流れを確認しました。','']
+}
+const demo=example()
+function begin(){
+ if(!sample)return
+ for(const p of all())if(p.changed)archive({place:p.changed.place?p.place:'',note:p.changed.note?p.note:''})
+ sample=false;pairs=[];page=0;if(!dirty)$('notice').textContent=''
+ for(let id of fields)$(id).placeholder=''
+}
+function report(){
+ let [client,site,day,company,person,work,result,plan]=sample?demo:fields.map(val)
+ const honor=val('honor')
+ if(client&&honor!=='-'&&!/(御中|様|さま|殿|先生|さん|邸|宅|各位|ご?夫妻|ご?一同|御?一家)$/.test(client))client+=' '+(honor||(/株式会社|有限会社|合同会社|[（(][株有同][)）]|[㈱㈲]|法人|組合|協会|自治会|町内会|商店|商会|工務店|工業|建設|建築|設備|不動産|事務所|営業所|支店|病院|医院|クリニック|歯科|薬局|学校|学園|幼稚園|保育園|役所|役場|センター|ホテル|旅館|食堂|酒店|会社$|[課係店]$|事業部$|[\s　].*部$/.test(client)?'御中':'様'))
+ const title=(sample?'見本　':'')+'作業報告書',date=dateText(day),blocks=[['お客さま',client],['現場',site],['作業日',date],['会社',company],['担当',sample?person:staff.join('・')],['作業内容',work],['まとめ',result],['次のご提案',plan]].filter(a=>a[1])
+ let k=0
+ const groups=pairs.map((row,i)=>row.map((p,j)=>p&&({...p,label:`${i+1}組　作業${j?'後':'前'}　写真${++k}`,caption:[p.place,p.note,val('time')&&p.t?dateText(p.t.slice(0,10))+' '+p.t.slice(11):''].filter(Boolean).join('\n')})))
+ return {client,title,blocks,groups,mail:[sample?'（見本）':'',client,`${date}${date?'の':''}${site}${site?'の':''}作業報告書をお送りします。写真${k}枚を添えました。ご確認をお願いいたします。`,company,sample?person:staff.join('・')].filter(Boolean).join('\n')}
+}
+function archive(p){if(p.place||p.note)$('archive').value+=[p.place,p.note].map(s=>'"'+s.replaceAll('"','""')+'"').join('\t')+'\n'}
+function checkStaff(){
+ try{let r=rows($('staff').value,true);staff=r.out;const same=staff.map(n=>n.replace(/[\s　]|(?:さん|様|氏)$/g,'')),twice=[...new Set(same.filter((n,i)=>same.indexOf(n)!==i))];if(twice.length)r.note+='同じ名前が2つあります（'+twice.join('・')+'）。同じ人なら1つ消してください。';bad=val('staff')&&!staff.length?'担当者の名前を入れるか、欄を空にしてください。':'';$('namesMsg').textContent=r.note+bad+(staff.length?'担当は'+staff.length+'人（'+staff.join('・')+'）です。':'')}
+ catch(e){staff=[];$('namesMsg').textContent=bad=e.message}
+}
+function drawCards(){
+ let opened=new Set([...document.querySelectorAll('#cards details[open]')].map(d=>d.id)),focus=document.activeElement?.id
+ let n=0
+ $('cards').innerHTML=pairs.map((row,i)=>`<article><b>${i+1}組目</b>　<button data-swap="${i}">左右を交換</button><div class="pair">${row.map((p,j)=>{
+ if(!p)return '<p>作業'+(j?'後':'前')+'の写真なし</p>'
+ return `<div><b>写真${++n}　作業${j?'後':'前'}</b><img src="${p.url}" alt="${X(p.name)}"><small>${X(p.name)}<br>${p.t?X(p.t.replace('T',' ')):'撮影日時なし'}</small>
+ <label>場所<textarea rows="1" data-p="${p.id}" data-f="place">${X(p.place)}</textarea></label><label>一言<textarea rows="2" data-p="${p.id}" data-f="note">${X(p.note)}</textarea></label>
+ <details id="edit${p.id}" ${opened.has('edit'+p.id)?'open':''}><summary>組を変更・回転</summary><label>移動先（写真があれば交換）<select id="dest${p.id}">${[...pairs,null].map((r,k)=>[0,1].map(l=>`<option value="${2*k+l}" ${k===i&&l===j?'selected':''}>${r?k+1+'組':'新しい組'}・作業${l?'後':'前'}</option>`).join('')).join('')}</select></label>
+ ${['移動','右に90度回転','写真を外す'].map((x,k)=>`<button id="act${p.id}_${k}" data-act="${k}" data-id="${p.id}">${x}</button>`).join('')}</details></div>`
+ }).join('')}</div></article>`).join('')
+ if(focus&&focus.startsWith('act'))$(focus)?.focus({preventScroll:true})
+}
+function move(p,to){
+ let row=pairs.find(r=>r.includes(p)),j=row.indexOf(p),i=Math.floor(to/2)
+ if(to<0){if(!sample)archive(p);else if(p.changed)archive({place:p.changed.place?p.place:'',note:p.changed.note?p.note:''});row[j]=null}
+ else{if(!pairs[i])pairs.push([null,null]);let target=pairs[i];[row[j],target[to%2]]=[target[to%2],p]}
+ pairs=pairs.filter(r=>r.some(Boolean))
+}
+async function ingest(files){
+ if(!files.length)return
+ if(busy||saving){$('errors').textContent='処理が終わってからもう一度選んでください。';return}
+ const had=sample?0:all().length
+ busy=true;let errors=[],batch=[],count=0,total=files.length
+ $('errors').textContent='';update()
+ while(files.length){
+ let f=files.shift()
+ $('progress').textContent=`${++count} / ${total} 枚目を読んでいます`
+ try{
+ if(!sample&&all().length>=60)throw Error('60枚までです。不要な写真を外してから追加してください。')
+ if(!/^(image\/(jpeg|png|webp|heic|heif))$/i.test(f.type)&&!( !f.type&&/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)))throw Error('JPEG・PNG・WebPを選んでください。')
+ const buf=await f.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf))).join('.')
+ if(all().some(p=>p.hash===hash))throw Error('同じ写真があるので追加していません。')
+ let t=exif(buf),url=URL.createObjectURL(f),pic
+ try{pic=raster(await decode(url))}finally{URL.revokeObjectURL(url)}
+ begin()
+ const p={...pic,t,id:++serial,hash,name:f.name,key:t?Date.parse(t):f.lastModified||Infinity,place:'',note:''}
+ batch.push(p);pairs.push([p,null])
+ }catch(e){errors.push(f.name+'　'+(e.name==='Error'?e.message:'読み取れません。JPEGで書き出すか、カメラの設定で互換性を優先してください。'))}
+ if(count%4===0||count===total){$('errors').textContent=errors.join('\n');if(!document.activeElement?.dataset.p)drawCards()}
+ await pause()
+ }
+ const added=batch.filter(p=>all().includes(p))
+ if(added.length&&added.length===all().length)applied=val('mode')
+ else if(added.length&&applied!==val('mode'))applied='mixed'
+ pairs=pairs.filter(r=>!added.includes(r[0])).concat(group(added,val('mode')))
+ if(added.length)later=had>0
+ busy=false;$('progress').textContent=`${total}枚を確認し、${added.length}枚を追加しました。`
+ drawCards();update()
+}
+
+
+function paper(){
+ const root=$('paper'),{title,blocks,groups}=report()
+ root.replaceChildren()
+ let sheet
+ function fresh(){
+ sheet=document.createElement('section');sheet.className='sheet';root.append(sheet)
+ sheet.innerHTML=`<div class="band"><span>${title}</span><span>${root.children.length}枚目</span></div>`
+ }
+ fresh()
+ if(bad||busy||!groups.length){sheet.append(bad||(busy?'写真を処理中です。':'写真を選んでください。'));return}
+ const fits=()=>sheet.scrollHeight<=sheet.clientHeight+1
+ function block(name,value){
+ let rest=Array.from(value)
+ do{
+ let el=document.createElement('div');el.className='block'
+ let b=document.createElement('b');b.textContent=name;el.append(b)
+ let node=document.createTextNode('');el.append(node);sheet.append(el)
+ let lo=0,hi=rest.length
+ while(lo<hi){let m=Math.ceil((lo+hi)/2);node.data=rest.slice(0,m).join('');if(fits())lo=m;else hi=m-1}
+ if(!lo){el.remove();if(sheet.children.length===1){sheet.append('用紙の大きさを確認してください。');return}fresh();continue}
+ node.data=rest.splice(0,lo).join('')
+ if(rest.length){fresh();name=name.replace(/（続き）$/,'')+'（続き）'}
+ }while(rest.length)
+ }
+ blocks.forEach(a=>block(...a))
+ block('写真',groups.length+'組　'+all().length+'枚')
+ let sign=document.createElement('div');sign.className='signature';sign.textContent='ご確認日　　　　　　　　　お客さまご署名';sheet.append(sign)
+ if(!fits()){fresh();sheet.append(sign)}
+ let limit=+val('layout'),list=limit===1?groups.flat().filter(Boolean).map(p=>[p]):groups
+ for(let i=0;i<list.length;){
+ fresh()
+ let n=Math.ceil((list.length-i)/Math.ceil((list.length-i)/limit)),parts=[]
+ for(let j=0;j<n;j++){
+ let el=document.createElement('div');el.className='photos'
+ if(limit===1)el.style.gridTemplateColumns='1fr'
+ el.innerHTML=list[i+j].map(p=>p?`<div><b>${p.label}</b><img alt="" src="${p.url}"><span>${X(p.caption)}</span></div>`:'<div></div>').join('')
+ sheet.append(el);parts.push(el)
+ }
+ function height(h){sheet.querySelectorAll('img').forEach(e=>e.style.height=h+'mm')}
+ height(36)
+ while(!fits()&&parts.length>1)parts.pop().remove()
+ if(!fits()){
+ let extra=[]
+ parts[0].querySelectorAll('span').forEach(s=>{if(s.textContent){extra.push([s.parentElement.firstChild.textContent,s.textContent]);s.textContent='説明は次の紙に続きます。'}})
+ height(186);fresh();extra.forEach(a=>block(...a))
+ }else{
+ let lo=36,hi=232
+ while(lo<hi){let m=Math.ceil((lo+hi)/2);height(m);if(fits())lo=m;else hi=m-1}
+ height(lo-1)
+ }
+ i+=parts.length
+ }
+}
+function preview(){
+ let pages=$('paper').children
+ if(!pages.length)return
+ page=Math.max(0,Math.min(page,pages.length-1))
+ let c=pages[page].cloneNode(true),box=$('preview')
+ box.replaceChildren(c);let scale=box.clientWidth/c.offsetWidth
+ c.style.transformOrigin='top left';c.style.transform=`scale(${scale})`;box.style.height=c.offsetHeight*scale+'px'
+ $('page').textContent=`${page+1} / ${pages.length}`
+}
+function workbook({title,blocks,groups}){
+ const base='http://schemas.openxmlformats.org/',doc=base+'officeDocument/2006/relationships',main=base+'spreadsheetml/2006/main',drawing=base+'drawingml/2006/',files=[]
+ const put=(n,s)=>files.push([n,s]),rels=items=>`<Relationships xmlns="${base}package/2006/relationships">${items.map(([type,path],i)=>`<Relationship Id="rId${i+1}" Type="${doc}/${type}" Target="${path}"/>`).join('')}</Relationships>`
+ const mime='application/vnd.openxmlformats-officedocument.'
+ put('[Content_Types].xml',`<Types xmlns="${base}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/>${[['workbook','spreadsheetml.sheet.main'],['styles','spreadsheetml.styles'],['worksheets/sheet1','spreadsheetml.worksheet'],['drawings/drawing1','drawing']].map(([p,t])=>`<Override PartName="/xl/${p}.xml" ContentType="${mime}${t}+xml"/>`).join('')}</Types>`)
+ put('_rels/.rels',rels([['officeDocument','xl/workbook.xml']]))
+ put('xl/_rels/workbook.xml.rels',rels([['worksheet','worksheets/sheet1.xml'],['styles','styles.xml']]))
+ put('xl/workbook.xml',`<workbook xmlns="${main}" xmlns:r="${doc}"><sheets><sheet name="報告書" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'報告書'!$1:$1,'報告書'!$A:$A</definedName></definedNames></workbook>`)
+ put('xl/styles.xml',`<styleSheet xmlns="${main}"><fonts count="2"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="15"/><color rgb="FFFFFFFF"/><name val="Yu Gothic"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF16385E"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2">${[0,1].map(k=>`<xf numFmtId="0" fontId="${k}" fillId="${2*k}" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`)
+ let data='',anchors='',links=[],r=0,breaks=[]
+ function row(values,h,style=0){
+ r++;data+=`<row r="${r}" ht="${h}" customHeight="1">${values.map((v,j)=>`<c r="${'AB'[j]}${r}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`).join('')}</row>`
+ }
+ function textRows(values){
+ let parts=values.map(v=>v.split(/(?<=\n)/).flatMap(s=>s.match(/[\s\S]{1,14}/gu)||['']))
+ while(parts.some(a=>a.length)){let n=Math.min(10,Math.max(...parts.map(a=>a.length)));row(parts.map(a=>a.splice(0,n).join('')),n*26+20)}
+ }
+ row([title,'写真 '+groups.flat().filter(Boolean).length+'枚'],36,1)
+ blocks.forEach(a=>textRows(a));row(['確認日','お客さまご署名'],60)
+ for(let pair of groups){
+ breaks.push(r);row(pair.map(p=>p?.label||''),38,1);row([],240)
+ pair.forEach((p,j)=>{
+ if(!p)return
+ let id=links.length+1,path=`media/photo${id}.jpg`,k=Math.min(310/p.w,300/p.h),w=Math.round(p.w*k*9525),h=Math.round(p.h*k*9525)
+ put('xl/'+path,Uint8Array.from(atob(p.url.split(',')[1]),c=>c.charCodeAt(0)))
+ links.push(['image','../'+path])
+ anchors+=`<xdr:oneCellAnchor><xdr:from><xdr:col>${j}</xdr:col><xdr:colOff>${Math.round((330*9525-w)/2)}</xdr:colOff><xdr:row>${r-1}</xdr:row><xdr:rowOff>${Math.round((320*9525-h)/2)}</xdr:rowOff></xdr:from><xdr:ext cx="${w}" cy="${h}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${id}" name="写真${id}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${id}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`
+ })
+ textRows(pair.map(p=>p?.caption||''))
+ }
+ put('xl/worksheets/sheet1.xml',`<worksheet xmlns="${main}" xmlns:r="${doc}"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="2" width="50" customWidth="1"/></cols><sheetData>${data}</sheetData><pageMargins left="0.3" right="0.3" top="0.4" bottom="0.4" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;C&amp;P / &amp;N</oddFooter></headerFooter><rowBreaks count="${breaks.length}" manualBreakCount="${breaks.length}">${breaks.map(i=>`<brk id="${i}" max="16383" man="1"/>`).join('')}</rowBreaks><drawing r:id="rId1"/></worksheet>`)
+ put('xl/worksheets/_rels/sheet1.xml.rels',rels([['drawing','../drawings/drawing1.xml']]))
+ put('xl/drawings/drawing1.xml',`<xdr:wsDr xmlns:xdr="${drawing}spreadsheetDrawing" xmlns:a="${drawing}main" xmlns:r="${doc}">${anchors}</xdr:wsDr>`)
+ put('xl/drawings/_rels/drawing1.xml.rels',rels(links))
+ return zip(files)
+}
+
+
+let timer
+function update(){
+ version++;checkStaff()
+ $('toName').textContent=!sample&&val('client')?'報告書と送る文には「'+report().client+'」と出ます。違う時は敬称を選び直してください。':''
+ const n=all().length,missing=['現場名','作業日','会社名','担当者','作業内容'].filter((_,i)=>!val(fields[i+1]))
+ $('count').textContent=(sample?'見本　':'')+n+'枚・'+pairs.length+'組（片側のみ '+pairs.filter(r=>!r[0]||!r[1]).length+'組）'
+ $('warning').textContent=[bad,busy?'写真を読み込んでいます。':!n?'写真を選んでください。':'',!sample&&missing.length?'未入力　'+missing.join('・'):'',dirty?'説明の表はまだ反映されていません。':'',!sample&&later?'後から足した写真は、足した分だけで組にしました。全部を撮影順に並べ直すには「この方法で組み直す」を押してください。':'',!sample&&!busy&&applied==='half'&&n%2?'写真が'+n+'枚（奇数）です。作業前と作業後の分かれ目が合っているか、組を確かめてください。':'',val('mode')!==applied?'選んだ方法で並べるには「この方法で組み直す」を押してください。':''].filter(Boolean).join('\n')
+ for(let id of ['save','print','copy'])$(id).disabled=!!(bad||busy||!n||saving)
+ $('regroup').disabled=busy;$('apply').disabled=busy
+ $('mail').textContent=bad||busy||!n?'':report().mail
+ $('size').textContent=n?'保存時にファイル全体の容量を表示します。':''
+ $('copied').textContent=''
+ clearTimeout(timer);timer=setTimeout(()=>{paper();preview()},130)
+}
+let applied='half',later=false
+$('files').onchange=e=>{let a=[...e.target.files];e.target.value='';ingest(a)}
+$('drop').ondragover=e=>e.preventDefault()
+$('drop').ondrop=e=>{e.preventDefault();ingest([...e.dataTransfer.files])}
+$('regroup').onclick=()=>{later=false;applied=val('mode');pairs=group(all(),applied);drawCards();update()}
+for(let id of fields)$(id).oninput=()=>{begin();if(!$('cards').querySelector('textarea')||!pairs.length)drawCards();update()}
+for(let id of ['limit','layout','time','mode','honor'])$(id).onchange=update
+$('paste').oninput=()=>{dirty=!!val('paste');$('notice').textContent=dirty?'「表を写真に反映」を押してください。':'';update()}
+$('apply').onclick=()=>{
+ try{
+ let {out,note}=rows($('paste').value)
+ if(!out.length)throw Error(note+'場所と一言を貼ってください。')
+ if(sample||!all().length)throw Error('先にご自分の写真を選んでください。表はそのまま残ります。')
+ let list=all(),d=out.length-list.length
+ out.slice(0,list.length).forEach(([place,note],i)=>{
+ let p=list[i];place??=p.place;if(p.place!==place||note!==undefined&&note!==p.note)archive(p)
+ p.place=place;if(note!==undefined)p.note=note
+ })
+ dirty=d>0
+ $('notice').textContent=note+Math.min(out.length,list.length)+'枚に反映しました。写真1は「'+[list[0].place,list[0].note].filter(Boolean).join('／')+'」です。'+(d>0?d+'行分の写真が足りません。残りは表にあります。':d<0?'残り'+(-d)+'枚の説明は変えていません。':'')
+ drawCards();update()
+ }catch(e){$('notice').textContent=e.message}
+}
+$('cards').oninput=e=>{
+ let {p,f}=e.target.dataset;if(!p)return
+ let item=all().find(x=>x.id===+p)
+ item[f]=e.target.value;if(sample){item.changed??={};item.changed[f]=true;$('notice').textContent='見本の図の説明を変更中です。写真を選ぶと変更分は外したメモに残ります。'}update()
+}
+$('cards').onclick=async e=>{
+ const {id,act,swap}=e.target.dataset
+ if(swap===undefined&&!id)return
+ if(busy&&act!=='2'){$('errors').textContent='写真を読み終えたら変更できます。';return}
+ if(swap!==undefined)pairs[swap].reverse()
+ else{
+ let p=all().find(x=>x.id===+id)
+ if(act==='1'){e.target.disabled=true;try{Object.assign(p,raster(await decode(p.url),1))}finally{e.target.disabled=false}}
+ else move(p,act==='2'?-1:+$('dest'+id).value)
+ }
+ drawCards();update()
+}
+$('prev').onclick=()=>{page--;preview()};$('next').onclick=()=>{page++;preview()}
+addEventListener('resize',preview)
+addEventListener('beforeunload',e=>{if(!sample&&all().length)e.preventDefault()})
+const tick=a=>dispatchEvent(new Event('tool-'+a))
+document.querySelector('main').addEventListener('input',()=>tick('start'))
+addEventListener('beforeprint',()=>{paper();tick('export')})
+$('print').onclick=()=>{paper();window.print()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('copied').textContent='コピーしました。';tick('export')}catch{$('copied').textContent='文を選択してコピーしてください。'}}
+$('save').onclick=async()=>{
+ saving=true;update()
+ let v=version,model=report(),cap=+val('limit')*1000000,msg=''
+ try{
+ let list=model.groups.flat().filter(Boolean)
+ for(let max=1280;max>=80;max=Math.floor(max*.72)){
+ for(let [i,p] of list.entries()){
+ $('size').textContent=`容量を確認中　${i+1} / ${list.length}枚`
+ if(max<1280)Object.assign(p,raster(await decode(p.url),0,max,.78))
+ if(i%5===0)await pause()
+ if(version!==v)throw Error('内容が変わりました。もう一度保存してください。')
+ }
+ let blob=workbook(model)
+ if(blob.size>cap)continue
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=model.title+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ msg='エクセル全体　'+(blob.size/1e6).toFixed(3)+' MB（'+blob.size.toLocaleString()+' バイト）';tick('export');break
+ }
+ }catch(e){msg=e.message}
+ finally{saving=false;update();$('size').textContent=msg||'容量を超えました。文章を短くするか写真を減らしてください。'}
+}
+fields.forEach((id,i)=>$(id).placeholder=demo[i])
+drawCards();update()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
