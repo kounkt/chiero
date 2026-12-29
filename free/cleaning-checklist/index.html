@@ -1,0 +1,565 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清掃チェックシート｜清掃する日だけが空欄の1か月表をエクセルで保存</title><meta name="description" content="場所と清掃の頻度を貼ると、清掃する日だけに記入欄を作ります。無料・登録不要。月の表、トイレに貼る1日の紙、年間予定をエクセルで保存できます。">
+<link rel="canonical" href="https://chiero.jp/free/cleaning-checklist/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="清掃チェックシートを1か月分作成">
+<meta property="og:description" content="清掃する日だけに記入欄が残ります。A4印刷・エクセル保存。">
+<meta property="og:url" content="https://chiero.jp/free/cleaning-checklist/">
+<meta property="og:image" content="https://chiero.jp/free/cleaning-checklist/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/cleaning-checklist/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="清掃チェックシート。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="清掃チェックシートを1か月分作成">
+<meta name="twitter:description" content="清掃する日だけに記入欄が残ります。A4印刷・エクセル保存。">
+<meta name="twitter:image" content="https://chiero.jp/free/cleaning-checklist/og.jpg">
+<meta name="twitter:image:alt" content="清掃チェックシート。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/cleaning-checklist/#app","name":"清掃チェックシート","url":"https://chiero.jp/free/cleaning-checklist/","description":"場所と清掃の頻度を貼ると、清掃する日だけに記入欄を作ります。無料・登録不要。月の表、トイレに貼る1日の紙、年間予定をエクセルで保存できます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-30","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/cleaning-checklist/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"清掃チェックシート","item":"https://chiero.jp/free/cleaning-checklist/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/cleaning-checklist/#faq","mainEntity":[{"@type":"Question","name":"トイレを1日3回掃除するには？","acceptedAnswer":{"@type":"Answer","text":"「トイレ 便器 毎日 10時・14時・18時」と入れます。月の表も時刻ごとに行が分かれます。"}},{"@type":"Question","name":"年間予定には何が載りますか？","acceptedAnswer":{"@type":"Answer","text":"月や年で指定した作業の日付を載せます。★の横に元の日付を示します。"}},{"@type":"Question","name":"名前は送信されますか？","acceptedAnswer":{"@type":"Answer","text":"入力は端末の中で処理します。画面を閉じる前に必要な表を保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+.tool{grid-template-columns:repeat(2,minmax(0,1fr))}
+textarea,input[type=month],input[type=number]{display:block;font:inherit;width:100%;max-width:100%;min-height:46px;padding:8px;border:1px solid #8b9db5;border-radius:9px}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+summary{border:1px solid #bbcadd;border-radius:8px}
+#mini{overflow:hidden;margin:10px 0;background:#fff}
+#view{overflow:auto;max-height:460px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;background:white}
+td,th{border:1px solid #93a4b5;text-align:center;white-space:pre-line;text-wrap:balance;padding:1px}
+th,.total{background:#e8eff9}.off{background:#dedfe2;color:#526078}.move{background:#fff1c4}
+#view table{min-width:var(--wide);font-size:14px}#view td{height:42px}#view tr>*:first-child{position:sticky;left:0;background:#eef4fc}
+#view thead{position:sticky;top:0;z-index:1}
+#paper,#measure{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:276mm;font:11pt/1.25 sans-serif;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sheet.daily{width:188mm;font-size:15pt}
+.sheet b{display:block;background:#16385e;color:white;padding:2mm;font-size:15pt}
+.sheet td{height:var(--rh,8mm)}.daily td{font-size:18pt}
+.sheet td small{padding:0;font-size:9pt}.sheet small{display:block;padding:2mm 0;font-size:10pt}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){.tool{display:flex;flex-direction:column;gap:0}.tool section{width:100%}.result{display:contents}.result>h2,.result>label,#mini{order:-2}#edit{order:-1}#mini{margin-bottom:8px;width:100%}.two{grid-template-columns:1fr}h1{font-size:clamp(23px,6.6vw,27px)}}
+@page{size:A4 landscape;margin:9mm}
+@page wall{size:A4 portrait;margin:9mm}
+@media print{body>*:not(#paper){display:none!important}body{background:white}#paper{position:static;visibility:visible}.sheet{break-after:page}.sheet:last-child{break-after:auto}.daily{page:wall}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>清掃する日だけが</span><span>空欄のチェックシートを</span><span>1か月分作れます。</span></h1>
+<p>場所と頻度を貼ると、作業のない日に色が付きます。休みと重なった月1回の清掃は、前後の営業日に移すか、その回を休むか選べます。</p>
+<strong>無料・登録不要　A4印刷とエクセル保存</strong>
+<div class="tool">
+<section class="card" id="edit"><h2>清掃する場所と頻度</h2>
+<label>表を貼る（40項目まで）<textarea rows="6" id="tasks" placeholder="トイレ 便器 毎日 10時・14時・18時
+換気扇 月1 第1月曜
+床ワックス 3か月に1回 1月"></textarea></label>
+<p id="warning" role="status"></p>
+<p>1行に1作業。時刻は1日12回までです。担当や備考を含む表は、見出しも一緒にコピーします。列の順序は自由です。時刻は頻度の欄に書けます。</p>
+<details><summary>＋ 見本の入力を確認・コピー</summary><textarea readonly id="example" aria-label="見本の入力" rows="9"></textarea></details><button id="use">自分の表に切り替える</button>
+<label class="f">店名・施設名（任意）<input type="text" id="site"></label>
+<div class="two"><label>対象の月<input type="month" id="month"></label><label>1日の紙に使う日<input type="number" min="1" max="31" id="day" value="1"></label></div>
+<label>休みの曜日と日<input type="text" id="rest" placeholder="水曜 第2第4火曜 1月1日〜3日"></label><p id="offdays"></p>
+<label class="check"><input id="weekend" type="checkbox">土日は休みにする</label>
+<label>週・月単位の作業が休みと重なったら<select id="shift"><option value="0">その回は休む</option><option value="-1">前の営業日へ</option><option value="1">次の営業日へ</option></select></label>
+<label class="check"><input type="checkbox" id="check" checked>確認者の欄を付ける</label>
+<details><summary>＋ 担当名だけを順番に貼る</summary><p>表の1行目から順に割り当てます。作業を並べ替えたら担当名も並べ替えてください。表の担当列とは併用できません。個人には「さん」、会社には「御中」を付けます。変える場合は名前の末尾に「様」「さん」「御中」などを付けてください。</p><label for="names">担当名（1行に1人）</label><textarea id="names" aria-label="担当名"></textarea></details><p id="assigned"></p>
+<a href="#mini">できあがりを見る</a>
+</section>
+<section class="card result" id="result"><h2>できあがり</h2>
+<label>見本を選ぶ<select id="mode"><option>店</option><option>事務所</option><option>宿</option><option>自分の表</option></select></label>
+<label>表示・印刷する紙<select id="type"><option>月の表（A4横）</option><option>1日の紙（A4縦）</option><option>年の予定（A4横）</option></select></label>
+<div id="mini"></div><p id="msg" role="status"></p>
+<button class="main" id="xlsx">3表をエクセルで保存</button> <button id="print">印刷</button>
+<nav><a href="#edit">自分の表を貼る</a></nav>
+<details id="zoom"><summary>＋ 表を拡大して見る</summary><div tabindex="0" id="view"></div></details>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">店舗ごとの清掃記録をまとめる道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">各店の担当者がスマホで記録し、責任者が未確認の場所を一覧で見られるようにします。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t038c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">ほかの表も、貼るだけで集計できます</h2>
+<p>日付の書き方や列の順番がばらばらの表をそろえて、月ごとの合計を出す道具を作っています。3つの店の売上をまとめる見本も試せます。</p>
+<a class="go" href="/go/t038s/" target="_blank" rel="noopener">集計の見本と料金を見る →</a></aside>
+<nav><a href="#how">使い方</a>　<a href="#rules">間違えやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="how"><h2>使い方</h2><ol><li>見本を選んで紙を確認します。入力欄に自分の表を貼ると見本から切り替わります。</li><li>月と休みを指定します。例として「窓 週1 火曜」で火曜が休みなら、「次の営業日へ」を選ぶと水曜が営業日の場合は水曜に★が付きます。</li><li>必要な紙を選んで印刷します。エクセルには3種類とも入ります。</li></ol></section>
+<section class="card" id="rules"><h2>間違えやすい所</h2>
+<p>毎日・平日（月〜金）・土日・使うたびは休みを除きます。「使うたび」は営業日ごとに記録欄を1つ設けます。合計は記録欄の数です。</p>
+<p>週1 月曜、週2 火金、隔週 2027/1/5 のように書きます。隔週は指定日から14日ごとです。月1は「第1月曜」「15日」「月初」「月末」を続けます。ない日は飛ばします。3か月に1回 1月なら1・4・7・10月の月初です。間隔は2・3・4・6・12か月から選べます。</p>
+<p>休みの日は「1/11」「2027年1月11日」「15日」のように空白で区切ります。年のない日付は毎年、「1/1,2,3」は1月だけです。毎月なら「毎月10日」と書きます。祝日は個別に入れてください。振替は月や年をまたぎます。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>トイレを1日3回掃除するには？</h3><p>「トイレ 便器 毎日 10時・14時・18時」と入れます。月の表も時刻ごとに行が分かれます。</p>
+<h3>年間予定には何が載りますか？</h3><p>月や年で指定した作業の日付を載せます。★の横に元の日付を示します。</p>
+<h3>名前は送信されますか？</h3><p>入力は端末の中で処理します。画面を閉じる前に必要な表を保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-30">2026年12月30日</time></p></main>
+<div id="measure"></div>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷のボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='cleaning-checklist';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const norm=s=>s.normalize('NFKC').trim(),fail=m=>{throw Error(m)},pad=n=>String(n).padStart(2,'0');
+
+const $=id=>document.getElementById(id),wd='日月火水木金土',ms=86400000,
+date=(y,m,d)=>Date.UTC(y,m-1,d)/ms,
+parts=t=>{let a=new Date(t*ms);return [a.getUTCFullYear(),a.getUTCMonth()+1,a.getUTCDate(),a.getUTCDay()]},
+short=t=>parts(t).slice(1,3).join('/'),notes=new Set()
+function safe(s,i){
+ let v=s.replace(/[a-zA-Z0-9_.+%-]+[@＠][a-zA-Z0-9.\-]+|(?:[+＋][8８][1１]|[0０])(?:[\s()（）.．ー−‐‑‒–—―ｰ－\-]*[0-9０-９]){9,}/g,'').trim()
+ if(v!==s.trim()){notes.add(i+'行目の連絡先を外しました。');if(!v)fail(i+'行目の名前を入れてください。')}
+ return v
+}
+const organization=n=>/株式会社|有限会社|合同会社|一般社団法人|社会福祉法人|医療法人|学校法人|協同組合|法人$|会社$|事業部$|委員会$|協会$|組合$|事務所$|清掃班$|\(株\)|㈱/.test(norm(n))
+const honor=n=>/(さん|様|さま|くん|ちゃん|氏|先生|殿|御中)$/.test(n)?n:n+(organization(n)?'御中':'さん')
+function person(s,i){
+ let n=safe(s,i);if(!organization(n))n=n.replace(/さん$/,'')
+ if(!n||n.length>28||/^[ー─━=_-]+$/.test(n)||/^(?:\d+$|(?:午前|午後)?\d{1,2}\s*[:時]|毎日|平日|土日|週[12]|月1|隔週|使うたび|\d+か月)/.test(norm(n))||(!/[a-z]/i.test(n)&&n.split(/\s+/).length>2))fail(i+'行目の担当は時刻や頻度を除き、名前を1人ずつ28字以内で入れてください。')
+ return n
+}
+function rows(raw,names=false){
+ let data=[],sep=raw.includes('\t')?'\t':',',q=false,a=[],v='',line=1,start=1
+ raw=raw.replace(/\r\n?/g,'\n')+'\n'
+ for(let j=0;j<raw.length;j++){
+ let c=raw[j]
+ if(c==='"'&&(q||!v)){if(q&&raw[j+1]==='"'){v+='"';j++}else q=!q;continue}
+ if(c==='\n')line++
+ if(!q&&(c===sep||c==='\n')){
+ a.push(v.trim());v=''
+ if(c!== '\n')continue
+ while(a.length&&!a.at(-1))a.pop()
+ const h=norm(a.join(' ')),b=a.filter(Boolean)
+ if(!b.length||/^\d+$/.test(h)||h==='休憩'){if(b.length)notes.add(start+'行目の番号または休憩を外しました。')}
+ else if(/^(?:合計\d*名?|小計|総計|.+計)$/.test(norm(b[0]))&&b.slice(1).every(x=>/^\d+$/.test(norm(x))))notes.add('合計を外しました。')
+ else if(names&&b.every(x=>/^(名前|氏名|お名前|生徒氏?名|児童氏?名|参加者|no\.?|番号|ふりがな|フリガナ|学年|担当者?名?|作業者)$/i.test(norm(x))))notes.add('見出しを外しました。')
+ else data.push({i:start,a})
+ a=[];start=line
+ }else v+=c
+ }
+ if(q)fail(start+'行目の引用符を閉じてください。')
+ const numbered=data.length>1&&data.every(({a},j)=>new RegExp('^'+(j+1)+'(?:[.)\\s]|$)').test(norm(a[0]))||a[0].startsWith(String.fromCodePoint(9312+j)))
+ if(numbered)for(let r of data){r.a[0]=r.a[0].replace(/^(?:[①-⑳]|[0-9０-９]+[.．)）]?)\s*/,'');if(!r.a[0])r.a.shift()}
+ return data
+}
+function roster(raw){
+ let data=rows(raw,true)
+ for(let {i,a} of data)if(a.filter(Boolean).length>1&&(raw.includes('\t')||data.length>1))fail(i+'行目は担当名の列だけを貼ってください。')
+ return data.flatMap(({i,a})=>a.filter(Boolean).flatMap(x=>x.split(/[、，]/)).map(x=>person(x,i)))
+}
+function real(y,m,d){let t=date(y,m,d);if(parts(t).slice(0,3).join()!=[y,m,d].join())fail('存在しない日付です。');return t}
+function holidays(raw){
+ let tests=[],context=[0,0]
+ if(/祝|年末年始|不定休/.test(raw))fail('休み「'+raw+'」は日付で入れてください。例「1/1、1/11」「12/29〜1/3」')
+ for(let k=0;k<4;k++)raw=norm(raw).replace(/(第[1-5])[\s・,、]+第?([1-5])(?=(?:[\s・、,]*第?[1-5])*[\s・、,]*[月火水木金土日])/g,'$1第$2')
+ raw=raw.replace(/毎月(?=第)/g,'').replace(/(^|[\s、,・])(?:毎週)?土日(?=$|[\s、,・])/g,'$1土曜・日曜').replace(/曜日?と(?=[日月火水木金土第])/g,'曜・')
+ .replace(/(\d{1,2}\/\d{1,2})-(?=\d{1,2}\/)/g,'$1〜').replace(/日-(?=\d+月)/g,'日〜')
+ .replace(/\s*([〜~])\s*/g,'$1')
+ for(let [,gap,x] of norm(raw).matchAll(/([\s,、・]*)([^\s,、・]+)/g)){
+ if(context[1]&&/^\d{1,2}日?$/.test(x)&&!/[,、・]/.test(gap))fail('休み「'+x+'」は、'+context[1]+'月だけなら「'+context[1]+'/'+parseInt(x)+'」、毎月なら「毎月'+parseInt(x)+'日」と入れてください。')
+ if(x==='なし'){context=[0,0];continue}
+ if(x.startsWith('毎月')){context=[0,0];if(!/^毎月\d+日$/.test(x))fail('毎月10日の形で入れてください。');x=x.slice(2)}
+ if(/^(?:毎週)?(?:第[1-5])*[日月火水木金土](?:曜日?)?(?:定休)?$/.test(x))x=x.replace(/^毎週|定休$/g,'')
+ if(/^(?:第[1-5])*[日月火水木金土](?:曜日?)?$/.test(x)){
+ context=[0,0];let w=wd.indexOf(x.replace(/曜日?$/,'').at(-1));tests.push(([y,m,d,k])=>k===w&&(!x.includes('第')||x.includes('第'+Math.ceil(d/7))));continue}
+ let r=x.split(/[〜~]/),read=(s,y,m)=>{let z=s.match(/^(?:(\d{4})[年/-])?(?:(\d{1,2})[月/-])?(\d{1,2})日?$/)
+ if(!z)fail('休み「'+x+'」を水曜や1/11の形で入れてください。')
+ let b=[+z[1]||y,+z[2]||m,+z[3]];if(z[2]&& !+z[2]||b[0]&&!b[1])fail('休みの月を確認してください。');real(b[0]||2000,b[1]||1,b[2]);return b}
+ let a=read(r[0],...(/^\d+[月/-]/.test(r[0])?[0,0]:context)),b=r.length===1?a:read(r[1],...a),idx=(y,m,d)=>y*10000+m*100+d
+ const wrap=a[1]===12&&b[1]===1&&idx(...a)>idx(...b)
+ if(wrap&&a[0]&&!/^\d{4}/.test(r[1]))b[0]++
+ if(r.length>2||!!a[0]!==!!b[0]||!!a[1]!==!!b[1]||idx(...a)>idx(...b)&&(!wrap||a[0]))fail('休みの期間を「12/29〜1/3」のように入れてください。')
+ context=b.slice(0,2)
+ tests.push(([y,m,d])=>{let k=idx(a[0]?y:0,a[1]?m:0,d);return wrap&&!a[0]?k>=idx(...a)||k<=idx(...b):k>=idx(...a)&&k<=idx(...b)})
+ }
+ return p=>tests.some(f=>f(p))
+}
+function frequency(f){
+ let z,monthly=false,fixed=true,test
+ f=f.replace(/^営業日毎日$/,'毎日').replace(/^週に/,'週').replace(/^週一/,'週1').replace(/^半年に1回/,'6か月に1回')
+ if(['毎日','平日','土日','使うたび'].includes(f)){fixed=false;test=(t,y,m,d,k)=>f==='平日'?k>0&&k<6:f==='土日'?k===0||k===6:true}
+ else if((z=f.match(/^(?:週([1-7])回?|毎週)?((?:[月火水木金土日](?:曜日?)?)+)$/))){
+ let w=z[2].replace(/曜日?/g,'')
+ if(new Set(w).size!==w.length||z[1]&&w.length!==+z[1])fail('週の回数と曜日を合わせてください。例「週2 火金」')
+ test=(t,y,m,d,k)=>w.includes(wd[k])
+ }else if((z=f.match(/^年(\d+)回((?:\d{1,2}月)+)$/))){
+ const months=z[2].split('月').slice(0,-1).map(Number)
+ if(months.length!==+z[1]||new Set(months).size!==months.length||months.some(m=>m<1||m>12))fail('回数と月を合わせてください。例「年2回 5月・11月」')
+ monthly=true;test=(t,y,m,d)=>months.includes(m)&&d===1
+ notes.add('年単位の清掃は指定月の1日に設定しました。')
+ }else if((z=f.match(/^隔週(\d{4})[年/-](\d{1,2})[月/-](\d{1,2})日?$/))){
+ let start=real(+z[1],+z[2],+z[3]);test=t=>t>=start&&(t-start)%14===0
+ }else{
+ monthly=true
+ let interval=1,base=1,rule=f.replace(/^月1回?/,'')
+ if((z=f.match(/^([2-46]|12)[かヶカケ]月に1回(\d{1,2})月(.*)$/))){
+ interval=+z[1];base=+z[2];rule=z[3]||'月初';if(base<1||base>12)fail('起点の月は1〜12月です。')
+ }else{
+ let count=f.match(/^月([1-5])回?/)
+ rule=f.replace(/^月[1-5]回?/,'').replace(/^毎月(?=\d|第)/,'').replace(/^毎(月初|月末)$/,'$1')
+ if(!count&&!/^(?:毎月|第)/.test(f)||!rule){
+ let hint=/隔週|週間/.test(f)?'起点の日を入れてください。例「隔週 2027/1/4」':/か月|ヶ月|カ月|ケ月/.test(f)?'起点の月を入れてください。例「3か月に1回 1月」':/^年/.test(f)?'実施月を指定してください。例「年2回 5月・11月」「年4回 1月・4月・7月・10月」':/^月/.test(f)?'日を指定してください。例「月2 第1・第3月曜」':/^週/.test(f)?'曜日を指定してください。例「週1 月曜」「週3 月水金」':/回|朝|夕/.test(f)?'時刻を指定してください。例「毎日 10時・14時・18時」「毎日 8時・17時」':/使用後/.test(f)?'営業日に1欄なら「使うたび」と入れてください。':'清掃日を決めてください。例「毎日」「週1 火曜」'
+ fail('「'+f+'」は'+hint)
+ }
+ if(count&&+count[1]!==Math.max(1,(rule.match(/第/g)||[]).length))fail('月の回数と日を合わせてください。例「月2 第1・第3月曜」')
+ }
+ let nth=rule.match(/^((?:第[1-5])+)([月火水木金土日])曜日?$/)
+ if(nth&&new Set(nth[1].match(/\d/g)).size!==nth[1].length/2)fail('第1・第3月曜のように別の週を指定してください。')
+ if(!nth&&!/^(?:月初|月末|(?:[1-9]|[12]\d|3[01])日)$/.test(rule))fail('「'+f+'」は「第1月曜」「毎月15日」「毎月末」のように指定してください。')
+ test=(t,y,m,d,k)=>(m-base)%interval===0&&(nth?nth[1].includes('第'+Math.ceil(d/7))&&wd[k]===nth[2]:rule==='月末'?t+1===date(y,m+1,1):d===(rule==='月初'?1:parseInt(rule)))
+ }
+ return {monthly,fixed,test}
+}
+function parse(raw,names=[]){
+ const tab=raw.includes('\t'),headed=/頻度|周期|回数/.test(raw.trim().split('\n')[0])
+ // 引用符の中は変えない。曜日や時刻の間の読点は列の区切りにしない
+ let list=rows(tab?raw.replace(/^[ \u3000]*[・●]\s*/gm,''):raw.replace(/^[ \u3000]*[・●]\s*/gm,'').split(/("(?:[^"]|"")*")/).map((x,k)=>{
+ if(k%2)return x
+ if(!headed)x=x.replace(/(第[1-5１-５])[ \u3000]*[，、,][ \u3000]*(?=第?[1-5１-５][ \u3000]*[月火水木金土日，、,])/g,'$1・').replace(/([月火水木金土日](?:曜日?)?)[ \u3000]*[，、,][ \u3000]*(?=(?:第?[1-5１-５][ \u3000]*)?[月火水木金土日](?:曜|[\s，、,・\d０-９]|$))/gm,'$1・').replace(/([\d０-９](?:時(?:半|[\d０-９]+分)?|[:：][\d０-９]{2}))[ \u3000]*[，、,][ \u3000]*(?=[\d０-９]{1,2}[時:：])/g,'$1・')
+ return x.replace(/[，、]/g,',')}).join(''))
+ const titles=['場所 清掃場所 清掃箇所 箇所 部位 清掃部位 エリア','作業 作業内容 内容 項目 清掃内容 作業名 清掃項目','頻度 清掃頻度 周期 回数','時刻 時間 開始時刻 清掃時刻','担当 担当者 担当名 担当者名 作業者 名前 氏名','備考 メモ 注意事項','番号 no no.']
+ const key=x=>titles.findIndex(t=>t.split(' ').includes(norm(x).toLowerCase()))
+ let header=null,space=false
+ if(list.length){
+ let first=list[0],h=first.a.length===1?first.a[0].split(/\s+/):first.a
+ if(h.some(x=>key(x)===2)){
+ header=h.map(key);space=first.a.length===1
+ if(header.includes(-1)||new Set(header).size!==h.length)fail(first.i+'行目の見出し「'+h.join('・')+'」を確認してください。例「場所　作業　頻度　時刻　担当　備考」')
+ list.shift();notes.add('見出しを外しました。')
+ }
+ }
+ const hint='列の意味を確認してください。1行目に「場所　作業　頻度　時刻　担当　備考」から使う見出しを入れてください。'
+ const start=/^(?:毎|営業日|平日|土日|使うたび|週|隔週|月\d|第|年\d|半年|\d+(?:[かヶカケ]月|時|:|日|週)|午[前後]|朝|夕|随時|汚れたら|使用後|(?:[日月火水木金土](?:曜日?)?・?)+$)/
+ const clock=x=>/^(?:午[前後])?\d{1,2}[:時]/.test(norm(x))
+ if(!list.length)fail('清掃する場所と頻度を入れてください。')
+ if(list.length>40)fail('40項目までです。あと'+(list.length-40)+'項目を別の表に分けてください。')
+ if(names.length&&names.length!==list.length)fail('作業は'+list.length+'行、担当名は'+names.length+'人です。行数を合わせてください。')
+ const wide=[],seen=[],out=list.map(({a,i},j)=>{try{
+ let label,f,who='',memo=''
+ if(header){
+ if(space){
+ a=a.length===1&&!/\s{2,}/.test(a[0])?a[0].split(/\s+/):[]
+ let k=header.indexOf(2),more=a.length-header.length
+ if(more>0&&start.test(norm(a[k])))a.splice(k,more+1,a.slice(k,k+more+1).join(' '))
+ if(a.length===header.length&&(!start.test(norm(a[k]).split(/\s+/)[0])||a.some((x,n)=>n!==k&&header[n]!==3&&header[n]!==5&&x.split(' ').some(t=>/^(?:毎[日週月]\S*|隔週\S*|週\d\S*|月\d回?|平日|土日|営業日\S*|年\d回?|半年\S*|\d+[かヶカケ]月\S*|(?:第?[1-5][・、,]?)+(?:[日月火水木金土]曜?日?)?|(?:[日月火水木金土](?:曜日?)?[・、,]?)+|朝|昼|夕|夜|随時|使うたび|使用後|午[前後]\S*|\d{1,2}(?:時(?:半|\d{1,2}分?)?|:\d\d)|\d{1,2}日)$/.test(norm(t).replace(/[()（）\[\]【】「」]/g,''))))))fail('見出しの列と中身がずれています。見出しの行を消して「トイレ 第2木曜」のように場所と頻度だけにするか、表計算の表をそのまま貼ってください。')
+ if(a.length!==header.length)fail('列の数が見出しと合いません。見出しの行を消して「1階 トイレ 週1 木曜」のように場所と頻度だけにするか、表計算の表をそのまま貼ってください。')
+ }
+ if(a.length>header.length)fail(hint)
+ let col=n=>a[header.indexOf(n)]||''
+ label=[col(0),col(1)].filter(Boolean).join(' ');f=col(2);who=col(4);memo=safe(col(5),i)
+ if(col(3)){if(!clock(col(3))||!f)fail('頻度と時刻を「毎日」「10時」のように分けてください。');f+=' '+col(3)}
+ }else if(a.length===1){
+ let line=a[0].replace(/[（(]([^()（）]+)[）)]$/,' $1').replace(/(?<![0-9０-９])[：:]/,' ').trim()
+ let tokens=line.split(/\s+/),pos=tokens.findIndex(x=>start.test(norm(x)))
+ if(pos>4)fail(hint)
+ if(pos>1)wide.push(i+'行目「'+tokens.slice(0,pos).join(' ')+'」')
+ if(pos>0){label=tokens.slice(0,pos).join(' ');f=tokens.slice(pos).join(' ')}
+ else if(pos===0&&tokens.length>1){label=tokens.pop();f=tokens.join(' ')}
+ else{
+ let b=line.match(/^(.+?)(毎日.*|毎週.+|平日|土日|週\d.*|毎月.+|隔週.*|第\d.*|月水金)$/)
+ if(!b)fail('場所と頻度を「トイレ 毎日」のように入れてください。')
+ ;[,label,f]=b
+ }
+ }else{
+ let cells=a.filter(Boolean),freq=cells.filter(x=>start.test(norm(x))&&!clock(x)),times=cells.filter(clock)
+ let other=cells.filter(x=>!freq.includes(x)&&!times.includes(x))
+ if(freq.length!==1||times.length>1||other.length!==1)fail(hint)
+ if(/\s(?:毎|週\d|隔週|月\d|第\d)\S*$/.test(norm(other[0])))fail(hint)
+ label=other[0];f=[...freq,...times].join(' ')
+ }
+ if(!label||!f)fail('場所と頻度が必要です。')
+ if(/^[月火水木金土日](?:曜日?)?$/.test(norm(who)))fail('「'+who+'」が曜日か担当か分かりません。曜日は「火・金」、担当は「'+who[0]+'さん」のように入れてください。')
+ for(let k=0;k<4;k++)f=f.replace(/(第[1-5１-５])[\s・、,]+(?=[1-5１-５](?:[\s・、,]*[1-5１-５])*[\s]*[月火水木金土日])/g,'$1第')
+ if(who&&names.length)fail('担当名は表か別欄のどちらかに入れてください。')
+ who=who?person(who,i):names[j]||'';label=safe(label,i)
+ if(label.length>32||who.length>28)fail('場所と作業は合わせて32字、担当は28字までです。')
+ if(/(?:^|\s)月[1-5]\d/.test(norm(f)))fail('「月1 5日」「月1 15日」のように空白を入れてください。')
+ if(/\d{3,}時|\d{3,}:|\d+:\d{3,}/.test(norm(f)))fail('時刻を10時や10:30の形にしてください。')
+ if((norm(f).match(/[日月火水木金土]曜?日?[\s(（]*(?:午[前後]\s*)?\d{1,2}[時:]/g)||[]).length>1)fail('曜日ごとに時刻が違う時は、2行に分けてください。例「屋上 週1 火曜 10時」と「屋上 週1 金曜 14時」')
+ if(/[〜~]/.test(norm(f)))fail('時間帯は開始時刻だけを指定してください。例「毎日 10時」')
+ if(/\d[・、,]\s*\d|毎月\s*\d+\s+\d+日|月[1-5]回?\s+\d+\s+\d+日/.test(norm(f)))fail('日付や時刻は分けてください。例「床 毎月1日」と「床 毎月5日」の2行、または「毎日 10時・14時」')
+ if(/^月1回?$/.test(norm(f)))fail('日を指定してください。例「月1 第1月曜」')
+ if(space)seen.push(label+'＝'+f)
+ let times=[]
+ if(/(?:週[1-7]|^月1)\d+[:時]/.test(norm(f)))fail('回数と時刻の間に空白を入れてください。')
+ let display=norm(f).replace(/午(前|後)(\d{1,2})(?=時|:)/g,(_,half,h)=>{
+ if(+h>12)fail('時刻を「午後2時」のように入れてください。')
+ return String(+h%12+(half==='後'?12:0))
+ }).replace(/(\d{1,2})(?:時(?:(\d{1,2})分)?|:(\d\d))/g,(_,h,m,b)=>{
+ let mm=+(m||b||0);if(+h>23||mm>59)fail('時刻を0:00〜23:59で入れてください。')
+ times.push(+h+':'+pad(mm));return ' '})
+ let rule=display.replace(/[\s・、,()]/g,'')
+ display=display.replace(/^[・、,\s()]+|[・、,\s()]+$/g,'').replace(/\s+/g,' ').replace(/^月1回?\s*(\d+日)$/,'毎月$1')||'毎日'
+ if(times.length>12||new Set(times).size!==times.length)fail('時刻は重複を除いて12回までです。')
+ if(!times.length)times=['']
+ if(!rule&&times[0]){rule='毎日';notes.add(i+'行目の時刻は毎日と読みました。')}
+ return {label,who,memo,times,rule,display,i,...frequency(rule)}
+ }catch(e){fail(e.message.startsWith(i+'行目')?e.message:i+'行目　'+e.message)}})
+ if(seen.length)notes.add('空白で列を分け、「場所と作業＝頻度」をこう読みました。'+seen.join('／')+'。')
+ if(wide.length)notes.add(wide.slice(0,3).join('、')+(wide.length>3?'など'+wide.length+'行':'')+'を、場所と作業の名前として読みました。担当を入れる時は、1行目に「場所　頻度　担当」の見出しを足してください。')
+ return out
+}
+function schedule(items,y,m,rest,shift){
+ const begin=date(y,1,1),end=date(y+1,1,1),cache=new Map(),closed=t=>{if(!cache.has(t))cache.set(t,rest(parts(t)));return cache.get(t)}
+ let first=begin,last=end-1
+ if(shift)for(let dir of [-1,1]){
+ let t=dir<0?begin-1:end
+ while(closed(t)){if(t<begin-366||t>end+366)fail('振替先が1年以内にありません。休みを確認してください。');t+=dir}
+ if(dir<0)first=t+1;else last=t-1
+ }
+ let dates=Array.from({length:date(y,m+1,1)-date(y,m,1)},(_,i)=>date(y,m,1)+i)
+ let counts=Array(12).fill(0),year=[],jobs=[],moves=new Map()
+ for(let a of items){
+ let map=new Map(),months=Array.from({length:12},()=>[])
+ for(let t=first;t<=last;t++){
+ if(!a.test(t,...parts(t)))continue
+ let u=t
+ if(closed(t)){
+ if(!shift||!a.fixed)continue
+ if(!moves.has(t)){while(closed(u)){u+=shift;if(Math.abs(u-t)>366)fail('1年以内に振替できません。')}moves.set(t,u)}
+ u=moves.get(t)
+ }
+ if((u>=begin&&u<end)||(t>=begin&&t<end&&u!==t)){
+ let [,mo,d]=parts(u)
+ if(u<begin||u>=end){notes.add(short(t)+'は翌年または前年の'+short(u)+'へ振替です。');continue}
+ let arr=map.get(u)||[];arr.push(t);map.set(u,arr)
+ counts[mo-1]+=a.times.length
+ if(a.monthly)months[mo-1].push(d+'日'+(t===u?'':'★'+short(t)+'分'))
+ }
+ }
+ for(let time of a.times){
+ let title=[a.label,time,a.who?honor(a.who):'',a.memo].filter(Boolean).join('\n')
+ if(a.monthly)year.push([title,...months.map(x=>x.join('\n')||'－')])
+ for(let n=0;n<Math.max(1,...dates.map(t=>map.get(t)?.length||0));n++)
+ jobs.push({...a,time,title,slots:dates.map(t=>closed(t)?'休':map.get(t)?.[n]==null?'－':map.get(t)[n]===t?'':'★'+short(map.get(t)[n]))})
+ }
+ }
+ return {dates,year,jobs,closed,counts}
+}
+
+const active=x=>x===''||x.startsWith('★'),cls=x=>['休','－'].includes(x)?'off':String(x).startsWith('★')?'move':''
+function grids(s,y,m,d,site,check){
+ let {jobs,dates,year}=s,ym=y+'年'+m+'月',day=dates[d-1],who=[...new Set(jobs.map(a=>a.who).filter(Boolean))]
+ if(!day)fail('1日の紙には1〜'+dates.length+'日を選んでください。')
+ const totals=a=>dates.map((t,i)=>s.closed(t)?'休':a.filter(j=>active(j.slots[i])).length)
+ const foot=[['合計',...totals(jobs)],...who.map(w=>[honor(w),...totals(jobs.filter(j=>j.who===w))])]
+ if(check)foot.push(['確認者',...dates.map(t=>s.closed(t)?'休':'')])
+ let daily=jobs.filter(a=>active(a.slots[d-1])).sort((a,b)=>a.time.padStart(5,'0').localeCompare(b.time.padStart(5,'0')))
+ let assigned=daily.some(a=>a.who)
+ let dailyRows=daily.map(a=>[a.time||'随時',[a.label,a.memo].filter(Boolean).join('\n')+(a.rule==='使うたび'?'\n使うたび':'')+a.slots[d-1],...assigned?[a.who?honor(a.who):'']:[], '',...check?['']:[]])
+ const base=site?site+'　':'',legend='白い欄に記入　－ 作業なし　休 休業日　★ 元の日付（振替）'
+ return [
+ {kind:'月',title:base+ym+'　清掃チェックシート',note:legend+'　合計は全ページ分。担当名の段は各人の回数です。',head:['場所・作業',...dates.map((t,i)=>i+1+'\n'+wd[parts(t)[3]])],rows:jobs.map(a=>[a.title+'\n'+a.display,...a.slots]),foot},
+ {kind:'日',title:base+ym+d+'日（'+wd[parts(day)[3]]+'）　清掃記録',note:'全'+daily.length+'回　清掃後に名前を書いてください。★は元の日付です。',head:['時刻','場所・作業',...assigned?['担当']:[],'名前',...check?['確認者']:[]],rows:dailyRows,empty:s.closed(day)?'休業日':'この日の清掃予定はありません。'},
+ {kind:'年',title:base+y+'年　定期清掃の予定',note:'月・年単位の作業日　★は元の日付です。全作業の回数　'+s.counts.map((n,i)=>(i+1)+'月'+n+'回').join('　'),head:['場所・作業',...Array.from({length:12},(_,i)=>i+1+'月')],rows:year,empty:'月単位の作業はありません。'}
+ ]
+}
+function table(g,rows){
+ let day=g.kind==='日',n=g.head.length
+ return '<table style="--wide:'+(day?580:n*37+150)+'px"><colgroup><col style="width:'+(day?16:21)+'%">'+(day?'<col style="width:34%">':'')+'</colgroup><thead><tr>'+g.head.map(x=>'<th>'+X(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r.sum?'total':'')+'">'+r.map((x,i)=>'<td class="'+(i?cls(x):'')+'">'+(!i&&g.kind==='月'&&!r.sum&&String(x).includes('\n')?X(x.slice(0,x.lastIndexOf('\n')))+'<small>'+X(x.split('\n').at(-1))+'</small>':X(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function pages(g){
+ const rows=g.rows.concat((g.foot||[]).map(r=>Object.assign(r,{sum:true}))),day=g.kind==='日',out=[]
+ let wrap=(rs,k,h)=>'<article class="sheet '+(day?'daily':'')+'" style="--rh:'+h+'mm"><b>'+X(g.title)+'　'+k+'</b><small>'+X(g.note)+'</small>'+(rs.length?table(g,rs):X(g.empty))+'</article>'
+ let box=$('measure'),min=day?15:8,limit=(day?275:188)*96/25.4
+ box.innerHTML=wrap(rows,'88 / 88',min)
+ let heights=Array.from(box.querySelectorAll('tbody tr'),r=>r.getBoundingClientRect().height)
+ let available=limit-box.firstChild.getBoundingClientRect().height+heights.reduce((a,b)=>a+b,0)-5
+ let start=0
+ do{
+ let end=start,h=0
+ while(end<rows.length&&h+heights[end]<=available)h+=heights[end++]
+ if(end===start&&rows.length)fail('「'+rows[start][0]+'」の行が紙に入りません。名前か作業名を短くしてください。')
+ if(end===rows.length-1&&end-start>=3)end-=Math.floor((end-start)/2)
+ let rs=rows.slice(start,end),rh=min
+ if(rs.length){
+ let lo=min,hi=day?32:22
+ for(let z=0;z<6;z++){let a=(lo+hi)/2
+ if(heights.slice(start,end).reduce((v,b)=>v+Math.max(b,a*96/25.4),0)<available)lo=a;else hi=a}
+ rh=lo
+ }
+ out.push({g,rs,rh,heights:heights.slice(start,end)});start=end
+ }while(start<rows.length)
+ box.innerHTML=''
+ return out.map((p,i)=>({...p,no:i+1,html:wrap(p.rs,(i+1)+' / '+out.length,p.rh)}))
+}
+function workbook(pages){
+
+ const main='FF16385E',tint='FFEAF1FA',W='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',HEAD='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ const L=Array.from({length:36},(_,i)=>(i>=26?'A':'')+String.fromCharCode(65+i%26));
+ const cell=(r,v,z=13,f='')=>'<c r="'+r+'" s="'+z+'" t="'+(typeof v==='number'?'n':f?'str':'inlineStr')+'">'+(f?'<f>'+X(f)+'</f>':'')+(typeof v==='number'||f?'<v>'+X(v)+'</v>':'<is><t>'+X(v)+'</t></is>')+'</c>';
+ const row=(i,c,h=19)=>'<row r="'+i+'" ht="'+h+'" customHeight="1">'+c+'</row>';
+ const top=a=>row(1,a.map((v,i)=>cell(L[i]+1,v,11)).join(''),25);
+ function sheet(r,widths,extra='',calendar=false,breaks=''){
+   return HEAD+'<worksheet '+W+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0">'+(calendar?'<pane xSplit="1" ySplit="2" topLeftCell="B3" activePane="bottomRight" state="frozen"/>':'<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>')+'</sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+r+'</sheetData>'+extra+'<printOptions horizontalCentered="1"/><pageMargins left="0.3" right="0.3" top="0.3" bottom="0.3" header="0.1" footer="0.1"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="1"/>'+breaks+'</worksheet>';
+ }
+
+
+ const TY='application/vnd.openxmlformats-officedocument.spreadsheetml.',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+ const names=pages.map(p=>p.g.kind+'表'+p.no),ids=pages.map((_,i)=>i+1)
+ const sheets=pages.map(({g,no,rs,rh,heights})=>{
+ let n=g.head.length,last=L[n-1],daily=g.kind==='日'
+ let r=row(1,cell('A1',g.title+'　'+no+'枚目',1),38)+row(2,g.head.map((v,i)=>cell(L[i]+2,v,11)).join(''),36)
+ rs.forEach((a,j)=>{r+=row(j+3,a.map((v,i)=>cell(L[i]+(j+3),v,!i?25:cls(v)==='off'?3:cls(v)==='move'?19:a.sum?11:13)).join(''),Math.max(32,rh*2.84,heights[j]*.86, ...a.map(v=>String(v).split('\n').length*20)))})
+ let k=rs.length+3
+ r+=row(k,cell('A'+k,(rs.length?'':g.empty+'　')+g.note,10),44)
+ return sheet(r,[daily?15:33,...Array.from({length:n-1},(_,i)=>daily?(i?18:34):g.kind==='月'?5:11)],'<mergeCells count="2"><mergeCell ref="A1:'+last+'1"/><mergeCell ref="A'+k+':'+last+k+'"/></mergeCells>',true).replace('landscape',daily?'portrait':'landscape')
+ })
+
+  const F=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="3"/><charset val="128"/></font>',fill=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>';
+  const B=(...k)=>'<border>'+['left','right','top','bottom'].map(e=>k.includes(e)?'<'+e+' style="thin"><color rgb="FFB9C4D1"/></'+e+'>':'<'+e+'/>').join('')+'<diagonal/></border>';
+  const xf=(nf,f,fi,b,h,v,x='')=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="'+v+'"'+x+'/></xf>',fit=' wrapText="1"',wrap=' wrapText="1"';
+  const G=[[main,'FFFFFFFF'],['FFFFE9AE','FF5C4300'],['FFCFE8F8','FF0D466B'],['FFCFEEDA','FF0E5230']],open=['FFFFFFFF','FF46566D'];
+  const styles=HEAD+'<styleSheet '+W+'><numFmts count="2"><numFmt numFmtId="164" formatCode="d"/><numFmt numFmtId="165" formatCode="d(ddd)"/></numFmts><fonts count="13">'+F(11,'FF1C2530')+F(18,'FFFFFFFF',1)+F(13,'FF1C2530',1)+F(11,'FF46566D',1)+F(11,'FFB3261E',1)+F(14,'FF1C2530',1)+F(14,'FFB3261E',1)+F(10,'FF46566D')+G.map(g=>F(11,g[1],1)).join('')+F(9,'FFB3261E')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fill(main)+fill(tint)+G.map(g=>fill(g[0])).join('')+'</fills><borders count="5">'+B()+B('left','right','top','bottom')+B('left','right','top')+B('left','right')+B('left','right','bottom')+'</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="26">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+xf(0,1,2,0,'center','center',fit)+xf(0,2,0,0,'center','center',fit)+xf(0,3,3,1,'center','center')+xf(0,4,3,1,'center','center')+xf(164,5,0,2,'left','center')+xf(164,6,0,2,'left','center')+xf(164,5,0,2,'left','center')+xf(0,3,0,3,'center','center',fit)+xf(0,0,0,4,'left','top',wrap)+xf(0,0,0,0,'left','center',wrap)+xf(0,3,3,1,'center','center')+xf(165,0,0,1,'center','center')+xf(0,0,0,1,'center','center',fit)+[3,1].map(b=>G.map((g,i)=>xf(0,8+i,4+i,b,'center','center',fit)).join('')).join('')+xf(0,12,0,4,'left','top',wrap)+xf(0,7,0,0,'left','center')+xf(0,0,0,1,'left','center',fit)+xf(0,5,0,1,'left','center',wrap)+
+    '</cellXfs><cellStyles count="1"><cellStyle name="標準" xfId="0" builtinId="0"/></cellStyles><dxfs count="5">'+[...G,open].map(([b,c])=>'<dxf><font><b/><color rgb="'+c+'"/></font><fill><patternFill patternType="solid"><fgColor rgb="'+b+'"/><bgColor rgb="'+b+'"/></patternFill></fill></dxf>').join('')+'</dxfs></styleSheet>';
+  return zip([
+    ['[Content_Types].xml',HEAD+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+TY+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+TY+'styles+xml"/>'+ids.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="'+TY+'worksheet+xml"/>').join('')+'</Types>'],
+    ['_rels/.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml',HEAD+'<workbook '+W+' xmlns:r="'+RL+'"><bookViews><workbookView activeTab="'+0+'"/></bookViews><sheets>'+names.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+names.map((n,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+n+'\'!$1:$'+2+",'"+n+"'!$A:$A"+'</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels',HEAD+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+ids.map(i=>'<Relationship Id="rId'+i+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rIdStyles" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml',styles],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s])]);
+}
+
+const samples=['売場 棚拭き|レジ 台拭き|店頭 掃き掃除','会議室 机拭き|給湯室 流し|事務室 掃除機','客室 鏡拭き|ロビー 床|浴室 排水口'].map(s=>[...s.split('|').map((v,i)=>v+' '+['毎日','平日','週2 火金'][i]),'トイレ 便器 毎日 10時・14時・18時','入口 ガラス 週1 水曜','換気扇 月1 第1月曜','床ワックス 3か月に1回 1月','倉庫 整理 月1 月末'].join('\n'))
+const now=new Date();now.setDate(now.getDate()+28)
+const sy=now.getFullYear(),sm=now.getMonth()+1,sd=now.getDate()
+let current=null,lastSample=0,people=null,customMonth=sy+'-'+pad(sm),customDay=String(sd),saved=null
+function preview(){
+ let a=$('mini').firstElementChild
+ if(!a)return
+ let scale=$('mini').clientWidth/a.offsetWidth
+ a.style.transformOrigin='top left';a.style.transform='scale('+scale+')';$('mini').style.height=Math.ceil(a.offsetHeight*scale)+'px'
+}
+function update(e){
+ notes.clear();current=null;people=null
+ let id=e?.target?.id
+ if(id)dispatchEvent(new Event('tool-start'))
+ if(id==='tasks'||id==='names'||id==='use'||id==='site')$('mode').selectedIndex=3
+ let k=$('mode').selectedIndex,sample=k!==3
+ const entering=!sample&&$('month').dataset.sample==='yes'
+ const keys=['rest','weekend','shift','check'],field=k=>['weekend','check'].includes(k)?'checked':'value'
+ if(sample)lastSample=k
+ $('example').value=samples[lastSample]
+ if(!id||id==='mode'&&sample){
+ $('month').value=sy+'-'+pad(sm);$('day').value=String(sd)
+ if(saved)for(let k of keys)$(k)[field(k)]=({rest:'',weekend:false,shift:'0',check:true})[k]
+ }else if(entering&&saved){
+ $('month').value=customMonth;$('day').value=customDay
+ for(let k of keys)$(k)[field(k)]=saved[k]
+ }
+ if(id==='month'&&+$('day').value>28&&$('month').value){
+ const [y,m]=$('month').value.split('-').map(Number),last=new Date(y,m,0).getDate()
+ if(+$('day').value>last){$('day').value=String(last);notes.add('この月の末日、'+last+'日に合わせました。')}
+ }
+ if(!sample){
+ customMonth=$('month').value;customDay=$('day').value
+ saved=Object.fromEntries(keys.map(k=>[k,$(k)[field(k)]]))
+ }
+ $('month').dataset.sample=sample?'yes':'no'
+ $('assigned').textContent=$('offdays').textContent=''
+ let msg=''
+ try{
+ people=roster(sample?'':$('names').value)
+ let raw=sample?samples[k]:$('tasks').value
+ let items=parse(raw,people)
+ if(sample)notes.clear()
+ let [y,m]=$('month').value.split('-').map(Number),d=+$('day').value
+ if(!Number.isInteger(y)||y<1900||y>9999||!(m>=1&&m<=12))fail('対象の月を入れてください（1900〜9999年）。')
+ const known=new Set(samples.flatMap(ex=>ex.split('\n')).map(norm))
+ let same=raw.split('\n').filter(x=>known.has(norm(x))).length
+ if(!sample&&same)notes.add('見本と同じ作業が'+same+'行あります。')
+ let site=sample?'見本　'+$('mode').value:$('site').value.trim()
+ if(site.length>28||/@|\d{9}/.test(norm(site).replace(/[^\d@]/g,'')))fail('店名は連絡先を含めず28字までにしてください。')
+ let rest=holidays($('rest').value+($('weekend').checked?' 土曜 日曜':''))
+ let s=schedule(items,y,m,rest,+$('shift').value)
+ let off=s.dates.flatMap((t,i)=>s.closed(t)?[i+1]:[])
+ $('offdays').textContent=m+'月の休み　'+(off.length?off.join('・')+'日':'なし')
+ if(items.some(a=>a.who))$('assigned').textContent=items.map(a=>a.label+' → '+(a.who?honor(a.who):'未指定')).join('、')
+ let gs=grids(s,y,m,d,site,$('check').checked),index=$('type').selectedIndex,g=gs[index],pp=pages(g)
+ $('mini').innerHTML=pp[0].html;preview()
+ $('view').innerHTML=pp.map(p=>p.html.replace(/<article[^>]*>|<\/article>/g,'')).join('')
+ msg=(sample?'見本です。自分の入力は保存対象外です。':'')+g.title+'　'+pp.length+'枚。月の記入欄は'+s.jobs.reduce((v,a)=>v+a.slots.filter(active).length,0)+'個です。'
+ if(s.jobs.some(a=>a.who))notes.add('月の表の担当名は6mm未満です。拡大して印刷できます。')
+ current={s,gs,pp,index}
+ }catch(err){msg=err.message;$('mini').innerHTML=$('view').innerHTML='';$('mini').style.height='0px'}
+ $('warning').textContent=$('msg').textContent=[...notes].join('')+msg
+ $('xlsx').disabled=$('print').disabled=!current
+}
+function prepare(){$('paper').innerHTML=current?current.pp.map(p=>p.html).join(''):X($('msg').textContent)}
+$('print').onclick=()=>{prepare();dispatchEvent(new Event('tool-export'));window.print()}
+$('xlsx').onclick=()=>{
+ if(!current)return
+ try{
+ let b=workbook(current.gs.flatMap(pages)),a=document.createElement('a')
+ a.href=URL.createObjectURL(b);a.download=current.gs[0].title+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ dispatchEvent(new Event('tool-export'))
+ }catch(err){$('msg').textContent=err.message}
+}
+$('use').onclick=e=>{update(e);$('tasks').focus()}
+addEventListener('resize',preview);addEventListener('beforeprint',prepare)
+document.querySelector('.tool').addEventListener('input',update)
+update()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
