@@ -163,26 +163,20 @@ footer{padding:22px 0 40px}footer a{display:inline-flex;align-items:center;min-h
 <textarea id="text" readonly></textarea>
 <button id="copy" type="button">文をコピーする</button>
 <!-- calcta:start -->
-<div id="calcta" hidden style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
-<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">ロゴや、ホームページの営業日にもつなげたい時は（有料の制作）</p>
-<p style="margin:0 0 12px">この道具で作れるのは、画像と文までです。お店のロゴを入れる、ホームページの営業日も同時に変わる、何店かの分をまとめて作る。そんな「お店専用のページ」を作ります。お見積もりを見てから、頼むかどうか決められます。</p>
-<a id="calctaGo" style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="mailto:info@chiero.jp?subject=%E5%B0%82%E7%94%A8%E3%81%AE%E4%BA%88%E5%AE%9A%E8%A1%A8%E3%81%AE%E7%9B%B8%E8%AB%87&amp;body=%E3%81%8A%E5%BA%97%E3%83%BB%E6%95%99%E5%AE%A4%E3%81%AE%E7%A8%AE%E9%A1%9E%EF%BC%9A%0D%0A%E6%AF%8E%E6%9C%88%E3%81%A4%E3%81%8F%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E7%89%A9%EF%BC%88%E4%BE%8B%EF%BC%9A%E5%96%B6%E6%A5%AD%E6%97%A5%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B%EF%BC%89%EF%BC%9A%0D%0A%E6%9C%80%E5%88%9D%E3%81%8B%E3%82%89%E5%85%A5%E3%82%8C%E3%81%A6%E3%81%8A%E3%81%8D%E3%81%9F%E3%81%84%E5%86%85%E5%AE%B9%EF%BC%88%E4%BE%8B%EF%BC%9A%E5%AE%9A%E4%BC%91%E6%97%A5%E3%83%BB%E5%BA%97%E3%81%AE%E5%90%8D%E5%89%8D%E3%83%BB%E8%89%B2%EF%BC%89%EF%BC%9A%0D%0A">メールで相談する（3項目を書くだけ）</a>
-<p class="hint" style="margin:8px 0 0">メールの画面が開かない時は info@chiero.jp へ送ってください。</p>
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">お知らせのたびに、ホームページの営業日も直していませんか<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">一度の入力で、お知らせの画像とホームページの営業日が同時に変わる「お店専用のページ」を作ります。お店のロゴも入ります。お見積もりを見てから、頼むかどうか決められます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t013c/">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
 </div>
-<script>
-(()=>{const box=document.getElementById('calcta'),go=document.getElementById('calctaGo');let sent=false;
-addEventListener('tool-export',()=>{box.hidden=false});
-go.addEventListener('click',()=>{if(sent)return;try{if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return}catch{return}sent=true;const f=document.createElement('iframe');f.hidden=true;f.title='';f.src='/go/t013s/';document.body.append(f)})})();
-</script>
 <!-- calcta:end -->
 </section>
 </div>
 
 <aside class="card offer" aria-labelledby="t3">
 <h2 id="t3"><span>この道具を、</span><span>あなたの教室・会社専用に作ります</span></h2>
-<p>このカレンダーの道具は、CHIEROが作りました。ここから先は有料の制作です。予約の表やお客さまへの連絡など、毎月くり返す作業に合わせた専用の道具を、ご相談のうえで作ります。</p>
-<p>メールには「何を入れると、何が出てほしいか」を1行書いてください。</p>
-<a class="go" href="mailto:info@chiero.jp?subject=%E5%B0%82%E7%94%A8%E3%81%AE%E9%81%93%E5%85%B7%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87">メールで相談する（info@chiero.jp）</a><br><a class="go" href="/go/t013/">ほかに作った物を見る →</a>
+<p>この道具は、CHIEROが作りました。お店のロゴを入れる、何店かの分をまとめて作る、ホームページの営業日も一緒に変える。そんな専用の道具を、ご相談のうえで作ります。</p>
+<a class="go" href="/go/t013c/">作れるか聞いてみる →</a><br><a class="go" href="/go/t013/">ほかに作った物を見る →</a>
 </aside>
 
 <section class="card">
@@ -243,7 +237,7 @@ go.addEventListener('click',()=>{if(sent)return;try{if(sessionStorage.getItem('c
 <p class="hint" style="margin-top:20px">作成・更新：株式会社CHIERO　<time datetime="2026-12-29">2026年12月29日</time></p>
 </main>
 <div id="dock" hidden><a href="#t2"><img alt=""><span><b id="dockT">できあがり</b><small id="dockS"></small></span><i>見る・保存</i></a></div>
-<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピー・共有のどれかをした事、有料の制作のメールのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピー・共有のどれかをした事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
 <div id="paper"></div>
 <script>
 ;(()=>{
