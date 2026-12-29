@@ -65,4 +65,14 @@
 </section>
 </main>
 <footer><a href="https://chiero.jp/">株式会社CHIERO</a><a href="https://chiero.jp/privacy/">プライバシーポリシー</a><a href="https://chiero.jp/tokushoho/">特定商取引法に基づく表記</a></footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // 共通の集計除外設定を両方の統計に適用。操作や入力値は送らない。
+  if (!window.__chieroGA || document.querySelector('script[data-cf-beacon]')) return;
+  const stats = document.createElement('script');
+  stats.dataset.cfBeacon = '{"token": "87c0b3b3197c484598ee1d3d073b56df"}';
+  stats.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  document.head.appendChild(stats);
+}, {once:true});
+</script>
 </body></html>
