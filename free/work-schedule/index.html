@@ -1,0 +1,298 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工程表を無料で自動作成｜16日の作業は、土日を休むと22日かかる。雨の日を足すと後の日付もずれる</title><meta name="description" content="「足場 2日」のように作業と日数を貼ると、土日と祝日を除いた工程表を無料で自動作成。雨で止まった日を足すと、後の作業がまとめてずれます。A4横の印刷と、日数を直すと動くエクセルつき。登録不要です。">
+<link rel="canonical" href="https://chiero.jp/free/work-schedule/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="工程表を、貼るだけで作る">
+<meta property="og:description" content="作業と日数を貼ると、土日・祝日を除いた日付に。雨の日も足せる。">
+<meta property="og:url" content="https://chiero.jp/free/work-schedule/">
+<meta property="og:image" content="https://chiero.jp/free/work-schedule/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/work-schedule/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="工程表を作る道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="工程表を、貼るだけで作る">
+<meta name="twitter:description" content="作業と日数を貼ると、土日・祝日を除いた日付に。雨の日も足せる。">
+<meta name="twitter:image" content="https://chiero.jp/free/work-schedule/og.jpg">
+<meta name="twitter:image:alt" content="工程表を作る道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/work-schedule/#app","name":"工程表を作る道具","url":"https://chiero.jp/free/work-schedule/","description":"「足場 2日」のように作業と日数を貼ると、土日と祝日を除いた工程表を無料で自動作成。雨で止まった日を足すと、後の作業がまとめてずれます。A4横の印刷と、日数を直すと動くエクセルつき。登録不要です。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/work-schedule/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"工程表を作る道具","item":"https://chiero.jp/free/work-schedule/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/work-schedule/#faq","mainEntity":[{"@type":"Question","name":"工程表はエクセルで作れますか？","acceptedAnswer":{"@type":"Answer","text":"作れます。ここで保存したエクセルは、日数を直すと、後の作業の日付と色が動きます。"}},{"@type":"Question","name":"土日と祝日を除いて、工期を計算できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。休みの曜日を選び、「祝日も休む」に印を付けます。2026年1月から2028年3月までの祝日が入っています。"}},{"@type":"Question","name":"雨で延びた日は、どう入れますか？","acceptedAnswer":{"@type":"Answer","text":"「雨で止まった日」に「1/14 1/20」のように書きます。「外」と書いた作業だけが止まります。"}},{"@type":"Question","name":"役所に出す工程表に使えますか？","acceptedAnswer":{"@type":"Answer","text":"決まった様式が在る時は、そちらを使ってください。この表は、お客様や職人さんと日程を合わせるための物です。"}},{"@type":"Question","name":"貼った内容は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],input[type=time],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74}#big b{font-size:1.9em;color:#1751ad}#sub.ng{color:#a32219;font-weight:700}
+#list{white-space:pre;overflow:auto}.wrap{overflow:auto;max-height:560px;border:1px solid #d6dfe9;border-radius:9px;margin:8px 0 18px}.wrap table{font-size:14px;border:0}.su{background:#fdf0ef}.sa{background:#eef5fd}th.su{color:#a32219}th.sa{color:#1751ad}.sum td{background:#f1f5fb;font-weight:700}#fast td{overflow-wrap:anywhere;word-break:normal}#fast table{table-layout:fixed}.rn{color:#a32219;font-weight:700;margin:4px 0}.rn:empty{display:none}#ask p{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}#ask b{min-width:5em;overflow-wrap:anywhere}#bad{background:#fdeceb;border-radius:10px;padding:10px 14px;margin:10px 0}#bad ul{margin:6px 0;padding-left:1.2em}#bad small{display:block;color:#a32219;font-weight:700}.check input{width:20px;height:20px}#st{font-weight:700;background:#fff5d9;border-radius:10px;padding:10px 14px}#note{font-size:15px;background:#eef4fc;border-radius:8px;padding:8px 12px}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty{display:none}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left}th{background:#e8eff9}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:273mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:10pt/1.4 "Hiragino Sans","Yu Gothic",sans-serif}.sheet h2{font-size:20pt;margin:0;line-height:1.3}.sheet .inf{font-size:12pt;font-weight:700;margin:1mm 0 3mm;border-bottom:.8mm solid #16385e;padding-bottom:2mm}.sheet tr{break-inside:avoid}.sheet .mm{margin:4mm 0 0;border:.3mm solid #8b9db5;padding:2mm 3mm;border-radius:2mm}.sheet .nt{font-size:9pt;margin:2mm 0 0;color:#475c74}.sheet .gap{height:5mm}.sheet .ct{margin:0 0 2mm;font-weight:700;break-after:avoid}
+.ch{border-collapse:collapse;table-layout:fixed;font-size:12px;width:max-content;min-width:0}.ch th,.ch td{border:1px solid #c9d4e2;padding:0;text-align:center;height:34px}.ch .nm{width:128px;text-align:left;padding:3px 6px;position:sticky;left:0;background:#fff;z-index:1;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.ch .nm small{display:block;font-weight:400;color:#475c74;font-size:12px}.ch .dy{width:26px;font-weight:400;line-height:1.25;font-size:11.5px;background:#fff}.ch .mo{text-align:left;padding:2px 5px;white-space:nowrap}.ch .of{background:#e3e7ec;color:#5b6a7c}.ch .wt{background:#cfe6f7}.ch td{color:#1d5f8f;font-size:11px}.ch td.nm{color:#172a42;font-size:12px}#calc input[type=date]{padding:0 6px}.ch i{display:block;height:16px;border-radius:3px}
+.sheet .ch{width:100%;font-size:9pt}.sheet .ch .nm{width:44mm;font-size:10pt;position:static}.sheet .ch .nm small{font-size:8.5pt}.sheet .ch .dy{width:auto;font-size:7.5pt}.sheet .ch th,.sheet .ch td{height:8.5mm}.sheet .ch thead th{height:auto}.sheet .ch i{height:4mm}
+.wrap{max-height:none}.hs{font-size:14px;color:#475c74;margin:6px 0 10px}.wk{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.wk label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:1px solid #b9c7d8;border-radius:8px;cursor:pointer}.wk input{width:20px;height:20px}.er{color:#a02020;font-size:14px;margin:2px 0 8px}.er:empty{display:none}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}#fast td,#fast th{white-space:nowrap}@media(max-width:360px){.trio{grid-template-columns:1fr}}@media(max-width:480px){#fast td,#fast th{font-size:13.5px;padding:7px 3px}}@media(max-width:360px){#fast td,#fast th{font-size:12px;padding:7px 1px}}
+@media(max-width:480px){#fast td{white-space:normal}.wrap .pm{font-size:13.5px}.wrap .pm td,.wrap .pm th{padding:7px 4px}}
+@page{size:A4 landscape;margin:12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>工程表を</span><span>貼るだけで作る</span></h1>
+<p>作業と日数を貼ると、終わりの日が決まります。無料・登録不要です。</p>
+<section class="card" id="calc"><div><div class="pair">
+<label class="f">始まりの日<input type="date" id="start" value="2027-01-12"></label><label class="f">期限（無くても可）<input type="date" id="end" value="2027-02-05"></label></div>
+<label class="f">雨で止まった日<input type="text" id="rain" placeholder="1/14 1/20"></label><p id="rainn" class="er" role="alert"></p></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div><a class="go" href="#edit">作業を貼る ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>作業を貼る</h2>
+<p>「足場 2日」のように、1行に1つ。雨で止まる作業は、後ろに「外」と書きます。</p>
+<label class="f">作業と日数<textarea id="list" rows="10" spellcheck="false" wrap="off"></textarea></label><p id="err" role="alert"></p>
+<b>休みの曜日</b><div class="wk" id="week" role="group" aria-label="休みの曜日"><label><input type="checkbox" value="1">月</label><label><input type="checkbox" value="2">火</label><label><input type="checkbox" value="3">水</label><label><input type="checkbox" value="4">木</label><label><input type="checkbox" value="5">金</label><label><input type="checkbox" value="6" checked>土</label><label><input type="checkbox" value="0" checked>日</label></div>
+<label class="check"><input type="checkbox" id="hol" checked>祝日も休む</label>
+<label class="f">雨の日に止める作業<select id="who"><option value="out" selected>「外」と書いた作業だけ</option><option value="all">全部の作業</option></select></label>
+<details id="opt"><summary>ほかの休み・工事の名前・メモ</summary>
+<label class="f">ほかの休みの日<input type="text" id="off" placeholder="2/11〜13"></label><p id="offn" class="er" role="alert"></p>
+<label class="f">題<input type="text" id="ttl" value="工程表"></label><label class="f">場所・現場<input type="text" id="place" placeholder="山本邸"></label>
+<label class="f">メモ<textarea id="memo" rows="2"></textarea></label></details></section>
+<section class="card result"><h2>工程表</h2><p id="st" aria-live="polite"></p>
+<div id="bad" role="alert"><b>読めなかった行：<span id="badn"></span>行</b><ul id="badl"></ul><label class="check"><input type="checkbox" id="go">この行を入れずに、印刷や保存をする</label></div>
+<button class="main" id="print">A4で印刷・PDF</button> <button id="xlsx">エクセルで保存</button> <button id="copy">LINE用にコピー</button><p id="msg" role="status"></p>
+<div class="wrap" id="g" tabindex="0" role="group" aria-label="工程表"></div><p class="hs">表は、横に動かせます。</p>
+<p id="note"></p>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">現場の予定と連絡を、道具にします<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">工程表、職人さんの手配、お客様への連絡までつなげます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t061c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">現場の予定の表を、道具にして任せる</h2>
+<p>工程表、手配、報告を、会社の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t061s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">書き方の例</a>　<a href="#how">使い方</a>　<a href="#rules">日数がずれやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>作業の書き方の例</h2>
+<table><thead><tr><th scope="col">書き方</th><th scope="col">読み方</th></tr></thead><tbody>
+<tr><td>足場 2日 外</td><td>前の作業の次の日から2日。雨の日は止まる</td></tr>
+<tr><td>電気 2日（木工事と同時）</td><td>木工事と同じ日に始める</td></tr>
+<tr><td>水道 2日（解体のあと）</td><td>解体が終わった次の日に始める。次の行は、上が全部終わってから</td></tr>
+<tr><td>左官 2日 3日あけて</td><td>前の作業から3日あけて始める</td></tr>
+<tr><td>型枠外し 1日 打設の3日後</td><td>打設が終わる日の3日後に始める</td></tr>
+<tr><td>養生期間 7日</td><td>土日や祝日も入れて7日</td></tr>
+<tr><td>4/28〜5/6 塗装</td><td>間の休みは抜く。始まりか終わりが休みの日なら、全部の日を入れる</td></tr>
+<tr><td>2/1 検査</td><td>2月1日に置く。休みの日でも動かさない</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>始まりの日と、作業と日数を入れます。</li><li>休みの曜日を選びます。</li><li>雨で止まったら、その日を足します。後の作業の日付が変わります。</li><li>A4で印刷するか、エクセルで保存します。</li></ol></section>
+<section class="card" id="rules"><h2>日数がずれやすい所</h2>
+<h3>16日の作業は、16日では終わりません</h3><p>見本の作業は合計16日です。土日を休むと、始まりから終わりまで22日かかります。</p>
+<h3>雨の1日が、3日の遅れになる事があります</h3><p>後ろへずれた作業が土日をまたぐと、休みの分まで延びます。</p>
+<h3>乾くのを待つ日は、休みの日も進みます</h3><p>「養生期間」「乾燥」と書いた作業は、土日や祝日も数えます。必要な日数は、材料の説明書や設計者に確かめてください。</p>
+<h3>同時に進む作業は、人の数を確かめます</h3><p>日付だけを計算します。職人さんの重なりや、材料の届く日は入っていません。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>工程表はエクセルで作れますか？</h3><p>作れます。ここで保存したエクセルは、日数を直すと、後の作業の日付と色が動きます。</p>
+<h3>土日と祝日を除いて、工期を計算できますか？</h3><p>できます。休みの曜日を選び、「祝日も休む」に印を付けます。2026年1月から2028年3月までの祝日が入っています。</p>
+<h3>雨で延びた日は、どう入れますか？</h3><p>「雨で止まった日」に「1/14 1/20」のように書きます。「外」と書いた作業だけが止まります。</p>
+<h3>役所に出す工程表に使えますか？</h3><p>決まった様式が在る時は、そちらを使ってください。この表は、お客様や職人さんと日程を合わせるための物です。</p>
+<h3>貼った内容は送られますか？</h3><p>送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-31">2026年12月31日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='work-schedule';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).normalize('NFKC'),DAY=864e5,at=(y,m,d)=>Date.UTC(y,m-1,d),D=t=>{const x=new Date(t);return {y:x.getUTCFullYear(),m:x.getUTCMonth()+1,d:x.getUTCDate(),w:x.getUTCDay()}},WD='日月火水木金土',md=t=>{const x=D(t);return x.m+'/'+x.d},mw=t=>md(t)+'（'+WD[D(t).w]+'）'
+const HOL=new Map(Object.entries({'2027-1-1':'元日','2027-1-11':'成人の日','2027-2-11':'建国記念の日','2027-2-23':'天皇誕生日','2027-3-21':'春分の日','2027-3-22':'振替休日','2027-4-29':'昭和の日','2027-5-3':'憲法記念日','2027-5-4':'みどりの日','2027-5-5':'こどもの日','2027-7-19':'海の日','2027-8-11':'山の日','2027-9-20':'敬老の日','2027-9-23':'秋分の日','2027-10-11':'スポーツの日','2027-11-3':'文化の日','2027-11-23':'勤労感謝の日','2028-1-1':'元日','2028-1-10':'成人の日','2028-2-11':'建国記念の日','2028-2-23':'天皇誕生日','2028-3-20':'春分の日'}).map(([k,v])=>[at(...k.split('-').map(Number)),v]))
+const HEND=at(2028,3,31)
+// 「1/14」「2/3(水)」「1/14〜16」を日付に。年は、着工日から見て後に来る年
+function days(raw,start){const out=[],bad=[];for(const w of nk(raw||'').replace(/\([^)]*\)/g,'').replace(/[〜~–—ー-]/g,'〜').replace(/\s*〜\s*/g,'〜').split(/[\s,、・]+/).filter(Boolean)){const m=w.match(/^(?:(\d{4})[\/年])?(\d{1,2})[\/月](\d{1,2})日?(?:〜(?:(\d{1,2})[\/月])?(\d{1,2})日?)?$/),a=m&&date(m[1],m[2],m[3],start),b=m&&(m[5]?date(m[1],m[4]||m[2],m[5],a):a);if(!a||!b||b<a||b-a>60*DAY){bad.push(w);continue}for(let t=a;t<=b;t+=DAY)out.push(t)}return {out,bad}}
+function date(y,m,d,ref){const r=D(ref),ok=(Y)=>{const t=at(Y,+m,+d),x=D(t);return x.m===+m&&x.d===+d?t:null};if(y)return ok(+y);let t=ok(r.y);if(t===null||t<ref-60*DAY)t=ok(r.y+1);return t}
+// 作業の文を、1つずつに分ける
+function read(raw,start){
+ const it=[],bad=[],skip=[],notes=[]
+ String(raw).replace(/\r\n?/g,'\n').split('\n').forEach((x0,i)=>{const no=i+1,B=m=>bad.push([no,x0.trim(),m]),K=m=>skip.push([no,x0.trim(),m]);let fix=null,til=null,lag=0,rel=null,out=false,same=false,days1=null
+  let s=nk(x0.replace(/^\s*(?:[①-⑳]|\d{1,3}\t+)\s*/,'')).replace(/[~〜–—]/g,'〜').replace(/\t+/g,' ').replace(/^\s*(?:[・●○◆◇■□▪*•-]+\s*|\(?\d{1,2}[).]\s*(?!\d))/,'').replace(/\s+/g,' ').trim();if(!s||/^[-=_*.…]+$/.test(s))return
+  if(/^(?:作業|工種|工程|項目|内容|日数|期間|開始|終了|備考|名|日|[\s\/|])+$/.test(s)){K('見出し');return}
+  if(/^(?:※|備考|注|場所|現場名?|住所|担当|お客様|施主|工事名|合計|工期)\s*[:：]?/.test(s)&&!/^(?:合計|工期)\D*$/.test(s)){K('作業でない');return}
+  if(/^(?:定休|休み|休工|年末年始|夏季休|GW)/.test(s)||/(?:休み|休工|休業)$/.test(s)){B('休みは、「休みの曜日」か「ほかの休みの日」に入れる');return}
+  if(/\d\s*日?\s*(?:間)?\s*[×xX*]\s*\d/.test(s)&&/日(?:間)?\s*[×xX*]/.test(s)){B('「×」は掛けない（全部でかかる日数を書く）');return}
+  s=s.replace(/\(\s*((?:\d{4}[\/年])?\d{1,2}[\/月]\d{1,2}日?[^()]*)\)/g,' $1 ').replace(/\s*(?:翌日|次の日)から/,' ').replace(/^外(?=\s)\s*(.+)$/,'$1 外')
+  if(/\d\s*日目/.test(s)){B('「◯日目」は日数でない（かかる日数を書く）');return}
+  // 「足場の3日後」「足場の翌日」
+  s=s.replace(/(?:[(\s、,]+([^\s(、,]+?)の|(?<=[(\s、,]))(\d+)\s*日後(?:に|から)?\s*\)?(?=\s|$|\))/,(m,a,b)=>{if(a)rel=a;lag=+b-1;notes.push('「'+x0.trim().slice(0,20)+'」は、'+(a?'「'+a+'」が':'前の作業が')+'終わる日の'+b+'日後から始めました');return ' '}).replace(/[(\s、,]+([^\s(、,]+?)の(?:翌日|次の日)(?:に|から)?\s*\)?(?=\s|$|\))/,(m,a)=>{rel=a;return ' '})
+  s=s.replace(/[(\s、,]+中(\d+)日\s*\)?(?=\s|$)/,(m,a)=>{lag=+a;return ' '})
+  // 前の作業との関係
+  s=s.replace(/[(\s、,]*(?:([^\s(（、,)）]+?)(?:と))?(?:同時(?:に|進行|並行)?|並行|平行して?|重ねて)\s*\)?/,(m,a)=>{same=true;rel=a?a.replace(/^[(（、,]+/,''):null;return ' '})
+  s=s.replace(/[(\s、,]*中?(\d+)\s*日\s*(?:あけて|空けて|あける|空ける|おいて|置いて)\s*\)?/,(m,a)=>{lag=+a;return ' '})
+  s=s.replace(/[(\s、,]+([^\s(、,]+?)(?:に(?:続けて|続いて)|が?終わ(?:ったら|り次第|ってから)|(?:が|の)?(?:終了|完了)(?:後|次第|したら)|の次に?)(?:に|から)?\s*\)?(?=\s|$|\))/,(m,a)=>{rel=a;return ' '})
+  if(rel===null)s=s.replace(/[(\s、,]+([^\s(、,]+?)(?:の|が終わった)?(?:あと|後)(?:に|から)?\s*\)?(?=\s|$|\))/,(m,a)=>{if(/^(?:午|前|直|その|最|今)$/.test(a))return m;rel=a;return ' '})
+  s=s.replace(/[(\s、,]+(?:外|屋外|雨天?(?:中止|不可|×|✕|x)|外部)\s*\)?(?=\s|$)/i,()=>{out=true;return ' '})
+  // 日付：「1/20 検査」「1/20〜1/22 塗装」
+  const P='(?:(\\d{4})[\\/年])?(\\d{1,2})[\\/月](\\d{1,2})日?(?:\\s*\\([^)]*\\))?';let m=s.match(new RegExp('(?:^|\\s)'+P+'\\s*(?:〜|-|から)\\s*(?:(\\d{1,2})[\\/月])?(\\d{1,2})日?(?:\\s*\\([^)]*\\))?(?:まで)?'))
+  if(m){fix=date(m[1],m[2],m[3],start);til=fix&&date(null,m[4]||m[2],m[5],fix);if(!fix||!til||til<fix){B('日付を読めない');return}s=s.replace(m[0],' ')}else if(m=s.match(new RegExp('(?:^|\\s)'+P+'(?:から|より|着手|開始|に|まで|\\s*〜)?(?=\\s|$|\\D)'))){if(/まで/.test(m[0])){B('「まで」の日付は読めない（日数か、始まりの日付で書く）');return}fix=date(m[1],m[2],m[3],start);if(!fix){B('日付を読めない');return}s=s.replace(m[0],' ')}
+  // 日数
+  const g=[...s.matchAll(/(?:約|およそ)?\s*(\d+(?:\.\d+)?)\s*(日半|日間?|営業日|週間?|人工|ヶ月|か月|カ月|h|時間)|(半日|一日|二日|三日|終日)/g)];if(g.some(z=>/週/.test(z[2]||''))){B('週は日数に直して書く（土日を休むなら1週間は「5日」）');return}if(g.some(z=>/人工/.test(z[2]))){B('人工は日数に直して書く（2人で6人工なら「3日」）');return}if(g.some(z=>/月|h|時間/.test(z[2]||''))){B('日数で書く（「3日」のように）');return}
+  if(/\d\s*日?\s*[〜・,、-]\s*\d+\s*日/.test(s)){B('日数が決まっていない（「3日」のように1つにする）');return}if(/\d\s*日(?:間)?\s*(?:〜|以上|以内|程度|前後)/.test(s)){B('日数が決まっていない（「3日」のように1つにする）');return}if(g.length>1){B('日数が2つ在る（1行に1つの作業で書く）');return}
+  if(g.length){const z=g[0];days1=z[3]?{'半日':.5,'一日':1,'終日':1,'二日':2,'三日':3}[z[3]]:+z[1]+(z[2]==='日半'?.5:0);s=(s.slice(0,z.index)+' '+s.slice(z.index+z[0].length))}
+  else if(m=s.match(/^(.*\D)\s(\d{1,2})$/)){days1=+m[2];s=m[1];notes.push('「'+x0.trim().slice(0,20)+'」の'+days1+'は、'+days1+'日と読みました')}
+  const name=s.replace(/[()]/g,' ').replace(/\s+/g,' ').replace(/^[\s:：、,・|]+|[\s:：、,・|]+$/g,'');if(!name){B('作業の名前が無い');return}if(/\d{1,2}[\/月]\d{1,2}/.test(name)){B('日付が2つ在るか、読めない');return}
+  if(days1===null&&!til){if(fix)days1=1,notes.push('「'+name+'」は1日と読みました');else{B('何日かかるか書いていない');return}}
+  if(days1!==null&&til){B('日数と、終わりの日付の両方が在る（どちらかにする）');return}
+  if(days1!==null&&(days1<=0||days1>200)){B('日数の「'+days1+'」を読めない');return}if(days1!==null&&days1%1&&days1%1!==.5){B('日数は、0.5日ずつで書く');return}
+  let ref=null;if(rel){const f=it.filter(x=>x.name===rel);const h=f.length?f:it.filter(x=>x.name.includes(rel)||rel.includes(x.name));if(h.length!==1){B('「'+rel+'」が、上のどの作業か分からない');return}ref=h[0].i}
+  if(same&&ref===null){if(!it.length){B('同時に始める、上の作業が無い');return}ref=it[it.length-1].i}
+  if(fix&&(same||rel)){B('日付と「同時」「あと」の両方が在る');return}
+  it.push({i:it.length,no,line:x0.trim(),name,d:days1,fix,til,lag,ref,same,out,cal:til===null&&(/養生期間|乾燥|硬化|待ち|放置|(?:コンクリート|モルタル|基礎|土間|左官)の?養生/.test(name)||/養生/.test(name)&&days1>=4)})})
+ const c=it.filter(x=>x.cal);if(c.length)notes.push('休みの日も数えた作業：'+c.map(x=>x.name).join('、')+'（乾くのを待つ日は、休みの日も進むため）')
+ return {it,bad,skip,notes}
+}
+// 日付に並べる。o={start,week:[休みの曜日],hol,off:[休みの日],rain:[雨の日],all:雨は全部の作業を止める,end}
+function plan(R,o){
+ const off=new Set(o.off||[]),rain=new Set(o.rain||[]),why=t=>off.has(t)?'休み':o.week.includes(D(t).w)?'定休':o.hol&&HOL.has(t)?HOL.get(t):'',can=(t,x)=>!why(t)&&!(rain.has(t)&&(o.all||x.out)),out=[],warn=[]
+ if(o.week.length>6)fail('休みの曜日が7つ在ります。');let group=[]
+ const occ=b=>{const z=b.on[b.on.length-1][0];return b.on.filter(q=>q[0]===z).reduce((a,q)=>a+q[1],0)+(b.a===b.b&&b.ha?.5:0)}
+ // その作業の終わりの後。半日が余っていれば、同じ日の後ろ半分
+ const next=(b,x)=>x.lag?[b.b+DAY*(1+x.lag),false]:occ(b)<1&&!x.cal?[b.b,true]:[b.b+DAY,false]
+ const run=(x,t,half)=>{if(x.cal)return Array.from({length:Math.ceil(x.d)},(_,k)=>[t+k*DAY,Math.min(1,x.d-k)]);const on=[];let left=x.d,h=half,guard=0;while(left>0){if(++guard>1500)fail('休みの日が多すぎて、並べられません。');if(can(t,x)||x.fix===t){const u=Math.min(left,h?.5:1);on.push([t,u]);left=r2(left-u);h=false}else if(h&&!on.length)h=false;t+=DAY}return on}
+ for(const x of R.it){
+  // 次の行は、上の並行する作業が全部終わった後
+  const last=group.length?group.map(i=>out[i]).reduce((a,b)=>b.b>a.b||b.b===a.b&&occ(b)>occ(a)?b:a):null;let t=o.start,half=false
+  if(x.fix!==null)t=x.fix;else if(x.same){t=out[x.ref].t0;half=out[x.ref].h0}else{const b=x.ref!==null?out[x.ref]:last;if(b)[t,half]=next(b,x)}
+  let on;if(x.til!==null){on=[];const in1=why(x.fix)||why(x.til),wet=[],hot=[];for(let k=x.fix;k<=x.til;k+=DAY){if(why(k)&&!in1)continue;if(why(k))hot.push(mw(k));if(rain.has(k)&&(o.all||x.out)){wet.push(mw(k));continue}on.push([k,1])}
+   if(hot.length)warn.push('「'+x.name+'」は、休みの'+hot.slice(0,4).join('・')+(hot.length>4?'ほか':'')+'も入れて、書いたとおりに置きました');if(wet.length)warn.push('「'+x.name+'」は、雨の'+wet.join('・')+'の分だけ短くなっています。延ばす時は、終わりの日付を直してください');if(!on.length)fail(x.no+'行目「'+x.name+'」の日付は、全部が雨の日です。')}
+  else{if(x.fix!==null&&!x.cal&&!can(x.fix,x))warn.push('「'+x.name+'」の'+mw(x.fix)+'は'+(why(x.fix)||'雨の日')+'ですが、書いたとおりに置きました');on=run(x,t,half)}
+  const a=on[0][0],b=on[on.length-1][0],y={...x,on,a,b,t0:t,h0:half,ha:half&&on[0][0]===t,g:x.fix===null&&x.ref===null?group:null,n:r2(on.reduce((q,z)=>q+z[1],0))};if(x.fix!==null&&last&&a<=last.b)warn.push('「'+x.name+'」は、「'+last.name+'」が終わる'+mw(last.b)+'より前か同じ日に始まります');out.push(y);group=x.ref!==null||x.fix!==null?[...group,x.i]:[x.i]}
+ const a=Math.min(...out.map(x=>x.a)),b=Math.max(...out.map(x=>x.b));let work=0,rest=0,wet=0;for(let t=a;t<=b;t+=DAY)if(why(t))rest++;else if(rain.has(t))wet++;else work++
+ if(b>HEND&&o.hol)warn.push('2028年4月から先の祝日は入っていません');if(out.some(x=>!x.cal&&x.on.some(([t])=>{const d=D(t);return d.m===12&&d.d>28||d.m===1&&d.d<4})))warn.push('年末年始（12/29〜1/3）にも作業が入っています。休む時は「ほかの休みの日」に足してください');return {rows:out,a,b,work,rest,wet,cal:(b-a)/DAY+1,over:o.end?Math.round((b-o.end)/DAY):null,warn,why,rain,o}
+}
+const r2=v=>Math.round(v*100)/100
+// 紙・表・エクセル
+const COL=['#2f6fc4','#2b8a5f','#c27a12','#8a56b8','#c24d6d','#2a8fa3']
+const hue=(P,x)=>COL[x.i%6],span=x=>mw(x.a)+(x.b>x.a?'〜'+mw(x.b):'')
+// from から n日分の横の表
+function chart(P,from,n,s){const T=Array.from({length:n},(_,k)=>from+k*DAY),mo=[];for(const t of T){const k=D(t).y+'年'+D(t).m+'月',l=mo[mo.length-1];if(l&&l[0]===k)l[1]++;else mo.push([k,1])}
+ return '<table class="ch'+(s?' sm':'')+'"><thead><tr><th rowspan="2" class="nm">作業</th>'+mo.map(m=>'<th colspan="'+m[1]+'" class="mo">'+(m[1]>4?m[0]:m[1]>1?m[0].slice(5):'')+'</th>').join('')+'</tr><tr>'+T.map(t=>'<th class="dy'+(P.why(t)?' of':'')+(P.rain.has(t)?' wt':'')+'">'+D(t).d+'<br>'+WD[D(t).w]+'</th>').join('')+'</tr></thead><tbody>'+P.rows.filter(x=>x.a<=T[n-1]&&x.b>=from).map(x=>'<tr><td class="nm">'+X(x.name)+'<small>'+md(x.a)+(x.b>x.a?'〜'+md(x.b):'')+'</small></td>'+T.map(t=>{const u=x.on.filter(q=>q[0]===t).reduce((a,q)=>a+q[1],0),w=!u&&P.rain.has(t)&&t>x.a&&t<x.b;return '<td class="'+(P.why(t)?'of':'')+(P.rain.has(t)?' wt':'')+'">'+(u?'<i style="background:'+hue(P,x)+(u<1?';width:50%':'')+'"></i>':w?'雨':'')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>'}
+const say=P=>P.over===null?'':P.over>0?'期限を'+P.over+'日過ぎる':P.over<0?'期限まで'+-P.over+'日余る':'期限の日に終わる'
+function sheet(P,v){const n=P.cal,per=42,o=[];for(let k=0;k<n;k+=per)o.push((k?'<p class="ct">'+X(v.ttl)+'　'+X(v.place)+'　つづき</p>':'')+chart(P,P.a+k*DAY,Math.min(per,n-k),true));return '<section class="sheet"><h2>'+X(v.ttl)+'</h2><p class="inf">'+[v.place,mw(P.a)+'〜'+mw(P.b)+'　'+n+'日間（作業'+P.work+'日）'].filter(Boolean).map(X).join('　')+'</p>'+o.join('<div class="gap"></div>')+(v.memo.trim()?'<p class="mm">'+X(v.memo.trim()).replace(/\n/g,'<br>')+'</p>':'')+'<p class="nt">灰色は休みの日。天気や前の作業の進み方で変わります。</p></section>'}
+const text=(P,v)=>[v.ttl+(v.place?'　'+v.place:''),mw(P.a)+'〜'+mw(P.b),...P.rows.map(x=>'・'+x.name+' '+span(x)),...(v.memo.trim()?[v.memo.trim()]:[])].join('\n')
+function book(P,v){
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+
+ const T=(a,x,s)=>x===''||x==null?'<c r="'+a+'" s="'+s+'"/>':'<c r="'+a+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(String(x))+'</t></is></c>',N=(a,x,s,f)=>'<c r="'+a+'" s="'+s+'">'+(f?'<f>'+X(f)+'</f>':'')+'<v>'+x+'</v></c>',row=(n,h,c)=>'<row r="'+n+'" ht="'+h+'" customHeight="1">'+c.join('')+'</row>',xd=t=>t/864e5+25569,L=i=>(i>=26?String.fromCharCode(64+Math.floor(i/26)):'')+String.fromCharCode(65+i%26)
+ // 休みの一覧：A＝全部の作業が休み、B＝雨の日（「外」の作業だけ）
+ const o=P.o,hol=new Set(o.off);if(o.hol)for(const t of HOL.keys())hol.add(t);if(o.all)for(const t of o.rain)hol.add(t);const h1=[...hol].sort((a,b)=>a-b),h2=o.all?[]:[...new Set(o.rain)].sort((a,b)=>a-b),z=Math.max(h1.length,h2.length)+40,wk='"'+[1,2,3,4,5,6,0].map(w=>o.week.includes(w)?1:0).join('')+'"',HR=x=>'休み!$A$4:$'+(x.out?'B':'A')+'$'+z,WDY=(s,n,x)=>'WORKDAY.INTL('+s+','+n+','+wk+','+HR(x)+')'
+ const days=Math.min(180,P.cal+14),A=[],c0=5,last=L(c0+days-1),e=3+P.rows.length;A.push(row(1,30,[T('A1',v.ttl+(v.place?'　'+v.place:''),1),...Array.from({length:c0+days-1},(_,i)=>T(L(i+1)+1,'',1))]));A.push(row(2,20,[T('A2','黄色の「日数」と「開始」を直すと、後の作業と色も動きます。休みと雨の日は「休み」のシートに足します。'+(P.rows.some(x=>x.d===null||x.n%1)?'半日の作業と、日付で決めた作業は動きません。':''),7)]))
+ A.push(row(3,34,[...['作業','外','日数','開始','終了'].map((x,i)=>T('ABCDE'[i]+3,x,2)),...Array.from({length:days},(_,k)=>N(L(c0+k)+3,xd(P.a)+k,23,k?L(c0+k-1)+'3+1':'D4'))]))
+ const base=[],fr=x=>x.d===null||x.d%1||x.ha||x.h0;P.rows.forEach((x,i)=>{const y=4+i,g=x.fix!==null?[]:x.ref!==null?[x.ref]:x.g,dv=x.d===null?x.n:x.d;let s=null,f=null
+  base[i]=x.fix!==null||!g.length?'D'+y+'-1':x.same?base[x.ref]:(g.length>1?'MAX('+g.map(k=>'E'+(4+k)).join(',')+')':'E'+(4+g[0]))+(x.lag?'+'+x.lag:'')
+  if(x.fix===null&&g.length&&!fr(x)&&!(x.same&&fr(P.rows[x.ref])))s=x.cal?base[i]+'+1':WDY(base[i],1,x)
+  if(!fr(x))f=x.cal?'D'+y+'+C'+y+'-1':x.fix!==null?WDY('D'+y,'C'+y+'-1',x):WDY('D'+y+'-1','C'+y,x)
+  A.push(row(y,26,[T('A'+y,x.name,6),T('B'+y,x.out?'外':'',3),N('C'+y,dv,5),N('D'+y,xd(x.a),s?24:25,s),N('E'+y,xd(x.b),24,f),...Array.from({length:days},(_,k)=>T(L(c0+k)+y,'',3))]))})
+ const rg='F4:'+last+e,cf='<conditionalFormatting sqref="F3:'+last+e+'"><cfRule type="expression" dxfId="0" priority="1" stopIfTrue="1"><formula>'+X('OR(MID('+wk+',WEEKDAY(F$3,2),1)="1",COUNTIF(休み!$A$4:$A$'+z+',F$3)>0)')+'</formula></cfRule></conditionalFormatting><conditionalFormatting sqref="'+rg+'"><cfRule type="expression" dxfId="1" priority="2" stopIfTrue="1"><formula>'+X('AND($B4="外",COUNTIF(休み!$B$4:$B$'+z+',F$3)>0)')+'</formula></cfRule><cfRule type="expression" dxfId="2" priority="3"><formula>'+X('AND(F$3>=$D4,F$3<=$E4)')+'</formula></cfRule></conditionalFormatting>'
+ const page=(cols,rows,mg,pn,ori,c)=>H+'<worksheet '+NS+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">'+pn+'</sheetView></sheetViews><cols>'+cols+'</cols><sheetData>'+rows.join('')+'</sheetData>'+(mg?'<mergeCells count="1"><mergeCell ref="'+mg+'"/></mergeCells>':'')+c+'<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="'+ori+'" fitToWidth="1" fitToHeight="0"/></worksheet>',cw=(a,b,w)=>'<col min="'+a+'" max="'+b+'" width="'+w+'" customWidth="1"/>'
+ const S1=page(cw(1,1,26)+cw(2,2,5)+cw(3,3,7)+cw(4,5,12)+cw(6,5+days,4),A,'','<pane xSplit="5" ySplit="3" topLeftCell="F4" activePane="bottomRight" state="frozen"/>','landscape',cf)
+ const B=[row(1,30,[T('A1','休みの日と、雨の日（下に足せます）',1),T('B1','',1),T('C1','',1)]),row(3,36,[T('A3','全部の作業が休み',2),T('B3','雨の日（「外」の作業だけ休み）',2),T('C3','左の休みの名前',2)])];for(let i=0;i<z-3;i++){const y=4+i,c=(a,h)=>h[i]?N(a+y,xd(h[i]),25):T(a+y,'',25);B.push(row(y,20,[c('A',h1),c('B',h2),T('C'+y,h1[i]?(o.off.includes(h1[i])?'休み':HOL.get(h1[i])||'雨'):'',6)]))}
+ const S2=page(cw(1,3,24),B,'A1:C1','<pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/>','portrait','')
+ const Fo=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="2"/></font>',fi=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>',xf=(nf,f,p,b,h,wr)=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+p+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="center"'+(wr?' wrapText="1"':'')+'/></xf>',bl='<color rgb="FFB9C6D4"/>'
+ const styles=H+'<styleSheet '+NS+'><numFmts count="5"><numFmt numFmtId="169" formatCode="m/d"/><numFmt numFmtId="165" formatCode="#,##0.##;-#,##0.##;&quot;&quot;"/><numFmt numFmtId="166" formatCode="yyyy/m/d"/><numFmt numFmtId="167" formatCode="d"/><numFmt numFmtId="168" formatCode="#,##0"/></numFmts><fonts count="7">'+Fo(11,'FF172A42')+Fo(16,'FFFFFFFF',1)+Fo(11,'FF172A42',1)+Fo(9,'FF475C74')+Fo(11,'FFA32219',1)+Fo(11,'FF1751AD',1)+Fo(14,'FF172A42',1)+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fi('FF16385E')+fi('FFE8EFF9')+fi('FFFFF2BF')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin">'+bl+'</left><right style="thin">'+bl+'</right><top style="thin">'+bl+'</top><bottom style="thin">'+bl+'</bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="26">'+xf(0,0,0,0,'left')+xf(0,1,2,0,'left')+xf(0,2,3,1,'center',1)+xf(0,0,0,1,'center')+xf(0,0,0,1,'center')+xf(0,0,4,1,'center')+xf(0,0,0,1,'left',1)+xf(0,3,0,0,'center')+xf(165,0,0,1,'center')+xf(165,2,3,1,'center')+xf(166,0,0,1,'center')+xf(165,0,0,1,'center')+xf(167,2,3,1,'center')+xf(167,4,3,1,'center')+xf(167,5,3,1,'center')+xf(0,4,0,0,'left')+xf(0,6,0,0,'left')+xf(166,0,0,0,'left')+xf(168,0,4,1,'right')+xf(168,0,0,1,'right')+xf(168,2,3,1,'right')+xf(168,6,3,1,'center')+xf(166,0,4,1,'center')+xf(169,2,3,1,'center',1)+xf(166,0,0,1,'center')+xf(166,0,4,1,'center')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="3"><dxf><font><color rgb="FF8A97A6"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFE3E7EC"/><bgColor rgb="FFE3E7EC"/></patternFill></fill></dxf><dxf><fill><patternFill patternType="solid"><fgColor rgb="FFCFE6F7"/><bgColor rgb="FFCFE6F7"/></patternFill></fill></dxf><dxf><fill><patternFill patternType="solid"><fgColor rgb="FF2F6FC4"/><bgColor rgb="FF2F6FC4"/></patternFill></fill></dxf></dxfs></styleSheet>'
+ const SH=[['工程表',S1],['休み',S2]]
+ return zip([['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/>'+SH.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+CT+'worksheet+xml"/>').join('')+'</Types>'],
+ ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+'<workbook '+NS+' xmlns:r="'+RL+'"><sheets>'+SH.map((s,i)=>'<sheet name="'+s[0]+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+SH.map((s,i)=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+s[0]+'\'!$3:$3</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+ ['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+SH.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId9" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+ ['xl/styles.xml',styles],...SH.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s[1]])])
+}
+
+// 画面
+const $=id=>document.getElementById(id);let cur=null,demo=true,tid=0
+const SMP='足場 2日 外\n高圧洗浄 1日 外\nシーリング 2日 外\n下塗り 2日 外\n中塗り・上塗り 4日 外\n付帯部の塗装 2日 外\n検査・手直し 1日\n足場の解体 1日 外\n清掃 1日';$('list').value=SMP
+const vals=()=>({ttl:$('ttl').value.trim()||'工程表',place:$('place').value.trim(),memo:$('memo').value}),dt=id=>{const m=$(id).value.match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?at(+m[1],+m[2],+m[3]):null}
+function draw(){
+ let e='',R=null;cur=null
+ try{const start=dt('start'),end=dt('end');if(start===null)fail('始まりの日を入れてください。');if(start<at(2026,1,1)||start>HEND)fail('始まりの日は、2026年1月から2028年3月までで入れてください。');if(end!==null&&end<start)fail('期限が、始まりの日より前です。')
+  const f=days($('off').value,start),w=days($('rain').value,start);$('offn').textContent=f.bad.length?'読めない日付：'+f.bad.join('、')+'（「1/14」のように書く）':'';$('rainn').textContent=w.bad.length?'読めない日付：'+w.bad.join('、')+'（「1/14」のように書く）':'';if(f.bad.length||w.bad.length){$('opt').open=$('opt').open||!!f.bad.length;fail('休みか雨の日に、読めない日付が在ります。')}
+  R=read($('list').value,start);if(!R.it.length)fail(R.bad.length?'読めた作業が在りません。「読めなかった行」を見てください。':'「足場 2日」のように、作業と日数を貼ってください。')
+  const week=[...document.querySelectorAll('#week input')].filter(x=>x.checked).map(x=>+x.value);cur=plan(R,{start,end,week,hol:$('hol').checked,off:f.out,rain:w.out,all:$('who').value==='all'})}catch(x){e=x.message}
+ const B=R?R.bad:[];$('bad').hidden=!B.length;$('badn').textContent=B.length;$('badl').innerHTML=B.slice(0,30).map(([n,l,m])=>'<li><b>'+n+'行目</b> '+X(l.slice(0,60))+'<small>'+X(m)+'</small></li>').join('')
+ const stop=B.length&&!$('go').checked;$('err').textContent=e;for(const id of ['print','xlsx','copy'])$(id).disabled=!cur||stop
+ if(!cur){$('big').textContent='―';$('sub').textContent=e;$('st').textContent=e;$('note').hidden=true;$('g').innerHTML='';return}
+ const P=cur;$('big').innerHTML='<b>'+md(P.b)+'</b>（'+WD[D(P.b).w]+'）に終わる';$('sub').textContent=(demo?'見本：':'')+'作業は'+P.work+'日、休みを入れて'+P.cal+'日間。'+say(P)+(P.over===null?'':'。')
+ $('st').innerHTML=(demo?'見本　':'')+mw(P.a)+'〜'+mw(P.b)+'　'+P.cal+'日間（休み'+P.rest+'日'+(P.wet?'・雨'+P.wet+'日':'')+'）'+(B.length?'<br>読めなかった'+B.length+'行は、入っていません。':'')
+ const n=P.warn.map(x=>x+'。');n.push(...R.notes.map(x=>x+'。'));if(P.o.rain.length&&!P.o.all&&!P.rows.some(x=>x.out))n.push('雨の日が在りますが、「外」と書いた作業が在りません。どの作業も止めていません。');const par=P.rows.filter(x=>x.same);if(par.length)n.push('同時に進む作業：'+par.map(x=>x.name).join('、')+'。人の手配を確かめてください。');const w=R.skip.filter(x=>x[2]!=='見出し');if(w.length)n.push('使わなかった行：'+w.slice(0,5).map(x=>x[0]+'行目「'+x[1].slice(0,16)+'」').join('、')+(w.length>5?' ほか'+(w.length-5)+'行':''))
+ $('note').innerHTML=n.map(X).join('<br>');$('note').hidden=!n.length;$('g').innerHTML=chart(P,P.a,Math.min(P.cal,400))
+}
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+for(const z of ['calc','edit'])$(z).addEventListener('input',e=>{if(e.target.id==='list'){if(demo){demo=false;if($('end').value==='2027-02-05')$('end').value=''}$('go').checked=false}start();clearTimeout(tid);tid=setTimeout(draw,0)})
+$('go').addEventListener('input',draw)
+function prepare(){$('paper').innerHTML=cur?sheet(cur,vals()):''}
+addEventListener('beforeprint',prepare)
+$('print').onclick=()=>{prepare();out();print()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(cur,vals()));$('msg').textContent='日程をコピーしました。LINEに貼れます。'}catch{$('msg').textContent='コピーできませんでした。エクセルで保存してお使いください。'}out()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur,vals()));a.href=u;a.download=(demo?'見本_':'')+vals().ttl.replace(/[\\/:*?"<>|]/g,'')+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。日数を直すと、後の作業の日付と色も動きます。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>

@@ -1,0 +1,367 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【その単価、税抜？】人工代の請求書を無料で作成｜7.5人工で16,500円違う。メモを貼って計算</title><meta name="description" content="「12/1 みなとビル」「12/2 残2h」のような出た日のメモを貼ると、一人親方・常用の人工代の請求書を無料で作成。現場ごとの人工・残業・立替・消費税10%を計算し、日ごとの内訳つきでA4とエクセルに。登録不要です。">
+<link rel="canonical" href="https://chiero.jp/free/ninku-invoice/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="人工代の請求書を、メモから作る">
+<meta property="og:description" content="出た日のメモを貼ると、現場ごとの人工代と消費税を計算。日ごとの内訳つき。">
+<meta property="og:url" content="https://chiero.jp/free/ninku-invoice/">
+<meta property="og:image" content="https://chiero.jp/free/ninku-invoice/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/ninku-invoice/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="人工代の請求書を作る道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="人工代の請求書を、メモから作る">
+<meta name="twitter:description" content="出た日のメモを貼ると、現場ごとの人工代と消費税を計算。日ごとの内訳つき。">
+<meta name="twitter:image" content="https://chiero.jp/free/ninku-invoice/og.jpg">
+<meta name="twitter:image:alt" content="人工代の請求書を作る道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/ninku-invoice/#app","name":"人工代の請求書を作る道具","url":"https://chiero.jp/free/ninku-invoice/","description":"「12/1 みなとビル」「12/2 残2h」のような出た日のメモを貼ると、一人親方・常用の人工代の請求書を無料で作成。現場ごとの人工・残業・立替・消費税10%を計算し、日ごとの内訳つきでA4とエクセルに。登録不要です。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/ninku-invoice/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"人工代の請求書を作る道具","item":"https://chiero.jp/free/ninku-invoice/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/ninku-invoice/#faq","mainEntity":[{"@type":"Question","name":"人工代の請求書には、何を書きますか？","acceptedAnswer":{"@type":"Answer","text":"宛名、請求日、請求元、作業した日と現場、人工の数と単価、消費税、合計、振込先を書きます。登録番号が在る人は、番号も書きます。"}},{"@type":"Question","name":"登録番号が無くても請求書を出せますか？","acceptedAnswer":{"@type":"Answer","text":"出せます。ただし、適格請求書（インボイス）にはなりません。金額の扱いは、元請けと確かめてください。"}},{"@type":"Question","name":"源泉徴収は計算できますか？","acceptedAnswer":{"@type":"Answer","text":"できません。差し引きが要るかどうかは、元請けか税務署に確かめてください。"}},{"@type":"Question","name":"何人もの職人の分をまとめられますか？","acceptedAnswer":{"@type":"Answer","text":"人数で「2人」のように書けます。名前ごとの表は、出面表を作る道具で作れます。"}},{"@type":"Question","name":"名前や口座は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],input[type=time],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74}#big b{font-size:1.9em;color:#1751ad}#sub.ng{color:#a32219;font-weight:700}
+#list{white-space:pre;overflow:auto}.wrap{overflow:auto;max-height:560px;border:1px solid #d6dfe9;border-radius:9px;margin:8px 0 18px}.wrap table{font-size:14px;border:0}.su{background:#fdf0ef}.sa{background:#eef5fd}th.su{color:#a32219}th.sa{color:#1751ad}.sum td{background:#f1f5fb;font-weight:700}#fast td{overflow-wrap:anywhere;word-break:normal}#fast table{table-layout:fixed}.rn{color:#a32219;font-weight:700;margin:4px 0}.rn:empty{display:none}#ask p{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}#ask b{min-width:5em;overflow-wrap:anywhere}#bad{background:#fdeceb;border-radius:10px;padding:10px 14px;margin:10px 0}#bad ul{margin:6px 0;padding-left:1.2em}#bad small{display:block;color:#a32219;font-weight:700}.check input{width:20px;height:20px}#st{font-weight:700;background:#fff5d9;border-radius:10px;padding:10px 14px}#note{font-size:15px;background:#eef4fc;border-radius:8px;padding:8px 12px}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty{display:none}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left}th{background:#e8eff9}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:186mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:10.5pt/1.55 "Hiragino Sans","Yu Gothic",sans-serif}.sheet p{margin:0}.sheet .top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1mm solid #16385e;padding-bottom:2mm}.sheet h2{font-size:22pt;letter-spacing:.3em;margin:0;line-height:1.2}.sheet .who{display:flex;justify-content:space-between;gap:8mm;margin:6mm 0}.sheet .who>div{flex:1;min-width:0;overflow-wrap:anywhere}.sheet .from{text-align:left;padding-left:14mm}.sheet .to{font-size:14pt;font-weight:700;border-bottom:.3mm solid #172a42;margin-bottom:2mm}.sheet .sumb{display:flex;justify-content:space-between;align-items:center;background:#e8eff9;padding:3mm 5mm;margin-bottom:5mm;font-weight:700}.sheet .sumb b{font-size:20pt}.sheet table{font-size:10pt}.sheet th,.sheet td{padding:1.6mm 2mm;overflow-wrap:anywhere}.sheet tr{break-inside:avoid}.sheet tfoot{display:table-row-group}.sheet .pay{margin-top:6mm}.sheet .pay p{display:flex;gap:4mm;padding:1.5mm 0;border-bottom:.2mm solid #b9c6d4}.sheet .pay b{flex:0 0 28mm}.sheet .pay span{min-width:0;overflow-wrap:anywhere}.p2{break-before:page}.p2 h3{font-size:13pt;margin:0 0 3mm}.p2 table{font-size:9pt}.p2 th,.p2 td{padding:.8mm 1.5mm}
+.wrap .de{min-width:560px}.wrap .it td,.wrap .it th{padding:7px 5px}.wrap .it td:first-child{min-width:6.5em}.it small{display:block;color:#475c74;font-size:.86em}.it td:nth-child(n+2),.it th:nth-child(n+2),.it tfoot td{text-align:right}.it td:nth-child(n+2){white-space:nowrap}.tt td{background:#e8eff9;font-weight:700;font-size:1.15em}.de td:nth-child(n+3):not(:last-child),.de th:nth-child(n+3):not(:last-child){text-align:center}.de td:first-child{white-space:nowrap}.de tfoot td{background:#f1f5fb;font-weight:700}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}#fast td,#fast th{white-space:nowrap}@media(max-width:360px){.trio{grid-template-columns:1fr}}@media(max-width:480px){#fast td,#fast th{font-size:13.5px;padding:7px 3px}}@media(max-width:360px){#fast td,#fast th{font-size:12px;padding:7px 1px}}
+@media(max-width:480px){#fast td{white-space:normal}.wrap .it{font-size:13px}.wrap .it td,.wrap .it th{padding:7px 4px}.wrap .it td:first-child{min-width:5.6em}}
+@page{size:A4;margin:14mm 12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>人工代の請求書を</span><span>メモから作る</span></h1>
+<p>出た日のメモを貼ると、内訳つきの請求書になります。単価が税抜か税込かは、約束に合わせて選ぶだけ。無料・登録不要です。</p>
+<section class="card" id="calc"><div><div class="pair">
+<label class="f">1人工の単価（円）<input type="text" id="price" inputmode="decimal" value="22,000"></label>
+<label class="f">消費税<select id="tax"><option value="ex">10%を足す</option><option value="in">税込の単価</option><option value="no">書かない</option></select></label></div></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div><a class="go" href="#edit">出た日のメモを貼る ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>出た日のメモを貼る</h2>
+<p>手帳やLINEのメモを、1日1行で貼ります。数が無い日は、1人工と数えます。</p>
+<label class="f">メモ<textarea id="list" rows="9" spellcheck="false" wrap="off"></textarea></label><p id="err" role="alert"></p>
+<p><small>半日は「0.5」、2人で出た日は「2人」、残業は「残2h」、立て替えは「駐車場 800円」と書きます。</small></p>
+<label class="f">宛名<input type="text" id="to" placeholder="株式会社○○工務店 御中"></label>
+<label class="f">請求元（名前・住所・電話）<textarea id="from" rows="3" placeholder="○○建装　○○ ○○"></textarea></label>
+<label class="f">振込先<textarea id="bank" rows="2" placeholder="○○銀行 ○○支店 普通 1234567"></textarea></label>
+<details id="opt"><summary>残業の単価・登録番号・締め日・期限</summary>
+<label class="f">残業1時間の単価（円）<input type="text" id="otp" inputmode="decimal" value="3,500"></label>
+<label class="f">登録番号（在る人だけ）<input type="text" id="reg" placeholder="T1234567890123"></label><p id="regn" class="rn"></p>
+<div class="pair"><label class="f">締め日<select id="close"><option value="31">末日</option><option value="10">10日</option><option value="15">15日</option><option value="20">20日</option><option value="25">25日</option></select></label>
+<label class="f">月<select id="month"></select></label></div>
+<div class="pair"><label class="f">請求日<input type="date" id="date"></label><label class="f">支払いの期限<input type="date" id="due"></label></div>
+<div class="pair"><label class="f">請求書の番号<input type="text" id="no" placeholder="2026-12"></label><label class="f">1円未満<select id="cut"><option value="floor">切り捨て</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></label></div>
+<label class="f">件名<input type="text" id="subj" placeholder="12月分 人工代"></label>
+<label class="f">備考<textarea id="memo" rows="2"></textarea></label></details></section>
+<section class="card result"><h2>請求書</h2><p id="st" aria-live="polite"></p>
+<div id="bad" role="alert"><b>読めなかった行：<span id="badn"></span>行</b><ul id="badl"></ul><label class="check"><input type="checkbox" id="go">この行を入れずに、印刷や保存をする</label></div>
+<button class="main" id="print">A4で印刷・PDF</button> <button id="xlsx">エクセルで保存</button> <button id="copy">内訳をコピー</button><p id="msg" role="status"></p>
+<h3>請求の明細</h3><div class="wrap" id="g1" tabindex="0" role="group" aria-label="請求の明細"></div>
+<h3>作業した日の内訳（2枚目）</h3><div class="wrap" id="g2" tabindex="0" role="group" aria-label="作業した日の内訳"></div>
+<p id="note"></p>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">毎月の請求書を、自動で作る道具にします<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">今の日報やメモのまま、請求書と控えまでつなげます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t058c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">毎月の請求書を、道具にして任せる</h2>
+<p>日報の集計、請求書、控えの一覧を、会社の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t058s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">書き方の例</a>　<a href="#how">使い方</a>　<a href="#rules">間違えやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>メモの書き方の例</h2>
+<table><thead><tr><th scope="col">書き方</th><th scope="col">数え方</th></tr></thead><tbody>
+<tr><td>12/1 みなとビル</td><td>1人工</td></tr>
+<tr><td>12/3 みなとビル 半日</td><td>0.5人工</td></tr>
+<tr><td>12/8〜12/10 みなとビル</td><td>3日で3人工（土日も数える）</td></tr>
+<tr><td>12/4 山本邸 2人</td><td>2人工</td></tr>
+<tr><td>12/2 みなとビル 残2h</td><td>1人工と、残業2時間</td></tr>
+<tr><td>12/5 山本邸 駐車場 800円</td><td>1人工と、立替800円</td></tr>
+<tr><td>12/9 みなとビル 夜勤 1.5</td><td>1.5人工</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>1人工の単価を入れて、消費税の書き方を選びます。</li><li>出た日のメモを、1か月分まとめて貼ります。</li><li>宛名・請求元・振込先を入れます。</li><li>A4で印刷するか、PDFで保存します。1枚目が請求書、2枚目が日ごとの内訳です。</li></ol></section>
+<section class="card" id="rules"><h2>間違えやすい所</h2>
+<h3>消費税の1円未満は、請求書1枚で1回だけ</h3><p>現場ごとに消費税を出して、そのたびに切り捨てると、合計がずれます。この道具は、人工代と残業を全部足してから、10%を1回だけ計算します。</p>
+<h3>駐車場代は、立替として分けて足します</h3><p>立て替えた金額は、消費税の計算に入れず、書いた額のまま足します。領収書を添えてください。立替にするか、自分の売上に入れるかは、元請けに確かめてください。</p>
+<h3>「単価22,000円」は、税抜か税込か</h3><p>7.5人工なら、税抜の約束で181,500円、税込の約束で165,000円です。16,500円違うので、先に確かめます。</p>
+<h3>残業の1時間は、いくらにするか</h3><p>約束した額を入れてください。この道具は、割増の率を決めません。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>人工代の請求書には、何を書きますか？</h3><p>宛名、請求日、請求元、作業した日と現場、人工の数と単価、消費税、合計、振込先を書きます。登録番号が在る人は、番号も書きます。</p>
+<h3>登録番号が無くても請求書を出せますか？</h3><p>出せます。ただし、適格請求書（インボイス）にはなりません。金額の扱いは、元請けと確かめてください。</p>
+<h3>源泉徴収は計算できますか？</h3><p>できません。差し引きが要るかどうかは、元請けか税務署に確かめてください。</p>
+<h3>何人もの職人の分をまとめられますか？</h3><p>人数で「2人」のように書けます。名前ごとの表は、<a href="/free/demen/">出面表を作る道具</a>で作れます。</p>
+<h3>名前や口座は送られますか？</h3><p>送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-31">2026年12月31日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='ninku-invoice';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).normalize('NFKC'),DAY=864e5,WD='日月火水木金土',at=(y,m,d)=>Date.UTC(y,m-1,d),D=t=>{const x=new Date(t);return {y:x.getUTCFullYear(),m:x.getUTCMonth()+1,d:x.getUTCDate(),w:x.getUTCDay()}},valid=(y,m,d)=>{const x=D(at(y,m,d));return x.m===m&&x.d===d}
+const md=t=>{const x=D(t);return x.m+"/"+x.d},r2=v=>Math.round(v*100)/100
+const TM='(\\d{1,2})(?::([0-5]\\d)|時(?:([0-5]?\\d)分|(半))?)',RG=new RegExp('(?:(午前|午後|AM|PM)\\s*)?'+TM+'\\s*(?:[-~〜ー–—−→]|から)\\s*(?:翌日?の?|次の日の?)?\\s*(?:(午前|午後|AM|PM)\\s*)?'+TM+'(?:まで)?','i')
+const DT=/^(?:(\d{4})\s*[\/.\-年]\s*)?(\d{1,2})\s*[\/月]\s*(\d{1,2})(?:日(?!曜))?\s*(?:\(\s*([日月火水木金土])(?:曜日?)?(?:[・,、]?祝)?\s*\))?|^(\d{4})[.\-](\d{1,2})[.\-](\d{1,2})/
+function day(r,now){
+ let y=+(r[1]||r[5])||0;const m=+(r[2]||r[6]),d=+(r[3]||r[7]);if(!y){y=D(now).y+1;while(y>D(now).y-9&&(!valid(y,m,d)||at(y,m,d)>now+7*DAY))y--}
+ if(!valid(y,m,d))return {e:'在りません'};const t=at(y,m,d);return r[4]&&WD[D(t).w]!==r[4]?{e:y+'年では'+WD[D(t).w]+'曜日です'}:{t}
+}
+const SUR0=/^(?:長谷部|磯部|佐藤|鈴木|高橋|田中|伊藤|渡[辺邊邉]|山本|中村|小林|加藤|吉田|山田|佐々木|山口|松本|井上|木村|斎藤|斉藤|齋藤|清水|山崎|池田|橋本|阿部|石川|山下|中島|石井|小川|前田|岡田|長谷川|藤田|後藤|近藤|村上|遠藤|青木|坂本|福田|太田|西村|藤井|岡本|金子|藤原|三浦|中野|中川|原田|松田|竹内|小野|田村|中山|和田|石田|森田|上田|内田|柴田|酒井|宮崎|横山|高木|安藤|宮本|大野|小島|工藤|谷口|今井|高田|丸山|増田|杉山|村田|大塚|新井|小山|平野|藤本|河野|上野|野口|武田|松井|千葉|菅原|岩崎|久保|木下|佐野|野村|松尾|菊地|菊池|市川|杉本|古川|大西|島田|水野|桜井|高野|渡部|吉川|山内|西田|飯田|西川|小松|北村|安田|五十嵐|川口|平田|中田|久保田|服部|岩田|土屋|川崎|福島|本田|樋口|秋山|田口|永井|山中|中西|吉村|川上|大橋|石原|松岡|馬場|浜田|森本|星野|矢野|浅野|大久保|吉岡|小池|野田|荒木|熊谷|松浦|大谷|内藤|黒田|尾崎|川村|永田|望月|松村|荒井|大島|平井|早川|菅野|栗原|広瀬|西山|林|森|原|関|東|辻|堀)$/
+const PLACE=/現場|ビル|邸|宅|様|社|店|工事|工場|マンション|アパート|ハイツ|新築|改修|改築|増築|解体|リフォーム|学校|小学|中学|高校|大学|病院|医院|センター|倉庫|道路|トンネル|工業|建設|工務|設備|電気|電設|塗装|内装|基礎|外構|足場|公園|団地|PJ|\(株\)|ヤード|会社|階|工区|[東西南北]側|\d[FfＦ]|..[園橋駅線棟号区市町村県組館所場地期次]$/
+// 締め日で区切った期間。end=31 は末日
+function period(t,c){let {y,m,d}=D(t);if(c<31&&d>c){m++;if(m>12){m=1;y++}}return y*100+m}
+function days(p,c){const y=Math.floor(p/100),m=p%100,b=c>=31?at(y,m,1):at(y,m-1,c+1),e=c>=31?at(y,m+1,0):at(y,m,c),a=[];for(let t=b;t<=e;t+=DAY)a.push(t);return a}
+const OFFD=/^(?:お?休み?|有給|休日|定休|欠勤|不在|休業|公休|祝日|なし|無し|オフ)$/,STOP=/中止|休工|順延|延期|キャンセル/,PLAN=/予定|見込み|かも/,FLOOR=/^\d{1,2}(?:階|[FfＦ])$/
+const JOB=/^(?:足場|内装|外構|塗装|外壁|基礎|設備|電気|解体|配管|墨|ボード|クロス|床|天井|型枠|鉄筋|防水|左官|下地|養生|片付け|掃除|清掃|搬入|搬出|荷揚げ?|段取り|手直し|検査|打設|打ち合わせ|打合せ)(?!.*(?:現場|ビル|邸|マンション|アパート|学校|新築))/
+const NUM=/^(\d+(?:\.\d+)?)\s*(人工|人区|工数?|日間?|人|名)?$/
+// メモ → 1日ごとの行。読めない行は理由つきで返す
+function read(raw,o){
+ const now=o.now,rows=[],bad=[],skip=[],notes=[],L=String(raw).replace(/\r\n?/g,'\n').split('\n').map((x,i)=>[x,i+1]).filter(([x])=>x.trim());let t=null,ts=null,site='',plan=false
+ let cols=null,mon=null;const night=[],clk=[],same=[],rng=[],weak=new Set(),tot=[],many=[],per=[],dup=[],off=[],word=[]
+ for(const [x0,no] of L){const B=m=>bad.push([no,x0.trim(),m]),K=m=>skip.push([no,x0.trim(),m])
+  let x1=x0;if(x0.includes('\t')){const c=x0.split('\t').map(z=>nk(z).trim());if(/^(?:日付?|年月日|作業日)$/.test(c[0])&&!c.some(z=>/\d/.test(z))){cols=c;K('見出し');continue}
+   if(cols&&c[0]&&/\d/.test(c[0]))x1=c.map((z,i)=>{const h=cols[i]||'';if(!i||!z)return z;if(/残業|早出/.test(h))return /^\d+(?:\.\d+)?$/.test(z)?(+z?'残'+z+'h':''):'残'+z;if(/人工|人数|出面|日数|工数/.test(h))return /^\d+(?:\.\d+)?$/.test(z)?z+'人工':z;if(/立替|代$|費$|料$|金額|円|駐車|高速|ガソリン|交通|材料|パーキング/.test(h)&&/^[¥￥]?[\d,]+円?$/.test(z))return +z.replace(/\D/g,'')?' '+h.replace(/[(（].*$/,'')+' '+z.replace(/[¥￥円]/g,'')+'円':'';return z}).filter(Boolean).join(' ')}
+  let s=nk(x1.replace(/½/g,'0.5').replace(/^[\s　>＞]*(?:[①-⑳]|[✅☑✔□▶►▷★☆※◎△]|[(（]\d{1,2}[)）]|\d{1,2}[.．](?!\d))+\s*/u,'')).replace(/^[\s・●○◆◇■□▪*\-]+/,'').replace(/(?<!\d)(\d{4})[-.](\d{1,2})[-.](\d{1,2})(?!\d)/,'$1/$2/$3').replace(/[\t|｜]+/g,' ').replace(/[\s]+/g,' ').trim()
+  if(!s||/^[-=_*#~↓↑]+$/.test(s))continue
+  if(/^(?:日付|日)\s+.*(?:現場|人工|工事)/.test(s)&&!/\d/.test(s)){K('見出し');continue}
+  let r=s.match(/^(?:(?:午前|午後)\s*)?\d{1,2}:[0-5]\d\s+(?![-~〜])(.+)$/);if(r&&t===null&&!DT.test(r[1])){B('送った時刻だけでは、日付が分からない');continue}
+  if(r=s.match(/^[【\[]?\s*(?:(\d{4})\s*[\/年]\s*)?(\d{1,2})月(?:分|度)?(?:の?(?:出面|作業|日報|人工))?\s*[】\]]?$/)){const y=r[1]?+r[1]:D(day([,,r[2],1].reduce((o,v,i)=>(o[i]=v,o),[]),now).t||now).y;mon=+r[2]>=1&&+r[2]<=12?[y,+r[2]]:null;t=ts=null;continue}
+  if((r=s.match(/^[【\[(]?\s*(\d{1,2})(?:日(?!間|半|目|曜|分)|(?=\s*[(（][日月火水木金土][)）]))(?=[\s(）)】\]:：、・~〜\-日月火水木金土]|\D)/))&&!/^\d{1,2}日\s*$/.test(s)&&(ts||mon)){const b=ts?D(ts[ts.length-1]):{y:mon[0],m:mon[1],d:0};if(+r[1]<=b.d){B('日付か日数か分からない（「12/2 みなとビル」のように書く）');continue}s=b.m+'/'+s.replace(/^[【\[(]\s*/,'')}
+  else if(!DT.test(s)&&/^\d{1,2}(?:\s+|(?=[(（][日月火水木金土]))[^\d\s人名工h時日]/.test(s)){B('はじめの数が、日付か人数か分からない（「12/2 みなとビル」のように書く）');continue}
+  r=s.replace(/^[【\[(]\s*/,'').match(DT);let got=false
+  if(r){let q=day(r,now),rest=s.replace(/^[【\[(]\s*/,'').slice(r[0].length);if(q.e){B('日付が'+q.e);t=ts=null;continue}
+   if(/^\s*(?:まで|以降|に|納|締|〆|頃|ごろ|は)/.test(rest)){K('日付の入った文');continue}
+   const z=rest.match(/^\s*(?:[-~〜ー–—−→]|から)\s*(?:(?:(\d{4})\s*[\/年]\s*)?(\d{1,2})\s*[\/月]\s*)?(\d{1,2})\s*日?(?![\d:.]|\s*(?:人工|人|名|h|時))\s*(?:\(\s*([日月火水木金土])(?:曜日?)?\s*\))?/)
+   ts=[q.t]
+   if(z){const a=D(q.t),m2=z[2]?+z[2]:a.m,y2=z[1]?+z[1]:m2<a.m?a.y+1:a.y,d2=+z[3];if(!valid(y2,m2,d2)){B('終わりの日付が在りません');t=ts=null;continue}const e=at(y2,m2,d2);if(e<=q.t||e-q.t>31*DAY){B('日付の範囲を読めない');t=ts=null;continue}if(z[4]&&WD[D(e).w]!==z[4]){B('終わりの日は'+WD[D(e).w]+'曜日です');t=ts=null;continue}ts=[];for(let k=q.t;k<=e;k+=DAY)ts.push(k);rest=rest.slice(z[0].length);rng.push(md(q.t)+'〜'+md(e)+'は'+ts.length+'日')}
+   else{const l=[];let m;while(m=rest.match(/^\s*[,、・と]\s*(?:(\d{1,2})\s*[\/月]\s*)?(\d{1,2})\s*日?(?=\s|[,、・と(]|$)(?:\s*\(\s*[日月火水木金土]\s*\))?/)){const a=D(ts[ts.length-1]),mm=m[1]?+m[1]:a.m;if(!valid(a.y,mm,+m[2])||at(a.y,mm,+m[2])<=ts[ts.length-1]){l.push(1);break}ts.push(at(a.y,mm,+m[2]));rest=rest.slice(m[0].length)}if(l.length){B('続けて書いた日付を読めない');t=ts=null;continue}}
+   const w0=WD[D(q.t).w];if(rest[0]===w0&&/^.[\sぁ-んァ-ヶA-Za-z]/.test(rest))rest=rest.slice(1);t=q.t;got=true;plan=false;s=rest.replace(/^\s*[日月火水木金土]?曜日?(?=\s|$)/,'').replace(/^\s*(?:[】\]):：,、]\s*)+/,'').replace(/^\s*[(]?(?:快晴|晴れ?|曇り?|くもり|小雨|雨|雪)[)]?(?=\s|$)/,'').trim()
+   if(!s)continue}
+  if(/^[【\[]?(?:明日|翌日|来週|次回|予定)/.test(s)){plan=s.length<=12;K('予定');continue}
+  if(plan){K('予定');continue}
+  r=s.match(/^(?:合?計|総計|total)\s*[:：]?\s*(.*)$/i);if(r){const n=r[1].match(/(\d+(?:\.\d+)?)\s*(?:人工|人区|工|日)/);if(n)tot.push([no,x0.trim(),+n[1],rows.length]);else K('合計の行');continue}
+  if(STOP.test(s)){K('中止・延期');if(got)off.push(...ts.map(t=>[t,no,x0.trim()]));continue}
+  if(/休み|休んだ|お?休$|病欠|欠勤|(?:^|\s)[×✕欠](?:\s|$)|仕事(?:なし|無し?)|出番(?:なし|無し)/.test(s)&&!/昼休み/.test(s)){const z=s.replace(/現場|仕事/g,'');if(!/\d/.test(z)&&!z.split(/\s/).some(w=>PLACE.test(w))){K('休み');if(got)off.push(...ts.map(t=>[t,no,x0.trim()]));continue}B('休みかどうか分からない');continue}
+  s=s.replace(/残業?\s*(?:なし|無し|ゼロ)/g,' ');if(/雨(?=で|の|天|降|\s|、|,|$)|台風|雪で|積雪|作業(?:なし|無|でき|せず)|現場(?:なし|無し)|(?:なし|無し)\s*$|流れ(?:た|ました|\s|$)|順延|帰(?:った|り(?:ました)?$|宅)|待機|できず|ません|なかった/.test(s)&&!/\d\s*(?:人工|人|h)|半日|(?:^|\s)[01]?\.\d(?:\s|$)|午前|午後/.test(s)){B('作業した日か分からない（出た日は「半日」か「1人工」を書く。休みの日は「休み」と書く）');continue}
+  if(/前借り?|内金(?!融|具|物)|前払い?|前受|天引き?|仮払|相殺|値引|割引|差引|差し引|控除|返金|入金|受領|受取|集金|支払い?済|もら[っい]/.test(s)||/引き?(?=\s|$|\d|[¥￥])/.test(s)&&/\d\s*円|[¥￥]/.test(s)||/[-−▲△]\s*[¥￥]?\s*\d[\d,]*\s*円|[¥￥]\s*[-−▲△]/.test(s)){B('引く金額は計算できません。エクセルで行を足してください');continue}
+  if(/(?:残業|早出|夜勤|休日|深夜|応援|手当|日当|人工|手間|割増)[^\s\d]{0,4}\s*[¥￥]?\s*\d[\d,]*\s*円|手当/.test(s)){B('残業や手当の金額は、「残2h」と単価で書いてください');continue}
+  if(!ts){if(/\d|現場|ビル|邸/.test(s))B('日付が無い（「12/1 みなとビル」のように書く）');else K('日付が無い');continue}
+  {const q=s.replace(/[(（)）]/g,' ').split(/\s*(?:午前中?|午後)(?:は|から)?\s*/);if(q.length>1&&q.filter(z=>z.split(/\s/).some(w=>PLACE.test(w)&&!FLOOR.test(w)&&!JOB.test(w)&&!/駐車場/.test(w))).length>1){B('現場が2つ在る（1行に1つずつ、0.5と書く）');continue}}
+  if(/(?:^|\s)\d{1,2}(?:月\s*\d{1,2}日|\/\d{1,2}(?=[\s(（]))/.test(s)){B('日付が2つ在る（1行に1日ずつ書く）');continue}
+  if(/早上がり|上がり(?:\s|$)|(?:昼|朝|夕方|夜)(?:から|まで)|徹夜|遅刻|早退|途中/.test(s))word.push(no)
+  const cl=s.match(RG);if(cl){s=s.replace(cl[0],' ').trim();clk.push(no)}
+  s=s.replace(/[(（)）]/g,' ').replace(/(?:に|へ)行(?:きました|った|く)/g,' ').replace(/(^|\s)(?:今日|本日)(?:は|の)?/g,'$1').replace(/(?:一人|ひとり)(?!工)/g,'1人').replace(/(?:二人|ふたり)(?!工)/g,'2人').replace(/三人(?!工)/g,'3人').replace(/(\d+)日半/g,'$1.5日').replace(/(\d+(?:\.\d+)?)\s*(?:人工|人|名|日)\s*[×xX*]\s*(\d+(?:\.\d+)?)\s*(?:人工|人|名|日)?/g,(m,a,b)=>' '+Math.round(a*b*1e4)/1e4+'人工').replace(/(^|\s)計(?=\d)/g,'$1').replace(/(午前中?|午後|AM|PM)(?=[^\s:：,、・)のだ中かか\d-])/gi,'$1 ').replace(/夜勤(?=\d)/g,'夜勤 ')
+  if(s.split(/[、,→⇒]/).filter(z=>z.trim().split(/\s/).some(w=>PLACE.test(w)&&!FLOOR.test(w)&&!JOB.test(w)&&!/駐車場/.test(w))).length>1){B('現場が2つ在る（1行に1つずつ書く）');continue}
+  // 立て替えた物：「駐車場 800円」「高速代 ¥1,320」
+  const cost=[];let e='';s=s.replace(/(?:^|[\s、,・])([^\s、,・\d¥￥\\]{1,14}?)?\s*[:：]?\s*[¥￥\\]?\s*(\d{1,3}(?:,\d{3})+|\d+)\s*円(?:\s*[×x*]\s*(\d+)\s*(?:回|台|枚|個|日)?)?/g,(m,a,b,c)=>{const v=+b.replace(/,/g,'')*(c?+c:1);cost.push([(a||'').replace(/^(?:立替|立て替え)(?:金|え)?/,'').trim(),v]);return ' '}).replace(/(?:^|\s)([^\s¥￥\d]{1,14})\s*[¥￥](\d[\d,]*)/g,(m,a,b)=>{cost.push([a,+b.replace(/,/g,'')]);return ' '})
+  if(cost.some(c=>/値引|割引|差引|差し引|控除|会費|相殺/.test(c[0]))){B('引く金額は計算できません。エクセルで行を足してください');continue}
+  if(cost.some(c=>/単価|日当|人工代|手間/.test(c[0]))){B('単価は、上の「1人工の単価」に入れてください');continue}
+  if(cost.some(c=>!c[0]||PLACE.test(c[0])&&!/駐車場|(?:代|費|料|材)$/.test(c[0]))){B('何の金額か分からない（「駐車場 800円」のように書く）');continue}
+  if(cost.some(c=>c[1]>500000)){B('立て替えの金額が大きすぎる');continue}
+  let n=null,nu='',h=0,tk=[];s=s.replace(/(^|\s)(\d+(?:\.\d+)?)\s*(h|時間)\s*残業?(?=\s|$)/gi,'$1残$2h').replace(/(残業?|早出)\s*[:：]?\s+(?=\d)/g,'$1').replace(/[(（)）]/g,' ')
+  for(let w of s.split(/[\s、,，・\/／&＆+＋:：;；→]+/)){w=w.replace(/^[「\[【]+|[」\]】。.!]+$/g,'').replace(/(?:でした|です|しました|に?入りました|出ました)$/,'');if(!w)continue
+   let y=w.match(/^(.+?)((?:残業?|早出)\d.*)$/);const ws=y?[y[1],y[2]]:[w]
+   for(let v of ws){
+    if(y=v.match(/^(?:残業?|早出)(\d+(?:\.\d+)?)\s*(?:h|時間)?(半)?$/i)){h+=+y[1]+(y[2]?.5:0);continue}
+    if(y=v.match(/^(?:残業?|早出)(\d+)(?:h|時間)(\d{1,2})分?$/i)){h+=+y[1]+y[2]/60;continue}
+    if(y=v.match(/^(?:残業?|早出)(\d+)分$/)){h+=+y[1]/60;continue}
+    if(/^(?:残業?|早出)/.test(v)){e=e||'残業の時間を読めない（「残2h」のように書く）';continue}
+    if(y=v.match(NUM)){if(n!==null)e=e||'数が2つ在る（1行に1つの現場で書く）';n=+y[1];nu=y[2]||'';if(n>10||n===0)e=e||'人工の「'+v+'」を読めない';continue}
+    if(/^(?:半日?|午前中?|午後|AM|PM)(?:のみ|だけ|から)?$/i.test(v)){if(n!==null)e=e||'数が2つ在る（1行に1つの現場で書く）';n=.5;continue}
+    if(/^(?:1日|一日|終日|全日|丸1日)$/.test(v)){if(n!==null)e=e||'数が2つ在る';n=1;continue}
+    if(/^\d+(?:\.\d+)?\s*(?:h|時間|分)$/i.test(v)){e=e||'「'+v+'」は、人工か残業か分からない（「0.5」や「残2h」と書く）';continue}
+    if((y=v.match(/^(.*\D)(\d+(?:\.\d+)?)(人工|人|名)$/))&&!/^(?:他|ほか)$/.test(y[1])){if(n!==null)e=e||'数が2つ在る（1行に1つの現場で書く）';n=+y[2];if(n>10)e=e||'人工の「'+v+'」を読めない';v=y[1]}
+    if(y=v.match(/^(.+?)(半日)$/)){if(n!==null)e=e||'数が2つ在る';n=.5;v=y[1]}
+    if(/^夜(?:勤|間)?$/.test(v)){night.push(no);tk.push('夜勤');continue}
+    if(/^(?:現場|現場名|場所|常用|応援|手伝い|自分|私|人工|出勤|作業|税込|税抜|立替|立て替え|計)$/.test(v))continue
+    if(y=v.match(/^(.+?(?:ビル|邸|現場|マンション|アパート|倉庫|学校|病院|工場|新築|改修))(?:で|の|に|へ|にて)(.*)$/)){tk.push(y[1]);if(y[2])tk.push(y[2]);continue}
+    tk.push(v)}}
+  if(e){B(e);continue}
+  if(cost.length){const X1=/.(?:代|費|料|賃)$|^(?:材料|高速|高速道路|駐車場?|パーキング|コインパーキング|ガソリン|燃料|電車|バス|タクシー|切符|道具|消耗品|宿泊|ホテル|運賃|コピー|ETC)$/i,f=tk.filter(w=>X1.test(w)&&!/(?:ビル|邸|現場)/.test(w));if(f.length){tk=tk.filter(w=>!f.includes(w));cost[0][0]=(f.join(' ')+' '+cost[0][0]).trim()}
+   if(!got&&tk.length&&n===null&&!h&&!tk.some(w=>PLACE.test(w)&&!JOB.test(w))){B('「'+tk.join(' ')+'」が、現場か立て替えの中身か分からない');continue}}
+  if(tk.some(w=>/^(?:俺|自分|私|僕|息子|弟|兄|父|親父|嫁|妻|相方|職人|若い衆|見習い?|後輩|手元)(?:と.*)?$|^[一-龥ァ-ヶ]{2,4}(?:さん|君|くん)?と$/.test(w))&&n===null){B('何人分か分からない（「2人」のように数で書く）');continue}
+  if(tk.length&&OFFD.test(tk[0])&&!tk.slice(1).some(w=>PLACE.test(w))&&n===null&&!h){K('休み');continue}
+  if(tk.some(w=>OFFD.test(w))&&tk.length>1){B('休みかどうか分からない');continue}
+  if(tk.some(w=>SUR0.test(w.replace(/(?:さん|くん|君|氏)$/,''))||/(?:さん|くん|君)$/.test(w))){B('人の名前が在る（何人分かを「2人」のように数で書く）');continue}
+  if(tk.some(w=>/ました|ですが|ので|して$|ください|お願い|ありがとう|お疲れ/.test(w))||tk.join('').length>40){if(n===null&&!h&&!cost.length&&!tk.some(w=>PLACE.test(w)))K('文');else B('文の中の、現場の名前が分からない');continue}
+  if(tk.length&&/^(?:〃|々|同じ|同上|同現場|同じ現場|同所)$/.test(tk[0])){if(!site){B('「'+tk[0]+'」の、上の現場が無い');continue}tk.shift();if(n===null)n=1}
+  let here='',work='';const isP=w=>PLACE.test(w)&&!FLOOR.test(w)&&!JOB.test(w);if(tk.length&&!(tk.length===1&&tk[0]==='夜勤')){let i=-1;tk.forEach((w,j)=>{if(isP(w))i=j});if(i<0){i=0;if(tk[0]==='夜勤')i=1;weak.add(tk[i])}here=tk.slice(0,i+1).filter(w=>w!=='夜勤').join(' ');work=[...tk.slice(0,i+1).filter(w=>w==='夜勤'),...tk.slice(i+1)].join(' ')}else work=tk.join(' ')
+  if(here)site=here;else if(!site){if(cost.length&&n===null&&!h){}else{B('現場の名前が無い');continue}}else if(n!==null||h)same.push(no)
+  {const u=tk.find(w=>/\d|^@|×/.test(w)&&!here.split(' ').includes(w)&&!/^[^\d]*\d+(?:\.\d+)?(?:号室?|号棟|階|[FfＦ]|工区|丁目|番地?|期|次|t|mm|cm|m|枚|本|箱|袋|台|回|㎡|m2|坪|か所|箇所|ヶ所)[^\d]*$/.test(w));if(u){B('「'+u+'」を読めない');continue}}
+  const only=!here&&n===null,prev=rows.filter(z=>ts.includes(z.t)&&z.n);if(only&&h&&ts.length===1&&prev.length===1){prev[0].h=r2(prev[0].h+h);h=0;if(!cost.length)continue}
+  if(ts.length===1&&n!==null&&n>=2&&/日/.test(nu)){B('「'+n+nu+'」が、どの日の分か分からない（「12/1〜12/2」のように書く）');continue}
+  if(ts.length>1&&n!==null&&!/^[人名]$/.test(nu)&&(n>1||/日/.test(nu))){if(n===ts.length)n=1;else{B('「'+n+nu+'」が、1日の分か、全部の日の分か分からない');continue}}
+  if(here&&n===null&&!h&&cost.length&&ts.length===1&&rows.some(z=>z.t===ts[0]&&z.site===here&&z.n)){n=0;dup.push(no)}
+  const cnt=only?(h?0:0):(n??1);if(only&&h){B('どの日の残業か分からない');continue}
+  if(ts.length>1&&(n!==null&&n!==1||h))per.push(no)
+  if(h&&(n??1)>1)many.push(no)
+  if(cost.length&&ts.length>1){B('日付の範囲の行には、立て替えを書けない（日ごとに書く）');continue}
+  if(!here&&n===null&&!cost.length){B('現場の名前が無い');continue}
+  for(const d of ts){if(cnt||h)rows.push({rg:ts.length>1,no,line:x0.trim(),t:d,site:here||site,work,n:cnt,h,cost:0,what:''});for(const [a,v] of cost)rows.push({no,line:x0.trim(),t:d,site:here||site||'',work:'',n:0,h:0,cost:v,what:a})}}
+ for(const [no,x,n,k] of tot){const a=r2(rows.slice(0,k).reduce((q,z)=>q+z.n,0));if(Math.abs(a-n)<.001)skip.push([no,x,'合計の行']);else bad.push([no,x,'合計'+n+'と書いて在り、上の行を足すと'+a+'人工'])}
+ const lim=(a,k)=>a.slice(0,k).join('・')+(a.length>k?' ほか'+(a.length-k):'')
+ {const cut=[];for(const [t,no,l] of off){const z=rows.filter(x=>x.t===t&&(x.n||x.h));if(!z.length)continue;if(z.every(x=>x.rg)){for(const x of z)rows.splice(rows.indexOf(x),1);cut.push(D(t).m+'/'+D(t).d)}else bad.push([no,l,'同じ日に、出た行も在る'])}if(cut.length)notes.push('続いた日から、休みの日を引きました：'+lim(cut,6))}
+ {const w=[...new Set(rows.filter(x=>x.cost&&!/(?:代|費|料|賃)(?:\s|$)|^(?:材料|高速|駐車|パーキング|コイン|ガソリン|燃料|電車|バス|タクシー|切符|宿泊|ホテル|運賃|ETC)/i.test(x.what)).map(x=>x.what+' '+x.cost.toLocaleString('ja-JP')+'円'))];if(w.length)notes.push('立て替えとして足した物：'+lim(w,6)+'。違う時は、行を消してください。')}
+ if(rng.length)notes.push('続いた日は、土日も入れて数えました：'+lim(rng,4)+(per.length?'。人工と残業は、1日ごとに足しました（'+lim(per,4)+'行目）':''))
+ if(night.length)notes.push('夜勤は、書いた数か1人工で数えました（'+lim(night,6)+'行目）。1.5などの決まりが在る時は、数を書いてください。')
+ if(many.length)notes.push('2人以上の行の残業は、書いた時間を全員の合計と読みました（'+lim(many,6)+'行目）。1人2時間で2人の時は「残4h」と書いてください。')
+ if(word.length)notes.push('「早上がり」「昼から」のような言葉は、数に入れていません（'+lim(word,6)+'行目）。1人工でない時は「0.5」のように書いてください。')
+ if(clk.length)notes.push('8:00〜17:00 のような時刻は使っていません（'+lim(clk,6)+'行目）。半日の時は「0.5」と書いてください。')
+ if(dup.length)notes.push('同じ日の同じ現場は、立て替えだけを足しました（'+lim(dup,6)+'行目）。')
+ {const m=new Map();for(const z of rows)if(z.n){const o=m.get(z.t)||[0,0];m.set(z.t,[o[0]+1,r2(o[1]+z.n)])}const w=[...m].filter(([,o])=>o[0]>1&&o[1]>1).map(([t,o])=>D(t).m+'/'+D(t).d+'は'+o[1]+'人工');if(w.length)notes.push('同じ日が2行以上在り、足しました：'+lim(w,6)+'。1人で回った日は「0.5」ずつ書いてください。')}
+ if(same.length)notes.push('現場の名前が無いので、上と同じ現場と読んだ行：'+lim(same,6)+'行目')
+ if(weak.size)notes.push('現場の名前と読んだ言葉：'+lim([...weak],8)+'。違う時は、メモを直してください。')
+ return {rows,bad,skip,notes}
+}
+const cut={floor:v=>Math.floor(v+1e-6),round:v=>Math.floor(v+.5+1e-6),ceil:v=>Math.ceil(v-1e-6)}
+// 請求額。o={close,p,price,otp,tax:'ex'|'in'|'no',cut}
+function bill(R,o){
+ const all=[...new Set(R.rows.map(r=>period(r.t,o.close)))].sort((a,b)=>a-b),p=all.includes(o.p)?o.p:all[all.length-1],rows=R.rows.filter(r=>period(r.t,o.close)===p).sort((a,b)=>a.t-b.t),f=cut[o.cut],items=[],S=new Map(),W=new Map()
+ for(const r of rows){if(r.cost)W.set(r.what,[...(W.get(r.what)||[]),r]);else{const q=S.get(r.site)||{n:0,h:0,a:r.t,b:r.t};q.n=r2(q.n+r.n);q.h=Math.round((q.h+r.h)*1e4)/1e4;q.a=Math.min(q.a,r.t);q.b=Math.max(q.b,r.t);S.set(r.site,q)}}
+ const mul=(n,v)=>f(Math.round(n*1e4)*v/1e4)
+ for(const [k,q] of S){if(q.n)items.push({k:'n',site:k,name:k+'　人工代',q:q.n,u:'人工',v:o.price,y:mul(q.n,o.price),a:q.a,b:q.b});if(q.h)items.push({k:'h',site:k,name:k+'　残業',q:r2(q.h),u:'時間',v:o.otp,y:mul(r2(q.h),o.otp||0),a:q.a,b:q.b})}
+ const sub=items.reduce((a,x)=>a+x.y,0),tax=o.tax==='ex'?f(sub*10/100):o.tax==='in'?f(sub*10/110):0,adv=[...W].map(([k,v])=>({k:'c',name:'立替　'+k,q:v.length,u:'件',y:v.reduce((a,r)=>a+r.cost,0)})),co=adv.reduce((a,x)=>a+x.y,0),by=new Map();for(const r of rows)if(r.n)by.set(r.t,r2((by.get(r.t)||0)+r.n))
+ const pl=[...S.keys()],b0=x=>x.replace(/\s|様|邸|現場|工事|新築/g,''),like=[];for(let i=0;i<pl.length;i++)for(let j=0;j<i;j++){const a=b0(pl[i]),b=b0(pl[j]);if(a&&b&&(a===b||Math.min(a.length,b.length)>1&&(a.startsWith(b)||b.startsWith(a))))like.push(pl[j]+'／'+pl[i])}
+ return {all,p,rows,items,adv,sub,tax,co,total:sub+(o.tax==='ex'?tax:0)+co,n:r2(rows.reduce((a,r)=>a+r.n,0)),h:r2(rows.reduce((a,r)=>a+r.h,0)),days:by.size,over:[...by].filter(([,v])=>v>1).map(([t,v])=>md(t)+'（'+v+'人工）'),like,o}
+}
+// 紙・表・エクセル
+const Y=v=>Math.round(v).toLocaleString('ja-JP'),F1=v=>v?String(r2(v)):'',plab=(p,c)=>{const a=days(p,c),x=D(a[0]),y=D(a[a.length-1]);return c>=31?Math.floor(p/100)+'年'+p%100+'月':x.m+'/'+x.d+'〜'+y.m+'/'+y.d},jd=v=>{const m=String(v||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?+m[1]+'年'+ +m[2]+'月'+ +m[3]+'日':''}
+const TAX={ex:['小計','消費税（10%）'],in:['10%対象（税込）','うち消費税（10%）'],no:['小計','']},br=s=>X(s.trim()).replace(/\n/g,'<br>')
+const sum=r=>{const a=[];if(r.o.tax!=='no'||r.co)a.push([TAX[r.o.tax][0],r.sub]);if(r.o.tax!=='no')a.push([TAX[r.o.tax][1],r.tax]);if(r.co)a.push(['立替（消費税の計算の外）',r.co]);return a}
+const lines=r=>[...r.items,...r.adv].map(x=>'<tr><td>'+X(x.name)+(x.a?'<small>'+md(x.a)+(x.b>x.a?'〜'+md(x.b):'')+'</small>':'')+'</td><td>'+F1(x.q)+x.u+'</td><td>'+(x.v?Y(x.v):'')+'</td><td>'+Y(x.y)+'</td></tr>').join('')
+const items=r=>'<table class="it"><thead><tr><th>内容</th><th>数</th><th>単価</th><th>金額</th></tr></thead><tbody>'+lines(r)+'</tbody><tfoot>'+sum(r).map(([a,v])=>'<tr><td colspan="3">'+a+'</td><td>'+Y(v)+'</td></tr>').join('')+'<tr class="tt"><td colspan="3">合計</td><td>'+Y(r.total)+'円</td></tr></tfoot></table>'
+function detail(r){const G=[];for(const x of r.rows){const p=G[G.length-1];if(x.cost&&p&&p.t===x.t&&(p.site===x.site||!x.site))p.c.push(x);else G.push({...x,c:x.cost?[x]:[]})}return '<table class="de"><thead><tr><th>日</th><th>現場</th><th>人工</th><th>残業</th><th>立替</th><th>作業</th></tr></thead><tbody>'+G.map(x=>'<tr><td>'+md(x.t)+'（'+WD[D(x.t).w]+'）</td><td>'+X(x.site)+'</td><td>'+F1(x.n)+'</td><td>'+(x.h?F1(x.h)+'h':'')+'</td><td>'+x.c.map(q=>X(q.what)+' '+Y(q.cost)).join('<br>')+'</td><td>'+X(x.work)+'</td></tr>').join('')+'</tbody><tfoot><tr><td colspan="2">合計</td><td>'+F1(r.n)+'</td><td>'+(r.h?F1(r.h)+'h':'')+'</td><td>'+(r.co?Y(r.co):'')+'</td><td></td></tr></tfoot></table>'}
+function sheet(r){const v=r.v,L=(a,b)=>b?'<p><b>'+a+'</b><span>'+b+'</span></p>':''
+ return '<div class="sheet"><div class="top"><h2>請求書</h2><div>'+(v.date?'<p>請求日　'+jd(v.date)+'</p>':'')+(v.no?'<p>番号　'+X(v.no)+'</p>':'')+'</div></div><div class="who"><div><p class="to">'+(X(v.to)||'　')+'</p><p>件名　'+X(v.subj)+'</p><p>下のとおり請求します。</p></div><div class="from">'+(br(v.from)||'　')+(v.reg?'<br>登録番号　'+X(v.reg):'')+'</div></div><p class="sumb"><span>ご請求金額'+(r.o.tax==='no'?'':'（税込）')+'</span><b>'+Y(r.total)+'円</b></p>'+items(r)+'<div class="pay">'+L('お支払い期限',jd(v.due))+L('振込先',br(v.bank))+L('備考',br(v.memo))+'</div></div><div class="sheet p2"><h3>作業した日の内訳　'+X(plab(r.p,r.o.close))+'</h3>'+detail(r)+'</div>'}
+function tsv(r){const e=v=>/^[=+\-@]/.test(v)?"'"+v:v;return [['日','現場','作業','人工','残業','立替','立替の中身'].join('\t'),...r.rows.map(x=>[D(x.t).m+'/'+D(x.t).d,e(x.site),e(x.work),F1(x.n),F1(x.h),x.cost||'',e(x.what)].join('\t'))].join('\n')}
+function book(r){
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.',v=r.v
+ const T=(a,x,s)=>x===''||x==null?'<c r="'+a+'" s="'+s+'"/>':'<c r="'+a+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(String(x))+'</t></is></c>',N=(a,x,s,f)=>'<c r="'+a+'" s="'+s+'">'+(f?'<f>'+X(f)+'</f>':'')+'<v>'+x+'</v></c>',row=(n,h,c)=>'<row r="'+n+'" ht="'+h+'" customHeight="1">'+c.join('')+'</row>',xd=t=>t/864e5+25569,rd={floor:'ROUNDDOWN',round:'ROUND',ceil:'ROUNDUP'}[r.o.cut]
+ const Z=3+r.rows.length+60,RG=c=>'内訳!$'+c+'$4:$'+c+'$'+Z,R=[],M=[],six=(y,s)=>'BCDEF'.split('').map(c=>T(c+y,'',s)),wide=(y,h,x,s)=>{R.push(row(y,h,[T('A'+y,x,s),...six(y,s)]));M.push('A'+y+':F'+y)},hl=s=>Math.max(20,s.split('\n').length*17+5)
+ let y=1;wide(y++,30,'請求書',1);R.push(row(y,24,[T('A'+y,v.to,16),...'BCD'.split('').map(c=>T(c+y,'',0)),T('E'+y,v.date?'請求日':'',0),v.date?N('F'+y,xd(Date.parse(v.date)),17):T('F'+y,'',0)]));y++;R.push(row(y,20,[T('A'+y,'件名　'+v.subj,0),...'BCD'.split('').map(c=>T(c+y,'',0)),T('E'+y,v.no?'番号':'',0),T('F'+y,v.no,0)]));y++
+ const ty=y++;const hy=y++;R.push(null);R.push(row(hy,22,['内容','種類','数','単位','単価','金額'].map((x,i)=>T('ABCDEF'[i]+hy,x,2))));const a=y
+ for(const x of r.items){const c=x.k==='n'?'D':'E';R.push(row(y,Math.max(21,Math.ceil([...x.site].length/13)*17+5),[T('A'+y,x.site,6),T('B'+y,x.k==='n'?'人工代':'残業',3),N('C'+y,x.q,8,'ROUND(SUMPRODUCT(EXACT('+RG('B')+',$A'+y+')*'+RG(c)+'),2)'),T('D'+y,x.u,3),N('E'+y,x.v,18),N('F'+y,x.y,19,rd+'(ROUND(C'+y+'*E'+y+',4),0)')]));y++}
+ const b=y-1;for(const x of r.adv){const k=x.name.replace(/^立替　/,'');R.push(row(y,21,[T('A'+y,k,6),T('B'+y,'立替',3),N('C'+y,x.q,8,'SUMPRODUCT(EXACT('+RG('G')+',$A'+y+')*('+RG('F')+'>0))'),T('D'+y,'件',3),T('E'+y,'',3),N('F'+y,x.y,19,'SUMPRODUCT(EXACT('+RG('G')+',$A'+y+')*'+RG('F')+')')]));y++}
+ const e=y-1,foot=(n,x,f,s)=>{R.push(row(y,22,[T('A'+y,n,s),...'BCDE'.split('').map(c=>T(c+y,'',s)),N('F'+y,x,20,f)]));M.push('A'+y+':E'+y);return y++}
+ const sf=r.items.length?'SUM(F'+a+':F'+b+')':'0',s=foot(TAX[r.o.tax][0],r.sub,sf,2),t=r.o.tax==='no'?0:foot(TAX[r.o.tax][1],r.tax,rd+'(F'+s+'*10/'+(r.o.tax==='ex'?100:110)+',0)',2),w=r.adv.length?foot('立替（消費税の計算の外）',r.co,'SUM(F'+(b+1)+':F'+e+')',2):0,g=foot('合計',r.total,'F'+s+(r.o.tax==='ex'?'+F'+t:'')+(w?'+F'+w:''),2)
+ R[ty-1]=row(ty,30,[T('A'+ty,'ご請求金額'+(r.o.tax==='no'?'':'（税込）'),16),N('B'+ty,r.total,21,'F'+g),...'CDEF'.split('').map(c=>T(c+ty,'',0))]);M.push('B'+ty+':D'+ty)
+ const cs=k=>r.items.map((x,i)=>x.k===k?'C'+(a+i):'').filter(Boolean).join('+')||'0';R.push(row(y,20,['<c r="A'+y+'" s="15" t="str"><f>'+X('IF(ABS(SUM(内訳!$D$4:$E$20000)-('+cs('n')+')-('+cs('h')+'))+ABS(SUM(内訳!$F$4:$F$20000)-'+(w?'F'+w:'0')+')<0.01,"","内訳に、この請求書に入っていない行が在ります。現場の名前か、立替の中身を見てください。")')+'</f><v></v></c>']));y++
+ for(const [k,x] of [['お支払い期限',jd(v.due)],['振込先',v.bank],['請求元',v.from],['登録番号',v.reg],['備考',v.memo]])if(x&&x.trim()){R.push(row(y,hl(x),[T('A'+y,k,2),T('B'+y,x.trim(),6),...'CDEF'.split('').map(c=>T(c+y,'',6))]));M.push('B'+y+':F'+y);y++}
+ const page=(cols,rows,mg,pane,o)=>H+'<worksheet '+NS+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0">'+(pane?'<pane ySplit="3" topLeftCell="A4" activePane="bottomLeft" state="frozen"/>':'')+'</sheetView></sheetViews><cols>'+cols.map((c,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+c+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.join('')+'</sheetData><mergeCells count="'+mg.length+'">'+mg.map(m=>'<mergeCell ref="'+m+'"/>').join('')+'</mergeCells><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>'
+ const A=page([30,11,10,8,13,16],R,M,false),B=page([13,26,20,9,9,11,14,40],[row(1,30,[T('A1','作業した日の内訳　'+plab(r.p,r.o.close)+'（黄色を直すと、請求書も変わります）',1),...'BCDEFGH'.split('').map(c=>T(c+1,'',1))]),row(3,22,['日付','現場','作業','人工','残業','立替','立替の中身','貼ったメモ'].map((x,i)=>T('ABCDEFGH'[i]+3,x,2))),...r.rows.map((x,i)=>{const y=4+i;return row(y,Math.max(21,Math.ceil([...x.site].length/12)*17+5),[N('A'+y,xd(x.t),10),T('B'+y,x.site,6),T('C'+y,x.work,6),N('D'+y,x.n,5),N('E'+y,r2(x.h),5),N('F'+y,x.cost,18),T('G'+y,x.what,6),T('H'+y,x.line.replace(/\t/g,' '),6)])})],['A1:H1'],true)
+ const Fo=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="2"/></font>',fi=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>',xf=(nf,f,p,b,h,wr)=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+p+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="center"'+(wr?' wrapText="1"':'')+'/></xf>',bl='<color rgb="FFB9C6D4"/>'
+ const styles=H+'<styleSheet '+NS+'><numFmts count="4"><numFmt numFmtId="165" formatCode="#,##0.##;-#,##0.##;&quot;&quot;"/><numFmt numFmtId="166" formatCode="yyyy/m/d"/><numFmt numFmtId="167" formatCode="d"/><numFmt numFmtId="168" formatCode="#,##0"/></numFmts><fonts count="7">'+Fo(11,'FF172A42')+Fo(16,'FFFFFFFF',1)+Fo(11,'FF172A42',1)+Fo(9,'FF475C74')+Fo(11,'FFA32219',1)+Fo(11,'FF1751AD',1)+Fo(14,'FF172A42',1)+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fi('FF16385E')+fi('FFE8EFF9')+fi('FFFFF2BF')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin">'+bl+'</left><right style="thin">'+bl+'</right><top style="thin">'+bl+'</top><bottom style="thin">'+bl+'</bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="22">'+xf(0,0,0,0,'left')+xf(0,1,2,0,'left')+xf(0,2,3,1,'center',1)+xf(0,0,0,1,'center')+xf(0,0,0,1,'center')+xf(0,0,4,1,'center')+xf(0,0,0,1,'left',1)+xf(0,3,0,0,'center')+xf(165,0,0,1,'center')+xf(165,2,3,1,'center')+xf(166,0,0,1,'center')+xf(165,0,0,1,'center')+xf(167,2,3,1,'center')+xf(167,4,3,1,'center')+xf(167,5,3,1,'center')+xf(0,4,0,0,'left')+xf(0,6,0,0,'left')+xf(166,0,0,0,'left')+xf(168,0,4,1,'right')+xf(168,0,0,1,'right')+xf(168,2,3,1,'right')+xf(168,6,3,1,'center')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ const SH=[['請求書',A],['内訳',B]]
+ return zip([['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/>'+SH.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+CT+'worksheet+xml"/>').join('')+'</Types>'],
+ ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+'<workbook '+NS+' xmlns:r="'+RL+'"><sheets>'+SH.map((s,i)=>'<sheet name="'+s[0]+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+SH.map((s,i)=>i?'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+s[0]+'\'!$3:$3</definedName>':'').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+ ['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+SH.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId9" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+ ['xl/styles.xml',styles],...SH.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',s[1]])])
+}
+// 画面
+const $=id=>document.getElementById(id);let cur=null,demo=true,tid=0,auto=true
+$('list').value='12/1 みなとビル\n12/2 みなとビル 残2h\n12/3 みなとビル 半日\n12/4 山本邸 1人工\n12/5 山本邸 駐車場 800円\n12/8〜12/10 みなとビル\n12/11 休み'
+const num=id=>{const s=nk($(id).value).replace(/[,\s円¥]/g,'');return s===''?null:/^\d+(?:\.\d+)?$/.test(s)?+s:NaN},iso=t=>new Date(t).toISOString().slice(0,10)
+function draw(){
+ let e='',R=null;cur=null;const d=new Date(),close=+$('close').value,price=num('price'),otp=num('otp'),tax=$('tax').value
+ try{R=read($('list').value,{now:at(d.getFullYear(),d.getMonth()+1,d.getDate())});if(!R.rows.length)fail(R.bad.length?'読めた行が在りません。「読めなかった行」を見てください。':'「12/1 みなとビル」のように、出た日と現場を貼ってください。')
+  if(price===null)fail('1人工の単価を入れてください。');if(!(price>=1&&price<=1e6))fail('1人工の単価は、1〜1,000,000円の数字で入れてください。');if(Number.isNaN(otp))fail('残業の単価は、数字で入れてください。')
+  const r=bill(R,{close,p:+$('month').value,price,otp,tax,cut:$('cut').value});if(r.h&&otp===null){$('opt').open=true;fail('残業が'+F1(r.h)+'時間在ります。「残業1時間の単価」を入れてください。')}
+  const reg=nk($('reg').value).replace(/[\s-]/g,'').toUpperCase();$('regn').textContent=reg&&!/^T\d{13}$/.test(reg)?'登録番号は、Tと13桁の数字です（今は数字が'+reg.replace(/\D/g,'').length+'桁）。':'';if($('regn').textContent)fail($('regn').textContent)
+  const a=days(r.p,close),end=a[a.length-1];if(auto){$('date').value=iso(end);const x=D(end),q=close>=31?at(x.y,x.m+2,0):end+31*DAY;if(close>=31)$('due').value=iso(q)}
+  if($('date').value&&$('due').value&&$('due').value<$('date').value)fail('支払いの期限が、請求日より前です。')
+  r.v={to:$('to').value.trim(),from:$('from').value,bank:$('bank').value,reg,date:$('date').value,due:$('due').value,no:$('no').value.trim(),subj:$('subj').value.trim()||(close>=31?r.p%100+'月分':plab(r.p,close)+'分')+' 人工代',memo:$('memo').value};cur=r}catch(x){e=x.message}
+ const B=R?R.bad:[];$('bad').hidden=!B.length;$('badn').textContent=B.length;$('badl').innerHTML=B.slice(0,30).map(([n,l,m])=>'<li><b>'+n+'行目</b> '+X(l.slice(0,60))+'<small>'+X(m)+'</small></li>').join('')+(B.length>30?'<li>ほか'+(B.length-30)+'行</li>':'')
+ const stop=B.length&&!$('go').checked;$('err').textContent=e;for(const id of ['print','xlsx','copy'])$(id).disabled=!cur||stop
+ if(!cur){$('big').textContent='―';$('sub').textContent=e;$('st').textContent=e;$('note').hidden=true;for(const i of ['g1','g2'])$(i).innerHTML='';return}
+ const r=cur;$('month').innerHTML=r.all.map(p=>'<option value="'+p+'"'+(p===r.p?' selected':'')+'>'+plab(p,close)+'</option>').join('')
+ $('big').innerHTML='<b>'+Y(r.total)+'</b>円';$('sub').textContent=(demo?'見本のメモで、':'')+F1(r.n)+'人工'+(r.h?'と残業'+F1(r.h)+'時間':'')+'。'+(tax==='ex'?'消費税'+Y(r.tax)+'円'+(r.co?'と立替'+Y(r.co)+'円':'')+'を含みます。':tax==='in'?'うち消費税'+Y(r.tax)+'円。':'')
+ $('st').innerHTML=(demo?'見本　':'')+plab(r.p,close)+'　'+Y(r.total)+'円'+(B.length?'<br>読めなかった'+B.length+'行は、入っていません。':'')
+ const n=[],few=(t,a)=>a.length&&n.push(t+a.slice(0,6).join('、')+(a.length>6?' ほか'+(a.length-6)+'件':''));few('1日に1人工を超えた日：',r.over);few('よく似た現場の名前（別の行になります）：',r.like);n.push(...R.notes);few('使わなかった行：',R.skip.map(([k,l,m])=>k+'行目「'+l.slice(0,14)+'」（'+m+'）'))
+ const no=[['to','宛名'],['from','請求元'],['bank','振込先']].filter(([k])=>!r.v[k].trim()).map(x=>x[1]);if(no.length&&!demo)n.push('まだ空の欄：'+no.join('・'));if(!r.v.reg&&!demo&&tax!=='no')n.push('登録番号が空なので、適格請求書（インボイス）にはなりません。')
+ if(r.v.reg&&tax==='no')n.push('登録番号が在るのに、消費税を書かない形です。適格請求書には、税率と消費税額が要ります。')
+ if(r.all.length>1)n.push('ほかの月の分が在ります：'+r.all.filter(p=>p!==r.p).map(p=>plab(p,close)).join('、')+'。「月」で切り替えます。')
+ $('note').innerHTML=n.map(X).join('<br>');$('note').hidden=!n.length;$('g1').innerHTML=items(r);$('g2').innerHTML=detail(r)
+}
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+for(const z of ['calc','edit'])$(z).addEventListener('input',e=>{if(e.target.id==='list'){demo=false;$('go').checked=false}if(e.target.id==='date'||e.target.id==='due')auto=false;start();clearTimeout(tid);tid=setTimeout(draw,0)})
+$('go').addEventListener('input',draw)
+function prepare(){$('paper').innerHTML=cur?sheet(cur):''}
+addEventListener('beforeprint',prepare)
+$('print').onclick=()=>{prepare();out();print()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(tsv(cur));$('msg').textContent='内訳をコピーしました。エクセルに貼れます。'}catch{$('msg').textContent='コピーできませんでした。エクセルで保存してお使いください。'}out()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur));a.href=u;a.download=(demo?'見本_':'')+'請求書_'+Math.floor(cur.p/100)+'年'+cur.p%100+'月.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。「内訳」の人工か、請求書の単価を直すと、金額も変わります。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
