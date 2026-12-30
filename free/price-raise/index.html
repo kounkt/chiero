@@ -1,0 +1,304 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>値上げの計算｜10%のつもりが10.9%に。端数まで決めて価格表をまとめて直す</title><meta name="description" content="値上げ後の値段を無料で計算。550円を10%上げて10円単位で切り上げると610円、実際は10.9%です。価格表を貼ると全部の品の新しい価格、エクセル、お知らせの貼り紙ができます。">
+<link rel="canonical" href="https://chiero.jp/free/price-raise/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="値上げの計算｜10%のつもりが10.9%に">
+<meta property="og:description" content="価格表を貼ると、全部の品の新しい価格と、お知らせの貼り紙ができます。">
+<meta property="og:url" content="https://chiero.jp/free/price-raise/">
+<meta property="og:image" content="https://chiero.jp/free/price-raise/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/price-raise/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="値上げの計算と価格表の作り直し。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="値上げの計算｜10%のつもりが10.9%に">
+<meta name="twitter:description" content="価格表を貼ると、全部の品の新しい価格と、お知らせの貼り紙ができます。">
+<meta name="twitter:image" content="https://chiero.jp/free/price-raise/og.jpg">
+<meta name="twitter:image:alt" content="値上げの計算と価格表の作り直し。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/price-raise/#app","name":"値上げの計算と価格表の作り直し","url":"https://chiero.jp/free/price-raise/","description":"値上げ後の値段を無料で計算。550円を10%上げて10円単位で切り上げると610円、実際は10.9%です。価格表を貼ると全部の品の新しい価格、エクセル、お知らせの貼り紙ができます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/price-raise/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"値上げの計算と価格表の作り直し","item":"https://chiero.jp/free/price-raise/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/price-raise/#faq","mainEntity":[{"@type":"Question","name":"値上げの率は、どう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"（新しい値段 − 今の値段）÷ 今の値段 × 100 です。500円から550円なら、50 ÷ 500 × 100 で10%です。「決めた値段から率を出す」の欄でも出せます。"}},{"@type":"Question","name":"値上げ後の値段は、どう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"今の値段 ×（1 ＋ 率）です。800円の8%の値上げなら、800 × 1.08 で864円です。10円単位で切り上げると870円です。"}},{"@type":"Question","name":"品ごとに違う率にできますか？","acceptedAnswer":{"@type":"Answer","text":"保存したエクセルで、品ごとに「新しい価格」へ数を直接入れてください。貼る表に「新しい価格」の列を作る方法でも、その品だけ決めた値段になります。"}},{"@type":"Question","name":"取引先へのお知らせにも使えますか？","acceptedAnswer":{"@type":"Answer","text":"文は、お店の貼り紙や一斉のお知らせを考えて作っています。取引先との値段は、契約や注文書で決まっている事があります。先に相手と話してから、文を直してお使いください。"}},{"@type":"Question","name":"価格表は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。入れた品名と値段は、この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],select{display:block;font:inherit;width:100%;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74}#big b{font-size:1.9em;color:#1751ad}#rev{font-weight:700;margin:4px 0}#rev:empty{display:none}
+#list{white-space:pre;overflow:auto}#st{font-weight:700;background:#fff5d9;border-radius:10px;padding:10px 14px}#note{font-size:15px;background:#eef4fc;border-radius:8px;padding:8px 12px}
+#err,#err2{color:#a32219;font-weight:700;margin:4px 0}#err:empty,#err2:empty{display:none}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 5px;text-align:right}th{background:#e8eff9;text-align:center}td{white-space:nowrap}
+#table{max-height:560px;overflow:auto;margin:12px 0}#table tbody th{background:#fff;text-align:left;font-weight:400;overflow-wrap:anywhere;min-width:5em}#table .h td,.sheet .h td{background:#f1f3f6;font-weight:700;text-align:left;white-space:normal}#table b{color:#1751ad}
+#why{display:flex;flex-wrap:wrap;gap:0 14px}fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:700;padding:0}
+#mini{overflow:hidden;margin:10px 0;background:#fff;border:1px solid #d6dfe9}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:174mm;font:12pt/1.75 "Hiragino Sans","Yu Gothic",sans-serif;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:2mm 0}
+#mini .sheet{padding:10mm 12mm;width:198mm}
+.sheet h4{font-size:24pt;line-height:1.3;text-align:center;margin:0 0 7mm;border-block:1.2mm solid #16385e;padding:4mm 0}.sheet p{margin:4mm 0}.sheet p b{font-size:14pt}
+.sheet table{font-size:14pt}.sheet td,.sheet th{padding:2mm 3mm;border:0;border-bottom:.3mm solid #b9c6d4}.sheet td:first-child{text-align:left;white-space:normal;overflow-wrap:anywhere}.sheet .o{color:#475c74}.sheet .n{font-weight:800}.sheet .sm{font-size:11pt}.sheet .sm td,.sheet .sm th{padding:1mm 3mm}.sheet tr{break-inside:avoid}.sheet .s{text-align:right;font-weight:700}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+@media(max-width:480px){#table td,#table th,#fast td,#fast th{font-size:14px;padding:7px 3px}}@media(max-width:360px){#table td,#table th,#fast td,#fast th{font-size:12.5px;padding:7px 1px}}
+[hidden]{display:none!important}#fast th{white-space:nowrap}#clear{margin-bottom:22px}
+@page{size:A4 portrait;margin:16mm 18mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>値上げの計算と</span><span>価格表の作り直し</span></h1>
+<p>率と端数を決めると、1品でも価格表でも新しい値段が出ます。無料・登録不要です。</p>
+<section class="card" id="calc"><div>
+<div class="pair"><label class="f">今の値段（円）<input type="text" id="one" inputmode="numeric" value="550"></label><label class="f"><span id="vl">値上げの率（%）</span><input type="text" id="v" inputmode="decimal" value="10"></label></div>
+<div class="pair"><label class="f">端数の単位<select id="unit"><option value="1,0">1円</option><option value="5,0">5円</option><option value="10,0" selected>10円</option><option value="50,0">50円</option><option value="100,0">100円</option><option value="100,80">末尾80円</option><option value="100,90">末尾90円</option><option value="1000,980">末尾980円</option></select></label><label class="f">端数の処理<select id="op"><option value="up">切り上げ</option><option value="near">四捨五入</option><option value="down">切り捨て</option></select></label></div>
+<label class="f">上げ方<select id="how1"><option value="pct">率で上げる（%）</option><option value="yen">同じ金額を足す（円）</option></select></label></div>
+<div><div aria-live="polite"><p id="big"></p><p id="err" role="alert"></p><p id="sub"></p></div>
+<label class="f">決めた値段から率を出す（任意）<input type="text" id="new" inputmode="numeric" placeholder="例：600"></label><p id="rev" aria-live="polite"></p><a class="go" href="#edit">価格表をまとめて計算する ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>価格表をまとめて計算する</h2>
+<p>「品名」と「今の価格」を、エクセルから貼れます。「ブレンドコーヒー　450円」のような文字の表も読めます。率と端数は、上の欄と同じです。</p>
+<label class="f">価格表<textarea id="list" rows="11" spellcheck="false" wrap="off"></textarea></label><p id="err2" role="alert"></p>
+<p><small>「月の販売数」の列が在ると、売上の変わり方も出ます。「新しい価格」の列に数を入れた品は、その値段を使います。</small></p>
+<button id="clear">見本を消して、自分の価格表を貼る</button>
+<h2>お知らせの文に入れる事</h2>
+<div class="pair"><label class="f">いつから<input type="date" id="day"></label><label class="f">価格の表示<select id="tax"><option value="価格は、すべて税込です。">税込</option><option value="価格は、すべて税抜です。">税抜</option><option value="">書かない</option></select></label></div>
+<label class="f">店名・会社名<input type="text" id="shop" maxlength="50"></label>
+<fieldset><legend>理由</legend><div id="why"></div></fieldset>
+<label class="check"><input type="checkbox" id="old" checked>これまでの価格も載せる</label></section>
+<section class="card result"><h2>新しい価格</h2><p id="st" aria-live="polite"></p><p id="note"></p>
+<div id="table" tabindex="0" role="region" aria-label="新しい価格の表"></div>
+<button class="main" id="xlsx">エクセルで保存</button> <button id="print">お知らせをA4で印刷</button> <button id="copy">お知らせの文をコピー</button><p id="msg" role="status"></p>
+<h3>貼り紙の見本</h3><div id="mini" aria-hidden="true"></div>
+<details><summary>お知らせの文を見る</summary><textarea id="text" rows="12" readonly aria-label="お知らせの文"></textarea></details>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">価格表や見積もりを作る道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">仕入れ値から売値を出す表や、価格を変えると見積書まで直る道具を作れます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t053c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">毎月の集計や見積もりを、道具にして任せる</h2>
+<p>価格表の更新、見積書の作成、売上の集計を、会社の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t053s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">早見表</a>　<a href="#how">使い方</a>　<a href="#rules">間違えやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>値上げ後の値段 早見表</h2>
+<p>10円単位で切り上げた値段（円）です。500円を3%上げると515円、切り上げて520円になります。</p>
+<table><thead><tr><th scope="col">今の値段</th><th scope="col">3%</th><th scope="col">5%</th><th scope="col">8%</th><th scope="col">10%</th><th scope="col">15%</th></tr></thead><tbody><tr><th scope="row">100円</th><td>110</td><td>110</td><td>110</td><td>110</td><td>120</td></tr><tr><th scope="row">300円</th><td>310</td><td>320</td><td>330</td><td>330</td><td>350</td></tr><tr><th scope="row">500円</th><td>520</td><td>530</td><td>540</td><td>550</td><td>580</td></tr><tr><th scope="row">800円</th><td>830</td><td>840</td><td>870</td><td>880</td><td>920</td></tr><tr><th scope="row">1,000円</th><td>1,030</td><td>1,050</td><td>1,080</td><td>1,100</td><td>1,150</td></tr><tr><th scope="row">1,500円</th><td>1,550</td><td>1,580</td><td>1,620</td><td>1,650</td><td>1,730</td></tr><tr><th scope="row">3,000円</th><td>3,090</td><td>3,150</td><td>3,240</td><td>3,300</td><td>3,450</td></tr><tr><th scope="row">5,000円</th><td>5,150</td><td>5,250</td><td>5,400</td><td>5,500</td><td>5,750</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>率と端数の単位を決めます。上の1品で、値段の出方を確かめられます。</li><li>価格表を貼ると、全部の品の新しい値段が出ます。</li><li>エクセルで保存します。黄色の欄を変えると、全部の品を計算し直します。</li><li>日付と理由を選び、お知らせを印刷するか、文をコピーします。</li></ol></section>
+<section class="card" id="rules"><h2>間違えやすい所</h2>
+<h3>端数を切り上げると、決めた率より上がります</h3><p>550円を10%上げると605円です。10円単位で切り上げると610円になり、実際は10.9%の値上げです。安い品ほど差が大きくなるので、表の「実際の率」を見てください。</p>
+<h3>切り捨てると、値段が変わらない品が出ます</h3><p>120円を5%上げて10円単位で切り捨てると、120円のままです。この道具は、変わらなかった品の名前を知らせます。</p>
+<h3>1割上げても、売れる数が1割減ると売上は減ります</h3><p>500円を550円にした時に、売上が今より減らないのは、売れる数が9%減るまでです。仕入れの費用も減るので、残る利益は別に計算してください。</p>
+<h3>税込と税抜を混ぜないでください</h3><p>値段の欄の「税込」「税抜」の字は、計算では使いません。片方にそろえてから貼ってください。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>値上げの率は、どう計算しますか？</h3><p>（新しい値段 − 今の値段）÷ 今の値段 × 100 です。500円から550円なら、50 ÷ 500 × 100 で10%です。「決めた値段から率を出す」の欄でも出せます。</p>
+<h3>値上げ後の値段は、どう計算しますか？</h3><p>今の値段 ×（1 ＋ 率）です。800円の8%の値上げなら、800 × 1.08 で864円です。10円単位で切り上げると870円です。</p>
+<h3>品ごとに違う率にできますか？</h3><p>保存したエクセルで、品ごとに「新しい価格」へ数を直接入れてください。貼る表に「新しい価格」の列を作る方法でも、その品だけ決めた値段になります。</p>
+<h3>取引先へのお知らせにも使えますか？</h3><p>文は、お店の貼り紙や一斉のお知らせを考えて作っています。取引先との値段は、契約や注文書で決まっている事があります。先に相手と話してから、文を直してお使いください。</p>
+<h3>価格表は送られますか？</h3><p>送りません。入れた品名と値段は、この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-31">2026年12月31日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='price-raise';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).normalize('NFKC'),yen=n=>n.toLocaleString('en-US')+'円',low=x=>pct(Math.floor(x*10+1e-7)/10),pct=x=>(Math.round(x*10)/10).toFixed(1).replace(/\.0$/,'')+'%'
+// 1つの値段の字を読む：1,200円・¥550・550円（税込）・3,000円〜。読めなければ null
+function price(v){
+ if(/\d\s+[\d,]/.test(nk(v)))return null;const s=nk(v).replace(/\s/g,'').replace(/\((?:税込み?|税抜き?|税別|本体|込|別|抜)\)|税込み?|税抜き?|税別|本体価格|\+税$/g,''),r=s.match(/^[¥\\]?(\d{1,3}(?:,\d{3})+|\d+)円?(?:也)?([〜~]?)$/)
+ if(!r)return null;const n=+r[1].replace(/,/g,'');return n>0&&n<=99999999?{n,tail:r[2]?'〜':''}:null
+}
+const HEAD={name:/^(?:品名|商品名?|メニュー名?|名称|項目|サービス名?|コース名?|品目|製品名?|内容|件名|名前)$/,old:/^(?:(?:今|現在|現行|改定前|値上げ前|変更前|旧|もと|元)の?(?:価格|値段|単価|料金|定価|売価)?|価格|値段|単価|料金|定価|売価|金額|販売価格|税込価格|税抜価格|税込|税抜)$/,neu:/^(?:新しい?|改定後|値上げ後|変更後|新)の?(?:価格|値段|単価|料金|定価|売価)?$/,qty:/^(?:月の?)?(?:販売数|数量|個数|販売個数|点数|数|件数|人数|売れた数|出数|販売点数)$/,skip:/^(?:no\.?|番号|#|№|コード|品番|商品コード|jan|分類|カテゴリー?|区分|備考|単位|税率)$/i,size:/^(?:サイズ|大きさ|規格|種類|容量|内容量|量)$/}
+function cells(raw){
+ const src=raw.replace(/\r\n?/g,'\n'),sep=src.includes('\t')?'\t':/[|｜]/.test(src)?/[|｜]/:/"[^"\n]*"\s*,|^[^\n,]*[^\d\n,],[¥￥\d０-９"]|^[^\n]*,[^\n,]*(?:価格|値段|単価|料金|定価|売価|金額)/m.test(src)?',':null,out=[];let q=false,row=[],v=''
+ for(const c of src+'\n'){
+  if(sep&&c==='"'&&(q||!v.trim())){q=!q;if(q)v='';continue}
+  if(!q&&(c==='\n'||(sep&&(sep instanceof RegExp?sep.test(c):c===sep)))){row.push(v.replace(/[\s　]+/g,' ').trim());v='';if(c==='\n'){out.push(row);row=[]}continue}
+  v+=c}
+ if(q)fail('表に、閉じていない引用符（"）が在ります。');return {rows:out,sep}
+}
+// 価格表 → [{name,old,tail,neu,qty}|{head}]。読めない行は黙って飛ばさず bad に入れる
+function list(raw){
+ const {rows,sep}=cells(raw),notes=[],bad=[];let R=rows.map((c,i)=>({c,no:i+1})).filter(r=>r.c.some(Boolean)&&!r.c.every(x=>/^[-=ー─━:\s]*$/.test(x))),map=null,more=[],stray=()=>false;const out=[],heads=[]
+ if(!R.length)return {items:[],notes,bad}
+ const kinds=c=>c.map(x=>{const t=nk(x).replace(/\([^)]*\)|\s/g,'');return t?Object.keys(HEAD).find(k=>HEAD[k].test(t))||'?':''})
+ if(sep){
+  const isH=r=>{const k=kinds(r.c);return k.includes('old')&&(k.includes('name')||k.includes('?'))&&!r.c.some(x=>price(x))},at=R.findIndex(isH)
+  if(at>=0){
+   if(at>5)fail(R[at].no+'行目に見出しが在ります。見出しから下だけを貼ってください。');if(at)notes.push('見出しより上の'+at+'行は、題として外しました。')
+   const k=kinds(R[at].c);if(!k.includes('name')){k[k.indexOf('?')]='name'}
+   for(const x of ['name','old','neu','qty'])if(k.filter(y=>y===x).length>1)fail('見出しに、同じ種類の列（'+R[at].c.filter((_,i)=>k[i]===x).join('・')+'）が2つ在ります。使う列だけを残してください。')
+   map={};k.forEach((x,i)=>{if(x==='size')more.push(i);else if(HEAD[x]&&x!=='skip')map[x]=i});const un=R[at].c.filter((_,i)=>k[i]==='?');if(un.length)notes.push('「'+un.join('」「')+'」の列は使っていません。')
+   if(k.includes('old')&&/^金額/.test(nk(R[at].c[map.old])))notes.push('「金額」の列を、1つの値段として使いました。')
+   const wide=k.length;stray=r=>r.c.some((x,i)=>x&&(i>=wide||!k[i]))||(sep===','&&/^\d{1,2}$/.test(r.c[map.old]||'')&&/^\d{3}(円|$)/.test(r.c[map.old+1]||''))
+   const rep=R.slice(at+1).filter(isH).length;if(rep)notes.push('途中の見出し'+rep+'行を外しました。');R=R.slice(at+1).filter(r=>!isH(r))
+  }else{
+   // 見出しなし：値段が入る最初の列を今の価格、その左の字の列を品名とする
+   const n=Math.max(...R.map(r=>r.c.length)),many=R.filter(r=>r.c.filter(Boolean).length>1),col=i=>many.filter(r=>price(r.c[i]||'')).length,cols=Array.from({length:n},(_,i)=>i).filter(i=>col(i)>=many.length*.6&&many.length),seq=i=>many.length>1&&many.every((r,j)=>+nk(r.c[i]||'')===+nk(many[0].c[i])+j)
+   let u=cols.filter(i=>!(i===0&&seq(i)));if(!u.length)fail('価格の列が見つかりません。「品名」と「価格」の2列を貼ってください。')
+   if(u.length>1)fail('数の列が'+u.length+'つ在ります。1行目に「品名」「価格」「月の販売数」のような見出しを付けてください。')
+   const cnt={};for(const r of many)cnt[r.c.length]=(cnt[r.c.length]||0)+1;const n0=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||a-b)[0],code=i=>many.every(r=>/^(?:[A-Za-z]{1,4}[-_]?)?\d+(?:-\d+)*$/.test(nk(r.c[i]||''))),txt=Array.from({length:n},(_,i)=>i).filter(i=>i!==u[0]&&!(i===0&&seq(i))&&many.some(r=>r.c[i]&&!price(r.c[i]))),cs=txt.length>1?txt.filter(code):[],nm=txt.filter(i=>!cs.includes(i));if(!nm.length)fail('品名の列が見つかりません。');map={name:nm[0],old:u[0]};if(R.some(r=>r.c.some((x,i)=>i!==u[0]&&i!==nm[0]&&!cs.includes(i)&&!(i===0&&seq(i))&&/\d|時価|無料|相談|見積/.test(nk(x)))))fail('どの列が価格か、決められません。1行目に「品名」「価格」「月の販売数」のような見出しを付けてください。');stray=r=>r.c.some((x,i)=>i!==u[0]&&!cs.includes(i)&&!(i===0&&seq(i))&&price(x))||r.c.length>n0&&sep===',';if(nm.length>1){more=nm.slice(1);notes.push(nm.map(i=>i+1).join('・')+'列目をつなげて品名に、'+(u[0]+1)+'列目を価格にしました。')}
+  }
+ }
+ for(const {c,no} of R){
+  const full=c.filter(Boolean)
+  if(!sep||(full.length===1&&c.length===1)){
+   const line=c[0].replace(/^(?:[・●○◆◇*＊]|\d{1,3}[.．)）]|[①-⑳])\s*/,''),h=line.match(/^(?:■|【(.*)】$)(.*)$/)
+   if(h){out.push({head:(h[1]||h[2]||'').trim()||'分類'});continue}
+   const w=line.replace(/[\s　]*[.…‥・:：]{2,}[\s　]*/g,' ').replace(/[:：](?=\s*[¥￥\\]?[\d０-９])/g,' ').replace(/([^\s\d０-９,，¥￥\\\/／〜~～\-－+＋×x.．万千百億約])(?=[¥￥\\]?[\d０-９][\d０-９,，]*円)/g,'$1 ').replace(/([\d０-９])[\s　]+円/g,'$1円').replace(/(税込み?|税抜き?|税別)[\s　:：]*(?=[¥￥\\]?[\d０-９])/g,' ').replace(/円\s+(?=[〜~～]$)/,'円').replace(/\s*([(（](?:税込み?|税抜き?|税別|込|別|抜)[)）])/g,'$1').trim(),t=w.split(/[\s　]+/),p=t.map(price),last=p.at(-1)
+   const many=t.slice(0,-1).some(x=>{const y=nk(x);return price(x)||/^[\d,.()\-+]+$/.test(y)||/[¥@]\d|\d(?:円(?!(?!引)[ぁ-んァ-ヶ一-龠])|万|千円|yen)/i.test(y)})
+   if(t.length>1&&last&&!many&&!/時価|相談|見積/.test(line))out.push({name:t.slice(0,-1).join(' '),old:last.n,tail:last.tail})
+   else if(!/[\d０-９]|時価|無料|相談|見積|ASK/.test(line)&&t.length<4)out.push({head:line})
+   else bad.push([no,line])
+   continue}
+  if(stray({c})){bad.push([no,full.join(' ')]);continue}
+  const g=k=>map[k]===undefined?'':c[map[k]]||'',nm=[g('name'),...more.map(i=>c[i]||'')].filter(Boolean).join(' '),o=price(g('old')),nv=g('neu'),qv=nk(g('qty')).replace(/[\s,]|[個点件本枚杯人食]$/g,'')
+  if(full.length===1&&nm){if(!/^[■【]/.test(nm))heads.push(nm);out.push({head:nm.replace(/^■\s*|^【|】$/g,'')});continue}
+  if(/^(合計|小計|総計|計)$/.test(nk(nm).replace(/\s/g,''))){if(!notes.includes('合計の行を外しました。'))notes.push('合計の行を外しました。');continue}
+  const n2=nv?price(nv):null;if(!nm||!o||nv&&!n2||qv&&!/^\d{1,7}$/.test(qv)){bad.push([no,full.join(' ')]);continue}
+  out.push({name:nm,old:o.n,tail:o.tail,neu:n2?n2.n:0,qty:qv?+qv:null})
+ }
+ if(heads.length)notes.push('価格の無い行は、分類の見出しにしました：'+heads.slice(0,5).join('、')+(heads.length>5?' ほか':''))
+ if(/税抜|税別|本体価格|[+＋]税/.test(nk(raw)))notes.push('貼った表に「税抜」の字が在ります。「価格の表示」を確かめてください。')
+ const items=out.filter(x=>x.name);if(items.length>300)fail('品物は300行までです。')
+ return {items:out,notes,bad}
+}
+function rate(v,how){const s=nk(v).replace(/[\s,%％円]/g,'');if(!/^\d{1,6}(\.\d)?$/.test(s)||how==='yen'&&s.includes('.')||how==='pct'&&+s>300)fail(how==='pct'?'値上げの率は0〜300で、小数は1けたまで入れてください。':'上げる金額は、0以上の整数で入れてください。');return how==='pct'?Math.round(s*10):+s}
+// 端数：単位 u と末尾 t（例 100円単位で末尾80円）。0.1%までの率を整数で計算し、今より下げない
+function raise(old,c){
+ const N=c.how==='pct'?old*(1000+c.v):(old+c.v)*1000,[u,t]=c.unit,a=N-t*1000,b=u*1000,k=c.op==='up'?Math.ceil(a/b):c.op==='down'?Math.floor(a/b):Math.floor((2*a+b)/(2*b))
+ return Math.max(old,k*u+t)
+}
+function plan(c){
+ const rows=c.items.map(x=>x.name?{...x,neu:x.neu||raise(x.old,c),fixed:!!x.neu}:{...x}),it=rows.filter(x=>x.name);for(const x of it){x.diff=x.neu-x.old;x.pct=x.diff/x.old*100}
+ const sum=f=>it.reduce((a,x)=>a+f(x),0),so=sum(x=>x.old),sn=sum(x=>x.neu),q=it.filter(x=>x.qty!=null),full=q.length===it.length&&sum(x=>x.qty)>0,S0=full?sum(x=>x.old*x.qty):0,S1=full?sum(x=>x.neu*x.qty):0
+ return {...c,rows,it,avg:(sn/so-1)*100,S0,S1,full,part:q.length&&!full,keep:full?(1-S0/S1)*100:(1-so/sn)*100,same:it.filter(x=>!x.diff),down:it.filter(x=>x.diff<0)}
+}
+const REASON=['原材料の価格','仕入れの価格','人件費','光熱費','配送費','資材の価格']
+const day=v=>{const r=(v||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);return r?+r[1]+'年'+ +r[2]+'月'+ +r[3]+'日':''}
+function letter(r){const w=r.why.length?r.why.join('、')+(r.why.length?'の上昇が続いているため、':''):'諸般の事情により、';return '価格改定のお知らせ\n\nいつもご利用いただき、ありがとうございます。\n'+w+(r.day||'◯年◯月◯日')+'から、価格を改定いたします。\n\n'+r.rows.map(x=>x.name?x.name+'　'+(r.showOld?yen(x.old)+x.tail+' → ':'')+yen(x.neu)+x.tail:'■ '+x.head).join('\n')+(r.tax?'\n\n'+r.tax:'')+'\n\nご負担をおかけしますが、これからもよろしくお願いいたします。\n'+(r.shop||'（店名・会社名）')}
+function sheet(r){
+ const w=r.why.length?r.why.join('、')+'の上昇が続いているため、':'諸般の事情により、'
+ return '<article class="sheet"><h4>'+(r.demo?'見本　':'')+'価格改定のお知らせ</h4><p>いつもご利用いただき、ありがとうございます。<br>'+X(w)+'<b>'+(r.day||'◯年◯月◯日')+'</b>から、価格を改定いたします。</p><table class="'+(r.it.length>22?'sm':'')+'"><thead><tr><th>品名</th>'+(r.showOld?'<th>これまで</th>':'')+'<th>新しい価格</th></tr></thead><tbody>'+r.rows.map(x=>x.name?'<tr><td>'+X(x.name)+'</td>'+(r.showOld?'<td class="o">'+yen(x.old)+x.tail+'</td>':'')+'<td class="n">'+yen(x.neu)+x.tail+'</td></tr>':'<tr class="h"><td colspan="'+(r.showOld?3:2)+'">'+X(x.head)+'</td></tr>').join('')+'</tbody></table>'+(r.tax?'<p>'+r.tax+'</p>':'')+'<p>ご負担をおかけしますが、これからもよろしくお願いいたします。</p><p class="s">'+X(r.shop||'（店名・会社名）')+'</p></article>'
+}
+function book(r){
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ const T=(a,v,s)=>v===''||v==null?'<c r="'+a+'" s="'+s+'"/>':'<c r="'+a+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>',N=(a,v,s,f)=>'<c r="'+a+'" s="'+s+'">'+(f?'<f>'+X(f)+'</f>':'')+'<v>'+v+'</v></c>',row=(n,h,c)=>'<row r="'+n+'" ht="'+h+'" customHeight="1">'+c.join('')+'</row>'
+ const F=6,Z=F+r.rows.length-1,p=r.how==='pct',rows=[]
+ rows.push(row(1,30,[T('A1','新しい価格の表',1),...'BCDEFGH'.split('').map(c=>T(c+1,'',1))]))
+ rows.push(row(2,24,[T('A2',p?'値上げの率':'上げる金額（円）',2),N('B2',p?r.v/1000:r.v,p?4:5),T('C2','端数の単位（円）',2),N('D2',r.unit[0],5),T('E2','末尾（円）',2),N('F2',r.unit[1],5),T('G2','端数（保存した時）',2),T('H2',{up:'切り上げ',near:'四捨五入',down:'切り捨て'}[r.op],3)]))
+ rows.push(row(3,20,[T('A3','黄色の欄を変えると、新しい価格がまとめて変わります。新しい価格に数を直接入れると、その品だけ決めた価格になります。',8),...'BCDEFGH'.split('').map(c=>T(c+3,'',8))]))
+ rows.push(row(5,24,['品名','今の価格','新しい価格','差','実際の率','月の販売数','今の売上','新しい売上'].map((v,i)=>T('ABCDEFGH'[i]+5,v,2))))
+ r.rows.forEach((x,i)=>{const n=F+i;if(!x.name){rows.push(row(n,22,[T('A'+n,x.head,9),...'BCDEFGH'.split('').map(c=>T(c+n,'',9))]));return}
+  const b=p?'B'+n+'*(1+$B$2)':'B'+n+'+$B$2',y='ROUND(('+b+'-$F$2)/$D$2,8)',f='MAX(B'+n+','+{up:'-INT(-'+y+')',near:'INT('+y+'+0.5)',down:'INT('+y+')'}[r.op]+'*$D$2+$F$2)',q=x.qty!=null
+  rows.push(row(n,Math.max(22,Math.ceil([...x.name].length/19)*17+4),[T('A'+n,x.name+(x.tail?'（〜）':''),10),N('B'+n,x.old,6),N('C'+n,x.neu,x.fixed?5:7,x.fixed?'':f),N('D'+n,x.diff,6,'C'+n+'-B'+n),N('E'+n,x.pct/100,11,'D'+n+'/B'+n),q?N('F'+n,x.qty,6):T('F'+n,'',6),N('G'+n,x.old*(x.qty||0),6,'B'+n+'*F'+n),N('H'+n,x.neu*(x.qty||0),6,'C'+n+'*F'+n)]))})
+ const e=Z+1,G=r.it.reduce((a,x)=>a+x.old*(x.qty||0),0),G2=r.it.reduce((a,x)=>a+x.neu*(x.qty||0),0),so=r.it.reduce((a,x)=>a+x.old,0),sn=r.it.reduce((a,x)=>a+x.neu,0),R=c=>c+F+':'+c+Z
+ rows.push(row(e,24,[T('A'+e,'合計',2),N('B'+e,so,7,'SUM('+R('B')+')'),N('C'+e,sn,7,'SUM('+R('C')+')'),N('D'+e,sn-so,7,'C'+e+'-B'+e),N('E'+e,sn/so-1,12,'D'+e+'/B'+e),N('F'+e,r.it.reduce((a,x)=>a+(x.qty||0),0),7,'SUM('+R('F')+')'),N('G'+e,G,7,'SUM('+R('G')+')'),N('H'+e,G2,7,'SUM('+R('H')+')')]))
+ const A=H+'<worksheet '+NS+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="5" topLeftCell="A6" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+[36,13,17,12,12,13,14,14].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.join('')+'</sheetData><mergeCells count="2"><mergeCell ref="A1:H1"/><mergeCell ref="A3:H3"/></mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'
+ const Fo=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="2"/></font>',fi=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>',xf=(nf,f,p,b,h,wr)=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+p+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="center"'+(wr?' wrapText="1"':'')+'/></xf>',bl='<color rgb="FFB9C6D4"/>'
+ const styles=H+'<styleSheet '+NS+'><numFmts count="1"><numFmt numFmtId="164" formatCode="0.0%"/></numFmts><fonts count="4">'+Fo(11,'FF172A42')+Fo(16,'FFFFFFFF',1)+Fo(11,'FF172A42',1)+Fo(10,'FF475C74')+'</fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fi('FF16385E')+fi('FFE8EFF9')+fi('FFFFF2BF')+fi('FFF1F3F6')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin">'+bl+'</left><right style="thin">'+bl+'</right><top style="thin">'+bl+'</top><bottom style="thin">'+bl+'</bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="13">'+xf(0,0,0,0,'left')+xf(0,1,2,0,'left')+xf(0,2,3,1,'center',1)+xf(0,0,0,1,'center')+xf(164,2,4,1,'center')+xf(3,2,4,1,'right')+xf(3,0,0,1,'right')+xf(3,2,0,1,'right')+xf(0,3,0,0,'left',1)+xf(0,2,5,1,'left')+xf(0,0,0,1,'left',1)+xf(164,0,0,1,'right')+xf(164,2,0,1,'right')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ return zip([
+ ['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+CT+'worksheet+xml"/></Types>'],
+ ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+'<workbook '+NS+' xmlns:r="'+RL+'"><sheets><sheet name="新価格表" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'新価格表\'!$5:$5</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+ ['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],
+ ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',A]])
+}
+// 画面
+const $=id=>document.getElementById(id),SAMPLE='品名\t今の価格\t月の販売数\n■ 飲みもの\nブレンドコーヒー\t450円\t420\nカフェラテ\t520円\t260\nオレンジジュース\t480円\t90\n■ 食べもの\nミックスサンド\t780円\t150\n日がわりランチ\t1,100円\t310\nチーズケーキ\t530円\t120'
+let cur=null,demo=true
+$('list').value=SAMPLE
+$('why').innerHTML=REASON.map((x,i)=>'<label class="check"><input type="checkbox" value="'+x+'"'+(i===0||i===3?' checked':'')+'>'+x+'</label>').join('')
+const setting=()=>{const how=$('how1').value;return {how,v:rate($('v').value,how),unit:$('unit').value.split(',').map(Number),op:$('op').value}}
+function draw(){
+ let c=null,err='',e2='',L=null;cur=null
+ try{c=setting()}catch(e){err=e.message}
+ $('err').textContent=err;$('vl').textContent=$('how1').value==='pct'?'値上げの率（%）':'上げる金額（円）'
+ const p=price($('one').value);if(c&&p){const n=raise(p.n,c),d=n-p.n;$('big').innerHTML='<span>'+yen(p.n)+' → <b>'+n.toLocaleString('en-US')+'</b>円</span>';$('sub').textContent=yen(d)+'の値上げ、実際の率は'+pct(d/p.n*100)+'です。'+(d?'売れる数が'+low((1-p.n/n)*100)+'減るまでは、売上が今より減りません。':'端数の処理で、値段が変わりません。')}
+ else{$('big').textContent=err?'入力を直すと、値段が出ます':'今の値段を入れると出ます';$('sub').textContent=err||'「550」や「1,200円」のように入れてください。'}
+ const nw=price($('new').value);$('rev').textContent=p&&nw?yen(p.n)+'から'+yen(nw.n)+'は、'+pct(Math.abs(nw.n/p.n-1)*100)+'の値'+(nw.n>=p.n?'上げ':'下げ')+'です。':''
+ try{L=list($('list').value)}catch(e){e2=e.message}
+ if(c&&L&&L.items.some(x=>x.name))cur=plan({...c,items:L.items,day:day($('day').value),why:[...$('why').querySelectorAll(':checked')].map(e=>e.value),shop:$('shop').value.trim(),tax:$('tax').value,showOld:$('old').checked,demo})
+ $('err2').textContent=e2;for(const id of ['print','xlsx','copy'])$(id).disabled=!cur
+ $('note').innerHTML=L?[...L.notes,...(L.bad.length?['読み切れなかった行（表に入っていません）：'+L.bad.slice(0,6).map(b=>b[0]+'行目「'+b[1].slice(0,24)+'」').join('、')+(L.bad.length>6?' ほか'+(L.bad.length-6)+'行':'')]:[])].map(X).join('<br>'):'';$('note').hidden=!$('note').innerHTML
+ if(!cur){$('st').textContent=e2||err||'価格表を貼ると、全部の品の新しい値段が出ます。';$('table').innerHTML=$('mini').innerHTML='';$('text').value='';return}
+ const r=cur
+ $('st').innerHTML=X((demo?'見本の':'')+r.it.length+'品で、全体では'+pct(r.avg)+'の値上げです。')+(r.keep>0?'<br>'+(r.full?'':'どの品も同じ数ずつ売れる時、')+'売れる数が<b>'+low(r.keep)+'</b>減るまでは、売上が今より減りません。':'')+(r.full?'<br>同じ数が売れたら、月の売上は'+yen(r.S0)+'から'+yen(r.S1)+'になります。':r.part?'<br>月の販売数が入っていない品が在るので、売上は出していません。':'')+(r.same.length?'<br>端数の処理で変わらない品：'+X(r.same.slice(0,5).map(x=>x.name).join('、'))+(r.same.length>5?' ほか':''):'')+(r.down.length?'<br>今より安くなる品：'+X(r.down.slice(0,5).map(x=>x.name).join('、')):'')
+ $('table').innerHTML='<table><thead><tr><th scope="col">品名</th><th scope="col">今</th><th scope="col">新しい</th><th scope="col">差</th><th scope="col">実際の率</th></tr></thead><tbody>'+r.rows.map(x=>x.name?'<tr><th scope="row">'+X(x.name)+'</th><td>'+x.old.toLocaleString('en-US')+x.tail+'</td><td><b>'+x.neu.toLocaleString('en-US')+x.tail+'</b></td><td>'+(x.diff>0?'+':'')+x.diff.toLocaleString('en-US')+'</td><td>'+pct(x.pct)+'</td></tr>':'<tr class="h"><td colspan="5">'+X(x.head)+'</td></tr>').join('')+'</tbody></table>'
+ $('text').value=letter(r);$('mini').innerHTML=sheet(r);fit()
+}
+function fit(){const m=$('mini'),s=m.firstChild;if(!s||!m.clientWidth)return;const k=m.clientWidth/s.offsetWidth;s.style.cssText='transform:scale('+k+');transform-origin:0 0';m.style.height=Math.min(s.offsetHeight*k,560)+'px'}
+const noDay=()=>cur.day?'':'「いつから」が空です。日付を入れてから使ってください。'
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+for(const id of ['one','new','how1','v','unit','op','day','why','shop','old','tax'])$(id).addEventListener('input',()=>{start();draw()})
+$('list').addEventListener('input',()=>{demo=false;start();draw()})
+$('clear').onclick=()=>{$('list').value='';demo=false;start();draw();$('list').focus()}
+function prepare(){$('paper').innerHTML=cur?sheet(cur):''}
+addEventListener('beforeprint',prepare);addEventListener('resize',fit)
+$('print').onclick=()=>{$('msg').textContent=noDay();prepare();out();print()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('text').value);$('msg').textContent='お知らせの文をコピーしました。'+noDay()}catch{$('text').focus();$('text').select();$('msg').textContent='文を選びました。コピーしてお使いください。'}out()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur));a.href=u;a.download=(demo?'見本_':'')+'新価格表.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。黄色の欄を変えると、まとめて計算し直します。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
