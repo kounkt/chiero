@@ -73,7 +73,7 @@ dt{color:var(--mute)}
 footer{background:var(--coal);color:#c9c9c5;font-size:14px;line-height:1.8;padding-block:24px}
 @media(max-width:1000px){.book .rm{display:none}}
 @media(max-width:820px){
-:root{--head:58px;--book:78px}body{font-size:16px}
+:root{--head:58px;--book:90px}body{font-size:16px}
 nav a:not([aria-current]):not(.go){display:none}
 .logo{font-size:18px;letter-spacing:.22em}
 .hero{height:calc(100svh - var(--head) - 57px - var(--book));min-height:380px}
@@ -84,8 +84,8 @@ nav a:not([aria-current]):not(.go){display:none}
 .bath figure{aspect-ratio:auto;height:520px;min-height:0}.bath .in{justify-content:flex-end;padding-bottom:36px}
 .bath::after{background:linear-gradient(0deg,rgba(16,18,18,.8) 0,rgba(16,18,18,.3) 52%,rgba(16,18,18,0) 78%)}
 .stay dl div{grid-template-columns:7.5em 1fr;font-size:16px}
-.book{gap:8px;padding-inline:12px}.book label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.book input{width:136px}.book select{width:78px}.book select,.book input{padding:10px 8px}.book .btn{padding:12px 14px}}
+.book{gap:8px;padding-inline:12px}.book label{display:block;font-size:13px;line-height:1.3}.book label span{display:block;margin-bottom:4px}.book .rm{display:none}
+.book input{width:136px}.book select{width:78px}.book select,.book input{padding:10px 8px}.book .btn{padding:10px 14px;align-self:flex-end;margin-bottom:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -98,7 +98,7 @@ nav a:not([aria-current]):not(.go){display:none}
 <div class="in pad"><h1><span class="k">目を覚ますと、</span><br><span class="k">水平線。</span></h1><p>「海」の客室は、どの部屋からも水平線がまっすぐ見えるように建てました。</p></div></section>
 
 <section id="rooms">
-<div class="pick pad"><h2><span class="k">三つの部屋から、</span><span class="k">選ぶ。</span></h2>
+<div class="pick pad"><div><h2><span class="k">三つの客室タイプから、</span><span class="k">選ぶ。</span></h2><p>料金は、1室2名の時の1名分です。人数により変わります。</p></div>
 <div class="who" role="group" aria-label="人数で絞る"><button type="button" data-n="0" aria-pressed="true">すべて</button><button type="button" data-n="2" aria-pressed="false">2名</button><button type="button" data-n="3" aria-pressed="false">3名</button><button type="button" data-n="4" aria-pressed="false">4名</button></div></div>
 
 <article class="r" data-max="3"><figure><img src="bedside.webp" alt="窓のそばから見た、低いベッドと横に長い窓の部屋" width="1536" height="1024" loading="lazy"></figure>
@@ -108,7 +108,7 @@ nav a:not([aria-current]):not(.go){display:none}
 
 <article class="r" data-max="4"><figure><img src="terrace.webp" alt="石の段を下りた先に、海へ開いたテラスがある居間" width="1536" height="1024" loading="lazy"></figure>
 <div class="t"><h3>段の部屋</h3><p>居間から石の段を下りると、崖の上のテラスに出ます。家族や友人との滞在に。</p>
-<dl><div><dt>広さ</dt><dd>88㎡、テラス20㎡</dd></div><div><dt>人数</dt><dd>4名まで</dd></div><div><dt>寝具</dt><dd>ベッド2台、布団2組</dd></div><div><dt>お風呂</dt><dd>石の内風呂、テラス側</dd></div></dl>
+<dl><div><dt>広さ</dt><dd>88㎡、テラス20㎡</dd></div><div><dt>人数</dt><dd>4名まで</dd></div><div><dt>寝具</dt><dd>大きなベッド1台、布団2組</dd></div><div><dt>お風呂</dt><dd>石の内風呂、テラス側</dd></div></dl>
 <div class="yen"><p><small>1室2名、2食つき、税込</small><b>1名 62,000円から</b></p><button class="btn" type="button" data-room="段の部屋">この部屋の空きを見る</button></div></div></article>
 
 <article class="r" data-max="2"><figure><img src="corner.webp" alt="角の窓に向けて椅子を2脚置いた、2人のための部屋" width="1536" height="1024" loading="lazy"></figure>
