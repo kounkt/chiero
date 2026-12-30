@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客室｜MIKASANE 海（客室ページのデザイン見本）</title>
+<meta name="description" content="海辺の宿を想定した、客室ページのデザイン見本です。宿と料金は架空、画像は生成したイメージです。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho&display=swap">
+<style>
+:root{--ink:#161717;--coal:#1f2121;--stone:#d6d5d1;--pale:#eceae6;--mute:#55585a;--line:rgba(22,23,23,.24);--head:64px;--book:88px;--g:clamp(20px,5.2vw,84px);
+--disp:'Tenor Sans','Zen Old Mincho','Hiragino Mincho ProN',serif;--body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--ink);font:400 17px/1.95 var(--body);overflow-wrap:anywhere;line-break:strict;padding-bottom:var(--book)}
+p,h1,h2,h3,dl,dd,ul,figure,fieldset,legend{margin:0;padding:0}ul{list-style:none}fieldset{border:0;min-width:0}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-wrap:balance}p{text-wrap:pretty}
+.k{display:inline-block}
+a{color:inherit;text-underline-offset:6px;text-decoration-thickness:1px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.pad{padding-inline:var(--g)}
+.note{background:var(--ink);color:#d8d8d4;font-size:14px;line-height:1.6;padding-block:6px}
+header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:#f0efec}
+.logo{font-family:var(--disp);font-size:21px;letter-spacing:.3em;text-decoration:none;line-height:1;padding-block:14px}
+nav{display:flex;gap:clamp(16px,2.4vw,36px);font-size:15px;line-height:1.2}
+nav a{text-decoration:none;padding:14px 0;white-space:nowrap}nav a:hover,nav a[aria-current]{text-decoration:underline}
+
+.hero{position:relative;height:calc(100svh - var(--head) - 35px - var(--book));min-height:400px;overflow:hidden;background:#6e7272;color:#fff}
+.hero img{position:absolute;inset:0;object-position:50% 80%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,18,18,.72) 0,rgba(16,18,18,.18) 46%,rgba(16,18,18,0) 70%)}
+.hero .in{position:absolute;z-index:1;left:0;right:0;bottom:clamp(28px,6vh,60px);display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap}
+h1{font-size:clamp(38px,6.4vw,96px);line-height:1.2}
+.hero p{max-width:23em;font-size:17px;line-height:1.85}
+
+.pick{padding-block:clamp(56px,10vh,110px) clamp(28px,5vh,52px);display:flex;justify-content:space-between;align-items:end;gap:22px 48px;flex-wrap:wrap}
+h2{font-size:clamp(28px,3.6vw,52px);line-height:1.45}
+.who{display:flex;gap:8px;flex-wrap:wrap}
+.who button{background:none;border:1px solid var(--line);padding:10px 20px;line-height:1.5;cursor:pointer;min-height:46px}
+.who button:hover{border-color:var(--ink)}.who button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.r{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);background:var(--pale);border-top:1px solid var(--line)}
+.r[hidden]{display:none}
+.r figure{aspect-ratio:3/2;overflow:hidden;min-width:100%}
+.r .t{padding:clamp(24px,3.4vw,56px) var(--g) clamp(24px,3.4vw,56px) clamp(24px,3.6vw,60px);display:flex;flex-direction:column;justify-content:center}
+.r:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,8fr)}.r:nth-of-type(even) figure{order:2}.r:nth-of-type(even) .t{padding-inline:var(--g) clamp(24px,3.6vw,60px)}
+h3{font-size:clamp(27px,2.6vw,38px);line-height:1.4}
+.r .t>p{margin-top:12px}
+dl{margin-top:20px;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:5.5em 1fr;gap:12px;border-bottom:1px solid var(--line);padding:9px 0;line-height:1.7;font-size:16px}
+dt{color:var(--mute)}
+.yen{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.yen b{font-family:var(--disp);font-weight:400;font-size:25px;line-height:1.4}.yen small{font-size:15px;color:var(--mute);display:block;line-height:1.5}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 28px;line-height:1.5;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#3b3f3f}
+
+.bath{position:relative;color:#fff;background:#4a4e4f}
+.bath figure{aspect-ratio:21/9;min-height:440px;width:100%}
+.bath::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,18,18,.78) 0,rgba(16,18,18,.4) 36%,rgba(16,18,18,0) 62%)}
+.bath .in{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,3.4vw,56px)}
+.bath p{margin-top:16px;max-width:24em}
+.stay{padding-block:clamp(56px,10vh,110px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.stay dl{margin-top:0}.stay dl div{grid-template-columns:9em 1fr;padding:14px 0;font-size:17px}
+
+.book{position:fixed;inset:auto 0 0;z-index:30;height:var(--book);background:var(--ink);color:#f0efec;display:flex;align-items:center;gap:clamp(14px,2.4vw,36px)}
+.book label{display:flex;align-items:center;gap:12px;font-size:15px;white-space:nowrap}
+.book select,.book input{background:#2a2d2d;color:#fff;border:1px solid #6d7171;padding:10px 12px;min-height:46px;color-scheme:dark;font-size:16px;line-height:1.4;border-radius:0}
+.book .btn{margin-left:auto;background:#f0efec;color:var(--ink);border-color:#f0efec;font-weight:700}.book .btn:hover{background:#fff}
+.toast{position:fixed;left:50%;bottom:calc(var(--book) + 18px);z-index:40;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);background:#fff;color:var(--ink);padding:14px 22px;font-size:16px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.18);visibility:hidden;opacity:0;transition:opacity .25s}.toast.on{visibility:visible;opacity:1}
+footer{background:var(--coal);color:#c9c9c5;font-size:14px;line-height:1.8;padding-block:24px}
+@media(max-width:1000px){.book .rm{display:none}}
+@media(max-width:820px){
+:root{--head:58px;--book:78px}body{font-size:16px}
+nav a:not([aria-current]):not(.go){display:none}
+.logo{font-size:18px;letter-spacing:.22em}
+.hero{height:calc(100svh - var(--head) - 57px - var(--book));min-height:380px}
+.hero .in{display:block;bottom:26px}.hero p{margin-top:10px;font-size:16px}
+.r,.r:nth-of-type(even),.stay{grid-template-columns:minmax(0,1fr)}
+.r .t,.r:nth-of-type(even) .t{padding:24px var(--g) 44px}.r:nth-of-type(even) figure{order:0}
+.who{width:100%}.who button{flex:1;padding:10px 4px;text-align:center;white-space:nowrap}
+.bath figure{aspect-ratio:auto;height:520px;min-height:0}.bath .in{justify-content:flex-end;padding-bottom:36px}
+.bath::after{background:linear-gradient(0deg,rgba(16,18,18,.8) 0,rgba(16,18,18,.3) 52%,rgba(16,18,18,0) 78%)}
+.stay dl div{grid-template-columns:7.5em 1fr;font-size:16px}
+.book{gap:8px;padding-inline:12px}.book label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.book input{width:136px}.book select{width:78px}.book select,.book input{padding:10px 8px}.book .btn{padding:12px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="note pad">客室ページのデザイン見本です。宿と料金は架空、画像は生成したイメージで、予約はできません。</p>
+<header class="pad"><a class="logo" href="../" aria-label="MIKASANE トップへ">MIKASANE</a>
+<nav aria-label="メニュー"><a class="go" href="../">トップ</a><a href="#rooms" aria-current="page">客室</a><a href="#bath">お風呂</a><a href="#stay">ご滞在の案内</a></nav></header>
+<main>
+<section class="hero"><img src="horizon.webp" alt="壁いっぱいの低く長い窓から、海の水平線がまっすぐ見える寝室" width="1536" height="1024" fetchpriority="high">
+<div class="in pad"><h1><span class="k">目を覚ますと、</span><br><span class="k">水平線。</span></h1><p>「海」の客室は、どの部屋からも水平線がまっすぐ見えるように建てました。</p></div></section>
+
+<section id="rooms">
+<div class="pick pad"><h2><span class="k">三つの部屋から、</span><span class="k">選ぶ。</span></h2>
+<div class="who" role="group" aria-label="人数で絞る"><button type="button" data-n="0" aria-pressed="true">すべて</button><button type="button" data-n="2" aria-pressed="false">2名</button><button type="button" data-n="3" aria-pressed="false">3名</button><button type="button" data-n="4" aria-pressed="false">4名</button></div></div>
+
+<article class="r" data-max="3"><figure><img src="bedside.webp" alt="窓のそばから見た、低いベッドと横に長い窓の部屋" width="1536" height="1024" loading="lazy"></figure>
+<div class="t"><h3>水平の部屋</h3><p>横になったまま海が見える、いちばん長い窓の部屋です。</p>
+<dl><div><dt>広さ</dt><dd>62㎡</dd></div><div><dt>人数</dt><dd>3名まで</dd></div><div><dt>寝具</dt><dd>大きなベッド1台、布団1組</dd></div><div><dt>お風呂</dt><dd>石の内風呂、海側</dd></div></dl>
+<div class="yen"><p><small>1室2名、2食つき、税込</small><b>1名 48,000円から</b></p><button class="btn" type="button" data-room="水平の部屋">この部屋の空きを見る</button></div></div></article>
+
+<article class="r" data-max="4"><figure><img src="terrace.webp" alt="石の段を下りた先に、海へ開いたテラスがある居間" width="1536" height="1024" loading="lazy"></figure>
+<div class="t"><h3>段の部屋</h3><p>居間から石の段を下りると、崖の上のテラスに出ます。家族や友人との滞在に。</p>
+<dl><div><dt>広さ</dt><dd>88㎡、テラス20㎡</dd></div><div><dt>人数</dt><dd>4名まで</dd></div><div><dt>寝具</dt><dd>ベッド2台、布団2組</dd></div><div><dt>お風呂</dt><dd>石の内風呂、テラス側</dd></div></dl>
+<div class="yen"><p><small>1室2名、2食つき、税込</small><b>1名 62,000円から</b></p><button class="btn" type="button" data-room="段の部屋">この部屋の空きを見る</button></div></div></article>
+
+<article class="r" data-max="2"><figure><img src="corner.webp" alt="角の窓に向けて椅子を2脚置いた、2人のための部屋" width="1536" height="1024" loading="lazy"></figure>
+<div class="t"><h3>角の部屋</h3><p>二面の窓に椅子を2脚。海と松を、二人で静かに眺める部屋です。</p>
+<dl><div><dt>広さ</dt><dd>45㎡</dd></div><div><dt>人数</dt><dd>2名まで</dd></div><div><dt>寝具</dt><dd>大きなベッド1台</dd></div><div><dt>お風呂</dt><dd>石の内風呂</dd></div></dl>
+<div class="yen"><p><small>1室2名、2食つき、税込</small><b>1名 39,000円から</b></p><button class="btn" type="button" data-room="角の部屋">この部屋の空きを見る</button></div></div></article>
+</section>
+
+<section class="bath" id="bath"><figure><img src="bath.webp" alt="海を向いた低い窓のそばの、湯を張った石の風呂" width="1536" height="1024" loading="lazy"></figure>
+<div class="in pad"><h2><span class="k">湯の高さも、</span><span class="k">海にそろえて。</span></h2><p>全室に石の内風呂があります。湯に入ると、水面の先に海が続いて見えます。</p></div></section>
+
+<section class="stay pad" id="stay"><h2>ご滞在の案内</h2>
+<dl><div><dt>チェックイン</dt><dd>15時から18時</dd></div><div><dt>チェックアウト</dt><dd>11時まで</dd></div><div><dt>お食事</dt><dd>夕食と朝食は、お部屋か食事処で</dd></div><div><dt>お子さま</dt><dd>全室でご一緒に泊まれます</dd></div><div><dt>キャンセル</dt><dd>7日前まで無料</dd></div></dl></section>
+</main>
+<footer class="pad">客室ページのデザイン見本　制作：株式会社CHIERO</footer>
+<form class="book pad" id="book" aria-label="空室を探す">
+<label><span>到着日</span><input type="date" id="day" aria-label="到着日"></label>
+<label><span>人数</span><select id="num" aria-label="人数"><option value="2">2名</option><option value="3">3名</option><option value="4">4名</option></select></label>
+<label class="rm"><span>客室</span><select id="room" aria-label="客室"><option>すべての客室</option><option>水平の部屋</option><option>段の部屋</option><option>角の部屋</option></select></label>
+<button class="btn" type="submit">空室を見る</button></form>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(()=>{
+const d=document,$=i=>d.getElementById(i),R=[...d.querySelectorAll('.r')],B=[...d.querySelectorAll('.who button')],num=$('num'),room=$('room'),day=$('day'),to=$('toast');let tm;
+const iso=n=>{const t=new Date();t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};day.min=iso(1);day.value=iso(14);
+const filter=n=>{R.forEach(r=>r.hidden=+r.dataset.max<n);B.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));if(n>1)num.value=n;
+[...room.options].forEach((o,i)=>o.disabled=i>0&&+R[i-1].dataset.max<n);if(room.selectedOptions[0].disabled)room.selectedIndex=0};
+B.forEach(b=>b.onclick=()=>filter(+b.dataset.n));num.onchange=()=>filter(+num.value);
+const tell=()=>{const [,m,q]=(day.value||iso(14)).split('-');to.textContent=`${+m}月${+q}日、${num.value}名、${room.value}で予約の画面へ進みます。見本のため、ここまでです。`;to.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>to.classList.remove('on'),4500)};
+$('book').onsubmit=e=>{e.preventDefault();tell()};
+d.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{room.value=b.dataset.room;const m=+b.closest('.r').dataset.max;if(+num.value>m)num.value=m;tell()});
+})();
+</script>
+</body>
+</html>
