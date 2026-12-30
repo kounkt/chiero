@@ -1,0 +1,366 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日報から工数を集計｜1:30を1.3時間と足すと、1件で12分ずれる。混ざった書き方のまま表に</title><meta name="description" content="メールやチャットの日報を貼ると、案件ごと・人ごと・週ごとの作業時間を無料で集計。1:30と1.5hと90分が混ざっていても足せて、見積もりの超過も分かり、式の入ったエクセルで保存できます。">
+<link rel="canonical" href="https://chiero.jp/free/work-hours/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="日報を貼るだけで、工数を案件ごとに集計">
+<meta property="og:description" content="1:30・1.5h・90分が混ざった日報を、案件×人の表とエクセルにします。">
+<meta property="og:url" content="https://chiero.jp/free/work-hours/">
+<meta property="og:image" content="https://chiero.jp/free/work-hours/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/work-hours/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="日報から工数を集計する道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="日報を貼るだけで、工数を案件ごとに集計">
+<meta name="twitter:description" content="1:30・1.5h・90分が混ざった日報を、案件×人の表とエクセルにします。">
+<meta name="twitter:image" content="https://chiero.jp/free/work-hours/og.jpg">
+<meta name="twitter:image:alt" content="日報から工数を集計する道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/work-hours/#app","name":"日報から工数を集計する道具","url":"https://chiero.jp/free/work-hours/","description":"メールやチャットの日報を貼ると、案件ごと・人ごと・週ごとの作業時間を無料で集計。1:30と1.5hと90分が混ざっていても足せて、見積もりの超過も分かり、式の入ったエクセルで保存できます。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/work-hours/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"日報から工数を集計する道具","item":"https://chiero.jp/free/work-hours/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/work-hours/#faq","mainEntity":[{"@type":"Question","name":"工数はどう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"人数×時間です。2人で3時間なら6時間で、1日8時間とすると0.75人日です。この道具は、日報の時間を案件ごとに足して、人日も出します。"}},{"@type":"Question","name":"エクセルで案件ごとに集計するには、どうしますか？","acceptedAnswer":{"@type":"Answer","text":"日付・人・案件・時間を1行ずつ並べた表を作り、案件と人が同じ行だけを足します。この道具で保存したエクセルには、その式が入っています。"}},{"@type":"Question","name":"日報の書き方が、人によって違っても使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。「9:00-10:30」「3h」「90分」「1時間半」が混ざっていても読みます。読めない行は、理由を付けて出します。"}},{"@type":"Question","name":"夜をまたぐ作業も数えられますか？","acceptedAnswer":{"@type":"Answer","text":"数えられます。「22:00-1:00」は次の日の1時までの3時間と読み、そう読んだ事を知らせます。"}},{"@type":"Question","name":"日報の中身は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],input[type=time],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74}#big b{font-size:1.9em;color:#1751ad}#sub.ng{color:#a32219;font-weight:700}
+#list{white-space:pre;overflow:auto}.wrap{overflow:auto;max-height:560px;border:1px solid #d6dfe9;border-radius:9px;margin:12px 0}.wrap table{font-size:14.5px;border:0}.wrap td,.wrap th{white-space:nowrap;padding:7px 9px}.wrap td{text-align:right}#mx th[scope=row]{position:sticky;left:0;z-index:1;background:#e8eff9;max-width:9em;white-space:normal;overflow-wrap:anywhere}@media(max-width:480px){.wrap table{font-size:13.5px}.wrap td,.wrap th{padding:6px 5px}}.ov{color:#a32219;font-weight:700}.sum td{background:#f1f5fb;font-weight:700}#rt td{text-align:left;white-space:normal}#rt td:first-child,#rt td:last-child{white-space:nowrap}#rt small{display:block;color:#475c74}#bad{background:#fdeceb;border-radius:10px;padding:10px 14px;margin:10px 0}#bad ul{margin:6px 0;padding-left:1.2em}#bad small{display:block;color:#a32219;font-weight:700}.check input{width:20px;height:20px}#st{font-weight:700;background:#fff5d9;border-radius:10px;padding:10px 14px}#note{font-size:15px;background:#eef4fc;border-radius:8px;padding:8px 12px}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty{display:none}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left}th{background:#e8eff9}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:186mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.sheet{font:10.5pt/1.5 "Hiragino Sans","Yu Gothic",sans-serif}.sheet>b{display:flex;justify-content:space-between;gap:4mm;background:#16385e;color:#fff;padding:2.2mm 3mm;font-size:13pt}.sheet>b span:last-child{white-space:nowrap}.sheet .l{font-size:13pt;font-weight:700;margin:3mm 0}.sheet table{font-size:10.5pt;margin-top:3mm;table-layout:fixed}.sheet th,.sheet td{padding:1.2mm 1.5mm;overflow-wrap:anywhere;text-align:right}.sheet th:first-child{width:34mm;text-align:left}.sheet thead th{text-align:center}.sheet tr{break-inside:avoid}.sheet p{font-size:9.5pt;margin:3mm 0 0}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}#fast td,#fast th{white-space:nowrap}@media(max-width:360px){.trio{grid-template-columns:1fr}}@media(max-width:480px){#fast td,#fast th{font-size:13.5px;padding:7px 3px}}@media(max-width:360px){#fast td,#fast th{font-size:12px;padding:7px 1px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>日報から</span><span>工数を集計する</span></h1>
+<p>日報の文を貼ると、案件ごとの時間を足します。無料・登録不要です。</p>
+<section class="card" id="calc"><div>
+<label class="f">横に並べる物<select id="axis"><option value="who">人</option><option value="week">週</option><option value="month">月</option><option value="day">日</option><option value="work">作業</option></select></label>
+<label class="f">時間の書き方<select id="unit"><option value="h">1.5時間</option><option value="hm">1:30</option></select></label></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div><a class="go" href="#edit">日報を貼る ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>日報を貼る</h2>
+<p>メールやチャットの日報を、そのまま貼れます。「12/1 佐藤」の行の下に「9:00-10:30 A社 資料作成」「A社：修正 3h」のように並べます。</p>
+<label class="f">日報<textarea id="list" rows="15" spellcheck="false" wrap="off"></textarea></label><p id="err" role="alert"></p>
+<p><small>エクセルの表も貼れます。見出しに「案件」と「時間」（または「開始」と「終了」）が在れば、列の順番は自由です。</small></p>
+<details id="opt"><summary>見積もりの時間・人の名前・名前をそろえる</summary>
+<label class="f">見積もりの時間（任意）<textarea id="plan" rows="3" spellcheck="false"></textarea></label><p><small>「A社｜20時間」「B工業｜3人日」のように、1行に1つ書きます。</small></p>
+<label class="f">人の名前（任意）<textarea id="names" rows="2" spellcheck="false" placeholder="佐藤、ジョン"></textarea></label><p><small>人と案件が入れ替わった時に入れます。書くと、ここに在る名前だけを人と読みます。</small></p>
+<label class="f">名前をそろえる（任意）<textarea id="alias" rows="2" spellcheck="false" placeholder="エー社→A社"></textarea></label>
+<label class="f">1人日の長さ<select id="day"><option value="420">7時間</option><option value="450">7時間30分</option><option value="465">7時間45分</option><option value="480" selected>8時間</option></select></label></details></section>
+<section class="card result"><h2>案件ごとの時間</h2><p id="st" aria-live="polite"></p>
+<div id="bad" role="alert"><b>読めなかった行：<span id="badn"></span>行</b><ul id="badl"></ul><label class="check"><input type="checkbox" id="go">この行を入れずに、印刷や保存をする</label></div>
+<div class="wrap" id="mat" tabindex="0" role="group" aria-label="案件ごとの時間の表"></div>
+<button class="main" id="xlsx">エクセルで保存</button> <button id="print">A4で印刷</button> <button id="copy">表をコピー</button><p id="msg" role="status"></p>
+<p id="note"></p>
+<h3>読み取った内容（<span id="rn"></span>行）</h3><p>案件と人が合っているか、確かめてください。</p>
+<div class="wrap" tabindex="0" role="group" aria-label="読み取った内容"><table id="rt"><thead><tr><th scope="col">日</th><th scope="col">人</th><th scope="col">案件・作業</th><th scope="col">時間</th></tr></thead><tbody id="rows"></tbody></table></div>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">毎月の工数の集計を、自動にする道具を作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">今の日報の書き方のまま、集計・請求の元の表までつなげます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t056c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">毎月の集計を、道具にして任せる</h2>
+<p>日報の集計、案件ごとの採算、請求の元の表を、会社の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t056s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">分と人日の早見表</a>　<a href="#how">使い方</a>　<a href="#rules">間違えやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>分・時間・人日の早見表</h2>
+<p>工数の表は、分を時間の小数に直してから足します。15分は0.25時間です。</p>
+<table><thead><tr><th scope="col">分</th><th scope="col">時間</th><th scope="col">人日（1日8時間）</th></tr></thead><tbody><tr><th scope="row">15分</th><td>0.25時間</td><td>0.03人日</td></tr><tr><th scope="row">30分</th><td>0.5時間</td><td>0.06人日</td></tr><tr><th scope="row">45分</th><td>0.75時間</td><td>0.09人日</td></tr><tr><th scope="row">60分</th><td>1時間</td><td>0.13人日</td></tr><tr><th scope="row">90分</th><td>1.5時間</td><td>0.19人日</td></tr><tr><th scope="row">120分</th><td>2時間</td><td>0.25人日</td></tr><tr><th scope="row">240分</th><td>4時間</td><td>0.5人日</td></tr><tr><th scope="row">480分</th><td>8時間</td><td>1人日</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>日報を貼ります。何人分かを続けて貼れます（14人・560行まで確かめました）。</li><li>「読めなかった行」が出たら、その行の書き方を直します。</li><li>横に並べる物を、人・週・月・日・作業から選びます。</li><li>エクセルで保存します。「明細」の時間を直すと、「集計」も変わります。</li></ol></section>
+<section class="card" id="rules"><h2>間違えやすい所</h2>
+<h3>1:30は、1.3時間ではありません</h3><p>1時間30分は1.5時間です。「1:30」と「1.5」を混ぜて足すと、合計がずれます。この道具は、どちらも分に直してから足します。</p>
+<h3>同じ案件が、別の名前で分かれます</h3><p>「A社」と「株式会社A社」は、別の案件として数えます。よく似た名前は知らせるので、「名前をそろえる」に「株式会社A社→A社」と書いてください。</p>
+<h3>休憩と合計の行は、足しません</h3><p>日報の「休憩」と「合計」の行は外します。「勤務 9:00-18:00」のような、1日の全体の行も外します。外した行は、表の下に出します。</p>
+<h3>会議や移動も、案件の時間です</h3><p>会議・移動・直しも1行ずつ書きます。見積もりに入れ忘れていた時間が、数で分かります。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>工数はどう計算しますか？</h3><p>人数×時間です。2人で3時間なら6時間で、1日8時間とすると0.75人日です。この道具は、日報の時間を案件ごとに足して、人日も出します。</p>
+<h3>エクセルで案件ごとに集計するには、どうしますか？</h3><p>日付・人・案件・時間を1行ずつ並べた表を作り、案件と人が同じ行だけを足します。この道具で保存したエクセルには、その式が入っています。</p>
+<h3>日報の書き方が、人によって違っても使えますか？</h3><p>使えます。「9:00-10:30」「3h」「90分」「1時間半」が混ざっていても読みます。読めない行は、理由を付けて出します。</p>
+<h3>夜をまたぐ作業も数えられますか？</h3><p>数えられます。「22:00-1:00」は次の日の1時までの3時間と読み、そう読んだ事を知らせます。</p>
+<h3>日報の中身は送られますか？</h3><p>送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-31">2026年12月31日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='work-hours';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).normalize('NFKC'),DAY=864e5,WD='日月火水木金土',at=(y,m,d)=>Date.UTC(y,m-1,d),D=t=>{const x=new Date(t);return {y:x.getUTCFullYear(),m:x.getUTCMonth()+1,d:x.getUTCDate(),w:x.getUTCDay()}},valid=(y,m,d)=>{const x=D(at(y,m,d));return x.m===m&&x.d===d}
+const md=t=>{const x=D(t);return x.m+'/'+x.d+'（'+WD[x.w]+'）'},r2=v=>Math.round(v*100)/100,hh=m=>String(r2(m/60)),hm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0')
+const TM='(\\d{1,2})(?::([0-5]\\d)|時(?:([0-5]?\\d)分|(半))?)',RG=new RegExp('(?:(午前|午後|AM|PM)\\s*)?'+TM+'\\s*(?:[-~〜ー–—−→]|から)\\s*(?:翌日?の?|次の日の?)?\\s*(?:(午前|午後|AM|PM)\\s*)?'+TM+'(?:まで)?','i')
+const DU=/(?:約\s*)?(?:(\d{1,3}(?:\.\d{1,2})?)\s*(?:時間(?![目帯割外軸差])|hours?|hrs?|h)(?:\s*(半)|\s*(\d{1,2})\s*(?:分(?![割析類担岐野布解離散配]|以内|前(?!後)|後|ごと|毎|刻み|間隔|おき)|mins?|m)|([0-5]\d)(?![\d:.]))?|(\d{1,4})\s*(?:分(?![割析類担岐野布解離散配]|以内|前(?!後)|後|ごと|毎|刻み|間隔|おき)|mins?)(?![a-z]))(?![a-z])/i
+const DT=/^(?:(\d{4})\s*[\/.\-年]\s*)?(\d{1,2})\s*[\/月]\s*(\d{1,2})\s*日?\s*(?:\(\s*([日月火水木金土])(?:曜日?)?(?:[・,、]?祝)?\s*\))?|^(\d{4})[.\-](\d{1,2})[.\-](\d{1,2})/
+// 年の無い日付は、今日から7日先までで、いちばん新しい年
+function day(r,now){
+ let y=+(r[1]||r[5])||0;const m=+(r[2]||r[6]),d=+(r[3]||r[7]);if(!y){y=D(now).y+1;while(y>D(now).y-9&&(!valid(y,m,d)||at(y,m,d)>now+7*DAY))y--}
+ if(!valid(y,m,d))return {e:'在りません'};const t=at(y,m,d);return r[4]&&WD[D(t).w]!==r[4]?{e:y+'年では'+WD[D(t).w]+'曜日です'}:{t}
+}
+const clock=(ap,h,m,m2,half)=>{h=+h;if(ap&&/午後|pm/i.test(ap)&&h<12)h+=12;if(ap&&/午前|am/i.test(ap)&&h===12)h=0;const v=h*60+(+(m||m2)||0)+(half?30:0);return h>29||v>1800?null:v}
+function range(r){const a=clock(r[1],r[2],r[3],r[4],r[5]);let b=clock(r[6]||(r[1]&&+r[7]<12&&/午後|pm/i.test(r[1])?r[1]:''),r[7],r[8],r[9],r[10]);if(a===null||b===null)return null;let over=false;if(b<=a){b+=1440;over=true}return b-a>960?null:{a,b,over}}
+function dur(r){if(r[5])return +r[5];if(r[4])r=[r[0],r[1],r[2],r[4]];const v=+r[1];if(r[1].includes('.')&&(r[2]||r[3]))return null;const m=v*60+(r[2]?30:0)+(+r[3]||0);return Math.abs(m-Math.round(m))<.7?Math.round(m):null}
+const SUR=/^(?:(?:長谷部|磯部|佐藤|鈴木|高橋|田中|伊藤|渡[辺邊邉]|山本|中村|小林|加藤|吉田|山田|佐々木|山口|松本|井上|木村|斎藤|斉藤|齋藤|清水|山崎|池田|橋本|阿部|石川|山下|中島|石井|小川|前田|岡田|長谷川|藤田|後藤|近藤|村上|遠藤|青木|坂本|福田|太田|西村|藤井|岡本|金子|藤原|三浦|中野|中川|原田|松田|竹内|小野|田村|中山|和田|石田|森田|上田|内田|柴田|酒井|宮崎|横山|高木|安藤|宮本|大野|小島|工藤|谷口|今井|高田|丸山|増田|杉山|村田|大塚|新井|小山|平野|藤本|河野|上野|野口|武田|松井|千葉|菅原|岩崎|久保|木下|佐野|野村|松尾|菊地|菊池|市川|杉本|古川|大西|島田|水野|桜井|高野|渡部|吉川|山内|西田|飯田|西川|小松|北村|安田|五十嵐|川口|平田|中田|久保田|服部|岩田|土屋|川崎|福島|本田|樋口|秋山|田口|永井|山中|中西|吉村|川上|大橋|石原|松岡|馬場|浜田|森本|星野|矢野|浅野|大久保|吉岡|小池|野田|荒木|熊谷|松浦|大谷|内藤|黒田|尾崎|川村|永田|望月|松村|荒井|大島|平井|早川|菅野|栗原|広瀬|西山)(?:[一-龠々ぁ-んァ-ヶー]{0,3}|\s[一-龠々ぁ-んァ-ヶー]{1,4})|(?:林|森|原|関|東|辻|堀)(?:\s[一-龠々ぁ-んァ-ヶー]{1,4})?)$/
+const SURX=/長谷部|磯部|佐藤|鈴木|高橋|田中|伊藤|渡[辺邊邉]|山本|中村|小林|加藤|吉田|山田|佐々木|山口|松本|井上|木村|斎藤|斉藤|齋藤|清水|山崎|池田|橋本|阿部|石川|山下|中島|石井|小川|前田|岡田|長谷川|藤田|後藤|近藤|村上|遠藤|青木|坂本|福田|太田|西村|藤井|岡本|金子|藤原|三浦|中野|中川|原田|松田|竹内|小野|田村|中山|和田|石田|森田|上田|内田|柴田|酒井|宮崎|横山|高木|安藤|宮本|大野|小島|工藤|谷口|今井|高田|丸山|増田|杉山|村田|大塚|新井|小山|平野|藤本|河野|上野|野口|武田|松井|千葉|菅原|岩崎|久保|木下|佐野|野村|松尾|菊地|菊池|市川|杉本|古川|大西|島田|水野|桜井|高野|渡部|吉川|山内|西田|飯田|西川|小松|北村|安田|五十嵐|川口|平田|中田|久保田|服部|岩田|土屋|川崎|福島|本田|樋口|秋山|田口|永井|山中|中西|吉村|川上|大橋|石原|松岡|馬場|浜田|森本|星野|矢野|浅野|大久保|吉岡|小池|野田|荒木|熊谷|松浦|大谷|内藤|黒田|尾崎|川村|永田|望月|松村|荒井|大島|平井|早川|菅野|栗原|広瀬|西山/g
+const CO=/社|店|様|邸|工業|商会|商事|建設|製作|工務|電機|電気|ビル|案件|プロジェクト|PJ|サイト|[業務発画理売術造産進]部$|課$|室$|\(株\)|会$|園|院|校|駅|線|町|市|県|アプリ|システム|開発|改修|制作|対応|工事|現場|作業|会議|打ち?合|資料|修正|確認|移動/i
+const TITLE=/作業|業務|内容|本日|今日|実績|報告|所感|備考|連絡|課題|成果|進捗|共有|メモ|振り返り|反省|感想|午前|午後|まとめ|以上|特に|なし|お疲れ|です|ます|よろしく|日報|週報|タスク|TODO/i,MEMO=/^(?:所感|備考|連絡|課題|メモ|反省|共有|感想|振り返り|特記|気づき|相談|その他)/,PLAN=/(?:明日|翌日|次回|来週|翌週|今後).{0,6}(?:予定|作業|業務|タスク|内容|やる)?|^(?:予定|NEXT)/i,OFF=/\s*(?:有給|有休|休み|お休み|欠勤|代休|振休|公休|全休)(?:休暇)?$/
+const REST=/休憩|昼休み|ランチ休|中休み|中抜け|^(?:お?昼|昼食|ランチ)$/,SUM=/^(?:本日の?|今日の?|当日の?|1日の?)?\s*(?:(?:合計|トータル|小計|累計|総計|計|total|就業|勤務|実働|稼働|拘束|在社)\s*(?:の?(?:工数|作業|労働|勤務|稼働|実働)?(?:時間|時|数|合計|計)?)?|総(?:労働|稼働|勤務)|(?:総|全|作業|労働|業務|工数)\s*の?(?:作業|労働|勤務|稼働|実働)?(?:時間|工数|合計|小計|計)(?:合計|計)?)\s*[:：]?$/i,INOUT=/^(?:出社|出勤|退社|退勤|始業|終業|出発|帰社|直行|直帰|帰宅|開始|終了)|(?:出社|出勤|退社|退勤|始業|終業|帰社|直行|直帰|帰宅)$/,FIRM=/社|店|様|邸|工業|商会|商事|建設|製作所|工務|電機|ビル|案件|プロジェクト|PJ|\(株\)|園|院|校|駅/i
+// 「12/29分」は、29分間でなく、12月29日の分
+const nx=s=>nk(s).replace(/((?<!\d)\d{1,2}\s*[\/月]\s*\d{1,2}日?)分(?!\d)/g,'$1の分')
+const clean=s=>s.replace(/^[\s・●○◆◇■□▪︎*＊\-–>]+/,'').replace(/[\s　]+/g,' ').trim(),nm=s=>s.replace(/\s*\([^)]*\)$/,'').replace(/\s*(?:さん|様|氏)$/,'').trim()
+// 残りの文を、案件と作業に分ける
+function split(s){
+ s=clean(s.replace(/[(（\[［]\s*[)）\]］]/g,' ').replace(/^[\s:：、,|｜\/／=＝]+|[\s:：、,|｜\/／=＝\-–]+$/g,''));let r
+ if((r=s.match(/^[【\[［「](.+?)[】\]］」]\s*[:：]?\s*(.*)$/)))return [r[1].trim(),r[2].trim()]
+ if((r=s.match(/^((?:(?!(?:[:：|｜]|(?<!\d)[\/／,]|[\/／,](?!\d)|、)).)+?)\s*(?:[:：|｜]|(?<!\d)[\/／,]|[\/／,](?!\d)|、)\s*(.+)$/)))return [r[1].trim(),r[2].trim()]
+ if((r=s.match(/^(\S+)\s(.+)$/)))return [r[1],r[2].trim()]
+ return [s,'']
+}
+const HEAD={date:/^(?:日付|日|年月日|作業日|date)$/i,who:/^(?:名前|氏名|担当者?|作業者|社員名?|メンバー|人)$/,proj:/^(?:案件名?|プロジェクト名?|PJ名?|顧客名?|お客様名?|取引先名?|得意先名?|客先名?|工事名|現場名?|物件名?|製品名?|分類)$/i,work:/^(?:作業内容|作業名?|内容|業務内容?|工程名?|タスク名?|詳細|件名)$/,h:/^(?:時間|工数|作業時間|所要時間|実働時間?|実績|時間数|稼働時間|工数\(?h\)?)(?:\((?:h|時間|hours?)\))?$/i,m:/^(?:分|分数|(?:時間|工数|作業時間|所要時間)\((?:分|min)\))$/i,nd:/^(?:人日|工数\(人日\)|日数)$/,s:/^(?:開始|始まり|開始時刻|開始時間|start|から)$/i,e:/^(?:終了|終わり|終了時刻|終了時間|end|まで)$/i,rest:/^(?:休憩|休憩時間|休憩\((?:分|min)\))$/i}
+function read(raw,o){
+ const L=raw.replace(/\r\n?/g,'\n').split('\n').map((x,i)=>[x,i+1]).filter(([x])=>x.trim()),rows=[],bad=[],skip=[],notes=[],now=o.now
+ const kind=v=>{const t=nk(v).replace(/\s/g,'');return t?Object.keys(HEAD).find(k=>HEAD[k].test(t))||'?':''}
+ const cut=x=>x.includes('\t')?x.split('\t'):/[|｜]/.test(x)?x.replace(/^\s*[|｜]|[|｜]\s*$/g,'').split(/[|｜]/):x.split(/[,，]/)
+ const h=L.findIndex(([x])=>{const k=cut(x).map(kind);return k.length>1&&(k.includes('h')||k.includes('m')||k.includes('nd')||k.includes('s')&&k.includes('e'))&&(k.includes('proj')||k.includes('work'))})
+ const add=(no,x,t,who,proj,work,min,a,b)=>rows.push({no,line:x.trim(),t,who:nm(who)||'（名前なし）',proj:proj||'（案件なし）',work,min,a,b})
+ if(h>=0){
+  const ks=cut(L[h][0]).map(kind),map={};for(const k of Object.keys(HEAD)){const n=ks.filter(y=>y===k).length;if(n>1&&k!=='work')fail('見出しに、同じ種類の列が2つ在ります。使う列だけを残してください。');if(n)map[k]=ks.indexOf(k)}
+  if([map.h,map.m,map.nd].filter(v=>v!==undefined).length>1)fail('時間の列が2つ在ります（時間・分・人日）。1つだけ残してください。')
+  const un=cut(L[h][0]).filter((_,i)=>ks[i]==='?');if(un.length)notes.push('「'+un.map(v=>v.trim()).join('」「')+'」の列は使っていません。');for(const [x,no] of L.slice(0,h))skip.push([no,x.trim(),'見出しより上'])
+  let t=null,who='',carry=0
+  for(const [x,no] of L.slice(h+1)){
+   const c=cut(x).map(v=>v.replace(/[\s　]+/g,' ').trim()),g=k=>map[k]===undefined?'':c[map[k]]||'',B=m=>bad.push([no,x.trim(),m]);if(c.every(v=>/^[-:]*$/.test(v)))continue
+   if(c.map(kind).filter(k=>k&&k!=='?').length>=3&&kind(g('h')||g('m')||g('s')||'x')!=='?'){continue}
+   if(c.some(v=>/^(?:合計|小計|総計|計|total)$/i.test(nk(v).replace(/\s/g,'')))){skip.push([no,x.trim(),'合計の行']);continue}
+   if(c.slice(ks.length).some(Boolean)){B('見出しより列が多い');continue}
+   const ds=nk(g('date'));if(ds){const r=ds.match(DT);if(!r||ds.slice(r[0].length).replace(/^\s*(?:0:00(?::00)?|[日月火水木金土]?曜日?)?/,'').trim()){B('日付を読めない');t=null;continue}const q=day(r,now);if(q.e){B('日付が'+q.e);t=null;continue}t=q.t}else if(map.date!==undefined){if(t===null){B('日付が無い');continue}carry++}
+   if(g('who'))who=g('who');else if(map.who!==undefined&&who)carry++
+   let min=null,a=null,b=null;const T=s=>{const r=nk(s).match(new RegExp('^(?:(午前|午後|AM|PM)\\s*)?'+TM+'(?::00)?$','i'));return r?clock(r[1],r[2],r[3],r[4],r[5]):null}
+   if(g('s')||g('e')){a=T(g('s'));b=T(g('e'));if(a===null||b===null){B('始まりか終わりの時刻を読めない');continue}if(b<=a){b+=1440;notes.push(no+'行目は、次の日の'+hm(b-1440)+'までと読みました。')}if(b-a>960){B('16時間より長い');continue}min=b-a
+    const rs=nk(g('rest')).replace(/\s/g,'');if(rs){const r=rs.match(/^(\d{1,2}):(\d\d)$/),d=r?r[1]*60+ +r[2]:/^\d{1,3}$/.test(rs)?(+rs===0?0:+rs>=10?+rs:null):(q=>q&&q[0]===rs?dur(q):null)(rs.match(DU));if(d===null){B('休憩の「'+g('rest')+'」を読めない（60分・1:00 のように）');continue}min-=d;if(min<=0){B('休憩が作業より長い');continue}}}
+   const v=nk(g('h')||g('m')||g('nd')).replace(/\s/g,'')
+   if(v){let q=null;const r=v.match(/^(\d{1,3}):([0-5]\d)(?::00)?$/),z=v.match(DU);if(r)q=r[1]*60+ +r[2];else if(z&&z[0]===v)q=dur(z);else if(/^\d+(?:\.\d+)?$/.test(v)){q=map.nd!==undefined?+v*o.day:map.m!==undefined?+v:+v*60;if(map.h!==undefined&&+v>24){B('24時間より長い（分の時は、見出しを「分」に）');continue}q=Math.round(q)}
+    if(q===null){B('時間の「'+v+'」を読めない');continue}if(min!==null&&Math.abs(q-min)>1){B('時刻から数えると'+hh(min)+'時間で、書いた時間と違う');continue}min=min??q}
+   if(min===null){if(g('proj')||g('work'))B('時間が無い');else skip.push([no,x.trim(),'時間も案件も無い']);continue}if(!min){skip.push([no,x.trim(),'0時間']);continue}
+   if(REST.test(g('proj')+g('work'))&&!/休憩室/.test(g('work'))){skip.push([no,x.trim(),'休憩']);continue}
+   add(no,x,t,who,g('proj')||(map.proj===undefined?g('work'):''),map.proj===undefined?'':g('work'),min,a,b)}
+  if(carry)notes.push('日付や名前が空の行は、上の行と同じと読みました。')
+ }else{
+  if(L.filter(([x])=>x.includes('\t')).length>L.length/2)fail('表の、いちばん上に見出しの行を入れてください。「日付・名前・案件・作業・時間」のように。')
+  let t=null,who='',pj='',plan=false;const names=new Set(nk(o.names||'').split(/[、,\n]/).map(x=>nm(x.trim())).filter(Boolean)),names0=names.size,asP=new Set(),clk=[],car=[],oth=[],asN=new Set(),dc=[],ppl=[];let dn=null,inl=false
+  let pv=null;const watch=()=>{if(pv&&pv[2].some(z=>!who.includes(z)&&!pj.includes(z)))ppl.push(pv[0]+'行目「'+pv[1].slice(0,16)+'」');pv=null}
+  const isWho=x=>names.has(nm(x))||/[^\s](?:さん|氏|くん|君)$/.test(x)&&!CO.test(nm(x))||!names0&&SUR.test(x)&&!CO.test(x)
+  for(let k=0;k<L.length;k++){watch();const [x0,no]=L[k];if(!DU.test(nx(x0))&&!RG.test(nx(x0))){const z=[...(nx(x0).match(SURX)||[]),...[...names].filter(v=>nx(x0).includes(v))];if(z.length)pv=[no,x0.trim(),z]}
+   let s=clean(nx(x0.replace(/^[\s　>＞]*(?:[①-⑳❶-❿]|[✅☑✔✓☐□▢▶►▷★☆→⇒➡※◎△🔹🔸📌📝⏰]\uFE0F?|\[[ xX✓]?\]|[(（]?\d{1,2}[.．)）](?!\d)|[(（]\d{1,2}[)）])+\s*/u,'').replace(/\*\*|__|`/g,''))).replace(/(?<!\d)(\d{4})[-.](\d{1,2})[-.](\d{1,2})(?!\d)/,'$1/$2/$3').replace(/^(?:(?:件名|題名|タイトル|subject|re|fwd?)\s*[:：]\s*)+/i,'');const B=m=>bad.push([no,x0.trim(),m]),K=m=>{skip.push([no,x0.trim(),m]);if(/予定|休み/.test(m))pv=null};let lead=false
+   // 日付が先頭に無い時（「佐藤 12/1」「【日報】12/1 佐藤」「日付：12/1」）は、先頭へ移す
+   if(!DU.test(s)&&!RG.test(s)&&s.length<=40){const y=s.match(/^(.*?)((?:\d{4}\s*[\/年.\-]\s*)?\d{1,2}\s*[\/月]\s*\d{1,2}(?!\d)\s*日?\s*(?:\(\s*[日月火水木金土][^)]{0,4}\))?)(.*)$/);if(y&&y[1]&&!/\d\s*$/.test(y[1])){const pre=clean(y[1].replace(/[【\[]|[】\]]/g,' ').replace(/^(?:日付|年月日|作業日)\s*[:：]/,' ').replace(/(?:作業|業務)?(?:日報|報告)/g,' ').replace(/[:：]\s*$/,'').replace(/^\S{0,4}(?:日時?|日付)$/,''));if(TITLE.test(pre)&&TITLE.test(y[3])&&!/\d/.test(pre+y[3]))s=y[2].trim();else if((!pre||pre.length<=12&&!TITLE.test(pre)&&!CO.test(pre)&&!PLAN.test(pre)&&!/[はがをにでへもの]$|^[次来前]/.test(pre))&&!/^\s*(?:まで|以降|から|に|へ|は|で|納|締|〆|頃|ごろ|予定)/.test(y[3]))s=y[2].trim()+' '+pre+' '+y[3]}}
+   let r=s.replace(/^[【\[]\s*/,'').match(DT);if(!s||/^[-=_*#~]+$/.test(s))continue
+   if(r&&!new RegExp('^'+TM).test(s)&&!/^\s*(?:まで|以降|から|に|納|締|〆|頃|ごろ|は|の(?!日報|作業|業務|報告|実績|分))/.test(s.replace(/^[【\[]\s*/,'').slice(r[0].length))){const q=day(r,now),rest=clean(s.replace(/^[【\[]\s*/,'').slice(r[0].length).replace(/^\s*[日月火水木金土]?曜日?(?=\s|$|[】\]])/,'').replace(/^\s*(?:[】\]]|の?(?:作業)?日報|の?作業報告|の?報告)+/,'').replace(/^\s*[:：,、]/,''));if(!DU.test(rest)&&!RG.test(rest)&&/予定|締切|締め切り|期限|納期|まで|訪問|来社|納品/.test(rest)&&!rest.split(/[\s、・]+/).some(isWho)){K('予定');continue}if(q.e){B('日付が'+q.e);t=null;continue}if(/^\s*[-~〜]\s*\d/.test(s.replace(/^[【\[]\s*/,'').slice(r[0].length))){B('日付が2つ在る');continue}t=q.t;pj='';plan=false;const rw=rest.replace(/^\s*[(]?(?:快晴|晴れ?|曇り?|くもり|小雨|雨|雪)(?:\s*(?:時々|のち|\/)\s*(?:晴れ?|曇り?|雨|雪))?[)]?(?=\s|$)/,'').trim();dn=who?q.t:null;if(!rw||/^(?:在宅(?:勤務)?|出張|直行|直帰|出社|リモート|テレワーク|通常勤務|出勤|日勤|夜勤)(?:\s*[(].*[)])?$/.test(rw))continue;s=rw;lead=true}
+   if((r=s.match(/^(?:名前|氏名|担当者?|報告者|記入者|作業者)\s*[:：]\s*(.+)$/))&&!DU.test(r[1])&&!RG.test(r[1])){who=nm(r[1]);names.add(who);pj='';plan=false;inl=false;dn=null;continue}
+   if(/^(?:所感|備考|連絡|課題|メモ|反省|共有|感想|振り返り|特記|気づき|相談)[^:：\s]{0,4}\s*[:：]/.test(s)){K('見出し');continue}
+   s=s.replace(/^(?:在宅勤務|在宅|リモート|テレワーク|出社|出張|直行|現地)\s+(?=\S+\s)/,'')
+   if(!DU.test(s)&&!RG.test(s)&&(r=[...s.matchAll(/(?:^|(?<=[。、!\s]))([^\s。、!]{1,16}\s[一-龠々ぁ-ん]{1,4}|[^\s。、!]{1,16})(?:です|でございます|と申します|より報告|からの報告)(?=[。、!\s]|$)/g)].map(z=>[z[1],z[1].split(/\s/).pop()].flatMap(y=>[y,y.replace(/^.*(?:の|は|社|部|課|店)(?=\S{1,6}(?:\s\S{1,4})?$)/,'')]).find(isWho)).find(Boolean))){who=nm(r);pj='';plan=false;inl=false;dn=null;continue}
+   const nd=s.match(/(\d+(?:\.\d+)?)\s*人日/),has=!!nd||DU.test(s)||RG.test(s)
+   if(!has&&(r=s.match(/^(\S.*?)\s*[\[(]?\s*(?:(?:午前|午後|AM|PM)\s*)?\d{1,2}:[0-5]\d\s*(?:AM|PM)?\s*[\])]?$/i))&&isWho(r[1])){who=nm(r[1]);pj='';plan=false;inl=false;dn=null;continue}
+   if(!has&&/\d{1,2}(?::\d\d|時)/.test(s)&&INOUT.test(clean(s.replace(new RegExp(TM,'g'),' ').replace(/[:：]/g,' ')))){K('出社と退社');continue}
+   if(!has&&(r=s.match(/^(.*\S)[\s:：]+(\d{1,2}):([0-5]\d)$/))){if(+r[2]>6){B('「'+r[2]+':'+r[3]+'」が、時刻か長さか分からない（'+(+r[2])+'時間'+(+r[3])+'分 と書く）');continue}clk.push(no);s=r[1]+' '+(+r[2]*60+ +r[3])+'分'}
+   else if(!has){
+    const b=s.match(/^[【\[<〈《](.+?)[】\]>〉》]$/)||s.match(/^(.{1,24}?)\s*[:：]$/),x=clean((b?b[1]:s).replace(/^(?:(?:名前|担当)\s*)?[:：\/]\s*/,'').replace(/の?日報$/,'').trim())
+    if(!x)continue
+    const xn=clean(x.replace(/(?:本日の|今日の)?(?:作業|業務|営業)?(?:日報|週報|報告書?)/g,' ').replace(/[【】\[\]()（）:：\/|｜]/g,' '));if(xn!==x&&xn.length<=16&&isWho(xn)){who=nm(xn);pj='';plan=false;inl=false;dn=null;continue}
+    if(/^(?:明日|翌日|次回|来週|翌週|今後|次の日|NEXT)?(?:以降)?の?(?:予定|作業|業務|タスク|内容|やること|やる事)?$/i.test(x)&&PLAN.test(x)||PLAN.test(x)&&b||b&&MEMO.test(x)||x.length<=8&&MEMO.test(x)){plan=PLAN.test(x)?true:'memo';pj='';if(!b)K('見出し');continue}
+    if(OFF.test(x)){const n=nm(x.replace(OFF,''));if(n&&isWho(n)||lead&&n)who=n;K('休み');continue}
+    if(/\d\s*[:時hH]|\d\s*[-~〜]\s*\d|時間|\d\.\d|[\s:：]\d+$/.test(s)&&!(lead&&/^\D{1,12}\d{1,2}$/.test(s)&&!/\s/.test(s))){B(/[\s:：]\d+(?:\.\d+)?$/.test(s)?'時間の単位が無い（2h・2時間 と書く）':'時間を読めない');continue}
+    if(/(?:半日|終日|一日|1日中|\d+(?:\.\d+)?日)$/.test(x)||/\s\d+m$/.test(x)){B('時間で書いていない（4h・30分 と書く）');continue}
+    if(TITLE.test(x)&&!isWho(x)){if(b||/本日|今日|実績/.test(x)){plan=false;pj=''}if(!b)K('見出し');continue}
+    if(isWho(x)&&x.length<=16){who=nm(x);pj='';plan=false;inl=false;dn=null;continue}
+    if(lead&&/^(?:晴れ?|曇り?|雨|雪|くもり|小雨|快晴)(?:時々|のち|\s|\/|$)/.test(x))continue
+    if(lead&&x.length<=16&&!CO.test(x)&&!PLAN.test(x)&&!/[はがをにでへも]$|[はをにへ](?:[^\s])/.test(x)){who=nm(x);if(!names.has(who))asN.add(who);names.add(who);inl=false;dn=null;continue}
+    if(plan&&!b){K('見出し');if(plan===true)pv=null;continue}
+    const nx=L[k+1]&&nk(L[k+1][0]),tn=nx&&(DU.test(nx)||RG.test(nx))
+    if((b||tn&&x.length<=20&&!/[。、!?]|[はがを]|\d[\/月]\d/.test(x))){pj=x;plan=false;asP.add(x);continue}
+    K('時間が無い');continue}
+   if(plan||PLAN.test(s)&&/^(?:明日|翌日|次回|来週|予定)/.test(s)){if(plan==='memo'&&!/[。!?]|[たすい]$/.test(s))B('所感や備考の下に在る（作業の時は、日付の行のすぐ下へ移す）');else K('予定・所感');continue}
+   const HU='(?:時間|分|h|hours?|min|半|人日|\\d:\\d\\d)',near=(a)=>new RegExp(a,'i').test(s)
+   if(near(HU+'\\s*[)]?\\s*[×xX*✕]\\s*\\d')||near('\\d\\s*[人名回件日]?\\s*[×xX*✕]\\s*\\d')||near('\\d+\\s*[人名](?![日月工前数])\\s*(?:で|x|各|とも)?\\s*[(]?\\d+(?:\\.\\d+)?\\s*(?:時間|分|h|min|:)')||near(HU+'\\s*[)]?\\s*[(/・]?\\s*(?:各)?\\d+\\s*[人名](?![日月工前数])')||near('(?:各自?|1人|ずつ)\\s*\\d+(?:\\.\\d+)?\\s*(?:時間|分|h)')){B('人数か回数が在る（掛けた後の、合計の時間で書く）');continue}
+   if(/\d\s*[-~〜ー]\s*\d+(?:\.\d+)?\s*(?:時間|分|h|min)/i.test(s)&&!RG.test(s)){B('時間に幅が在る（1つの時間で書く）');continue}
+   if(/\d,\d+\s*(?:時間|h)|(?:^|[^\d])\.\d+\s*(?:時間|h)/i.test(s)){B('小数の書き方を読めない（1.5h・0.5h と書く）');continue}
+   if(/(?:^|[^\d\s])?\s-\d+(?:\.\d+)?\s*(?:時間|分|h|min)/i.test(s)||/^\s*[・●■]?\s*-\d+(?:\.\d+)?\s*(?:時間|分|h|min)/i.test(nx(x0))){B('マイナスの時間が在る');continue}
+   if(/(?:時間|h)\s+\d{1,2}$/i.test(s)){B('時間の後ろの数を読めない（2時間30分 と書く）');continue}
+   // 1行に2つ以上：区切りごとに時間が在る時だけ分ける
+   let ps=[s];const pp=s.split(/[、,;；]\s*/).filter(v=>v.trim()),tt=p=>DU.test(p)||RG.test(p);if(pp.length>1&&pp.every(tt))ps=pp
+   // 時刻が2組以上で、名前が1つ：同じ案件
+   const gs=s.match(new RegExp(RG.source,'gi'));if(gs&&gs.length>1){let q=s;for(const g of gs)q=q.replace(g,'\u0002');const f=q.split('\u0002').map(v=>clean(v.replace(/^[\s、,\/・&と]+|[\s、,\/・&]+$/g,''))).filter(Boolean);if(f.length===1&&!DU.test(f[0]))ps=gs.map(g=>g+' '+f[0])}
+   let first=true,more=false,pi=0
+   for(const p of ps){let rest=p,raw='',min=null,a=null,b=null;const g=p.match(RG)
+    if(g){const q=range(g);if(!q){B('時刻を読めない');continue}a=q.a;b=q.b;min=b-a;rest=rest.replace(g[0],' ');if(q.over)notes.push(no+'行目は、次の日の'+hm(b-1440)+'までと読みました。')}
+    const isRest=rest.match(/[(]?\s*(?:うち)?(?:お?昼の?)?(?:休憩|昼休み|休み)\s*[:：]?\s*(.*?)\s*(?:[)]|$)/);if(g&&isRest&&DU.test(isRest[1])&&rest.replace(isRest[0],'').trim()){const q=dur(isRest[1].match(DU));min-=q;rest=rest.replace(isRest[0],' ');if(min<=0){B('休憩が作業より長い');continue}}
+    const n1=rest.match(/(\d+(?:\.\d+)?)\s*人日/),d=n1||rest.match(DU);if(d){const q=n1?Math.round(n1[1]*o.day):dur(d);if(q===null||!q){if(q===0)K('0時間');else B('時間を読めない');continue}raw=clean(rest.replace(d[0],' ').replace(/[()（）\[\]【】:：=＝]/g,' '));rest=rest.replace(d[0],'\u0003').replace(/(?:(?<=^|[\s(:：=])(?:(?:所要|作業|実働?|稼働|かかった)?(?:時間|工数)|所要|実績|実働|計|約|合わせて))?\s*[:：=]?\s*\u0003\s*(?:程度|ほど|くらい|ぐらい|前後|弱|強|位(?!置))?/,' ').replace(new RegExp('(?:午前|午後)?\\s*(?:'+TM+'\\s*(?:スタート|開始|から|より|[~〜-])|\\d{1,2}:[0-5]\\d)'),' ');if(min!==null&&Math.abs(q-min)>1){B('時刻から数えると'+hh(min)+'時間で、書いた時間と違う');continue}min=min??q}
+    if(DU.test(rest)||RG.test(rest)||/人日/.test(rest)){B('1行に時間が2つ在る');continue}if(min>1440){B('24時間より長い');continue}
+    let lab=rest.replace(/[(（\[［]\s*[)）\]］]/g,' '),q=clean(lab.replace(/[()（）\[\]【】:：=＝]/g,' '));if(SUM.test(q)||SUM.test(raw)||/^(?:合計|小計|総計|計)(?:\s|$)/.test(q)){K('合計の行');continue}if(/^(?:残業|早出|定時)(?:時間)?$/.test(q)){K('残業の行');continue}if(REST.test(q)&&!/休憩室/.test(q)){K('休憩');continue}
+    // 行の頭に、人の名前
+    if(first){const c=clean(lab).replace(/^[:：,、\s]+/,'');let m=c.match(/^[【\[]?([^\s:：,、\/|｜】\]]+)[】\]]?[\s:：,、\/|｜]+(.+)$/);
+     // 「高橋 一郎 A社…」：名が続く時
+     const f=[...names].filter(x=>/\s/.test(x)&&c.startsWith(x+' '))[0],y=c.match(/^(\S+\s([一-龠々ぁ-ん]{0,2}[郎子美太介輔助也香奈樹恵代江之哉斗翔菜穂佳雄夫男]))\s+(\S.*)$/);if(f)m=[c,f,c.slice(f.length+1)];else if(m&&y&&isWho(m[1])&&isWho(y[1]))m=[c,y[1],y[3]];else if(m&&isWho(m[1])){const h=c.match(/^(\S+\s([一-龠々ぁ-んァ-ヶー]{1,4}))\s+(\S+.*)$/);if(h&&!CO.test(h[2])&&FIRM.test(h[3].split(/[\s:：\/]/)[0]))m=[c,h[1],h[3]]}
+     const pr=c.match(/^([^\s()]+)\s*\([^)]*\)\s*[:：]?\s*(\S.*)$/);if(pr&&isWho(pr[1]))m=[c,pr[1],pr[2]];if(m&&isWho(m[1])){who=nm(m[1]);inl=true;dn=null;lab=m[2];q=clean(lab.replace(/[()（）\[\]【】:：=＝]/g,' '));pj=''}else if(isWho(q)){who=nm(q);B('案件の名前が無い（「'+q+'」は人の名前と読みました）');continue}else if(inl&&who)car.push(no+'行目（'+who+'）')}
+    first=false
+    if(/^\S*?(?:社|店|様|邸)\s*[\/／、,・&と]\s*\S*?(?:社|店|様|邸)(?=$|[\s:：\/])/.test(clean(lab))){B('案件が2つ在る（案件ごとに行を分ける）');continue}
+    if(pj&&q){const c1=split(lab)[0];if(c1!==pj&&(/(?:店|邸|工業|工務店)$|株式会社|有限会社|\(株\)|\(有\)|(?<![本支自当弊各他御貴会])社(?![内員長会外]|$)|(?<![本支自当弊各他御貴会])社$/.test(c1)&&!/^(?:本|支|各|会)店$/.test(c1)||asP.has(c1)||rows.some(z=>z.proj===c1&&z.proj!==pj&&!z.sub))){pj='';oth.push(c1)}}
+    const kn=c=>FIRM.test(c)||rows.some(z=>z.proj===c)
+    if(ps===pp&&!pj&&q){const [c1,c2]=split(lab);if(pi++===0)more=(!!c2||FIRM.test(c1))&&c1;else if(more&&!kn(c1)&&c1!==more){B('「'+c1+'」が案件か作業か分からない（行を分けて、案件の名前から書く）');continue}}
+    if(!q&&!pj){B('案件の名前が無い');continue}if(dn!==null){dc.push(md(dn)+'（'+who+'）');dn=null}if(pj)add(no,p,t,who,pj,q?clean(lab.replace(/^[\s:：、,|｜\/／=＝]+|[\s:：、,|｜\/／=＝]+$/g,'')):'',min,a,b);else{const [pp1,wk]=split(lab);add(no,p,t,who,pp1,wk,min,a,b)}}
+  }
+  watch();if(asN.size)notes.push('「'+[...asN].slice(0,5).join('」「')+'」は、人の名前と読みました。')
+  if(asP.size)notes.push('「'+[...asP].slice(0,5).join('」「')+'」は、案件の見出しと読みました。人の時は、「人の名前」に入れてください。')
+  if(car.length)notes.push('名前が無いので、上の行と同じ人と読んだ行：'+car.slice(0,5).join('・')+(car.length>5?' ほか'+(car.length-5)+'行':'')+'。違う時は、「人の名前」に入れてください。')
+  if(dc.length&&new Set(rows.map(z=>z.who)).size>1)notes.push('日付の行に名前が無いので、上と同じ人と読んだ日：'+dc.slice(0,6).join('・')+(dc.length>6?' ほか'+(dc.length-6)+'日':'')+'。違う時は、「12/1 佐藤」のように名前を入れてください。')
+  if(ppl.length)notes.push('人の名前が在るのに、使わなかった行：'+ppl.slice(0,5).join('・')+(ppl.length>5?' ほか'+(ppl.length-5)+'行':'')+'。人が変わる所なら、「12/1 佐藤」の形に直してください。')
+  if(oth.length)notes.push('見出しの下に在る「'+[...new Set(oth)].slice(0,5).join('」「')+'」は、別の案件と読みました。')
+  if(clk.length)notes.push(clk.slice(0,5).join('・')+(clk.length>5?'ほか':'')+'行目の「1:30」の形は、長さ（1時間30分）と読みました。')
+ }
+ // 名前をそろえる
+ const al=new Map();for(const l of (o.alias||'').split('\n').filter(x=>x.trim())){const p=nk(l).split(/\s*(?:→|->|=>|＝|=)\s*/).map(clean);if(p.length!==2||!p[0]||!p[1])fail('名前をそろえる「'+l.trim().slice(0,24)+'」を読めません。「エー社→A社」のように書いてください。');for(const a of p[0].split(/[、,]/))al.set(a.trim(),p[1])}
+ for(const r of rows){for(const k of ['who','proj','work'])r[k]=r[k][0]==='（'&&/^（(?:名前|案件)なし）$/.test(r[k])?r[k]:nk(r[k]).trim();r.proj=al.get(r.proj)||r.proj;r.who=al.get(r.who)||r.who}
+ return {rows,bad,skip,notes:[...new Set(notes)]}
+}
+const mon=t=>t-((D(t).w+6)%7)*DAY,KEY={who:r=>r.who,work:r=>r.work||'（作業なし）',day:r=>r.t===null?'日付なし':D(r.t).y+'/'+D(r.t).m+'/'+D(r.t).d,week:r=>r.t===null?'日付なし':D(mon(r.t)).m+'/'+D(mon(r.t)).d+'の週',month:r=>r.t===null?'日付なし':D(r.t).y+'年'+D(r.t).m+'月'}
+function total(R,o){
+ const rows=R.rows,ax=o.axis,f=KEY[ax],S=new Map(),P=new Map(),C=new Map(),X=new Map();let all=0
+ for(const r of rows){const p=r.proj,c=f(r);r.col=c;P.set(p,(P.get(p)||0)+r.min);C.set(c,(C.get(c)||0)+r.min);const k=p+'\u0001'+c;S.set(k,(S.get(k)||0)+r.min);X.set(c,Math.min(X.get(c)??1/0,r.t??1/0));all+=r.min}
+ const nn=(a,b)=>a[0].localeCompare(b[0],'ja',{numeric:true}),ps=[...P].sort((a,b)=>b[1]-a[1]||nn(a,b)).map(x=>x[0]),cs=[...C].sort((a,b)=>/day|week|month/.test(ax)?X.get(a[0])-X.get(b[0]):b[1]-a[1]||nn(a,b)).map(x=>x[0])
+ const plan=new Map(),miss=[];for(const l of (o.plan||'').split('\n').filter(x=>x.trim())){const s=nk(l).trim(),d=s.match(DU),nd=s.match(/(\d+(?:\.\d+)?)\s*人日/),v=nd?Math.round(nd[1]*o.day):d?dur(d):null;if(!v)fail('見積もりの「'+l.trim().slice(0,24)+'」を読めません。「A社｜20時間」のように書いてください。');const n=clean(s.replace((nd||d)[0],' ').replace(/[|｜:：,、\t]+/g,' '));if(plan.has(n))fail('見積もりに「'+n+'」が2つ在ります。');plan.set(n,v);if(!P.has(n))miss.push(n)}
+ // 確かめる事
+ const warn=[],by=new Map();for(const r of rows){if(r.t===null)continue;const k=r.who+'\u0001'+r.t;by.set(k,[...(by.get(k)||[]),r])}
+ const lap=[],long=[],dup=[];for(const [k,v] of by){const w=v[0].who+' '+md(v[0].t),z=v.filter(r=>r.a!==null).sort((a,b)=>a.a-b.a);for(let i=1;i<z.length;i++)if(z[i].a<Math.max(...z.slice(0,i).map(q=>q.b))){lap.push(w+' '+hm(z[i].a));break}const s=v.reduce((a,r)=>a+r.min,0);if(s>720)long.push(w+' '+hh(s)+'時間');const seen=new Set();for(const r of v){const q=[r.proj,r.work,r.min,r.a].join('\u0001');if(seen.has(q)){dup.push(w+' '+r.proj);break}seen.add(q)}}
+ const base=s=>s.replace(/株式会社|有限会社|\(株\)|\(有\)|\s|様$|さん$/g,'').toLowerCase(),nb=new Map(),like=[];for(const p of ps){const b=base(p);if(nb.has(b))like.push(nb.get(b)+'／'+p);else nb.set(b,p)}
+ const ws=[...new Set(rows.map(r=>r.who))];for(const a of ws)for(const b of ws)if(a!==b&&b.replace(/\s/g,'').startsWith(a.replace(/\s/g,''))&&(b.length>a.length||a<b))like.push(a+'／'+b)
+ const ts=rows.map(r=>r.t).filter(t=>t!==null)
+ return {rows,ps,cs,P,C,S,all,ax,plan,miss,lap,long,dup,like,noDate:rows.filter(r=>r.t===null).length,from:ts.length?Math.min(...ts):null,to:ts.length?Math.max(...ts):null,day:o.day,get:(p,c)=>S.get(p+'\u0001'+c)||0,over:[...plan].filter(([n,v])=>P.has(n)&&P.get(n)>v).map(([n,v])=>[n,P.get(n)-v]),whos:new Set(rows.map(r=>r.who)).size}
+}
+const tm=(m,u)=>u==='hm'?hm(m):hh(m),pct=(a,b)=>Math.round(a/b*100)
+function heads(r){return [...r.cs]}
+function matrix(r,cs,last,scr){const pl=r.plan.size&&last,u=r.unit;return '<table'+(scr?' id="mx"':'')+'><thead><tr><th scope="col">案件</th>'+(scr?'<th scope="col">合計</th>':'')+cs.map(c=>'<th scope="col">'+X(c)+'</th>').join('')+(last&&!scr?'<th scope="col">合計</th><th scope="col">人日</th>':'')+(pl?'<th scope="col">見積もり</th><th scope="col">残り</th>':'')+'</tr></thead><tbody>'+r.ps.map(p=>{const v=r.plan.get(p),d=v===undefined?null:v-r.P.get(p);return '<tr><th scope="row">'+X(p)+'</th>'+(scr?'<td><b>'+tm(r.P.get(p),u)+'</b></td>':'')+cs.map(c=>'<td>'+(r.get(p,c)?tm(r.get(p,c),u):'')+'</td>').join('')+(last&&!scr?'<td><b>'+tm(r.P.get(p),u)+'</b></td><td>'+r2(r.P.get(p)/r.day)+'</td>':'')+(pl?'<td>'+(v===undefined?'':tm(v,u))+'</td><td'+(d<0?' class="ov"':'')+'>'+(d===null?'':d<0?'超過 '+tm(-d,u):tm(d,u))+'</td>':'')+'</tr>'}).join('')+'<tr class="sum"><th scope="row">合計</th>'+(scr?'<td><b>'+tm(r.all,u)+'</b></td>':'')+cs.map(c=>'<td>'+tm(r.C.get(c),u)+'</td>').join('')+(last&&!scr?'<td><b>'+tm(r.all,u)+'</b></td><td>'+r2(r.all/r.day)+'</td>':'')+(pl?'<td></td><td></td>':'')+'</tr></tbody></table>'}
+const span=r=>r.from===null?'':md(r.from)+'〜'+md(r.to)
+function sheet(r){let h='';for(let i=0;i<r.cs.length;i+=6)h+=matrix(r,r.cs.slice(i,i+6),i+6>=r.cs.length,false);return '<article class="sheet"><b><span>'+(r.demo?'見本　':'')+'工数の集計</span><span>'+span(r)+'</span></b><p class="l">合計 '+hh(r.all)+'時間（'+r2(r.all/r.day)+'人日・1日'+hh(r.day)+'時間で計算）</p>'+h+(r.left?'<p>読めなかった'+r.left+'行は、入っていません。</p>':'')+'</article>'}
+function tsv(r){const e=v=>/^[=+\-@]/.test(v)?"'"+v:v;return ['案件',...r.cs,'合計'].map(e).join('\t')+'\n'+r.ps.map(p=>[e(p),...r.cs.map(c=>r.get(p,c)?tm(r.get(p,c),r.unit):''),tm(r.P.get(p),r.unit)].join('\t')).join('\n')+'\n'+['合計',...r.cs.map(c=>tm(r.C.get(c),r.unit)),tm(r.all,r.unit)].join('\t')}
+function book(r){
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',RL='http://schemas.openxmlformats.org/officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ const T=(a,v,s)=>v===''||v==null?'<c r="'+a+'" s="'+s+'"/>':'<c r="'+a+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>',N=(a,v,s,f)=>'<c r="'+a+'" s="'+s+'">'+(f?'<f>'+X(f)+'</f>':'')+'<v>'+v+'</v></c>',row=(n,h,c)=>'<row r="'+n+'" ht="'+h+'" customHeight="1">'+c.join('')+'</row>'
+ const xd=t=>t/864e5+25569,CN=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s},two=true,q=r.rows,F=4,Z=F+q.length-1+300,col={who:'B',work:'D'}[r.ax]||'G'
+ const wrap=(w,rows,merge,pane)=>H+'<worksheet '+NS+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane'+(pane?' xSplit="1"':'')+' ySplit="3" topLeftCell="'+(pane?'B4':'A4')+'" activePane="'+(pane?'bottomRight':'bottomLeft')+'" state="frozen"/></sheetView></sheetViews><cols>'+w.map((v,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+v+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.join('')+'</sheetData><mergeCells count="1"><mergeCell ref="'+merge+'"/></mergeCells><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'
+ const n=r.cs.length,pl=r.plan.size>0,HD=['案件',...r.cs,'合計','人日',...(pl?['見積もり','残り']:[])],W=HD.length,L=CN(W-1),tot=CN(n+1),RG=c=>"明細!$"+c+'$'+F+':$'+c+'$'+Z
+ const ra=[row(1,30,[T('A1','工数の集計（時間）　'+span(r)+'　1人日＝'+hh(r.day)+'時間',1),...HD.slice(1).map((_,i)=>T(CN(i+1)+1,'',1))]),row(3,34,HD.map((v,i)=>T(CN(i)+3,v,2)))]
+ r.ps.forEach((p,i)=>{const k=4+i,v=r.plan.get(p);ra.push(row(k,Math.max(22,Math.ceil([...p].length/15)*17+6),[T('A'+k,p,6),...r.cs.map((c,j)=>N(CN(j+1)+k,r.get(p,c)/60,8,'SUMPRODUCT(EXACT('+RG('C')+',$A'+k+')*EXACT('+RG(col)+','+CN(j+1)+'$3)*'+RG('E')+')')),N(tot+k,r.P.get(p)/60,9,'SUM(B'+k+':'+CN(n)+k+')'),N(CN(n+2)+k,r.P.get(p)/r.day,8,tot+k+'/'+r.day/60),...(pl?v===undefined?[T(CN(n+3)+k,'',6),T(CN(n+4)+k,'',6)]:[N(CN(n+3)+k,v/60,5),N(CN(n+4)+k,(v-r.P.get(p))/60,11,CN(n+3)+k+'-'+tot+k)]:[])]))})
+ const e=4+r.ps.length;ra.push(row(e,24,[T('A'+e,'合計',2),...r.cs.map((c,j)=>N(CN(j+1)+e,r.C.get(c)/60,9,'SUM('+CN(j+1)+'4:'+CN(j+1)+(e-1)+')')),N(tot+e,r.all/60,9,'SUM('+tot+'4:'+tot+(e-1)+')'),N(CN(n+2)+e,r.all/r.day,9,tot+e+'/'+r.day/60),...(pl?[T(CN(n+3)+e,'',6),T(CN(n+4)+e,'',6)]:[])]))
+ const A=wrap([24,...r.cs.map(c=>Math.min(24,Math.max(11,[...c].length*1.9+2))),11,9,...(pl?[11,11]:[])],ra,'A1:'+L+1,true)
+ const rb=[row(1,30,[T('A1','明細（黄色の時間を直すと、集計も変わります）',1),...'BCDEFG'.split('').map(c=>T(c+1,'',1))]),row(3,24,['日付','人','案件','作業','時間','貼った文','集計の列'].map((v,i)=>T('ABCDEFG'[i]+3,v,2)))]
+ q.forEach((x,i)=>{const k=F+i;rb.push(row(k,Math.max(22,Math.ceil([...x.line].length/27)*17+6,Math.ceil([...x.work].length/14)*17+6,Math.ceil([...x.proj].length/11)*17+6),[x.t===null?T('A'+k,'',6):N('A'+k,xd(x.t),10),T('B'+k,x.who,6),T('C'+k,x.proj,6),T('D'+k,r.ax==='work'?x.col:x.work,6),N('E'+k,x.min/60,5),T('F'+k,x.line.replace(/\t/g,' '),6),T('G'+k,x.col,6)]))})
+ const B=wrap([13,14,22,28,10,50,14],rb,'A1:G1',false)
+ const Fo=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="2"/></font>',fi=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>',xf=(nf,f,p,b,h,wr)=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+p+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="center"'+(wr?' wrapText="1"':'')+'/></xf>',bl='<color rgb="FFB9C6D4"/>'
+ const styles=H+'<styleSheet '+NS+'><numFmts count="4"><numFmt numFmtId="164" formatCode="h:mm"/><numFmt numFmtId="165" formatCode="0.0#;-0.0#;&quot;&quot;"/><numFmt numFmtId="166" formatCode="yyyy/m/d"/><numFmt numFmtId="167" formatCode="0.0#;-0.0#;0"/></numFmts><fonts count="4">'+Fo(11,'FF172A42')+Fo(16,'FFFFFFFF',1)+Fo(11,'FF172A42',1)+Fo(10,'FF475C74')+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fi('FF16385E')+fi('FFE8EFF9')+fi('FFFFF2BF')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin">'+bl+'</left><right style="thin">'+bl+'</right><top style="thin">'+bl+'</top><bottom style="thin">'+bl+'</bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="12">'+xf(0,0,0,0,'left')+xf(0,1,2,0,'left')+xf(0,2,3,1,'center',1)+xf(164,2,0,1,'center')+xf(164,2,4,1,'center')+xf(165,0,4,1,'center')+xf(0,0,0,1,'left',1)+xf(0,3,0,0,'left')+xf(165,0,0,1,'center')+xf(165,2,3,1,'center')+xf(166,0,0,1,'center')+xf(167,0,0,1,'center')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ return zip([
+ ['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+CT+'worksheet+xml"/>'+(two?'<Override PartName="/xl/worksheets/sheet2.xml" ContentType="'+CT+'worksheet+xml"/>':'')+'</Types>'],
+ ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+'<workbook '+NS+' xmlns:r="'+RL+'"><sheets><sheet name="集計" sheetId="1" r:id="rId1"/>'+(two?'<sheet name="明細" sheetId="2" r:id="rId3"/>':'')+'</sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'集計\'!$3:$3</definedName>'+(two?'<definedName name="_xlnm.Print_Titles" localSheetId="1">\'明細\'!$3:$3</definedName>':'')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+ ['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+RL+'/styles" Target="styles.xml"/>'+(two?'<Relationship Id="rId3" Type="'+RL+'/worksheet" Target="worksheets/sheet2.xml"/>':'')+'</Relationships>'],
+ ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',A],...(two?[['xl/worksheets/sheet2.xml',B]]:[])])
+}
+// 画面
+const $=id=>document.getElementById(id);let cur=null,demo=true,tid=0
+$('list').value='2026/12/1 佐藤\n9:00-10:30 A社 資料作成\n10:30-12:00 B工業 見積もり\n12:00-13:00 休憩\n13:00-16:00 A社 打ち合わせ\n16:00-17:30 社内 会議\n\n2026/12/1 中村\nA社：サイトの修正 5h\n社内：会議 90分\n\n2026/12/2 佐藤\nA社 資料の直し 2.5時間\nB工業 現場の確認 4時間\n\n2026/12/8 中村\nA社：サイトの修正 6h\nB工業：図面の確認 1時間半'
+$('plan').value='A社｜16時間\nB工業｜20時間'
+function draw(){
+ let e='',R=null;cur=null;const d=new Date(),day=+$('day').value
+ try{R=read($('list').value,{now:at(d.getFullYear(),d.getMonth()+1,d.getDate()),day,alias:$('alias').value,names:$('names').value});if(!R.rows.length)fail(R.bad.length?'読めた行が在りません。下の「読めなかった行」を見てください。':'日報を貼ると、案件ごとの時間が出ます。')
+  cur=total(R,{axis:$('axis').value,plan:$('plan').value,day});cur.unit=$('unit').value;cur.demo=demo;cur.left=R.bad.length}catch(x){e=x.message}
+ const B=R?R.bad:[];$('bad').hidden=!B.length;$('badn').textContent=B.length;$('badl').innerHTML=B.slice(0,30).map(([n,l,m])=>'<li><b>'+n+'行目</b> '+X(l.slice(0,60))+'<small>'+X(m)+'</small></li>').join('')+(B.length>30?'<li>ほか'+(B.length-30)+'行</li>':'')
+ const stop=B.length&&!$('go').checked;$('err').textContent=e;for(const id of ['print','xlsx','copy'])$(id).disabled=!cur||stop
+ if(!cur){$('big').textContent='―';$('sub').textContent=e;$('st').textContent=e;$('note').hidden=true;$('mat').innerHTML=$('rows').innerHTML='';$('rn').textContent='0';return}
+ const r=cur;$('big').innerHTML='<b>'+tm(r.all,r.unit)+'</b>'+(r.unit==='hm'?'':'時間');$('sub').textContent=(demo?'見本の日報で、':'')+r.ps.length+'つの案件・'+r.whos+'人・'+r.rows.length+'行。'+(r.over.length?'見積もりを超えた案件：'+r.over.map(([n,v])=>n+'（'+tm(v,r.unit)+(r.unit==='hm'?'':'時間')+'）').join('、'):'');$('sub').className=r.over.length?'ng':''
+ $('st').innerHTML=(demo?'見本の合計 ':'合計 ')+hh(r.all)+'時間（'+r2(r.all/r.day)+'人日）'+(r.from===null?'':'<br>'+span(r))+(B.length?'<br>読めなかった'+B.length+'行は、入っていません。':'')
+ const n=[...R.notes],few=(t,a)=>a.length&&n.push(t+a.slice(0,5).join('、')+(a.length>5?' ほか'+(a.length-5)+'件':''))
+ few('同じ人の時刻が重なる所：',r.lap);few('1日に12時間を超える所：',r.long);few('同じ内容が2回在る所：',r.dup);few('よく似た名前：',r.like);few('見積もりに在って、日報に無い案件：',r.miss);if(r.noDate)n.push('日付の無い行が'+r.noDate+'行在ります。');if(r.rows.some(x=>x.who==='（名前なし）'))n.push('名前の無い行が在ります。「佐藤：」か「12/1 佐藤」の行を、その前に入れてください。')
+ const sk=R.skip.filter(x=>!/休憩|見出し/.test(x[2]));const rs=R.skip.filter(x=>x[2]==='休憩').length;if(rs)n.push('休憩の'+rs+'行は、数えていません。');few('使わなかった行：',sk.map(([k,l,m])=>k+'行目「'+l.slice(0,14)+'」（'+m+'）'))
+ $('note').innerHTML=n.map(X).join('<br>');$('note').hidden=!n.length;$('mat').innerHTML=matrix(r,r.cs,true,true)
+ $('rn').textContent=r.rows.length;$('rows').innerHTML=r.rows.slice(0,200).map(x=>'<tr><td>'+(x.t===null?'':md(x.t))+'</td><td>'+X(x.who)+'</td><td>'+X(x.proj)+(x.work?'<small>'+X(x.work)+'</small>':'')+'</td><td>'+tm(x.min,r.unit)+'</td></tr>').join('')+(r.rows.length>200?'<tr><td colspan="4">ほか'+(r.rows.length-200)+'行（エクセルの「明細」には全部入ります）</td></tr>':'')
+}
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+for(const z of ['calc','edit','opt'])$(z).addEventListener('input',e=>{if(e.target.id==='list'){if(demo){demo=false;if($('plan').value==='A社｜16時間\nB工業｜20時間')$('plan').value=''}$('go').checked=false}start();clearTimeout(tid);tid=setTimeout(draw,0)})
+$('go').addEventListener('input',draw)
+function prepare(){$('paper').innerHTML=cur?sheet(cur):''}
+addEventListener('beforeprint',prepare)
+$('print').onclick=()=>{prepare();out();print()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(tsv(cur));$('msg').textContent='表をコピーしました。エクセルに貼れます。'}catch{$('msg').textContent='コピーできませんでした。エクセルで保存してお使いください。'}out()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur));a.href=u;a.download=(demo?'見本_':'')+'工数の集計.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。「明細」の時間を直すと、「集計」も変わります。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
