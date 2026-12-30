@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>年末年始の自動返信で約束しすぎないための例文2つ｜CHIERO</title>
+<meta name="description" content="営業再開日と返信開始日を区別する1問と、店舗や小さな会社のメールに使える自動返信の例文2つ。日付を選んでコピーできます。無料、登録不要。">
+<link rel="canonical" href="https://chiero.jp/ai-employer/reply-date/">
+<meta property="og:title" content="「1月5日に返信します」と書いて大丈夫？ 年末年始の自動返信の例文2つ">
+<meta property="og:type" content="article"><meta property="og:url" content="https://chiero.jp/ai-employer/reply-date/">
+<meta property="og:image" content="https://chiero.jp/assets/flow/share-ja-b9735d5d47dc.png">
+<link rel="icon" href="/assets/renewal/favicon.svg">
+<script defer src="/assets/ga.js"></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&amp;family=Outfit:wght@700&amp;display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17191b;font:500 17px/1.85 'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;overflow-wrap:anywhere;font-feature-settings:"palt" 1}
+header,main,footer{width:min(92%,730px);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;padding:14px 0;border-bottom:1px solid #ddd}header a{font:bold 20px Outfit;letter-spacing:.04em;text-decoration:none}header a:before{content:'';display:inline-block;background:#c82029;width:12px;height:12px;margin-right:6px;border-radius:50%}
+article{padding:clamp(23px,4vw,48px) 0}a{color:inherit;text-underline-offset:.23em}h1,h2{font-weight:900;line-height:1.42;margin:0 0 .6em;letter-spacing:-.035em}h1{font-size:clamp(28px,7.8vw,54px)}h2{font-size:clamp(22px,5.4vw,29px)}em{font-style:normal;color:#ac151e}span{display:inline-block}p{margin:.7em 0;text-wrap:pretty}.tag{font-size:15px;font-weight:700;color:#aa1821;margin:0 0 10px}.sub{font-size:15px;color:#484e54}section{margin-top:36px}section:first-of-type{margin-top:22px}
+.question{background:#f6f4ef;padding:clamp(15px,4vw,30px);border-radius:14px}button,input,textarea{font:inherit;color:inherit;max-width:100%}button,.go{display:block;text-align:center;border:0;border-radius:9px;cursor:pointer;background:#b21824;color:white;font-weight:700;padding:13px 16px;text-decoration:none;line-height:1.55;width:100%;margin:10px 0}button:hover,.go:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible{outline:3px solid #2461b1;outline-offset:3px}
+.question button{background:white;color:#17191b;border:1px solid #a29e97;text-align:left;display:flex;align-items:center;gap:12px}.question button b{color:#a01520}.question button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #17191b}#why:empty,#status:empty{margin:0}#why{border-left:4px solid #b21824;padding-left:13px}
+label{display:block;font-weight:bold;margin:14px 0 4px}input[type=date],textarea{background:white;border:1px solid #82868b;border-radius:7px;padding:10px;width:100%;line-height:1.6}textarea{resize:vertical}input[type=checkbox]{width:21px;height:21px;vertical-align:-4px;margin:0 7px 0 0;accent-color:#ae1520}
+aside{padding:14px 20px;border-left:4px solid #b21824;background:#fff6f5;margin:16px 0}
+footer{border-top:1px solid #ddd;border-bottom:0;padding:25px 0 42px}footer a{padding:9px 0}.more{padding:24px 0 4px;border-top:2px solid #222}button:disabled{background:#56595e;cursor:default}
+</style></head>
+<body><header><a href="/">CHIERO</a><span>AIと仕事の進め方</span></header>
+<main><article>
+<p class="tag">お店のメール担当の方へ　／　練習問題</p>
+<h1>年末年始の自動返信で<br><em>「1月5日に返信」</em>と<br>書いて大丈夫？</h1>
+<p>5日に店を開けても、その日のうちに全員に返信できるとは限りません。決まっていることに合わせて、下の例文を使い分けてください。</p>
+<p class="sub">例文は2つ。無料でコピーできます。<span>登録は不要です。</span></p>
+<section class="question">
+<h2>営業再開は1月5日。<br>返信を始める日は未定です。</h2>
+<p>お客様に送れるのはどちらでしょう？</p>
+<button id="a" aria-pressed="false"><b>A</b>1月5日から順に返信いたします。</button>
+<button id="b" aria-pressed="false"><b>B</b>1月5日から営業を再開いたします。</button>
+<p id="why" role="status"></p>
+<noscript>答えはBです。Aは5日から返信を始められる場合に使います。日付の変更とコピーにはJavaScriptを有効にしてください。</noscript>
+</section>
+<section><h2><span>自分のお店の予定で</span><span>例文を作る</span></h2>
+<p>1月5日は記入例です。お店の営業再開日に変えてください。返信を始める日も決まっていれば、チェックを入れて日付を選んでください。</p>
+<p class="sub">日付はこの画面だけで使います。<span>顧客情報は不要です。</span></p>
+<label for="open">営業再開日</label><input id="open" type="date" required>
+<label><input id="known" type="checkbox">返信を始める日も決まっている</label>
+<div id="extra" hidden><label for="start">返信開始日</label><input id="start" type="date"></div>
+<label for="out" id="kind">例文1　営業再開日だけを伝える</label>
+<textarea id="out" rows="7" readonly>お問い合わせありがとうございます。
+ただいま年末年始の休業中です。1月5日から営業を再開いたします。</textarea>
+<button id="copy" disabled>例文をコピーする</button><p id="status" role="status"></p>
+<p class="sub">送信前に日付と休業期間をご確認ください。急ぎの連絡を受け付けるお店は、対応できる窓口と<span>時間も添えてください。</span></p>
+</section>
+<section><h2><span>AIに下書きを頼むときの</span><span>ひと言</span></h2>
+<aside>返信を始める日と、全員に返信し終える日を分けて、決まっていない期限は書かないでください。</aside>
+<p>たとえば、営業再開が5日、メールの対応は6日からなら、「1月5日から営業を再開いたします。お問い合わせには1月6日から順に返信いたします」と書けます。</p>
+<a id="lesson" href="/ai-employer/7/6.html">予約の「希望日」と「確定日」も<span>見分ける →</span></a></section>
+<section class="more"><h2><span>下書きをAIに任せたら、</span><span>誰が送る？</span></h2>
+<p>AIと人の分担、最初の1週間の進め方、導入代行の料金をPDF「AI社員 導入の1枚」<span>にまとめました。</span></p>
+<p>公式LINEで「<strong>導入資料</strong>」の4文字だけを送ると受け取れます。送信は<span>ご自身で行ってください。</span></p>
+<a id="gift" class="go" href="https://line.me/R/oaMessage/%40980wypbo/?%E5%B0%8E%E5%85%A5%E8%B3%87%E6%96%99">LINEで「導入資料」と入力する ↗</a>
+<p class="sub">届かない場合は<a id="pdf" href="/skills/shiryo/ai-shain-dounyu-1mai.pdf">PDFを直接開けます</a>。</p></section>
+</article></main>
+<footer><a href="/">株式会社CHIERO</a><a href="/privacy/">プライバシーポリシー</a><a href="/tokushoho/">特定商取引法に基づく表記</a></footer>
+<script>
+const el=id=>document.getElementById(id), sent=new Set()
+function track(k){
+ if(!window.__chieroGA||sent.has(k))return
+ sent.add(k)
+ function send(){window.dataLayer.push(arguments)}
+ send('event','rd_'+k,{page_path:'/ai-employer/reply-date/'})
+}
+for(const key of ['a','b'])el(key).onclick=()=>{
+ el('a').setAttribute('aria-pressed',key==='a')
+ el('b').setAttribute('aria-pressed',key==='b')
+ el('why').textContent=(key==='b'?'正解はBです。':'Aだと、5日からメールも返すと伝わります。')+' いま決まっているのは営業再開日だけです。返信開始日が決まったら、Aのように書けます。'
+ track('answer')
+}
+const today=new Date()
+el('open').value=(today.getFullYear()+(today.getMonth()>0||today.getDate()>5?1:0))+'-01-05'
+const fmt=id=>{const d=el(id).value.split('-');return (el('known').checked&&el('start').value.slice(0,4)!==el('open').value.slice(0,4)?d[0]+'年':'')+Number(d[1])+'月'+Number(d[2])+'日'}
+function update(){
+ const known=el('known').checked
+ el('extra').hidden=!known
+ el('kind').textContent=known?'例文2　返信を始める日も伝える':'例文1　営業再開日だけを伝える'
+ el('status').textContent=''
+ const ok=!!el('open').value&&(!known||!!el('start').value)
+ el('copy').disabled=!ok
+ el('out').value=ok?'お問い合わせありがとうございます。\nただいま年末年始の休業中です。'+fmt('open')+'から営業を再開いたします。'+(known?'\nお問い合わせには'+fmt('start')+'から順に返信いたします。':''):''
+ if(!ok)el('status').textContent='日付を選んでください。'
+}
+for(const k of ['open','known','start'])el(k).oninput=()=>{update();track('change')}
+update()
+el('copy').onclick=async()=>{
+ const text=el('out').value
+ if(!text)return
+ try{await navigator.clipboard.writeText(text);if(el('out').value===text)el('status').textContent='コピーしました。';track('copy')}
+ catch{el('out').focus();el('out').select();el('status').textContent='例文を選択しました。端末のコピー機能をお使いください。'}
+}
+for(const k of ['lesson','gift','pdf'])el(k).onclick=()=>track(k)
+</script>
+</body></html>
