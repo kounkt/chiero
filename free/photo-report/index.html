@@ -425,9 +425,9 @@ function workbook({title,blocks,groups}){
  put('xl/_rels/workbook.xml.rels',rels([['worksheet','worksheets/sheet1.xml'],['styles','styles.xml']]))
  put('xl/workbook.xml',`<workbook xmlns="${main}" xmlns:r="${doc}"><sheets><sheet name="報告書" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">'報告書'!$1:$1,'報告書'!$A:$A</definedName></definedNames></workbook>`)
  put('xl/styles.xml',`<styleSheet xmlns="${main}"><fonts count="2"><font><sz val="14"/><name val="Yu Gothic"/></font><font><b/><sz val="15"/><color rgb="FFFFFFFF"/><name val="Yu Gothic"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF16385E"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2">${[0,1].map(k=>`<xf numFmtId="0" fontId="${k}" fillId="${2*k}" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`).join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`)
- let data='',anchors='',links=[],r=0,breaks=[]
+ let data='',anchors='',links=[],r=0,breaks=[],top=0
  function row(values,h,style=0){
- r++;data+=`<row r="${r}" ht="${h}" customHeight="1">${values.map((v,j)=>`<c r="${'AB'[j]}${r}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`).join('')}</row>`
+ r++;top+=h;data+=`<row r="${r}" ht="${h}" customHeight="1">${values.map((v,j)=>`<c r="${'AB'[j]}${r}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`).join('')}</row>`
  }
  function textRows(values){
  let parts=values.map(v=>v.split(/(?<=\n)/).flatMap(s=>s.match(/[\s\S]{1,14}/gu)||['']))
@@ -442,7 +442,8 @@ function workbook({title,blocks,groups}){
  let id=links.length+1,path=`media/photo${id}.jpg`,k=Math.min(310/p.w,300/p.h),w=Math.round(p.w*k*9525),h=Math.round(p.h*k*9525)
  put('xl/'+path,Uint8Array.from(atob(p.url.split(',')[1]),c=>c.charCodeAt(0)))
  links.push(['image','../'+path])
- anchors+=`<xdr:oneCellAnchor><xdr:from><xdr:col>${j}</xdr:col><xdr:colOff>${Math.round((330*9525-w)/2)}</xdr:colOff><xdr:row>${r-1}</xdr:row><xdr:rowOff>${Math.round((320*9525-h)/2)}</xdr:rowOff></xdr:from><xdr:ext cx="${w}" cy="${h}"/><xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${id}" name="写真${id}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${id}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:oneCellAnchor>`
+ const x0=Math.round((330*9525-w)/2),y0=Math.round((320*9525-h)/2),pt=(t,x,y)=>`<xdr:${t}><xdr:col>${j}</xdr:col><xdr:colOff>${x}</xdr:colOff><xdr:row>${r-1}</xdr:row><xdr:rowOff>${y}</xdr:rowOff></xdr:${t}>`
+ anchors+=`<xdr:twoCellAnchor editAs="oneCell">${pt('from',x0,y0)}${pt('to',x0+w,y0+h)}<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="${id}" name="写真${id}"/><xdr:cNvPicPr><a:picLocks noChangeAspect="1"/></xdr:cNvPicPr></xdr:nvPicPr><xdr:blipFill><a:blip r:embed="rId${id}"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill><xdr:spPr><a:xfrm><a:off x="${(401*j+208)*12700-Math.round(w/2)}" y="${(top-232)*12700+y0}"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic><xdr:clientData/></xdr:twoCellAnchor>`
  })
  textRows(pair.map(p=>p?.caption||''))
  }
