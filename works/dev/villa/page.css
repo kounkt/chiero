@@ -1,0 +1,39 @@
+:root{--ink:#161717;--coal:#1f2121;--stone:#d6d5d1;--pale:#eceae6;--mute:#55585a;--line:rgba(22,23,23,.24);--sea:#46606b;--head:64px;--book:78px;--g:clamp(20px,5.2vw,84px);
+--disp:'Tenor Sans','Zen Old Mincho','Hiragino Mincho ProN',serif;--body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--ink);font:400 17px/1.95 var(--body);overflow-wrap:anywhere;line-break:strict;padding-bottom:var(--book)}
+p,h1,h2,h3,dl,dd,ul,ol,figure,fieldset,legend{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+h1,h2,h3{font-family:var(--disp);font-weight:400;text-wrap:balance}p{text-wrap:pretty}
+.k{display:inline-block}
+a{color:inherit;text-underline-offset:6px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
+.pad{padding-inline:var(--g)}
+.note{background:var(--ink);color:#d8d8d4;font-size:14px;line-height:1.6;padding-block:6px}
+header{position:sticky;top:0;z-index:20;height:var(--head);display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--ink);color:#f0efec}
+.logo{font-family:var(--disp);font-size:21px;letter-spacing:.3em;text-decoration:none;line-height:1;padding-block:14px;white-space:nowrap}
+nav{display:flex;gap:clamp(16px,2.4vw,36px);font-size:15px;line-height:1.2}
+nav a{text-decoration:none;padding:14px 0;white-space:nowrap}nav a:hover,nav a[aria-current]{text-decoration:underline}
+h1{font-size:clamp(38px,6.4vw,96px);line-height:1.2}
+h2{font-size:clamp(28px,3.6vw,52px);line-height:1.45}
+h3{font-size:clamp(25px,2.4vw,34px);line-height:1.4}
+.seg{display:flex}
+.seg button{background:none;border:1px solid var(--line);padding:10px 24px;line-height:1.5;cursor:pointer;min-height:48px;white-space:nowrap}
+.seg button+button{border-left:0}
+.seg button:hover{background:var(--stone)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:#fff;border:1px solid var(--ink);padding:13px 28px;line-height:1.5;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#3b3f3f}
+.book{position:fixed;inset:auto 0 0;z-index:30;height:var(--book);background:var(--ink);color:#f0efec;display:flex;align-items:center;justify-content:space-between;gap:20px;line-height:1.5}
+.book .btn{background:#f0efec;color:var(--ink);border-color:#f0efec;font-weight:700}.book .btn:hover{background:#fff}
+.book small{display:block;font-size:14px;color:#c9c9c5}
+.toast{position:fixed;left:50%;bottom:calc(var(--book) + 18px);z-index:40;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);background:#fff;color:var(--ink);padding:14px 22px;font-size:16px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.18);visibility:hidden;opacity:0;transition:opacity .25s}.toast.on{visibility:visible;opacity:1}
+footer{background:var(--coal);color:#c9c9c5;font-size:14px;line-height:1.8;padding-block:24px}
+@media(max-width:820px){
+:root{--head:58px;--book:76px}body{font-size:16px}
+nav{gap:18px}nav a:not([aria-current]):not(.go){display:none}
+.logo{font-size:18px;letter-spacing:.22em}
+.book{font-size:15px}.book .btn{padding:11px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
