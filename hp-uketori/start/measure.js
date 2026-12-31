@@ -13,12 +13,26 @@
    if(window.__chieroGA&&window.dataLayer)(function(){window.dataLayer.push(arguments)})('event','owner_'+k,{transport_type:'beacon'});
    const f=document.createElement('iframe');f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.title='';f.referrerPolicy='origin';f.style.cssText='position:absolute;width:1px;height:1px;left:-9999px;border:0';f.src='/go/hp-tap/owner-'+k+'/';document.body.appendChild(f);setTimeout(()=>f.remove(),7000)
  }
+ // 無料ツールから同じ用件の案内へ進んだ場合だけ、種類別に集計する。
+ let tool='';
+ if(location.pathname==='/hp-uketori/start/guide/' && document.referrer){
+   try{
+     const from=new URL(document.referrer),via={"/free/holiday-calendar/": "phone", "/free/closed-notice/": "phone", "/free/shop-calendar/": "phone", "/free/first-reply/": "phone", "/free/opening-day/": "bank", "/free/sns-start/": "phone", "/free/desk/founders/": "bank", "/free/ninku-invoice/": "bank", "/free/payment-match/": "pro"}[from.pathname];
+     if(from.origin===location.origin && via && location.hash==='#'+via){
+       tool=via;record('tool-'+tool);
+     }
+   }catch{}
+ }
  document.addEventListener('click',ev=>{
    if(!ev.isTrusted)return;
    const a=ev.target.closest?.('a[data-choice]');
    if(a&&names.includes(a.dataset.choice)){record(a.dataset.choice);return}
    const consent=ev.target.closest?.('.ad-action a');
-   if(consent&&consent.closest('#bank,#phone,#pro'))record(consent.closest('article').id+'out');
+   if(consent&&consent.closest('#bank,#phone,#pro')){
+     const topic=consent.closest('article').id;
+     record(topic+'out');
+     if(tool===topic){record('tool-'+topic+'out');tool=''}
+   }
  },false);
  function watch(selector,key){
    const el=document.querySelector(selector);if(!el||!('IntersectionObserver' in window))return;

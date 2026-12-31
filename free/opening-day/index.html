@@ -96,7 +96,14 @@ th[scope]{width:34%;white-space:normal}time{display:inline-block}dt{font-weight:
 @media print{#paper canvas{margin:8mm auto 0;width:190mm;height:268.7mm}}
 #months{table-layout:fixed;font-size:14px}#months th:first-child{width:4.2em;white-space:nowrap}#months td{vertical-align:top;line-height:1.7;overflow-wrap:anywhere}#months span{display:inline-block;white-space:nowrap;margin-right:4px}#months b{color:#952b15}
 </style>
-</head>
+<style>@media print{.ch-next{display:none!important}}
+.ch-next{box-sizing:border-box;max-width:740px;margin:24px auto;padding:clamp(16px,4vw,26px);background:#f5f9ff;color:#152c4c;border:1px solid #b8cde5;border-radius:14px;font-family:system-ui,sans-serif;text-align:left;break-inside:avoid}
+.ch-next .ch-note{display:block;font-size:14px;font-weight:600;line-height:1.7;color:#34547b;margin:0}
+.ch-next .ch-note b{display:inline-block;border-radius:5px;background:#ffe8ab;color:#643600;padding:2px 7px;margin-right:6px;font-weight:700}.ch-next strong{display:block;font-size:clamp(18px,3.8vw,22px);line-height:1.5;margin:10px 0 6px;color:#102a50;text-wrap:balance}
+.ch-next .ch-tip{display:block;font-size:16px;line-height:1.8;color:#263f5e;margin:0 0 16px}
+.ch-next a.ch-open{display:flex;box-sizing:border-box;width:fit-content;max-width:100%;min-height:52px;height:auto;align-items:center;justify-content:space-between;gap:12px;background:#184978;color:#fff;border:0;border-radius:9px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;white-space:normal;text-decoration:none;padding:12px 16px;margin:0}
+.ch-next a.ch-open::after{content:'→';position:static;flex:none}.ch-next a.ch-open:hover{background:#092a53;color:white}.ch-next a.ch-open:focus-visible{outline:3px solid #ae1e23;outline-offset:4px}
+@media(max-width:540px){.ch-next a.ch-open{width:100%}}</style></head>
 <body>
 <header><a class="brand" href="https://chiero.jp/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
 <main>
@@ -144,6 +151,7 @@ th[scope]{width:34%;white-space:normal}time{display:inline-block}dt{font-weight:
 </div>
 <!-- calcta:end -->
 </section></div>
+<aside class="ch-next" aria-label="CHIEROの事業者向けガイド"><span class="ch-note"><b>CHIEROのおすすめ</b> <span style="white-space:nowrap">リンク先に広告を含みます</span></span><strong>法人を設立したら、最初の入金はどの口座へ？</strong><span class="ch-tip">最初の請求書を出す前に、口座の名義と手数料を確認しましょう。月額無料のプランがある法人口座を紹介します。</span><a class="ch-open" href="/hp-uketori/start/guide/#bank">フィンサーバンクの条件を見る</a></aside>
 <aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
 <h2 id="t3">ホームページは、開業の前に急がなくても大丈夫です</h2>
 <p>先に決めておくと後で迷わないのは、住所をどこまで出すか、連絡をどこで受けるか、仕事を一文でどう言うかの3つです。制作会社と契約する前に聞く7つの質問と、CHIEROの料金も同じページに書きました。</p>

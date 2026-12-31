@@ -63,7 +63,14 @@ footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
 @media(max-width:480px){#fast td{white-space:normal}.wrap .it{font-size:13px}.wrap .it td,.wrap .it th{padding:7px 4px}.wrap .it td:first-child{min-width:5.6em}}
 @page{size:A4;margin:14mm 12mm}
 @media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
-</style></head><body>
+</style><style>@media print{.ch-next{display:none!important}}
+.ch-next{box-sizing:border-box;max-width:740px;margin:24px auto;padding:clamp(16px,4vw,26px);background:#f5f9ff;color:#152c4c;border:1px solid #b8cde5;border-radius:14px;font-family:system-ui,sans-serif;text-align:left;break-inside:avoid}
+.ch-next .ch-note{display:block;font-size:14px;font-weight:600;line-height:1.7;color:#34547b;margin:0}
+.ch-next .ch-note b{display:inline-block;border-radius:5px;background:#ffe8ab;color:#643600;padding:2px 7px;margin-right:6px;font-weight:700}.ch-next strong{display:block;font-size:clamp(18px,3.8vw,22px);line-height:1.5;margin:10px 0 6px;color:#102a50;text-wrap:balance}
+.ch-next .ch-tip{display:block;font-size:16px;line-height:1.8;color:#263f5e;margin:0 0 16px}
+.ch-next a.ch-open{display:flex;box-sizing:border-box;width:fit-content;max-width:100%;min-height:52px;height:auto;align-items:center;justify-content:space-between;gap:12px;background:#184978;color:#fff;border:0;border-radius:9px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;white-space:normal;text-decoration:none;padding:12px 16px;margin:0}
+.ch-next a.ch-open::after{content:'→';position:static;flex:none}.ch-next a.ch-open:hover{background:#092a53;color:white}.ch-next a.ch-open:focus-visible{outline:3px solid #ae1e23;outline-offset:4px}
+@media(max-width:540px){.ch-next a.ch-open{width:100%}}</style></head><body>
 <header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
 <main><h1><span>人工代の請求書を</span><span>メモから作る</span></h1>
 <p>出た日のメモを貼ると、内訳つきの請求書になります。単価が税抜か税込かは、約束に合わせて選ぶだけ。無料・登録不要です。</p>
@@ -103,6 +110,7 @@ footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
 </div>
 <!-- calcta:end -->
 </section></div>
+<aside class="ch-next" aria-label="CHIEROの事業者向けガイド"><span class="ch-note"><b>CHIEROのおすすめ</b> <span style="white-space:nowrap">リンク先に広告を含みます</span></span><strong>請求書の振込先を法人名義にする方へ</strong><span class="ch-tip">取引先に伝えるカナ名義と、協力会社に支払うときの他行宛振込手数料を確認しましょう。</span><a class="ch-open" href="/hp-uketori/start/guide/#bank">法人口座の条件を見る</a></aside>
 <aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
 <h2 id="t3">毎月の請求書を、道具にして任せる</h2>
 <p>日報の集計、請求書、控えの一覧を、会社の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
