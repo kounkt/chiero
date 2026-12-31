@@ -1,0 +1,251 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>発注点の計算 無料｜1品ずつ式に入れなくてよい。在庫の表を貼ると、300品までの頼む数と注文の文が一度に出る</title><meta name="description" content="品名・在庫・使う数・納期を貼ると、300品までの発注点と、今日頼む物・頼む数が一度に出ます。10個単位の切り上げ、注文中の数、月ごとの実績のばらつきにも対応。仕入先ごとの注文の文、棚に貼るカード、式の入ったエクセルつき。登録不要です。">
+<link rel="canonical" href="https://chiero.jp/free/reorder-point/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="発注点の計算を、全部の品まとめて">
+<meta property="og:description" content="在庫を貼ると、今日頼む物と数が一度に出る。棚に貼るカードつき。">
+<meta property="og:url" content="https://chiero.jp/free/reorder-point/">
+<meta property="og:image" content="https://chiero.jp/free/reorder-point/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/reorder-point/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="発注点を計算する道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="発注点の計算を、全部の品まとめて">
+<meta name="twitter:description" content="在庫を貼ると、今日頼む物と数が一度に出る。棚に貼るカードつき。">
+<meta name="twitter:image" content="https://chiero.jp/free/reorder-point/og.jpg">
+<meta name="twitter:image:alt" content="発注点を計算する道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/reorder-point/#app","name":"発注点を計算する道具","url":"https://chiero.jp/free/reorder-point/","description":"品名・在庫・使う数・納期を貼ると、300品までの発注点と、今日頼む物・頼む数が一度に出ます。10個単位の切り上げ、注文中の数、月ごとの実績のばらつきにも対応。仕入先ごとの注文の文、棚に貼るカード、式の入ったエクセルつき。登録不要です。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/reorder-point/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"発注点を計算する道具","item":"https://chiero.jp/free/reorder-point/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/reorder-point/#faq","mainEntity":[{"@type":"Question","name":"発注点の計算式は？","acceptedAnswer":{"@type":"Answer","text":"1日に使う数×（納期＋在庫を見る間隔）＋余裕の数です。端数は切り上げます。"}},{"@type":"Question","name":"頼む数は、どう決めていますか？","acceptedAnswer":{"@type":"Answer","text":"発注点に「1回に頼む量」の日数分を足した数から、在庫と注文中の数を引きます。「10個単位」と書いた品は、10個ごとに切り上げます。"}},{"@type":"Question","name":"土日が休みの仕入先は？","acceptedAnswer":{"@type":"Answer","text":"納期を、土日を入れた日数で書いてください。金曜に頼んで火曜に届くなら4日です。"}},{"@type":"Question","name":"エクセルでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。保存した表の在庫の数を直すと、発注点以下の品が赤くなり、頼む数が変わります。"}},{"@type":"Question","name":"入力した内容は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],input[type=time],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74;overflow-wrap:anywhere}#big b{font-size:1.9em;color:#1751ad}#sub{margin:4px 0;overflow-wrap:anywhere}
+#st{font-weight:700;background:#fff5d9;border-radius:10px;padding:10px 14px}#note{font-size:15px;background:#eef4fc;border-radius:10px;padding:10px 14px}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty{display:none}#bad{background:#fdeceb;border-radius:10px;padding:10px 14px;margin:10px 0}#bad ul{margin:6px 0;padding-left:1.2em}#bad li{overflow-wrap:anywhere}#bad small{display:block;color:#a32219;font-weight:700}.check input{width:20px;height:20px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left}th{background:#e8eff9}#fast table{table-layout:fixed}#fast td{overflow-wrap:anywhere}
+.wrap{overflow:auto;border:1px solid #d6dfe9;border-radius:9px;margin:8px 0 4px}.tb{border:0;font-size:15px}.tb td,.tb th{border-width:0 0 1px;padding:7px 4px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tb td:first-child,.tb th:first-child{text-align:left;min-width:4.6em;white-space:normal;overflow-wrap:anywhere}.tb small{display:block;color:#475c74;font-size:13px}.tb th{font-size:12.5px}@media(max-width:820px){.tb{font-size:13.5px}.tb td,.tb th{padding:7px 3px}.tb th{font-size:12px}}@media(max-width:359px){.tb .cs{display:none}}#edit .two{grid-template-columns:1fr 1fr}.tb .ov td{background:#fdf1ef}.tb .ov b{color:#a32219}.hs{font-size:14px;color:#475c74;margin:6px 0 10px}
+#upx{background:#f4f7fb;border-radius:10px;padding:10px 14px;margin:12px 0}#upx h3{margin:0 0 6px;font-size:17px}.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}#ups{font-weight:700;margin:8px 0 0}select{width:100%;min-height:48px;font-size:16px}
+#ord{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f4f7fb;border-radius:10px;padding:10px 14px;margin:6px 0}#dd summary{min-height:44px;font-weight:700}#d{padding-left:1.2em;margin:4px 0}#d li{margin:0 0 8px;overflow-wrap:anywhere}.result .check{margin:8px 0}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:186mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:10.5pt/1.4 "Hiragino Sans","Yu Gothic",sans-serif}.sheet h2{font-size:19pt;margin:0 0 3mm;line-height:1.3;border-bottom:.8mm solid #16385e;padding-bottom:2mm;overflow-wrap:anywhere}.sheet h3{font-size:13pt;margin:6mm 0 2mm}.sheet .mt{table-layout:fixed}.sheet .mt td,.sheet .mt th{padding:1.6mm 2mm;text-align:right;overflow-wrap:anywhere}.sheet .mt th{font-size:9.5pt}.sheet .mt td:first-child,.sheet .mt th:first-child{width:62mm;text-align:left;font-weight:700}.sheet .mt small{font-weight:400;display:block;font-size:8.5pt}.sheet .mt .ov b{color:#a32219}.sheet tr{break-inside:avoid}.sheet .nn{font-size:9pt;margin:2mm 0}.kb{break-before:page;display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-content:start}.kb .cd{border:.4mm dashed #475c74;border-radius:2mm;padding:4mm 5mm;break-inside:avoid;min-width:0}.kb h4{margin:0 0 2mm;font-size:14pt;line-height:1.3;overflow-wrap:anywhere}.kb p{margin:0;font-size:12pt}.kb b{font-size:19pt;margin:0 1mm}.kb small{display:block;margin-top:1mm;font-size:9.5pt;overflow-wrap:anywhere}.sheet .mm{margin:4mm 0 0;border:.3mm solid #8b9db5;padding:2mm 3mm;border-radius:2mm;break-inside:avoid}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}
+@page{size:A4 portrait;margin:12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>発注点の計算を</span><span>全部の品まとめて出す</span></h1>
+<p>在庫と使う数を貼ると、今日頼む物と数が出ます。無料・登録不要です。</p>
+<section class="card" id="calc"><div>
+<label class="f">1回に頼む量（何日分）<input type="text" id="cover" inputmode="numeric" maxlength="4" value="14"></label></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div><a class="go" href="#edit">在庫の一覧を貼る ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>在庫の一覧を貼る</h2>
+<label class="f">1行に1品：品名・在庫・使う数・納期<textarea id="list" rows="11" spellcheck="false"></textarea></label><p id="err" role="alert"></p>
+<div class="two"><label class="f">在庫を見る間隔<select id="gap"><option value="0">毎日</option><option value="7">週1回</option><option value="14">2週に1回</option><option value="30">月1回</option></select></label><label class="f">余裕の日数<input type="text" id="spare" inputmode="decimal" maxlength="4" value="3"></label></div>
+<div class="two"><label class="f">実績が在る品の、足りなくなる回数<select id="k"><option value="1.28">10回に1回まで</option><option value="1.65" selected>20回に1回まで</option><option value="2.33">100回に1回まで</option></select></label><label class="f">納期が無い品（日）<input type="text" id="lead" inputmode="decimal" maxlength="4" value="7"></label></div>
+<label class="f">表の題<input type="text" id="ttl"></label>
+<label class="f">最後に入れる文<textarea id="memo" rows="2"></textarea></label></section>
+<section class="card result"><h2>今日頼む物</h2><p id="st" aria-live="polite"></p>
+<div id="bad" role="alert"><b>読めなかった行：<span id="badn"></span>行</b><ul id="badl"></ul><label class="check"><input type="checkbox" id="go">この行を入れずに、印刷や保存をする</label></div>
+<button class="main" id="print">A4で印刷・PDF</button> <button id="xlsx">エクセルで保存</button> <button id="copy">注文の文をコピー</button><label class="check"><input type="checkbox" id="card" checked>棚に貼るカードも印刷する</label><p id="msg" role="status"></p>
+<div class="wrap" id="g" tabindex="0" role="group" aria-label="発注点の一覧"></div><p class="hs">赤い行が、今日頼む物です。在庫の「＋」は注文中の数です。</p>
+<p id="note"></p><h3>注文の文</h3><pre id="ord"></pre><details id="dd"><summary>1品ずつの計算を見る</summary><ul id="d"></ul></details>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">在庫と発注の表を、店や現場の決まりで作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">在庫の取り込み、発注書、棚卸しの集計まで、今の仕事に合わせます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t065c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">在庫と発注の表を、道具にして任せる</h2>
+<p>在庫の数、発注点、発注書を、仕事の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t065s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">書き方の例</a>　<a href="#how">使い方</a>　<a href="#rules">発注点の決め方</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>書き方の例</h2>
+<table><thead><tr><th scope="col">書き方</th><th scope="col">読み方</th></tr></thead><tbody>
+<tr><td>トナー 在庫2本 月4本 納期3日</td><td>月の数を30で割って、1日に使う数にする</td></tr>
+<tr><td>マスク 在庫40枚 週50枚 納期2週間</td><td>週の数を7で割る。納期は14日</td></tr>
+<tr><td>用紙 在庫12冊 1日3冊 10冊単位</td><td>頼む数を10冊ごとに切り上げる</td></tr>
+<tr><td>手袋 在庫3箱 週2箱 注文中10箱</td><td>届く前の10箱も、在る物として数える</td></tr>
+<tr><td>テープ 在庫30 使用3,5,4,6,2,8</td><td>毎日の実績。平均とばらつきから余裕を計算</td></tr>
+<tr><td>エクセルの表（品名・在庫・4月・5月…）</td><td>月ごとの列から、1日に使う数とばらつきを計算</td></tr>
+<tr><td>軍手 在庫2箱 1日30枚</td><td>単位が違うので、理由を出して止める</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>品名・在庫・使う数・納期を、1行に1品ずつ書きます。エクセルの表も貼れます。</li><li>1回に何日分を頼むかと、在庫を見る間隔を選びます。</li><li>赤い行を見て、「注文の文をコピー」で仕入先に送ります。</li><li>棚に貼るカードを切って、置き場所に貼ります。</li></ol></section>
+<section class="card" id="rules"><h2>発注点の決め方</h2>
+<h3>発注点は、届くまでに使う数＋余裕です</h3><p>1日3冊使い、納期が5日なら、届くまでに15冊使います。余裕を3日分の9冊とすると、発注点は24冊です。残り24冊になった日に頼みます。</p>
+<h3>月1回しか在庫を見ないなら、30日分多く要ります</h3><p>次に見る日までに減る分を、足しておく必要が在るためです。「在庫を見る間隔」を選ぶと、発注点に入ります。</p>
+<h3>平均だけで決めると、多く出た時に足りなくなります</h3><p>5回分以上の実績を書くと、ばらつき（標準偏差）から余裕を計算します。式は「係数×標準偏差×√（納期＋見る間隔）」です。係数は、足りなくなるのを20回に1回までにする時で1.65です。</p>
+<h3>季節で大きく変わる物は、近い月の数で計算してください</h3><p>1年の平均で計算すると、よく出る月に足りなくなります。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>発注点の計算式は？</h3><p>1日に使う数×（納期＋在庫を見る間隔）＋余裕の数です。端数は切り上げます。</p>
+<h3>頼む数は、どう決めていますか？</h3><p>発注点に「1回に頼む量」の日数分を足した数から、在庫と注文中の数を引きます。「10個単位」と書いた品は、10個ごとに切り上げます。</p>
+<h3>土日が休みの仕入先は？</h3><p>納期を、土日を入れた日数で書いてください。金曜に頼んで火曜に届くなら4日です。</p>
+<h3>エクセルでも使えますか？</h3><p>使えます。保存した表の在庫の数を直すと、発注点以下の品が赤くなり、頼む数が変わります。</p>
+<h3>入力した内容は送られますか？</h3><p>送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-31">2026年12月31日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='reorder-point';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).normalize('NFKC').replace(/[\u200b\ufeff]/g,''),R6=x=>Math.round(x*1e6)/1e6,up=x=>Math.ceil(R6(x))
+const UW='個|本|枚|箱|袋|缶|冊|台|束|巻|セット|ケース|パック|kg|g|L|ml|m|組|足|着|丁|玉|食|瓶|ボトル|つ|ロール|シート|双|対|把|株|部|面|回分|人分|樽|俵|カートン|ダース|リットル|キロ|グラム|cc|メートル|膳|切れ|束|片|粒|コ|ヶ'
+// 欄の全部が「数＋単位」で読めた時だけ数にする。日付・幅・足し算は読まない
+const NC=new RegExp('^(?:約|計)?\\s*(\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)\\s*(?:'+UW+')?$','i'),num=s=>{const m=nk(s).trim().match(NC);return m?+m[1].replace(/,/g,''):NaN}
+const LD=s=>{const t=nk(s).replace(/\s/g,'');if(/^(?:即日|当日)$/.test(t))return 0;if(t==='翌日')return 1;const m=t.match(/^(?:約)?(\d+(?:\.\d+)?)(日間?|営業日|週間?|[かヶカケ箇]月)?(?:後|以内|程度|くらい|ぐらい)?$/);return m?+m[1]*(/週/.test(m[2]||'')?7:/月/.test(m[2]||'')?30:1):NaN}
+const csv=l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const x=l[i];if(q){if(x==='"'){if(l[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===','||x==='，'){o.push(c);c=''}else c+=x}o.push(c);return o}
+const HD=[['name',/^(?:品名|商品名?|品目名?|名称|部品名?|消耗品名?|アイテム名?|製品名?|物品名?|材料名?)$/],['code',/^(?:品番|型番|コード|商品コード|JAN|No\.?|番号)$/i],['pend',/^(?:発注残|注文残|注文中|注文済み?|発注済み?|発注中|入荷予定|入庫予定)(?:の?数量?)?(?:\(.*\))?$/],['stock',/^(?:現在の?)?(?:在庫数?量?|現在庫数?|残数|残り|手持ち|実在庫|棚卸数?)$/],['lead',/^(?:納期|リードタイム|LT|調達(?:日数|期間)|届くまで)(?:の?日数)?(?:\((?:日|日数)\))?$/i],['leadw',/^(?:納期|リードタイム|LT)\((?:週|週間)\)$/i],['lot',/^(?:発注|注文|最小)?(?:ロット|単位数)$|^(?:発注単位|注文単位|最小発注数?量?|入数|入り数|ケース入数)$/],['unit',/^単位$/],['sup',/^(?:仕入れ?先|発注先|注文先|業者名?|購入先|メーカー)$/],['day',/^(?:1日|日|日次|毎日)(?:の|あたりの?|当たりの?)?(?:平均)?(?:の)?(?:使用|出荷|販売|消費|売上|出庫)?(?:数|量|個数)?(?:平均)?$|^日販$|^平均日(?:販|出荷)数?$/],['week',/^(?:1週間?|週間?|毎週)(?:の|あたりの?|当たりの?)?(?:平均)?(?:の)?(?:使用|出荷|販売|消費|売上|出庫)(?:数|量)?$/],['month',/^(?:1[かヶカケ箇]月|月間?|毎月|月次)(?:の|あたりの?|当たりの?)?(?:平均)?(?:の)?(?:使用|出荷|販売|消費|売上|出庫)(?:数|量)?$/]]
+const HU=[[/^(?:\d{4}[/.\-年])?\d{1,2}[/.\-月]\d{1,2}日?(?:\(.\))?$|^\d{1,2}日(?:\(.\))?$|^[月火水木金土日](?:曜日?)?$/,1,'日'],[/^(?:第?\d{1,2}週目?|\d{1,2}W)$/i,7,'週'],[/^(?:\d{4}[/.\-年])?\d{1,2}月$|^\d{4}[/.\-]\d{1,2}$/,30,'月']]
+const UX=new RegExp('^-?[\\d,.]+\\s*('+UW+')(?![a-zA-Z])','i'),un=s=>(nk(s).trim().match(UX)||[])[1]||''
+function sd(H){const m=H.reduce((a,b)=>a+b,0)/H.length;return Math.sqrt(H.reduce((a,b)=>a+(b-m)**2,0)/(H.length-1))}
+function read(raw,o){const I=[],bad=[],notes=new Set(),seen=new Set();let map=null,noLead=[],gap=[],few=0
+ const put=(x,no)=>{const n=x.name.trim();if(!n)return no('品名が在りません');if(seen.has(n))return no('「'+n+'」が2つ在ります。1行にまとめてください');for(const [k,w] of [['stock','在庫'],['pend','注文中の数'],['lead','納期'],['lot','まとめて頼む数'],['use','使う数']])if(x[k]!==undefined&&x[k]!==null&&!(x[k]>=0))return no(w+'が読めません');if(x.stock===undefined||x.stock===null)return no('在庫の数が在りません。「在庫12」のように書いてください');if(x.use===undefined||x.use===null)return no('使う数が在りません。「1日3」「週20」「月90」のように書いてください');{const U=[...new Set(['us','up','uu','ul'].map(k=>x[k]).filter(Boolean).map(z=>z==='つ'?'個':z))];if(U.length>1)return no('単位が混ざっています（'+U.join('と')+'）。在庫・使う数・まとめて頼む数を、同じ単位にしてください');if(U[0])x.unit=x.unit||U[0]}if(x.lot===0)return no('まとめて頼む数は1以上にしてください');if(x.lead===undefined||x.lead===null){if(o.lead===null)return no('納期が在りません。「納期5日」のように書いてください');x.lead=o.lead;noLead.push(n)}
+  seen.add(n);I.push({n,stock:x.stock,pend:x.pend||0,use:x.use,lead:x.lead,lot:x.lot||1,unit:x.unit||'',sup:x.sup||'',s:x.s===undefined?null:x.s,hn:x.hn||0})}
+ String(raw).replace(/\r\n?/g,'\n').split('\n').forEach((l,i)=>{const no=m=>bad.push([i+1,l.trim(),m]);if(!l.trim())return
+  const c=(l.includes('\t')?l.split('\t'):map&&map.csv||!map&&/[,，]/.test(l)&&csv(l).some(x=>HD[3][1].test(nk(x).trim()))?csv(l):[l]).map(x=>x.trim().replace(/^"|"$/g,''))
+  if(c.length>1){const h=c.map(x=>nk(x).replace(/\s/g,'')),f={};let hs=[];h.forEach((x,k)=>{const z=HD.find(([key,re])=>re.test(x));if(z){if(f[z[0]]===undefined)f[z[0]]=k}else{const u=HU.find(([re])=>re.test(x));if(u)hs.push([k,u[1]])}})
+   if(f.name!==undefined&&f.stock!==undefined){if(hs.length&&new Set(hs.map(x=>x[1])).size>1)return no('日ごと・週ごと・月ごとの列が混ざっています。1つにそろえてください');const used=new Set([...Object.values(f),...hs.map(x=>x[0])]),un=c.filter((x,k)=>x&&!used.has(k));if(un.length)notes.add('使わなかった列：'+un.join('、'));map={f,hs,csv:!l.includes('\t'),n:c.length};if(!hs.length&&f.day===undefined&&f.week===undefined&&f.month===undefined){map=null;return no('使う数の列が在りません。「1日の使用数」「月の出荷数」のような見出しの列を足してください')}return}
+   if(map&&c.slice(map.n).some(Boolean))return no('見出しより列が多い行です。数の「,」で列が分かれていないか確かめてください')
+   if(map){const g=k=>map.f[k]===undefined?'':c[map.f[k]]||'',v=k=>g(k)===''?null:num(g(k)),x={name:(g('name')||'')+(map.f.code!==undefined&&g('code')&&!g('name')?g('code'):''),stock:v('stock'),pend:v('pend'),lead:g('lead')===''?null:LD(g('lead')),lot:v('lot'),unit:nk(g('unit')),sup:g('sup'),us:un(g('stock')),up:un(g('pend')),ul:un(g('lot')),uu:un(g('day')||g('week')||g('month'))};if(!x.name&&c.every(z=>!z||/^[\d,.\-\s]+$/.test(z)))return no('品名が在りません');if(/^(?:合計|総計|小計|計)$/.test(nk(x.name).replace(/\s/g,''))){notes.add('合計の行は外しました');return}
+    if(map.f.leadw!==undefined&&x.lead===null&&v('leadw')!==null)x.lead=v('leadw')*7;if(/営業日/.test(nk(g('lead'))))notes.add('「営業日」の納期は、土日を足していません。暦の日数に直すと合います');for(const [k,w] of [['stock','在庫'],['pend','注文中の数'],['lead','納期'],['lot','まとめて頼む数'],['day','使う数'],['week','使う数'],['month','使う数']])if(g(k)!==''&&isNaN(k==='lead'?x.lead:v(k)))return no(w+'「'+g(k)+'」が読めません'+(k==='lead'?'。「5日」「2週間」のように書いてください':/\d[\/\-月]\d/.test(g(k))?'。日付の列は消してください':'。1つの数にしてください'));if(map.hs.length){const H=map.hs.map(([k])=>c[k]===undefined||c[k]===''?null:num(c[k])).filter(z=>z!==null);if(H.some(z=>!(z>=0)))return no('使った数に、読めない物が在ります');if(H.length&&map.hs.some(([k],q)=>(c[k]===undefined||c[k]==='')))gap.push(x.name);if(!H.length)return no('使った数が在りません');const u=map.hs[0][1];x.use=H.reduce((a,b)=>a+b,0)/H.length/u;if(H.length>=5){x.s=sd(H)/Math.sqrt(u);x.hn=H.length}else few=1}else for(const [k,d] of [['day',1],['week',7],['month',30]])if(x.use===undefined&&v(k)!==null)x.use=v(k)/d;return put(x,no)}
+  }
+  // 1行の文：品名 在庫12 1日3 納期5日 10個単位
+  let t=nk(c.filter(Boolean).join(' ')).replace(/^[\s・●○■*]+/,''),m;const x={},head=t.split(/在庫|残り|残数|(?:^|\s)(?:1\s*)?(?:日|週|月)/)[0],N='(\\d{1,3}(?:,\\d{3})+(?![\\d,])(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)',U='\\s*(?:'+UW+')?',odd=[],take=(re,fn)=>{const q=t.match(re);if(q){const r=fn(q);if(r===false)return;const z=t.slice(q.index+q[0].length).replace(/^\s*(?:くらい|ぐらい|ほど|程度|前後|以上|です|で|は|が|に|を)/,'');if(/^(?:[\/.\-]|\s*[〜~+×x*]\s*)\d/.test(z))odd.push((q[0].trim()+z.split(/\s/)[0]).slice(0,20));else if(z&&!/^[\s、,，\/／。)）(（・;；:：]/.test(z)&&/[\dA-Za-zぁ-んァ-ヶ一-龠]$/.test(q[0]))odd.push((q[0].trim()+z.split(/\s/)[0]).slice(0,20));t=t.slice(0,q.index)+' '+z}}
+  if(/-\s*\d/.test(t)&&/在庫\s*[:：]?\s*-/.test(t))return no('在庫がマイナスです')
+  take(new RegExp('(?:仕入れ?先|発注先|注文先|業者)\\s*[:：は]?\\s*([^\\s、,，]+)'),q=>{x.sup=q[1]})
+  take(new RegExp('(?:発注残|注文中|注文済み?|発注済み?|発注中|入荷予定)\\s*[:：が]?\\s*'+N+'\\s*('+UW+')?'),q=>{x.pend=num(q[1]);x.up=q[2]})
+  take(new RegExp('(?:現在の?)?(?:在庫数?|現在庫|残り|残数|残)\\s*[:：はがも]?\\s*(?:あと)?\\s*'+N+'\\s*('+UW+')?'),q=>{x.stock=num(q[1]);x.us=q[2]})
+  take(new RegExp('(?:納期|リードタイム|LT|届くまで)\\s*[:：は]?\\s*(?:約)?\\s*'+N+'\\s*(日|営業日|週間?|[かヶカケ箇]月)?','i'),q=>{x.lead=num(q[1])*(/週/.test(q[2]||'')?7:/月/.test(q[2]||'')?30:1);if(q[2]==='営業日')x.biz=1})
+  t=t.replace(/\([^()]*(?:土日|休)[^()]*(?:除く|含む|含まず)[^()]*\)/,z=>{if(/除く|含まず/.test(z))x.biz=1;return ' '});if(x.lead===undefined)take(/(翌日|当日|即日)(?:納品|配送|着|発送|届く)?/,q=>{x.lead=q[1]==='翌日'?1:0})
+  take(new RegExp('(?:(?:発注|最小)?ロット|発注単位|最[小低](?:発注|注文)(?:数量?)?|入り?数)\\s*[:：は]?\\s*'+N+'\\s*('+UW+')?'),q=>{x.lot=num(q[1]);x.ul=q[2]});if(x.lot===undefined)take(new RegExp(N+'\\s*('+UW+')?\\s*(?:単位|入り?|ずつ|セット)(?=[\\s、,，/)）]|$|で)(?:で(?:発注|注文|頼む|購入)?)?'),q=>{if(head.includes(q[0].trim()))return false;x.lot=num(q[1]);x.ul=q[2]})
+  {const q=t.match(/(?:^|(?<=[\s、,・:：]))(?:(日|毎日|週|毎週|月|毎月|月間|週間|1日|1週間|1[かヶカ]月)(?:ごと|毎|別)?の?\s*)?(?:使用|出荷|販売|消費|実績|使った数|数)(?:数|量|実績)?\s*[:：]?\s*((?:\d+(?:\.\d+)?\s*[,、\/・]\s*){1,}\d+(?:\.\d+)?)/);if(q&&(q[2].match(/\d+(?:\.\d+)?/g).length>2||/\//.test(q[2])===false)){const K=q[2].split(/\s*[,、\/・]\s*/),cm=/,/.test(q[2])&&K.some((z,i)=>/^[1-9]\d?$/.test(z)&&/^\d{3}$/.test(K[i+1]||'')&&K[i+1]>=z*10);if(cm)return no('使った数の「,」が、けたの区切りか日の区切りか分かりません。「1200、1300」のように書いてください');const u=/週/.test(q[1]||'')?7:/月/.test(q[1]||'')?30:1,H=K.map(Number);x.use=H.reduce((a,b)=>a+b,0)/H.length/u;if(H.length>=5){x.s=sd(H)/Math.sqrt(u);x.hn=H.length}else notes.add('実績が5回分より少ない品は、ばらつきを見ずに余裕の日数で計算しました');if(!q[1])notes.add('「日・週・月」が付かない使った数は、1日ごとの数として計算しました');t=t.slice(0,q.index)+' '+t.slice(q.index+q[0].length)}}
+  if(x.use===undefined)for(const [w,d] of [['(?:1\\s*|毎|ひと)?[かヶカケ箇]?月間?','30'],['(?:1\\s*|毎)?週間?','7'],['(?:1\\s*日|日販|日|毎日|一日)','1']])if(x.use===undefined)take(new RegExp('(?:^|(?<=[\\s、,，・/]))(?:平均\\s*)?'+w+'\\s*(?:に|で|の?使用数?|の?出荷数?|の?販売数?|平均|あたり|:|：)*\\s*(?:約)?\\s*'+N+'\\s*('+UW+')?(?:\\s*(?:使う|売れる|出る|使用|出荷|販売|消費))?'),q=>{x.use=num(q[1])/+d;x.uu=q[2]})
+  if(x.use===undefined)take(new RegExp(N+'\\s*('+UW+')?\\s*/\\s*(日|週|月)'),q=>{x.use=num(q[1])/{日:1,週:7,月:30}[q[3]];x.uu=q[2]})
+  if(odd.length)return no('「'+odd[0]+'」の単位が読めません。単位を外すか、個・本・箱などで書いてください')
+  if(x.biz)notes.add('「営業日」の納期は、土日を足していません。暦の日数に直すと合います')
+  x.name=t.replace(/[\s、,:：/・]+$/,'').replace(/(?:[\s、,:：/・]|\(\s*\))+$/,'').replace(/^([^(]*)\)$|^(.*)\([^)]*$/,(z,a,b)=>a??(/\(\s*$/.test(z)?b:z)).replace(/(\S{2,})は(?=$|\s)/,'$1').replace(/^(\S)は$/,'$1').replace(/\s+/g,' ').replace(/^[\s、,:：]+/,'').trim();{const hc=head.replace(/[\s、,:：/・()（）]+$/,'').trim(),z=hc&&x.name.startsWith(hc)?x.name.slice(hc.length).replace(/^[\s、,，:：/・()（）]+/,''):'';if(/\d/.test(z))return no('「'+z.slice(0,20)+'」が読めません')}const left=x.name.match(/(?:在庫|納期|1日|月|週|ロット|注文|発注)\s*[:：]?\s*\S*$/);if(left&&(x.stock===undefined||x.use===undefined||/納期|ロット|注文|発注|在庫/.test(left[0])))return no('「'+left[0].trim().slice(0,16)+'」が読めません');if(/[〜~]\s*\d/.test(t))return no('数に幅が在ります。1つに決めてください');put(x,no)})
+ if(few)notes.add('実績が5回分より少ない品は、ばらつきを見ずに余裕の日数で計算しました')
+ if(gap.length)notes.add('空欄は、平均に入れていません。使わなかった日や月は0と書いてください：'+gap.slice(0,12).join('、')+(gap.length>12?' ほか'+(gap.length-12)+'品':''))
+ if(noLead.length)notes.add('納期が無い品は、'+o.lead+'日で計算しました：'+noLead.slice(0,12).join('、')+(noLead.length>12?' ほか'+(noLead.length-12)+'品':''));return {I,bad,notes:[...notes]}}
+// 発注点＝1日に使う数×（納期＋見る間隔）＋余裕。o={gap:見る間隔,spare:余裕の日数,k:係数,cover:何日分を頼むか}
+function plan(I,o){return I.map((x,i)=>{const days=x.lead+o.gap,safe=x.s!==null?up(o.k*x.s*Math.sqrt(days)):up(x.use*o.spare),pt=up(x.use*days)+safe,pos=x.stock+x.pend,go=x.use>0&&pos<=pt,q=go?up((pt+x.use*o.cover-pos)/x.lot)*x.lot:0,left=x.use>0?x.stock/x.use:null;return {...x,i,days,safe,pt,pos,go,q:go?Math.max(q,x.lot):0,left,late:x.use>0&&x.pend===0&&left<x.lead}})}
+const Y=n=>(Math.round(n*100)/100).toLocaleString('ja-JP'),D1=n=>n>=100?Y(Math.round(n)):Y(Math.round(n*10)/10),US=n=>n===0?'0':n<1?String(Math.round(n*100)/100):D1(n),EV={0:'毎日',7:'週1回',14:'2週に1回',30:'月1回'},SV={1.28:'10回に1回まで',1.65:'20回に1回まで',2.33:'100回に1回まで'}
+const how=(x,o)=>x.use===0?'使う数が0なので、頼む物に入れていません。':'1日'+US(x.use)+x.unit+'×（納期'+Y(x.lead)+'日'+(o.gap?'＋見る間隔'+o.gap+'日':'')+'）＋余裕'+Y(x.safe)+x.unit+'＝発注点'+Y(x.pt)+x.unit+(x.s!==null?'（余裕は、'+x.hn+'回分の実績のばらつきから計算）':'')
+const std=(x,o)=>x.use>0?Math.max(1,up(x.use*o.cover/x.lot))*x.lot:0,sups=G=>{const m=new Map();for(const x of G)(m.get(x.sup)||m.set(x.sup,[]).get(x.sup)).push(x);return [...m]}
+function sheet(P,o){const G=P.filter(x=>x.go);return '<div class="sheet"><h2>'+X(o.ttl)+'</h2><p class="nn">'+X(o.day)+'　在庫を見る間隔：'+EV[o.gap]+'　1回に頼む量：'+o.cover+'日分　頼む物：'+G.length+'品</p><table class="mt"><thead><tr><th>品名</th><th>在庫</th><th>注文中</th><th>1日の数</th><th>納期</th><th>発注点</th><th>頼む数</th></tr></thead><tbody>'+P.map(x=>'<tr'+(x.go?' class="ov"':'')+'><td>'+X(x.n)+(x.sup?'<small>'+X(x.sup)+'</small>':'')+'</td><td>'+Y(x.stock)+X(x.unit)+'</td><td>'+(x.pend?Y(x.pend)+X(x.unit):'')+'</td><td>'+US(x.use)+'</td><td>'+Y(x.lead)+'日</td><td>'+(x.use>0?Y(x.pt)+X(x.unit):'―')+'</td><td><b>'+(x.go?Y(x.q)+X(x.unit):'')+'</b></td></tr>').join('')+'</tbody></table><p class="nn">在庫と注文中の合計が、発注点以下になったら頼みます。'+(o.card?'カードの数は、残りがちょうど発注点になった日に頼む数です。':'')+'</p>'+(o.memo.trim()?'<p class="mm">'+X(o.memo.trim()).replace(/\n/g,'<br>')+'</p>':'')+'</div>'+(o.card&&P.some(x=>x.use>0)?'<div class="sheet kb">'+P.filter(x=>x.use>0).map(x=>'<div class="cd"><h4>'+X(x.n)+'</h4><p>残り<b>'+Y(x.pt)+X(x.unit||'個')+'</b>になったら</p><p><b>'+Y(std(x,o))+X(x.unit||'個')+'</b>頼む</p><small>納期 '+Y(x.lead)+'日'+(x.sup?'　'+X(x.sup):'')+'</small></div>').join('')+'</div>':'')}
+const text=(P,o)=>{const G=P.filter(x=>x.go);return G.length?sups(G).map(([s,L])=>(s?s+' 御中\n':'')+'下記の注文をお願いします。\n'+L.map(x=>'・'+x.n+'　'+Y(x.q)+(x.unit||'個')).join('\n')).join('\n\n')+(o.memo.trim()?'\n\n'+o.memo.trim():''):'今日頼む物は在りません。'}
+function book(P,o){
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',B='http://schemas.openxmlformats.org/',NS='xmlns="'+B+'spreadsheetml/2006/main"',RL=B+'officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ const mk=()=>{let r=0,d='';return {get r(){return r},cell:(c,s,v,f)=>f?'<c r="'+c+r+'" s="'+s+'"'+(typeof v==='number'?'':' t="str"')+'><f>'+X(f)+'</f><v>'+X(v===null?'':v)+'</v></c>':v===null||v===''||v===undefined?'<c r="'+c+r+'" s="'+s+'"/>':typeof v==='number'?'<c r="'+c+r+'" s="'+s+'"><v>'+v+'</v></c>':'<c r="'+c+r+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>',row(h,fn){r++;d+='<row r="'+r+'" ht="'+h+'" customHeight="1">'+fn()+'</row>'},get d(){return d}}}
+ const m=mk(),L='ABCDEFGHIJKL'.split('')
+ m.row(32,()=>L.map((c,i)=>m.cell(c,1,i?null:o.ttl)).join(''));m.row(24,()=>[['A',0,'余裕の日数'],['B',4,o.spare],['C',0,'見る間隔(日)'],['D',4,o.gap],['E',0,'頼む日数'],['F',4,o.cover],['G',0,'係数'],['H',4,o.k],['I',0,'黄色の数を直すと、発注点と頼む数が変わります']].map(c=>m.cell(...c)).join(''));m.row(8,()=>'')
+ m.row(36,()=>['品名','在庫','注文中','1日に使う数','納期（日）','まとめて頼む数','余裕','発注点','今日頼む数','あと何日分','仕入先','使う数のばらつき'].map((v,i)=>m.cell(L[i],2,v)).join(''))
+ for(const x of P)m.row(21,()=>{const n=m.r;return m.cell('A',3,x.n+(x.unit?'（'+x.unit+'）':''))+m.cell('B',4,x.stock)+m.cell('C',4,x.pend)+m.cell('D',4,x.use)+m.cell('E',4,x.lead)+m.cell('F',4,x.lot)+m.cell('G',5,x.safe,'IF(L'+n+'="",ROUNDUP(ROUND(D'+n+'*$B$2,6),0),ROUNDUP(ROUND($H$2*L'+n+'*SQRT(E'+n+'+$D$2),6),0))')+m.cell('H',5,x.pt,'ROUNDUP(ROUND(D'+n+'*(E'+n+'+$D$2),6),0)+G'+n)+m.cell('I',6,x.q,'IF(OR(D'+n+'=0,F'+n+'=0,B'+n+'+C'+n+'>H'+n+'),0,ROUNDUP(ROUND((H'+n+'+D'+n+'*$F$2-B'+n+'-C'+n+')/F'+n+',6),0)*F'+n+')')+m.cell('J',7,x.left===null?'':x.left,'IF(D'+n+'=0,"",B'+n+'/D'+n+')')+m.cell('K',3,x.sup)+m.cell('L',4,x.s)})
+ if(o.memo.trim()){m.row(8,()=>'');m.row(20+17*(o.memo.trim().split('\n').length-1),()=>m.cell('A',0,o.memo.trim()))}
+ const Fo=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="2"/></font>',fi=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>',xf=(f,p,b,h,w,n=0)=>'<xf numFmtId="'+n+'" fontId="'+f+'" fillId="'+p+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="center"'+(w?' wrapText="1"':'')+'/></xf>',bl='<color rgb="FFB9C6D4"/>'
+ const styles=H+'<styleSheet '+NS+'><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmt numFmtId="165" formatCode="#,##0;-#,##0;&quot;&quot;"/></numFmts><fonts count="3">'+Fo(11,'FF172A42')+Fo(16,'FFFFFFFF',1)+Fo(11,'FF172A42',1)+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fi('FF16385E')+fi('FFE8EFF9')+fi('FFFFF2BF')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin">'+bl+'</left><right style="thin">'+bl+'</right><top style="thin">'+bl+'</top><bottom style="thin">'+bl+'</bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">'+xf(0,0,0,'left')+xf(1,2,0,'left')+xf(2,3,1,'center',1)+xf(0,0,1,'left',1)+xf(0,4,1,'right')+xf(0,0,1,'right',0,3)+xf(2,0,1,'right',0,165)+xf(0,0,1,'right',0,164)+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="1"><dxf><font><b/><color rgb="FFA32219"/></font><fill><patternFill patternType="solid"><fgColor rgb="FFFDECEB"/><bgColor rgb="FFFDECEB"/></patternFill></fill></dxf></dxfs></styleSheet>'
+ const e=4+P.length,sh=H+'<worksheet '+NS+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane xSplit="1" ySplit="4" topLeftCell="B5" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols>'+[30,11,12,12,11,13,9,10,12,11,18,12].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+m.d+'</sheetData><conditionalFormatting sqref="H5:I'+e+'"><cfRule type="expression" dxfId="0" priority="1"><formula>$I5&gt;0</formula></cfRule></conditionalFormatting><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;C&amp;P / &amp;N</oddFooter></headerFooter></worksheet>'
+ return zip([['[Content_Types].xml',H+'<Types xmlns="'+B+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+CT+'worksheet+xml"/></Types>'],['_rels/.rels',H+'<Relationships xmlns="'+B+'package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+'<workbook '+NS+' xmlns:r="'+RL+'"><sheets><sheet name="発注点" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'発注点\'!$4:$4</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="'+B+'package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId9" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sh]])
+}
+// 画面
+const $=id=>document.getElementById(id);let cur=null,demo=true,tid=0
+const SL='コピー用紙A4 在庫12冊 1日3冊 納期5日 10冊単位 仕入先 山田文具\nトナー黒 在庫2本 月4本 納期3日 仕入先 山田文具\n梱包テープ 在庫60巻 1日4巻 納期3日 30巻単位 仕入先 さくら包装\n段ボール80サイズ 在庫180枚 1日35枚 納期3日 20枚単位 仕入先 さくら包装\nゴム手袋M 在庫3箱 週2箱 納期7日 注文中10箱'
+$('list').value=SL;$('ttl').value='発注点の一覧'
+const W2=s=>{const t=nk(s).replace(/[日\s]/g,'');return /^\d+(?:\.\d+)?$/.test(t)?+t:NaN},today=()=>{const d=new Date();return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'}
+const vals=()=>({ttl:$('ttl').value.trim()||'発注点の一覧',memo:$('memo').value,cover:W2($('cover').value),spare:W2($('spare').value),lead:$('lead').value.trim()===''?null:W2($('lead').value),gap:+$('gap').value,k:+$('k').value,card:$('card').checked,day:today()})
+function draw(){
+ let e='',R={I:[],bad:[],notes:[]},o=vals();cur=null
+ try{if(!(o.cover>=1&&o.cover<=365&&Number.isInteger(o.cover)))fail('1回に頼む量は、1〜365の日数で入れてください。');if(!(o.spare>=0&&o.spare<=365))fail('余裕の日数は、0〜365で入れてください。');if(o.lead!==null&&!(o.lead>=0&&o.lead<=365))fail('納期の日数は、0〜365で入れてください。')
+  R=read($('list').value,o);if(R.I.length>300)fail('品は300までです。');if(!R.I.length)fail(R.bad.length?'計算できた品が在りません。「読めなかった行」を見てください。':'在庫の一覧を書いてください。');cur={P:plan(R.I,o),o}}catch(x){e=x.message}
+ $('bad').hidden=!R.bad.length;$('badn').textContent=R.bad.length;$('badl').innerHTML=R.bad.slice(0,30).map(([n,l,m])=>'<li><b>'+n+'行目</b> '+X(String(l).slice(0,60))+'<small>'+X(m)+'</small></li>').join('')
+ $('err').textContent=e;const stop=R.bad.length&&!$('go').checked;for(const id of ['print','xlsx','copy'])$(id).disabled=!cur||!!stop
+ if(!cur){$('big').textContent='―';$('sub').textContent=e;$('st').textContent=e;$('note').hidden=true;$('g').innerHTML='';$('d').innerHTML='';$('ord').textContent='';return}
+ const P=cur.P,G=P.filter(x=>x.go),W=P.filter(x=>x.late).sort((a,b)=>a.left-b.left)[0],F=x=>Y(x.q)+(x.unit||'個')
+ $('big').innerHTML='今日頼むのは<b>'+G.length+'</b>品';$('sub').textContent=(demo?'見本：':'')+(W?W.n+'は、'+(W.stock===0?'在庫が在りません':(W.left<1?'1日もたずに':'あと'+Math.floor(W.left+1e-9)+'日で')+'なくなります')+'。届くまで'+Y(W.lead)+'日なので、急いで頼む物です。':G.length?G.slice(0,2).map(x=>x.n+' '+F(x)).join('、')+(G.length>2?' ほか'+(G.length-2)+'品':'')+'。':'全部の品が、発注点より多く在ります。')
+ $('st').textContent=(demo?'見本　':'')+P.length+'品のうち'+G.length+'品が、発注点以下です'
+ const N=[...R.notes];{const z=P.filter(x=>x.use===0).map(x=>x.n);if(z.length)N.push('使う数が0の品は、頼む物に入れていません：'+z.join('、'));const h=P.filter(x=>x.s!==null).length;if(h)N.push('実績が5回分以上在る'+h+'品は、ばらつきから余裕を計算しました（足りなくなるのは'+SV[o.k]+'の設定）')}
+ $('note').innerHTML=N.map(x=>X(x)+(/。$/.test(x)?'':'。')).join('<br>');$('note').hidden=!N.length
+ $('g').innerHTML='<table class="tb"><thead><tr><th>品名</th><th>在庫</th><th>発注点</th><th>頼む数</th></tr></thead><tbody>'+P.map(x=>'<tr'+(x.go?' class="ov"':'')+'><td>'+X(x.n)+'<small>'+(x.left===null?'使っていない':x.stock===0?'在庫なし':x.left<1?'1日分なし':'あと'+Math.floor(x.left+1e-9)+'日分')+'</small></td><td>'+Y(x.stock)+X(x.unit)+(x.pend?'<small>＋'+Y(x.pend)+'</small>':'')+'</td><td>'+(x.use>0?Y(x.pt)+X(x.unit):'―')+'</td><td><b>'+(x.go?Y(x.q)+X(x.unit):'')+'</b></td></tr>').join('')+'</tbody></table>'
+ $('ord').textContent=text(P,o);$('d').innerHTML=P.map(x=>'<li><b>'+X(x.n)+'</b><br>'+X(how(x,o))+(x.go?'。在庫'+Y(x.stock)+X(x.unit)+(x.pend?'と注文中'+Y(x.pend)+X(x.unit):'')+'なので、発注点に'+o.cover+'日分を足した数まで'+(x.lot>1?'、'+Y(x.lot)+X(x.unit)+'単位で':'')+Y(x.q)+X(x.unit)+'頼む':'')+'</li>').join('')
+}
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+for(const z of ['calc','edit'])$(z).addEventListener('input',e=>{if(e.target.id==='list'){demo=false;$('go').checked=false}start();clearTimeout(tid);tid=setTimeout(draw,0)})
+$('go').addEventListener('input',draw)
+function prepare(){$('paper').innerHTML=cur?sheet(cur.P,vals()):''}
+addEventListener('beforeprint',prepare)
+$('print').onclick=()=>{prepare();out();print()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(cur.P,vals()));$('msg').textContent='注文の文をコピーしました。'}catch{$('msg').textContent='コピーできませんでした。下の文を選んで写してください。'}out()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur.P,vals()));a.href=u;a.download=(demo?'見本_':'')+vals().ttl.replace(/[\\/:*?"<>|\n]/g,'').slice(0,40)+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。在庫の数を直すと、今日頼む数が変わります。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>

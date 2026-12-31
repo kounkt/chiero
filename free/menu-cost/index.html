@@ -1,0 +1,292 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飲食店の原価計算を無料で｜1品ずつ計算しなくてよい。仕入れとレシピを貼ると100品までの原価率が一度に出る</title><meta name="description" content="仕入れの一覧とレシピを貼ると、全部のメニューの原価・原価率・粗利・目標の売値が一度に出ます。鶏肉が20%上がったら、どの品が目標を超えるかも分かります。歩留まり、仕込みのたれ、大さじにも対応。A4と、仕入れ値を直すと変わるエクセルつき。登録不要です。">
+<link rel="canonical" href="https://chiero.jp/free/menu-cost/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="飲食店の原価計算を、全部の品まとめて">
+<meta property="og:description" content="仕入れとレシピを貼ると、品ごとの原価率と目標の売値が一度に出る。">
+<meta property="og:url" content="https://chiero.jp/free/menu-cost/">
+<meta property="og:image" content="https://chiero.jp/free/menu-cost/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/menu-cost/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="メニュー原価表を作る道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="飲食店の原価計算を、全部の品まとめて">
+<meta name="twitter:description" content="仕入れとレシピを貼ると、品ごとの原価率と目標の売値が一度に出る。">
+<meta name="twitter:image" content="https://chiero.jp/free/menu-cost/og.jpg">
+<meta name="twitter:image:alt" content="メニュー原価表を作る道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/menu-cost/#app","name":"メニュー原価表を作る道具","url":"https://chiero.jp/free/menu-cost/","description":"仕入れの一覧とレシピを貼ると、全部のメニューの原価・原価率・粗利・目標の売値が一度に出ます。鶏肉が20%上がったら、どの品が目標を超えるかも分かります。歩留まり、仕込みのたれ、大さじにも対応。A4と、仕入れ値を直すと変わるエクセルつき。登録不要です。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/menu-cost/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"メニュー原価表を作る道具","item":"https://chiero.jp/free/menu-cost/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/menu-cost/#faq","mainEntity":[{"@type":"Question","name":"飲食店の原価率は、どう計算しますか？","acceptedAnswer":{"@type":"Answer","text":"材料の原価を、税抜の売値で割ります。原価250円、税抜の売値が800円なら31.25%です。"}},{"@type":"Question","name":"お菓子やパンの原価も計算できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。「クッキー 350円 20袋分」のように、何個分の材料かを名前の行に書いてください。"}},{"@type":"Question","name":"仕入れ値が変わったら、やり直しですか？","acceptedAnswer":{"@type":"Answer","text":"仕入れの金額を1か所直すと、その食材を使う全部のメニューの原価率が変わります。保存したエクセルでも同じです。"}},{"@type":"Question","name":"エクセルの表を貼れますか？","acceptedAnswer":{"@type":"Answer","text":"貼れます。レシピは「メニュー・売値・食材・分量・単位」の見出しが在る表も読めます。"}},{"@type":"Question","name":"入力した内容は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],input[type=time],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74;overflow-wrap:anywhere}#big b{font-size:1.9em;color:#1751ad}#sub{margin:4px 0;overflow-wrap:anywhere}
+#st{font-weight:700;background:#fff5d9;border-radius:10px;padding:10px 14px}#note{font-size:15px;background:#eef4fc;border-radius:10px;padding:10px 14px}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty{display:none}#bad{background:#fdeceb;border-radius:10px;padding:10px 14px;margin:10px 0}#bad ul{margin:6px 0;padding-left:1.2em}#bad li{overflow-wrap:anywhere}#bad small{display:block;color:#a32219;font-weight:700}.check input{width:20px;height:20px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left}th{background:#e8eff9}#fast table{table-layout:fixed}#fast td{overflow-wrap:anywhere}
+.wrap{overflow:auto;border:1px solid #d6dfe9;border-radius:9px;margin:8px 0 4px}.tb{border:0;font-size:15px}.tb td,.tb th{border-width:0 0 1px;padding:7px 4px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tb td:first-child,.tb th:first-child{text-align:left;min-width:4.6em;white-space:normal;overflow-wrap:anywhere}.tb small{display:block;color:#475c74;font-size:13px}.tb th{font-size:12.5px}@media(max-width:820px){.tb{font-size:13.5px}.tb td,.tb th{padding:7px 3px}.tb th{font-size:12px}}@media(max-width:359px){.tb .cs{display:none}}#edit .two{grid-template-columns:1fr 1fr}.tb .ov td{background:#fdf1ef}.tb .ov b{color:#a32219}.hs{font-size:14px;color:#475c74;margin:6px 0 10px}
+#upx{background:#f4f7fb;border-radius:10px;padding:10px 14px;margin:12px 0}#upx h3{margin:0 0 6px;font-size:17px}.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}#ups{font-weight:700;margin:8px 0 0}select{width:100%;min-height:48px;font-size:16px}
+#d details{border-bottom:1px solid #d6dfe9}#d summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;overflow-wrap:anywhere}#d ul{margin:0 0 10px;padding-left:1.2em}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:186mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:10.5pt/1.4 "Hiragino Sans","Yu Gothic",sans-serif}.sheet h2{font-size:19pt;margin:0 0 3mm;line-height:1.3;border-bottom:.8mm solid #16385e;padding-bottom:2mm;overflow-wrap:anywhere}.sheet h3{font-size:13pt;margin:6mm 0 2mm}.sheet .mt{table-layout:fixed}.sheet .mt td,.sheet .mt th{padding:1.6mm 2mm;text-align:right;overflow-wrap:anywhere}.sheet .mt th{font-size:9.5pt}.sheet .mt td:first-child,.sheet .mt th:first-child{width:56mm;text-align:left;font-weight:700}.sheet .mt small{font-weight:400}.sheet .mt .ov b{color:#a32219}.sheet tr{break-inside:avoid}.sheet .nn{font-size:9pt;margin:2mm 0}.sheet .bx{columns:2;column-gap:6mm}.sheet .cd{break-inside:avoid;margin:0 0 4mm;border:.3mm solid #b9c6d4;border-radius:1.5mm;padding:2mm 3mm}.sheet h4{margin:0 0 1mm;font-size:10.5pt;overflow-wrap:anywhere}.sheet .cd table{font-size:9.5pt}.sheet .cd td{border:0;border-top:.2mm solid #d6dfe9;padding:.8mm 1mm;overflow-wrap:anywhere}.sheet .cd td+td{text-align:right;white-space:nowrap}.sheet .cd .s td{font-weight:700}.sheet .mm{margin:4mm 0 0;border:.3mm solid #8b9db5;padding:2mm 3mm;border-radius:2mm;break-inside:avoid}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}
+@page{size:A4 portrait;margin:12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>飲食店の原価計算を</span><span>全部の品まとめて出す</span></h1>
+<p>仕入れとレシピを貼ると、全部のメニューの原価率と目標の売値が出ます。無料・登録不要です。</p>
+<section class="card" id="calc"><div>
+<label class="f">目標の原価率（%）<input type="text" id="aim" inputmode="decimal" maxlength="5" value="30"></label></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div><a class="go" href="#edit">仕入れとレシピを貼る ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>仕入れとレシピを貼る</h2>
+<label class="f">仕入れ（1行に1つ：食材・量・金額）<textarea id="buy" rows="9" spellcheck="false"></textarea></label>
+<label class="f">レシピ（メニューの間は1行空ける）<textarea id="menu" rows="14" spellcheck="false"></textarea></label><p id="err" role="alert"></p>
+<div class="two"><label class="f">仕入れの金額<select id="bt"><option value="1">税抜</option><option value="1.08">税込（8%）</option></select></label><label class="f">売値<select id="st2"><option value="1.1">税込（10%）</option><option value="1.08">税込（8%）</option><option value="1">税抜</option></select></label></div>
+<label class="f">表の題<input type="text" id="ttl"></label>
+<label class="f">最後に入れる文<textarea id="memo" rows="2"></textarea></label></section>
+<section class="card result"><h2>メニュー原価表</h2><p id="st" aria-live="polite"></p>
+<div id="bad" role="alert"><b>読めなかった行：<span id="badn"></span>行</b><ul id="badl"></ul><label class="check"><input type="checkbox" id="go">この行を入れずに、印刷や保存をする</label></div>
+<button class="main" id="print">A4で印刷・PDF</button> <button id="xlsx">エクセルで保存</button> <button id="copy">文をコピー</button><p id="msg" role="status"></p>
+<div class="wrap" id="g" tabindex="0" role="group" aria-label="原価表"></div><p class="hs">原価は1つ分・税抜です。材料の分だけで、人件費や光熱費は入っていません。赤い行は、目標を超えています。</p>
+<div id="upx"><h3>仕入れが値上がりしたら</h3><div class="two"><label class="f">食材<select id="up"></select></label><label class="f">何%上がる<input type="text" id="pct" inputmode="decimal" maxlength="5" value="20"></label></div><p id="ups" aria-live="polite"></p></div>
+<p id="note"></p><h3>材料の内訳</h3><div id="d"></div>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">仕入れと原価の表を、店の決まりで作ります<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">伝票の取り込み、原価の更新、発注の数まで、店に合わせます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t064c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">仕入れと原価の表を、道具にして任せる</h2>
+<p>仕入れ値の更新、原価率、発注の数を、店の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t064s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">書き方の例</a>　<a href="#how">使い方</a>　<a href="#rules">原価がずれやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>書き方の例</h2>
+<table><thead><tr><th scope="col">書き方</th><th scope="col">読み方</th></tr></thead><tbody>
+<tr><td>牛乳 1000ml×12本 2,640円</td><td>12本で2,640円。1本分も1ml分も出せる</td></tr>
+<tr><td>キャベツ 1玉（1200g） 198円</td><td>「1/4玉」でも「60g」でも計算する</td></tr>
+<tr><td>玉ねぎ 5kg 1,100円 歩留まり90%</td><td>皮などを除いて4.5kg使える物として計算</td></tr>
+<tr><td>しょうゆ 大さじ1</td><td>15ml</td></tr>
+<tr><td>【プリン】380円 6個分</td><td>材料を6で割って、1個の原価にする</td></tr>
+<tr><td>自家製だれ 1000ml分</td><td>仕込みの品。ほかのレシピで「自家製だれ 60ml」と使える</td></tr>
+<tr><td>容器 12円</td><td>12円をそのまま原価に足す</td></tr>
+<tr><td>三つ葉 少々</td><td>原価に入れず、名前を知らせる</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>仕入れの伝票や一覧を見て、食材・量・金額を貼ります。</li><li>レシピは、1行目にメニューの名前と売値、その下に材料と量を書きます。</li><li>原価率の高いメニューと、目標の原価率にする売値を見ます。</li><li>A4で印刷するか、エクセルで保存します。</li></ol></section>
+<section class="card" id="rules"><h2>原価がずれやすい所</h2>
+<h3>税込の売値で割ると、原価率が低く出ます</h3><p>税込850円の料理は、店内10%なら税抜で約773円です。原価280円なら、850円で割ると32.9%、773円で割ると36.2%です。この表は税抜どうしで割ります。</p>
+<h3>皮や骨の分を忘れると、安く見えます</h3><p>歩留まり90%の食材は、使える量が1割減るので、原価は約1.11倍です。レシピには、皮をむいた後の量を書いてください。</p>
+<h3>酒と容器は、税率が10%です</h3><p>食材は8%、酒や容器は10%です。混ざる時は、仕入れを全部税抜で入れると合います。</p>
+<h3>さじの重さは、食材で違います</h3><p>大さじ1は15mlですが、砂糖なら約9g、しょうゆやみりんなら約18gです。重さで仕入れた物は、この目安で計算して知らせます。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>飲食店の原価率は、どう計算しますか？</h3><p>材料の原価を、税抜の売値で割ります。原価250円、税抜の売値が800円なら31.25%です。</p>
+<h3>お菓子やパンの原価も計算できますか？</h3><p>できます。「クッキー 350円 20袋分」のように、何個分の材料かを名前の行に書いてください。</p>
+<h3>仕入れ値が変わったら、やり直しですか？</h3><p>仕入れの金額を1か所直すと、その食材を使う全部のメニューの原価率が変わります。保存したエクセルでも同じです。</p>
+<h3>エクセルの表を貼れますか？</h3><p>貼れます。レシピは「メニュー・売値・食材・分量・単位」の見出しが在る表も読めます。</p>
+<h3>入力した内容は送られますか？</h3><p>送りません。この端末の中だけで計算します。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-31">2026年12月31日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='menu-cost';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).replace(/([\d０-９])\s*(?=[½¼¾⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,'$1と').normalize('NFKC').replace(/([一二三四五六七八九])(?=合)/g,c=>'一二三四五六七八九'.indexOf(c)+1).replace(/[\u200b\ufeff]/g,'').replace(/\u2044/g,'/')
+// 単位：重さ（g）、かさ（ml）、数え方はその言葉のまま
+const MU={kg:['g',1000],キログラム:['g',1000],キロ:['g',1000],mg:['g',.001],g:['g',1],グラム:['g',1],ml:['ml',1],cc:['ml',1],ミリリットル:['ml',1],ミリ:['ml',1],dl:['ml',100],l:['ml',1000],リットル:['ml',1000],合:['合',1],斤:['斤',1]},CW=['ケース','カートン','ダース','セット','箱','袋','パック','ネット','缶','瓶','ボトル','束','房','玉','丁','株','本','枚','個','コ','こ','ヶ','ケ','切れ','切','尾','匹','杯','片','かけ','粒','羽','食','人前','膳','丸','巻','杯分','台','組'],RK={ケース:6,カートン:6,ダース:5,セット:5,箱:5,袋:4,パック:4,ネット:4,缶:3,瓶:3,ボトル:3,束:3,房:3}
+const cu=u=>({コ:'個',こ:'個',ヶ:'個',ケ:'個',切:'切れ'}[u]||u),UN=[...Object.keys(MU),...CW].sort((a,b)=>b.length-a.length).join('|'),NU='(?:\\d[\\d,]*(?:\\.\\d+)?\\s*(?:と|\\+)\\s*\\d+/\\d+|\\d+/\\d+|\\d[\\d,]*(?:\\.\\d+)?)'
+const num=s=>{s=s.replace(/,/g,'').replace(/\s/g,'');const m=s.match(/^(?:([\d.]+)(?:と|\+))?(\d+)\/(\d+)$/);return m?(+m[3]?(+m[1]||0)+ +m[2]/ +m[3]:NaN):+s}
+// 大さじ1が何g かの目安（重さで仕入れた物を、さじで使う時だけ）
+const SP=[[/^(?:食塩|塩|精製塩)$/,18],[/^(?:粗塩|天然塩|あら塩)$/,15],[/グラニュー糖/,12],[/^(?:砂糖|上白糖|三温糖|きび砂糖|きび糖)$/,9],[/^(?:小麦粉|薄力粉|中力粉|強力粉|片栗粉)$/,9],[/^(?:味噌|みそ|ミソ|しょうゆ|醤油|しょう油|濃口醤油|薄口醤油|みりん|本みりん)$/,18],[/^(?:酒|料理酒|清酒|酢|米酢|穀物酢|水)$/,15],[/^(?:油|サラダ油|ごま油|オリーブ油|オリーブオイル|バター|マヨネーズ)$/,12]]
+const SPN={大さじ:15,大匙:15,小さじ:5,小匙:5,カップ:200,大:15,小:5}
+const SRE=new RegExp('(大さじ|小さじ|大匙|小匙|カップ|(?:^|(?<=[\\s:、・]))[大小](?=\\s*\\d))\\s*('+NU+')(\\s*杯)?','g'),SRE2=new RegExp('('+NU+')\\s*カップ','g'),QRE=new RegExp('('+NU+')\\s*('+UN+')(?![a-zA-Z])(\\s*(?:入り|入|いり))?(?:\\s*分(?!量))?','gi')
+const canon=s=>nk(s).toLowerCase().replace(/[\s・:：、,()（）【】「」\[\]*●○■□▼]/g,'').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/しょう油|醤油/g,'しょうゆ').replace(/味噌/g,'みそ').replace(/玉葱|玉ネギ/g,'玉ねぎ').replace(/玉子/g,'卵')
+// 文から量を取り出す。{q:[{u,q}],rest}
+function qty(t){const L=[];let r=t.replace(SRE,(m,w,n)=>{L.push({u:'ml',q:num(n)*SPN[w],sp:1});return '\u0001'}).replace(SRE2,(m,n)=>{L.push({u:'ml',q:num(n)*200,sp:1});return '\u0001'})
+ r=r.replace(QRE,(m,n,u,i)=>{const k=MU[u.toLowerCase()]||[cu(u),1];L.push({u:k[0],q:num(n)*k[1],each:!!i});return '\u0002'+String.fromCharCode(0xE000+L.length-1)+'\u0003'});return {L,r}}
+const clean=s=>s.replace(/[\u0001\u0003]|\u0002[\uE000-\uF8FF]\u0003/g,' ').replace(/^[\s・●○■□▼◆*\-–—―ー…]+/,'').replace(/[()（）\[\]]/g,' ').replace(/[\s:：、,・…／/=＝×@.◆■●*]+$/,'').replace(/^[\s:：、,／/]+/,'').replace(/\s+/g,' ').trim()
+const PRE=/(?:[¥￥\\]\s*(\d[\d,]*(?:\.\d+)?)(?:\s*円)?|(\d[\d,]*(?:\.\d+)?)\s*円)/g
+function price(t){const a=[...t.matchAll(PRE)];return {n:a.length,v:a.length?num(a[0][1]||a[0][2]):null,r:t.replace(PRE,'\u0004')}}
+const HDR=/^(?:品名|食材|材料|仕入れ?品?|商品名?|原材料|名前)(?:名)?$/
+function buys(raw){const B=[],bad=[],seen=new Map(),tax=[];String(raw).replace(/\r\n?/g,'\n').split('\n').forEach((l,i)=>{const no=m=>bad.push([i+1,l.trim(),m]);if(!l.trim())return;const c=nk(l).split('\t').map(x=>x.trim());if(c.length>1&&HDR.test(c.find(Boolean)||''))return
+  let t=c.filter(Boolean).join(' ').trim(),y=1,m;if(/^[【\[■].*[】\]]?$/.test(t)&&!/\d/.test(t))return
+  if(m=t.match(/税込み?|税抜き?/)){tax.push(m[0].slice(0,2));t=t.replace(m[0],' ')}if(m=t.match(/(歩留まり?|可食部|正味|ロス|廃棄)率?\s*[:：]?\s*(\d+(?:\.\d+)?)\s*(?:%|パーセント)/)){y=+m[2]/100;if(/ロス|廃棄/.test(m[1]))y=1-y;if(!(y>0&&y<=1))return no('歩留まりは1〜100%で書いてください');t=t.replace(m[0],' ')}
+  if(/(?:^|\s)\d+(?:\.\d+)?\s*%/.test(t))return no('「%」が何の割合か分かりません。「歩留まり90%」のように書いてください');let p=price(t);if(p.n>1)return no('金額が2つ在ります。1行に1つにしてください');let r=p.r;if(/\u0004\s*[×x*]\s*\d/.test(r))return no('金額のかけ算は、合わせた金額で書いてください')
+  if(!p.n){if(m=r.trim().match(/^(.*\S)\s+(\d[\d,]*(?:\.\d+)?)$/)){p={v:num(m[2])};r=m[1]+' \u0004'}else return no('仕入れの金額が在りません')}if(!(p.v>0))return no('金額を確かめてください')
+  if(/\d\s*[〜~]\s*\d/.test(r))return no('量に幅が在ります。1つに決めてください')
+  r=r.replace(/\u0004\s*(?:\/|あたり|当たり|毎に?)\s*(kg|キロ|g|l|リットル|個|本|枚|袋|パック|玉|束|丁)(?![a-z])/i,'\u0004 1$1').replace(/(?:1?\s*)(kg|キロ|リットル)\s*(あたり|当たり)?\s*(?=\u0004)/i,(m0,u,a,off,s)=>/\d\s*$/.test(s.slice(0,off))||/\d/.test(m0)?m0:' 1'+u+' ').replace(/あたり|当たり|につき/g,' ')
+  const sumT=/(?:合計|合わせて|計|全部で|総量)\s*約?\s*\d/.test(r);if(sumT)r=r.replace(/(?:合計|合わせて|計|全部で|総量)\s*約?\s*(?=\d)/,' ');const q=qty(r);if(!q.L.length)return no('量が在りません。「2kg 1,980円」のように書いてください');if(q.L.some(x=>!(x.q>0)))return no('量を確かめてください')
+  let E;const mul=/[×x*]/.test(q.r)&&/\u0003\s*[)）]?\s*[×x*]\s*[(（]?\s*\u0002/.test(q.r)||q.L.some(x=>x.each)&&q.L.length>1||/各/.test(q.r);if(!mul&&/\u0003\s*[×x*]\s*\d/.test(q.r))return no('かけ算は「500g×10袋」のように、両方に単位を付けてください')
+  if(mul){const rk=x=>x.u==='g'||x.u==='ml'?0:RK[x.u]||1,Z=[...q.L].sort((a,b)=>rk(a)-rk(b));if(new Set(Z.map(rk)).size<Z.length)return no('かけ算のどちらが中身か分かりません。「24本×2ケース」のように書いてください');E=Z.map((x,k)=>({u:x.u,q:Z.slice(k).reduce((s,z)=>s*z.q,1)}))}
+  else{if(q.L.length>1&&!sumT&&q.L.filter(x=>x.u!=='g'&&x.u!=='ml').some(x=>x.q!==1&&q.L.some(z=>z!==x&&(z.u==='g'||z.u==='ml'||(RK[z.u]||1)<(RK[x.u]||1))))){const T=x=>Math.round((x.u==='g'&&x.q>=1000||x.u==='ml'&&x.q>=1000?x.q/1000:x.q)*1000)/1000+(x.q>=1000?{g:'kg',ml:'L'}[x.u]||x.u:x.u),c=q.L.find(x=>x.u!=='g'&&x.u!=='ml'&&x.q!==1),z=q.L.find(x=>x!==c);return no('合わせて'+T(z)+'か、1'+c.u+'が'+T(z)+'か分かりません。合わせてなら「'+T(c)+'（計'+T(z)+'）」、1つずつなら「'+T(z)+'×'+T(c)+'」と書いてください')};E=q.L.map(x=>({u:x.u,q:x.q}))}
+  if(new Set(E.map(x=>x.u)).size<E.length)return no('同じ単位の量が2つ在ります');const n=clean(q.r.replace(/\u0004/g,' ').replace(/[×*各]|(?<![a-zA-Z])x(?![a-zA-Z])/g,' ').replace(/^\s*[@]/,''));if(!n)return no('食材の名前が在りません');const lf=n.match(/(?:^|\s)(\d[\d,.]*)(?=\s|$)/g);if(lf)return no('「'+lf.map(x=>x.trim()).join('」「')+'」が何の数か分かりません。「鶏もも肉 2kg×3袋 5,940円」のように、合わせた量と合わせた金額を書いてください');const k=canon(n);if(seen.has(k))return no('「'+n+'」が2つ在ります。使う方だけにしてください');seen.set(k,1);B.push({n,k,p:p.v,E,y,line:i+1})});return {B,bad,tax:[...new Set(tax)]}}
+const AFX=/^(?:国産|外国産|輸入|業務用|冷凍|無塩|有塩|特選|徳用|肉|[\u4e00-\u9fff]{1,3}産|\d+(?:\.\d+)?%)$/,WTR=/^(?:水|お?湯|ぬるま湯|熱湯|冷水)$/
+const FREE=/少々|適量|適宜|ひとつまみ|一つまみ|少量|お好み|好みで|ひとふり/
+function menus(raw){const M=[],bad=[],skip=[],tax=[];let cur=null,tbx=0,blank=true,off=false,tb=null
+ String(raw).replace(/\r\n?/g,'\n').split('\n').forEach((l,i)=>{const no=m=>{bad.push([i+1,l.trim(),m]);if(cur)cur.ng=1};if(!l.replace(/\t/g,'').trim()){blank=true;off=false;return}
+  const c=nk(l).split('\t').map(x=>x.trim());if(c.length>2&&!tb&&c.some(x=>/^(?:メニュー|商品|料理|品目)名?$/.test(x))&&c.some(x=>/^(?:食材|材料|原材料)名?$/.test(x))){const f=r=>c.findIndex(x=>r.test(x));tb={m:f(/^(?:メニュー|商品|料理|品目)名?$/),p:f(/売値|売価|価格|販売|値段/),i:f(/^(?:食材|材料|原材料)名?$/),q:f(/^(?:量|分量|使用量|数量)(?:\(.*\))?$/),u:f(/^単位$/)};if(tb.q<0){tb=null;return no('表に「量」の列が在りません')}return}
+  if(tb&&c.length>1){const m=c[tb.m]||'',pv=tb.p>=0&&c[tb.p]?num(c[tb.p].replace(/[円¥\s]/g,'')):null;if(m&&(!cur||cur.n!==m)){if(M.some(x=>x.k===canon(m))){cur=null;tbx=1;return no('同じ名前のメニューが、離れた行に在ります')}cur={n:m,k:canon(m),price:pv,yq:1,yu:null,I:[],line:i+1};M.push(cur)}if(m)tbx=0;if(!cur)return no(tbx?'同じ名前のメニューが、離れた行に在ります':'メニューの名前が在りません');if(!c[tb.i])return;return item(c[tb.i]+' '+c[tb.q]+(tb.u>=0?c[tb.u]:''),no,i,l)}
+  let t=c.filter(Boolean).join(' ').trim();const first=blank;blank=false
+  if(/^[■◆【\[]?\s*(?:作り方|手順|つくり方|調理)\s*[】\]]?\s*[:：]?/.test(t)){off=true;skip.push([i+1,l.trim(),'作り方']);return}if(off){skip.push([i+1,l.trim(),'作り方']);return}
+  const Y=t.match(/(?:約)?(\d+(?:\.\d+)?)\s*(人|個|食|杯|枚|本|皿|切れ|袋|台|g|kg|ml|cc|l|リットル)\s*(?:分|前|取り|どり|仕込み?|できる)/i);let m
+  if(cur&&/^[(（【\[■]?\s*(?:材料|食材|分量)\s*(?:$|[:：(（】\]\d約])/.test(t)&&!price(t).n){if(Y)setY(cur,Y);skip.push([i+1,l.trim(),'見出し']);return}
+  if(m=t.match(/税込み?|税抜き?/))tax.push(m[0].slice(0,2));if(cur&&/^(?:合計|小計|総計|原価合計|材料費(?:合計)?)(?:\s|[:：]|\d|$)/.test(t)){skip.push([i+1,l.trim(),'合計']);return}
+  if(cur&&!first&&Y&&!t.replace(Y[0],'').replace(/[()（）【】\s約]/g,'')){setY(cur,Y);return}
+  if(cur&&(m=t.match(/^(?:売値|売価|価格|販売価格|値段|定価)\s*[:：]?\s*(.+)$/))){const v=price(m[1]),n=v.n?v.v:/^[\d,]+$/.test(m[1])?num(m[1]):NaN;if(!(n>0))return no('売値が読めません');cur.price=n;return}
+  const br=t.match(/^[■◆●【\[]\s*(.+?)\s*[】\]]?$/)&&/^[■◆【\[]/.test(t),b=/^[・\-*]/.test(t),p0=price(t),q0=qty(p0.r)
+  // 頭の行：空の行の後か、【】の行。量だけの行は前の続き
+  const isI=!Y&&!p0.n&&(q0.L.length||FREE.test(t));if(!b&&(first&&!(cur&&isI)||br&&(p0.n||Y))){if(!cur&&isI&&!br)return no('メニューの名前と売値の行が、先に要ります。「親子丼 850円」のように書いてください');let s=t.replace(/^[■◆【\[]\s*/,'').replace(/[】\]]/g,' ');if(Y)s=s.replace(Y[0],' ');const p=price(s);if(p.n>1)return no('金額が2つ在ります');let pv=p.v,r=p.r.replace(/\u0004/g,' ').replace(/売値|売価|価格|定価|1\s*(?:人前|人|個|食|杯|皿)(?=\s*$|\s+)/g,' ').replace(/税込み?|税抜き?/g,' ');if(!p.n&&(m=r.match(/^(.*\S)\s+(\d[\d,]{1,6})\s*$/))){pv=num(m[2]);r=m[1]}const n=clean(r);if(!n)return no('メニューの名前が在りません');cur={n,k:canon(n),price:pv,yq:1,yu:null,I:[],line:i+1};if(Y)setY(cur,Y);if(M.some(x=>x.k===cur.k)){cur=null;return no('同じ名前のメニューが2つ在ります')}if(pv===null&&!cur.yu&&M.length)cur.solo=1;M.push(cur);return}
+  if(br&&!q0.L.length){skip.push([i+1,l.trim(),'見出し']);return}if(!cur)return no('メニューの名前と売値の行が、先に要ります。「親子丼 850円」のように書いてください');item(t,no,i,l)})
+ function setY(c,Y){const u=Y[2].toLowerCase(),k=MU[u];if(k){c.yq=+Y[1]*k[1];c.yu=k[0]}else{c.yq=+Y[1];c.yu=null;c.yw=Y[2]==='人'?'人前':Y[2]}}
+ function item(t,no,i,l){t=t.replace(/^[・\-*●○]\s*/,'').replace(/^[A-Ea-e☆★◎◯]\s+(?=\S)/,'').replace(/^\([A-Ea-e]\)\s*/,'').replace(/^[☆★◎]\s*/,'');const add=o=>cur.I.push({...o,line:i+1});const p=price(t);if(p.n>1)return no('金額が2つ在ります');if(/\d\s*[〜~]\s*\d/.test(p.r))return no('量に幅が在ります。1つに決めてください');const q=qty(p.r.replace(/約|およそ/g,' ')),n=clean(q.r.replace(/\u0004/g,' '))
+  if(!n)return no('材料の名前が在りません');if(p.n){if(!(p.v>=0))return no('金額を確かめてください');if(cur.price&&p.v*1>cur.price*cur.yq*.6)return no('別のメニューなら、前に空の行を入れてください');return add({n:n+(q.L.length?'（'+t.replace(PRE,'').replace(n,'').replace(/[()\s]/g,'')+'）':''),yen:p.v})}
+  if(!q.L.length){const z=n.replace(FREE,'').trim();if(FREE.test(n))return add({n:z||n,free:n.match(FREE)[0]});return no('量が読めません。「鶏もも肉 100g」のように書いてください')}if(q.L.some(x=>!(x.q>0)))return no('量を確かめてください');if(/[×*]/.test(q.r))return no('かけ算は、計算した後の量で書いてください');const nn=clean(n.replace(FREE,' '));if(/\d/.test(nn)&&!/[a-zA-Zぁ-んァ-ヶ一-龠]/.test(nn))return no('材料の名前が在りません');add({n:nn,k:canon(nn),q:q.L})}
+ return {M,bad,skip,tax:[...new Set(tax)]}}
+// 材料の1つずつに値段を付ける
+function cost(B,M,o){const bad=[],near=[],spoon=[],stop=[],by=new Map(B.map(b=>[b.k,b])),prep=new Map(M.filter(m=>m.yu).map(m=>[m.k,m])),st=new Map()
+ const find=(k,self)=>{if(by.has(k))return {b:by.get(k)};if(prep.has(k)&&prep.get(k)!==self)return {m:prep.get(k)};const A=[...by.keys(),...[...prep.keys()].filter(z=>prep.get(z)!==self)],nm=z=>(by.get(z)||prep.get(z)).n,c=A.filter(z=>nm(z).split(' ').some((w,i)=>i===0&&canon(w)===k)||AFX.test(z.includes(k)?z.replace(k,''):k.includes(z)?k.replace(z,''):'#'));if(c.length===1)return {...(by.has(c[0])?{b:by.get(c[0])}:{m:prep.get(c[0])}),near:1};const w=c.length?c:A.filter(z=>k.length>1&&z.length>1&&(z.includes(k)||k.includes(z))||canon(nm(z)).endsWith(k));return {many:w.length?w:null}}
+ function calc(m){if(st.has(m))return st.get(m);st.set(m,null);let sum=0,ok=!m.ng;const I=m.I.map(x=>{const no=t=>{bad.push([x.line,x.n,t]);ok=false;return {...x,c:null}};if(x.free)return {...x,c:0};if(x.yen!==undefined){sum+=x.yen/o.bt;return {...x,c:x.yen/o.bt}}
+   const f=find(x.k,m);if(!f.b&&!f.m&&WTR.test(x.n))return {...x,c:0,free:'（0円）'};if(!f.b&&!f.m)return no(f.many?'仕入れの「'+f.many.slice(0,4).map(z=>(by.get(z)||prep.get(z)).n).join('」「')+'」'+(f.many.length>1?'のどれか':'の事か')+'分かりません。同じ名前にしてください':'仕入れに「'+x.n+'」が在りません');if(f.near)near.push([x.n,(f.b||f.m).n])
+   let E,p,y=1;if(f.b){E=f.b.E;p=f.b.p/o.bt*(f.b.n===o.up||o.up==='*'?1+(o.pct||0)/100:1);y=f.b.y}else{const s=calc(f.m);if(!s)return no('「'+f.m.n+'」の原価が出せないため、計算できません');E=[{u:f.m.yu,q:f.m.yq}];p=s.sum}
+   let hit=null;for(const u of ['g','ml'])if(!hit)for(const q of x.q)if(q.u===u&&!hit){const e=E.find(z=>z.u===u);if(e)hit=[q.q,e]}if(!hit)for(const q of x.q){const e=E.find(z=>z.u===q.u);if(e&&!hit)hit=[q.q,e]}
+   if(!hit){const s=x.q.find(q=>q.u==='ml'),e=E.find(z=>z.u==='g'),d=SP.find(z=>z[0].test((f.b||f.m).n.replace(/\s/g,''))||z[0].test(x.n));if(s&&s.sp&&e&&d&&!x.q.some(q=>q.u!=='ml')){hit=[s.q/15*d[1],e];spoon.push([x.n,d[1]])}}
+   if(!hit){const r=x.q.find(q=>q.u==='合'),e=E.find(z=>z.u==='g');if(r&&e&&/米|こめ|コメ|ライス/.test(x.n)&&!/粉/.test(x.n)){hit=[r.q*150,e];spoon.push([x.n+' 1合',150])}}
+   if(!hit){const W=z=>({g:'重さ（g）',ml:'かさ（ml）'}[z]||'「'+z+'」');return no('仕入れは'+E.map(z=>W(z.u)).join('と')+'、レシピは'+x.q.map(z=>W(z.u)).join('と')+'です。「'+x.n+' '+(E[0].u==='g'?'…（100g）':E[0].u==='ml'?'…（15ml）':'1'+E[0].u)+'」のように、仕入れと同じ単位を足してください')}
+   const v=p*hit[0]/(hit[1].q*y);sum+=v;return {...x,c:v,use:hit[0],un:hit[1].u,of:f.b?f.b.n:f.m.n,prep:!!f.m}});const r=ok?{I,sum,one:sum/m.yq}:null;st.set(m,r);return r}
+ const R=[];for(const m of M){if(!m.I.length){stop.push(m.n);if(!m.ng)bad.push([m.line,m.n,'材料が在りません。メニューの名前の下に、材料を1行に1つ書いてください']);continue}const s=calc(m);if(!s){stop.push(m.n);continue}const net=m.price&&!m.yu?m.price/o.st:null;R.push({n:m.n,price:m.yu?null:m.price,prep:!!m.yu,yq:m.yq,yu:m.yu,yw:m.yw,I:s.I,sum:s.sum,one:s.one,net,rate:net?s.one/net:null,gain:net?net-s.one:null,aim:m.yu?null:aim(s.one,o)})}
+ return {R,bad,near,spoon,stop}}
+const aim=(c,o)=>Math.ceil(Math.round(c/o.t*o.st*1e6)/1e7)*10
+const Y=n=>Math.round(n).toLocaleString('ja-JP'),Y1=n=>(Math.round(n*10)/10).toLocaleString('ja-JP',{minimumFractionDigits:1}),PC=r=>(Math.round(r*1000)/10).toFixed(1)+'%',Q=n=>String(Math.round(n*100)/100),NM=i=>i.n+(i.free?' '+i.free:''),YL=r=>r.prep?Q(r.yq)+r.yu+'分':r.yq>1?Q(r.yq)+(r.yw||'')+'分':'',UL=r=>r.prep?'1'+r.yu:r.yq>1?'1'+(r.yw==='人前'?'人前':r.yw||'つ'):''
+const TB={1:'税抜',1.08:'税込（8%）'},TS={1.1:'税込（10%）',1.08:'税込（8%）',1:'税抜'}
+function sheet(C,o){const R=C.R.filter(r=>!r.prep),A=[...R,...C.R.filter(r=>r.prep)]
+ return '<div class="sheet"><h2>'+X(o.ttl)+'</h2><p class="nn">仕入れ：'+TB[o.bt]+'　売値：'+TS[o.st]+'　目標の原価率：'+Q(o.t*100)+'%</p><table class="mt"><thead><tr><th>メニュー</th><th>売値</th><th>原価</th><th>原価率</th><th>粗利</th><th>目標の売値</th></tr></thead><tbody>'+R.map(r=>'<tr'+(r.rate>o.t+1e-9?' class="ov"':'')+'><td>'+X(r.n)+(UL(r)?'<small>（'+UL(r)+'）</small>':'')+'</td><td>'+(r.price?Y(r.price)+'円':'―')+'</td><td>'+Y1(r.one)+'円</td><td><b>'+(r.rate?PC(r.rate):'―')+'</b></td><td>'+(r.gain===null?'―':Y1(r.gain)+'円')+'</td><td>'+Y(r.aim)+'円</td></tr>').join('')+'</tbody></table><p class="nn">原価と粗利は税抜です。原価は材料の分だけで、人件費や光熱費は入っていません。</p><h3>材料の内訳</h3><div class="bx">'+A.map(r=>'<div class="cd"><h4>'+X(r.n)+(YL(r)?'（'+YL(r)+'）':'')+'</h4><table><tbody>'+r.I.map(i=>'<tr><td>'+X(NM(i))+'</td><td>'+(i.use!==undefined?Q(i.use)+i.un:'')+'</td><td>'+(i.free?'―':Y1(i.c)+'円')+'</td></tr>').join('')+'<tr class="s"><td>合計</td><td></td><td>'+Y1(r.sum)+'円</td></tr></tbody></table></div>').join('')+'</div>'+(o.memo.trim()?'<p class="mm">'+X(o.memo.trim()).replace(/\n/g,'<br>')+'</p>':'')+'</div>'}
+const text=(C,o)=>[o.ttl+'（仕入れ '+TB[o.bt]+'・売値 '+TS[o.st]+'・目標'+Q(o.t*100)+'%）',...C.R.filter(r=>!r.prep).map(r=>r.n+(UL(r)?'（'+UL(r)+'）':'')+'：原価'+Y1(r.one)+'円'+(r.rate?'・原価率'+PC(r.rate)+'・粗利'+Y1(r.gain)+'円':'')+'・目標の売値'+Y(r.aim)+'円'),o.memo.trim()].join('\n').trim()
+function book(C,BL,o){
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',B='http://schemas.openxmlformats.org/',NS='xmlns="'+B+'spreadsheetml/2006/main"',RL=B+'officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ const mk=()=>{let r=0,d='';return {get r(){return r},cell:(c,s,v,f)=>f?'<c r="'+c+r+'" s="'+s+'"'+(typeof v==='number'?'':' t="str"')+'><f>'+X(f)+'</f><v>'+X(v===null?'':v)+'</v></c>':v===null||v===''||v===undefined?'<c r="'+c+r+'" s="'+s+'"/>':typeof v==='number'?'<c r="'+c+r+'" s="'+s+'"><v>'+v+'</v></c>':'<c r="'+c+r+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>',row(h,fn){r++;d+='<row r="'+r+'" ht="'+h+'" customHeight="1">'+fn()+'</row>'},get d(){return d}}}
+ // 仕入れ：使う単位ごとに1行。レシピの行は、ここの F 列を見る
+ const prep=C.R.filter(r=>r.prep),A=[...C.R.filter(r=>!r.prep),...prep],BR=new Map(),b=mk(),e=mk(),m=mk()
+ const L=[];for(const x of BL){const us=[...new Set(A.flatMap(r=>r.I.filter(i=>i.of===x.n&&!i.prep&&i.un).map(i=>i.un)))];(us.length?us:[x.E[0].u]).forEach((u,k)=>L.push({x,u,q:x.E.find(z=>z.u===u).q,first:k===0}))}
+ L.forEach((z,i)=>BR.set('b'+z.x.n+'\u0000'+z.u,5+i));prep.forEach((p,i)=>BR.set('p'+p.n+'\u0000'+p.yu,5+L.length+i))
+ // レシピの行の位置を先に決める
+ const RR=new Map();let rr=3;for(const r of A){RR.set(r,[rr+1,rr+r.I.length]);rr+=r.I.length}
+ b.row(30,()=>'ABCDEFG'.split('').map((c,i)=>b.cell(c,1,i?null:'仕入れ')).join(''));b.row(22,()=>b.cell('A',0,'仕入れの税率')+b.cell('B',6,o.bt-1)+b.cell('C',0,'税抜なら0%。金額（黄色）を直すと、全部のメニューの原価が変わります'));b.row(8,()=>'');b.row(24,()=>['食材','量','単位','金額','歩留まり','1単位の原価','メモ'].map((v,i)=>b.cell('ABCDEFG'[i],2,v)).join(''))
+ for(const z of L)b.row(20,()=>{const r=b.r,fr=BR.get('b'+z.x.n+'\u0000'+L.find(q=>q.x===z.x).u),p=z.x.p;return b.cell('A',3,z.x.n)+b.cell('B',4,z.q)+b.cell('C',5,z.u)+(z.first?b.cell('D',4,p):b.cell('D',7,p,'D'+fr))+(z.first?b.cell('E',6,z.x.y):b.cell('E',9,z.x.y,'E'+fr))+b.cell('F',8,p/o.bt/(z.q*z.x.y),'IF(OR(B'+r+'=0,E'+r+'=0),0,D'+r+'/(1+$B$2)/(B'+r+'*E'+r+'))')+b.cell('G',3,z.first?'':'同じ仕入れを「'+z.u+'」で数えた行')})
+ for(const p of prep)b.row(20,()=>{const r=b.r,[s,t]=RR.get(p);return b.cell('A',3,p.n)+b.cell('B',4,p.yq)+b.cell('C',5,p.yu)+b.cell('D',7,p.sum,'SUM(レシピ!F'+s+':F'+t+')')+b.cell('E',9,1)+b.cell('F',8,p.one,'IF(B'+r+'=0,0,D'+r+'/B'+r+')')+b.cell('G',3,'仕込み（税抜・レシピの合計）')})
+ e.row(30,()=>'ABCDEF'.split('').map((c,i)=>e.cell(c,1,i?null:'レシピ')).join(''));e.row(20,()=>e.cell('A',0,'量（黄色）を直すと、原価が変わります'));e.row(24,()=>['メニュー','材料','量','単位','1単位の原価','原価'].map((v,i)=>e.cell('ABCDEF'[i],2,v)).join(''))
+ for(const r of A)r.I.forEach((i,k)=>e.row(20,()=>{const n=e.r,yen=i.yen!==undefined,free=!!i.free,v=yen?1/o.bt:free?0:i.c/i.use,br=yen||free?null:BR.get((i.prep?'p':'b')+i.of+'\u0000'+i.un);return e.cell('A',3,r.n)+e.cell('B',3,NM(i))+e.cell('C',4,yen?i.yen:free?0:i.use)+e.cell('D',5,yen?'円':free?'':i.un)+(free?e.cell('E',8,0):e.cell('E',8,v,yen?'1/(1+仕入れ!$B$2)':'仕入れ!F'+br))+e.cell('F',7,i.c,'C'+n+'*E'+n)}))
+ const M=C.R.filter(r=>!r.prep);m.row(32,()=>'ABCDEFG'.split('').map((c,i)=>m.cell(c,1,i?null:o.ttl)).join(''));m.row(22,()=>m.cell('A',0,'目標の原価率')+m.cell('B',6,o.t)+m.cell('C',0,'売値の税率')+m.cell('D',6,o.st-1)+m.cell('E',0,'税抜なら0%'));m.row(8,()=>'');m.row(26,()=>['メニュー','売値','何個分の材料か','1つの原価（税抜）','原価率','粗利（税抜）','目標の売値'].map((v,i)=>m.cell('ABCDEFG'[i],2,v)).join(''))
+ for(const r of M)m.row(21,()=>{const n=m.r,[s,t]=RR.get(r);return m.cell('A',3,r.n)+m.cell('B',4,r.price)+m.cell('C',4,r.yq)+m.cell('D',7,r.one,'IF(C'+n+'=0,0,SUM(レシピ!F'+s+':F'+t+')/C'+n+')')+m.cell('E',9,r.rate===null?'':r.rate,'IF(N(B'+n+')=0,"",D'+n+'/(B'+n+'/(1+$D$2)))')+m.cell('F',7,r.gain===null?'':r.gain,'IF(N(B'+n+')=0,"",B'+n+'/(1+$D$2)-D'+n+')')+m.cell('G',10,r.aim,'IF($B$2=0,"",ROUNDUP(ROUND(D'+n+'/$B$2*(1+$D$2),6)/10,0)*10)')})
+ if(o.memo.trim()){m.row(8,()=>'');m.row(20+17*(o.memo.trim().split('\n').length-1),()=>m.cell('A',0,o.memo.trim()))}
+ const Fo=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="2"/></font>',fi=c=>'<fill><patternFill patternType="solid"><fgColor rgb="'+c+'"/><bgColor indexed="64"/></patternFill></fill>',xf=(f,p,b,h,w,n=0)=>'<xf numFmtId="'+n+'" fontId="'+f+'" fillId="'+p+'" borderId="'+b+'" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+h+'" vertical="center"'+(w?' wrapText="1"':'')+'/></xf>',bl='<color rgb="FFB9C6D4"/>'
+ const styles=H+'<styleSheet '+NS+'><numFmts count="4"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0.0000"/><numFmt numFmtId="167" formatCode="#,##0.##"/></numFmts><fonts count="3">'+Fo(11,'FF172A42')+Fo(16,'FFFFFFFF',1)+Fo(11,'FF172A42',1)+'</fonts><fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+fi('FF16385E')+fi('FFE8EFF9')+fi('FFFFF2BF')+'</fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin">'+bl+'</left><right style="thin">'+bl+'</right><top style="thin">'+bl+'</top><bottom style="thin">'+bl+'</bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="11">'+xf(0,0,0,'left')+xf(1,2,0,'left')+xf(2,3,1,'center',1)+xf(0,0,1,'left',1)+xf(0,4,1,'right',0,'4').replace('numFmtId="4"','numFmtId="0"')+xf(0,0,1,'center')+xf(0,4,1,'right',0,165)+xf(0,0,1,'right',0,164)+xf(0,0,1,'right',0,166)+xf(2,0,1,'right',0,165)+xf(2,0,1,'right',0,3)+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ const S=(s,cols,fz,land)=>H+'<worksheet '+NS+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="'+fz+'" topLeftCell="A'+(fz+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+s.d+'</sheetData><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="'+(land?'landscape':'portrait')+'" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;C&amp;P / &amp;N</oddFooter></headerFooter></worksheet>',SN=['原価表','レシピ','仕入れ']
+ return zip([['[Content_Types].xml',H+'<Types xmlns="'+B+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/>'+SN.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+CT+'worksheet+xml"/>').join('')+'</Types>'],['_rels/.rels',H+'<Relationships xmlns="'+B+'package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+'<workbook '+NS+' xmlns:r="'+RL+'"><sheets>'+SN.map((n,i)=>'<sheet name="'+n+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">\'原価表\'!$4:$4</definedName><definedName name="_xlnm.Print_Titles" localSheetId="1">\'レシピ\'!$3:$3</definedName><definedName name="_xlnm.Print_Titles" localSheetId="2">\'仕入れ\'!$4:$4</definedName></definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="'+B+'package/2006/relationships">'+SN.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId9" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',S(m,[30,12,14,16,12,14,16],4)],['xl/worksheets/sheet2.xml',S(e,[24,24,10,8,14,12],3)],['xl/worksheets/sheet3.xml',S(b,[24,12,8,12,11,14,34],4,1)]])
+}
+// 画面
+const $=id=>document.getElementById(id);let cur=null,demo=true,tid=0
+const SB='鶏もも肉 2kg 1,780円\n卵 10個 260円\n玉ねぎ 5kg 1,100円 歩留まり90%\n米 10kg 6,800円\nしょうゆ 1.8L 620円\nみりん 1.8L 760円\n砂糖 1kg 240円\nキャベツ 1玉（1200g） 198円\n油 1.5L 480円',SM='親子丼 850円\n鶏もも肉 100g\n卵 2個\n玉ねぎ 50g\n米 120g\n自家製だれ 60ml\n三つ葉 少々\n\nから揚げ定食 880円\n鶏もも肉 200g\n米 120g\nキャベツ 60g\nしょうゆ 大さじ1\n油 大さじ2\n\nだし巻き卵 480円\n卵 3個\n自家製だれ 20ml\n油 小さじ1\n\n自家製だれ 1000ml分\nしょうゆ 500ml\nみりん 500ml\n砂糖 200g'
+$('buy').value=SB;$('menu').value=SM;$('ttl').value='メニュー原価表'
+const vals=()=>({ttl:$('ttl').value.trim()||'メニュー原価表',memo:$('memo').value,bt:+$('bt').value,st:+$('st2').value,t:+nk($('aim').value).replace(/[%\s]/g,'')/100})
+function draw(){
+ let e='',bad=[];cur=null;const o=vals(),A=buys($('buy').value),V=menus($('menu').value);let C={R:[],bad:[],near:[],spoon:[],stop:[]},up=null
+ try{if(!(o.t>=.01&&o.t<=1))fail('目標の原価率は1〜100で入れてください。');if(A.B.length>300||V.M.length>100)fail('食材は300まで、メニューは100までです。')
+  const keep=$('up').value;C=cost(A.B,V.M,o);const nm=['*',...A.B.map(b=>b.n)];if($('up').dataset.k!==nm.join('\n')){$('up').dataset.k=nm.join('\n');$('up').innerHTML=nm.map(n=>'<option value="'+X(n)+'">'+(n==='*'?'全部の食材':X(n))+'</option>').join('');$('up').value=nm.includes(keep)?keep:demo&&nm.includes('鶏もも肉')?'鶏もも肉':'*'}
+  const pt=nk($('pct').value).replace(/[%\s]/g,'').trim(),pct=pt===''?0:+pt;if(!(pct>=-90&&pct<=500))fail('値上がりは、20のように数字で入れてください。');if(pct)up={C:cost(A.B,V.M,{...o,up:$('up').value,pct}),pct,n:$('up').value}
+  if(!C.R.some(r=>!r.prep))fail(A.bad.length||V.bad.length||C.bad.length?'原価を出せたメニューが在りません。「読めなかった行」を見てください。':'仕入れとレシピを書いてください。');cur={C,B:A.B,o,up}}catch(x){e=x.message}
+ bad=[...A.bad.map(b=>['仕入れ '+b[0],b[1],b[2]]),...[...V.bad,...C.bad].sort((a,b)=>a[0]-b[0]).map(b=>['レシピ '+b[0],b[1],b[2]])]
+ $('bad').hidden=!bad.length;$('badn').textContent=bad.length;$('badl').innerHTML=bad.slice(0,30).map(([n,l,m])=>'<li><b>'+n+'行目</b> '+X(String(l).slice(0,60))+'<small>'+X(m)+'</small></li>').join('')+(C.stop.length?'<li><b>原価を出していないメニュー</b> '+X(C.stop.join('、'))+'</li>':'')
+ $('err').textContent=e;const stop=bad.length&&!$('go').checked;for(const id of ['print','xlsx','copy'])$(id).disabled=!cur||!!stop
+ if(!cur){$('big').textContent='―';$('sub').textContent=e;$('st').textContent=e;$('note').hidden=true;$('g').innerHTML='';$('d').innerHTML='';$('ups').textContent='';return}
+ const R=C.R.filter(r=>!r.prep),W=R.filter(r=>r.rate).sort((a,b)=>b.rate-a.rate),w=W[0],ov=W.filter(r=>r.rate>o.t+1e-9).length
+ if(w){$('big').innerHTML=X(w.n)+'の原価率は<b>'+PC(w.rate)+'</b>';$('sub').textContent=(demo?'見本：':'')+(W.length>1?W.length+'品でいちばん高い品です。':'')+(w.rate>o.t+1e-9?'目標'+Q(o.t*100)+'%にする売値は'+Y(w.aim)+'円（今は'+Y(w.price)+'円）。':'目標'+Q(o.t*100)+'%の中に入っています。')}else{$('big').innerHTML=X(R[0].n)+'の原価は<b>'+Y1(R[0].one)+'</b>円';$('sub').textContent='売値を書くと、原価率が出ます。'}
+ $('st').innerHTML=(demo?'見本　':'')+R.length+'品'+(W.length?'のうち'+ov+'品が、目標'+Q(o.t*100)+'%を超えています':'の原価')+(C.stop.length?'<br>原価を出していないメニュー：'+C.stop.length+'品':'')
+ const U=up?new Map(up.C.R.map(r=>[r.n,r])):null;if(up){const c=W.filter(r=>Math.abs(U.get(r.n).rate-r.rate)>1e-9),mx=c.sort((a,b)=>(U.get(b.n).rate-b.rate)-(U.get(a.n).rate-a.rate))[0],now=W.filter(r=>U.get(r.n).rate>o.t+1e-9).length;$('ups').textContent=(up.n==='*'?'全部の食材':up.n)+'が'+Q(Math.abs(up.pct))+'%'+(up.pct>0?'上がる':'下がる')+'と、'+(mx?c.length+'品の原価が変わります。いちばん動くのは'+mx.n+'で、'+PC(mx.rate)+' → '+PC(U.get(mx.n).rate)+'。目標を超える品は'+ov+'品 → '+now+'品です。':'原価が変わる品は在りません。')}else $('ups').textContent='値上がりを入れると、原価率がどう変わるかを出します。'
+ const N=[];if(C.near.length)N.push('名前が少し違う材料を、この仕入れで計算しました：'+[...new Set(C.near.map(x=>x[0]+' → '+x[1]))].join('、')+'。');if(C.spoon.length)N.push('さじや合を重さに直した目安：'+[...new Set(C.spoon.map(x=>/合/.test(x[0])?x[0]+'＝'+x[1]+'g':x[0]+' 大さじ1＝'+x[1]+'g'))].join('、')+'。違う時は「大さじ1（20g）」のように書いてください。')
+ {const f=[...new Set(C.R.flatMap(r=>r.I.filter(i=>i.free&&i.free!=='（0円）').map(i=>i.n)))];if(f.length)N.push('量が無いため、原価に入れていない材料：'+f.join('、')+'。');const z=[...new Set(C.R.flatMap(r=>r.I.filter(i=>i.free==='（0円）').map(i=>i.n)))];if(z.length)N.push(z.join('、')+'は0円で計算しました。');const y=C.R.flatMap(r=>r.I.filter(i=>i.yen!==undefined).map(i=>i.n+' '+Q(i.yen)+'円（'+r.n+'）'));if(y.length)N.push('金額をそのまま足した物：'+y.join('、')+'。')}
+ {const s=V.M.filter(m=>m.solo&&!m.price).map(m=>m.n);if(s.length&&V.M.some(m=>m.price))N.push('売値が無いので、別のメニューとして計算した物：'+s.join('、')+'。前のメニューの材料なら、間の空の行を消してください。');const a=o.bt===1?'税抜':'税込',b=o.st===1?'税抜':'税込';if(A.tax.some(x=>x!==a))N.push('仕入れに「'+A.tax.filter(x=>x!==a)[0]+'」と書いた行が在りますが、全部を'+a+'として計算しています。上の「仕入れの金額」を確かめてください。');if(V.tax.some(x=>x!==b))N.push('レシピに「'+V.tax.filter(x=>x!==b)[0]+'」と書いた所が在りますが、売値は全部'+b+'として計算しています。上の「売値」を確かめてください。')}
+ if(V.skip.length)N.push('使わなかった行：'+V.skip.slice(0,12).map(x=>x[1].slice(0,16)).join('、')+(V.skip.length>12?' ほか'+(V.skip.length-12)+'行':'')+'。')
+ $('note').innerHTML=N.map(X).join('<br>');$('note').hidden=!N.length
+ $('g').innerHTML='<table class="tb"><thead><tr><th>メニュー</th><th>原価率</th>'+(up?'<th>値上げ後</th>':'')+'<th class="cs">原価</th><th>目標売値</th></tr></thead><tbody>'+R.map(r=>'<tr'+(r.rate>o.t+1e-9?' class="ov"':'')+'><td>'+X(r.n)+'<small>'+(r.price?Y(r.price)+'円':'売値なし')+'</small></td><td><b>'+(r.rate?PC(r.rate):'―')+'</b></td>'+(up?'<td>'+(r.rate?PC(U.get(r.n).rate):Y1(U.get(r.n).one)+'円')+'</td>':'')+'<td class="cs">'+Y1(r.one)+'円</td><td>'+Y(r.aim)+'円</td></tr>').join('')+'</tbody></table>'
+ $('d').innerHTML=C.R.map(r=>'<details><summary>'+X(r.n)+(YL(r)?'（'+YL(r)+'）':'')+'　'+Y1(r.sum)+'円</summary><ul>'+r.I.map(i=>'<li>'+X(NM(i))+(i.use!==undefined?'　'+Q(i.use)+i.un:'')+(i.free?'':'　'+Y1(i.c)+'円')+'</li>').join('')+'</ul></details>').join('')
+}
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+for(const z of ['calc','edit','upx'])$(z).addEventListener('input',e=>{const t=e.target.id;if((t==='buy'||t==='menu')&&(demo||(t==='buy'?$('menu').value===SM:$('buy').value===SB))){demo=false;const own=e.target.value.split('\n').every(l=>!l.trim()||!(t==='buy'?SB:SM).split('\n').includes(l));if(own){if(t==='buy'&&$('menu').value===SM)$('menu').value='';if(t==='menu'&&$('buy').value===SB)$('buy').value=''}}if(t==='buy'||t==='menu')$('go').checked=false;start();clearTimeout(tid);tid=setTimeout(draw,0)})
+$('go').addEventListener('input',draw)
+function prepare(){$('paper').innerHTML=cur?sheet(cur.C,vals()):''}
+addEventListener('beforeprint',prepare)
+$('print').onclick=()=>{prepare();out();print()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(cur.C,vals()));$('msg').textContent='原価の文をコピーしました。'}catch{$('msg').textContent='コピーできませんでした。エクセルで保存してお使いください。'}out()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur.C,cur.B,vals()));a.href=u;a.download=(demo?'見本_':'')+vals().ttl.replace(/[\\/:*?"<>|\n]/g,'').slice(0,40)+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。「仕入れ」の金額を直すと、全部のメニューの原価率が変わります。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
