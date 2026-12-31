@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin"><link rel="canonical" href="https://chiero.jp/free/invoice-calendar/">
+<title>入金日と支払日の差を計算｜無料の請求カレンダー｜CHIERO</title><meta name="description" content="入金までに不足する金額を無料で計算。入金が支払いの7日後になる例や、同日振込の順序を確認し、取引先への相談文を作れます。登録不要。">
+<meta property="og:title" content="入金日と支払日の差を計算｜無料の請求カレンダー｜CHIERO"><meta property="og:description" content="入金までに不足する金額を無料で計算。入金が支払いの7日後になる例や、同日振込の順序を確認し、取引先への相談文を作れます。登録不要。"><meta property="og:url" content="https://chiero.jp/free/invoice-calendar/"><meta property="og:type" content="website"><meta property="og:site_name" content="株式会社CHIERO">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#23201f;background:#f7f6f3;font:16px/1.65 system-ui,"Hiragino Sans",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1020px;margin:auto;padding:20px 4% 44px}header,nav,.pair,.entry{display:flex;gap:12px;align-items:center;justify-content:space-between}header{padding-bottom:14px;border-bottom:1px solid #ccc}b.logo{letter-spacing:.12em;font-size:19px}b.logo:before{content:"";background:#c8302b;display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px}small,footer{color:#625e59;font-size:13px}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.03em;line-height:1.3;margin:30px 0 8px}h2{font-size:19px;margin:0 0 13px}p{margin:5px 0 12px}section,article{background:white;border-radius:16px;padding:clamp(17px,3vw,28px);min-width:0;border:1px solid #e5e1db}.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:16px;margin:18px auto}label{display:block;font-size:14px;font-weight:600;flex:1;min-width:0}input,textarea,button{border-radius:8px;border:1px solid #c7c2bd;padding:10px;font:inherit;background:#fff;color:inherit;max-width:100%}input,textarea{width:100%;margin-top:4px;min-height:47px;font-size:16px}input{font-weight:500}button{font-size:14px;font-weight:600;cursor:pointer}button:hover,button[aria-pressed=true]{background:#242221;color:white}nav{justify-content:flex-start;flex-wrap:wrap;gap:7px;margin-top:18px}nav button{padding:7px 11px}label+div,.pair+.pair{margin-top:18px}.pair{align-items:flex-end;flex-wrap:wrap}.pair label{flex-basis:143px}#status{font-size:13px;color:#716a64}.result{border-top:5px solid #bc2928}#amount{font-size:clamp(28px,4vw,44px);font-weight:750;line-height:1.35;color:#b52824}#title{margin:0 0 2px}.entry{border-bottom:1px solid #ece8e3;padding:10px 0;flex-wrap:wrap;gap:4px}.entry span{color:#5d5651;font-size:14px}.entry b{font-size:17px}#next{margin-top:14px}textarea{min-height:105px;resize:vertical;line-height:1.6}footer{margin-top:19px}#copy{background:#b52824;color:white;border:0;padding:11px 20px;margin:8px 10px 0 0}#warn{color:#ad221e}summary{cursor:pointer;font-weight:600}details{margin-top:16px}details p{font-size:14px}#mode{font-size:14px}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.pair label{flex-basis:130px}.pair{gap:7px}header small{font-size:12px}nav button{font-size:13px}.result{padding-top:15px}}
+a{color:#8d2622;text-underline-offset:4px}header a{color:inherit;text-decoration:none}.read{margin-top:20px;padding:22px;border-left:4px solid #bf352d;background:white}.read a{font-weight:bold}footer a{display:inline-block;padding:8px 4px}p,small{overflow-wrap:anywhere}h1,h2{line-break:strict;overflow-wrap:anywhere}input,textarea{min-width:0}textarea{min-height:155px}</style></head><body>
+<main><header><a href="/"><b class="logo">CHIERO</b></a><small>請求カレンダー　／　無料</small></header>
+<h1>入金まで、あと何日？</h1><p>支払日にいくら残るか、売上が入る日までにいくら必要かを確認できます。登録は不要です。</p>
+<nav aria-label="架空の例を入力"><button id="a">例 1　動画編集</button><button id="b">例 2　Web制作</button><button id="c">例 3　同日入金</button><button id="reset">空欄に戻す</button></nav>
+<div class="grid"><section><h2>手元のお金と、次の入出金</h2><p id="status">架空の例です。金額や日付は変更できます。</p>
+<label>今使える残高（円）<input type="number" min="0" step="1" id="cash" inputmode="numeric"></label>
+<div class="pair"><label>外注費などの支払日<input type="date" id="due"></label><label>支払う金額（円）<input type="number" min="1" step="1" id="pay" inputmode="numeric"></label></div>
+<div class="pair"><label>売上の入金予定日<input type="date" id="date"></label><label>入金予定額（円）<input type="number" min="1" step="1" id="income" inputmode="numeric"></label></div>
+<p><small>入出金は各1件です。残高には入金予定額を含めず、これからの予定を入力してください。入力内容はこのページから送信・保存しません。</small></p>
+</section>
+<article class="result" aria-live="polite"><h2 id="title"></h2><div id="amount"></div><p id="warn"></p><div id="flow"></div><p id="next"></p></article></div>
+<section id="draft"><h2 id="heading"></h2><p id="mode"></p><textarea aria-label="編集できる文面" id="msg"></textarea><button id="copy">文面をコピー</button><small id="copied" role="status"></small></section>
+<details><summary>有料サービスを検討する前に確認すること</summary><p>売上の入金を早める場合に扱うのは、自分が発行した請求書です。外注費などの支払い方法を変更する場合に扱うのは、自分が受け取った請求書です。まず双方で振込時刻や日程の調整が可能かを確認してください。変更には合意が必要です。</p><p>たとえば売上10万円のうち全額を手数料10%で早く受け取ると、手元に入るのは9万円です。これは計算例で、各社の提示額は異なります。後日の10万円は二重に数えられません。手数料や契約上の負担、翌月の残高も確かめてください。</p></details>
+<div class="read"><h2>外注費の支払いが、売上の入金より7日早いとき</h2><p>例1では残高4万円に対して、支払いは9万円。5万円足りません。売上12万円が先に入れば、支払ったあとに7万円残ります。振込日の変更が可能か、まず取引先に相談しましょう。日付を変更する前に、相手の了承と銀行の営業日も確認してください。</p>
+<p>自分が発行した請求書の買取を検討している方は、手数料を引いた後の金額と、翌月の残高も確認しましょう。</p>
+<a href="./factoring/">ファクタリングの手数料を計算する　→</a></div><footer>計算には、ほかの支払い、手数料、休日による振込日の変更を含みません。入金予定は実際の着金前に変わることがあります。日付や文面を送信前に確認してください。<br><a href="/">株式会社CHIERO</a>　<a href="/free/">無料ツール</a>　<a href="/contact/">お問い合わせ</a>　<a href="/privacy/">プライバシー</a></footer></main>
+<script>
+const $=s=>document.getElementById(s), put=(s,t)=>$(s).textContent=t, yen=n=>n.toLocaleString('ja-JP')+'円', day=86400000, keys=['cash','due','pay','date','income'], examples=['a','b','c','reset'];
+const fmt=n=>new Date(n).toISOString().slice(0,10),label=n=>fmt(n).replace(/-(\d\d)-(\d\d)/,'年$1月$2日');
+function localDay(){const now=new Date();return Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())}
+let today=localDay();
+function updateDay(){const d=localDay();if(d===today)return false;today=d;for(const k of ['due','date'])$(k).min=fmt(today);return true}
+function checkDay(){if(!updateDay())return false;calc();put('status','日付が変わりました。金額と日付、相談文をもう一度ご確認ください。');return true}
+window.addEventListener('pageshow',checkDay);window.addEventListener('focus',checkDay);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDay()});
+function midnight(){let d=new Date();d.setHours(24,0,1,0);setTimeout(()=>{checkDay();midnight()},Math.max(1000,d.getTime()-Date.now()))}midnight();
+for(let id of ['due','date']){ $(id).min=fmt(today); $(id).max='9999-12-31' }
+function calc(){updateDay();
+let [c,d,p,t,r]=keys.map(k=>$(k).valueAsNumber),gap=(t-d)/day,end=c+r-p;
+$('flow').replaceChildren();['amount','warn','next','copied'].forEach(k=>put(k,''));$('draft').hidden=true;$('msg').value='';
+if(keys.some(k=>!$(k).value||!$(k).validity.valid)||![c,p,r].every(n=>Number.isSafeInteger(n)&&n<1e12)){put('title','残高と2件の予定を入力してください');put('warn','日付は今日以降、金額は1兆円未満の整数で入力してください。残高は0円でも計算できます。');return}
+let low=(gap>=0?c:c+r)-p;
+put('title',low<0?(gap===0?'支払いが先なら不足する額':'支払日に不足する額'):(gap===0?'支払いが先でも残る額':'支払い直後の残高'));put('amount',yen(Math.abs(low)));
+put('warn',(t===today?'入金予定は本日です。':'入金予定まであと'+((t-today)/day)+'日です。')+(gap>0?'支払いから入金予定まで'+gap+'日あります。':gap<0?'入金予定は支払いの'+(-gap)+'日前です。':'同日です。引き落としと入金の順番を確認してください。'));
+function row(name,x){const a=document.createElement('div');a.className='entry';for(const [tag,v] of [['span',name],['b',x]]){let e=document.createElement(tag);e.textContent=v;a.append(e)}$('flow').append(a)}
+row('現在の残高',yen(c));[[d,'支払い','−'+yen(p)],[t,'入金予定','＋'+yen(r)]].sort((a,b)=>a[0]-b[0]).forEach(([n,s,v])=>row(label(n)+' '+s,v));row(end<0?'両方の取引後も不足':'両方の取引後に残る額',yen(Math.abs(end)));
+let head='入金予定を確認する',who='売上の振込元に送る文例です。',msg='お世話になっております。'+label(t)+'に入金を予定している請求分について、振込予定日を確認させていただけますか。',next='予定どおりなら支払えます。ほかの引き落としも含めて残高をご確認ください。';
+if(end<0){next='入金後も'+yen(-end)+'不足します。日付を動かすだけでは足りません。ほかの入出金も確認し、支払先に早めに相談してください。';head='支払先に相談する';who='日程を約束する前の相談文です。';msg='お世話になっております。'+label(d)+'のお支払いについて、期日までの全額のご用意が難しい見込みです。ご迷惑をおかけして申し訳ありません。お支払いの進め方について、本日ご相談させていただけますか。'}
+else if(low<0&&gap>0){next='入金が支払いより先なら足ります。まず振込元に、支払日の前日までに入金できるか相談できます。';head='入金の前倒しを相談する';who='振込元の了承を得るまでは、元の入金予定日で考えてください。';msg='お世話になっております。'+label(t)+'に入金を予定している請求分について、可能でしたら'+label(d-day)+'までにお振り込みいただけないでしょうか。ご都合が合わない場合は、その旨お知らせいただけますと幸いです。';if(d===today){next='本日が支払日です。振込元と支払先に、対応できる時刻をすぐ確認してください。';msg='お世話になっております。'+label(t)+'にお振り込み予定の請求分について、本日中に前倒ししていただくことは可能でしょうか。可能な場合は、おおよその時刻もお知らせいただけますと助かります。'}}
+else if(low<0&&gap===0){next='入金が先なら足ります。着金の時刻が分かるまで、支払いに使える金額から入金予定分を除いてください。';head='振込時刻を確認する';msg='お世話になっております。'+label(t)+'のご入金について、お振り込みの予定時刻が分かりましたら教えていただけますか。'}
+put('next',next);put('heading',head);put('mode',who+' 入力欄を変更すると文面も更新されます。');$('msg').value=msg;$('draft').hidden=false}
+function preset(id){updateDay();const values={a:[40000,fmt(today+3*day),90000,fmt(today+10*day),120000],b:[30000,fmt(today+8*day),160000,fmt(today+4*day),100000],c:[20000,fmt(today+3*day),70000,fmt(today+3*day),90000],reset:['','','','','']}[id];keys.forEach((k,i)=>$(k).value=values[i]);examples.forEach(k=>$(k).setAttribute('aria-pressed',k===id));put('status',id==='reset'?'予定を入力してください。':'架空の例です。金額や日付は変更できます。');calc()}
+for(let k of examples)$(k).onclick=()=>preset(k);
+keys.forEach(k=>$(k).oninput=()=>{examples.forEach(i=>$(i).setAttribute('aria-pressed',false));put('status','編集中です。日付と金額をご確認ください。');calc()});
+$('copy').onclick=async()=>{if(checkDay()||$('draft').hidden)return;try{await navigator.clipboard.writeText($('msg').value);put('copied','コピーしました。')}catch{$('msg').select();put('copied','文面を選択しました。端末のコピー操作を使ってください。')}};
+$('msg').oninput=()=>put('copied','');preset('a')
+</script></body></html>
