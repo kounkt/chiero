@@ -207,8 +207,8 @@ function draw(){let r;$('err').textContent='';$('am').textContent='';try{const w
  cur=r;$('out').hidden=false;if(r.o.base)$('am').textContent+=r.sized?'。この面積にそろえます。':'。各社の面積と外壁の額がそろうと、この面積で比べます。';const f=r.first,b=r.best;$('big').innerHTML=!b?'総額が安いのは <b>'+X(f.n)+'</b>':b===f?'そろえても、安いのは <b>'+X(b.n)+'</b>':'そろえると、安いのは <b>'+X(b.n)+'</b>';$('sub').textContent=(demo?'見本の見積です（相場ではありません）。':'')+(b?'総額 '+En(b.T)+' → '+SC(r)+'で 約'+En(b.fit)+GS(r)+(r.sized?'':'。面積はそろえていません')+(r.near?'。次の会社とほぼ同じです。':'')+(b===f?'':'　総額が安い'+f.n+'は '+En(f.T)+(f.fit===null?'（そろえられません）':' → 約'+En(f.fit))):'項目の金額を入れると、同じ範囲と面積にそろえて比べます。');
  $('fits').innerHTML=r.L.map(x=>fitTable(x,r)).join('');$('note').innerHTML=notes(r).map(x=>'<li>'+X(x)+'</li>').join('');$('tb').innerHTML=big(r);const s=$('who'),o=s.value;s.innerHTML=r.L.map((x,i)=>'<option value="'+i+'">'+X(x.n)+'</option>').join('');s.value=o&&r.L[+o]?o:'0';$('ask').value=mail(r.L[+s.value],r);$('paper').innerHTML=sheet(r)}
 const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
-// 見本の額は、1つでも直したら全部消す（自分の額と混ざらないように）
-$('form').addEventListener('input',e=>{const t=e.target;if(t.id==='back')return;if(t.id==='n')cols(+t.value);if(demo&&t.dataset.c!==undefined){const v=t.value;demo=false;put([0,1,2].map(()=>({v:{}})));t.value=v}start();clearTimeout(tid);tid=setTimeout(draw,0)})
+// 見本の額は、1つでも直したら全部消す（自分の額と混ざらないように）。直した欄には触らない（日本語入力の途中で字が確定しないように）
+$('form').addEventListener('input',e=>{const t=e.target;if(t.id==='back')return;if(t.id==='n')cols(+t.value);if(demo&&t.dataset.c!==undefined){demo=false;for(const e of document.querySelectorAll('[data-c]'))if(e!==t)e.value=''}start();clearTimeout(tid);tid=setTimeout(draw,0)})
 $('clear').onclick=()=>{demo=false;put([0,1,2].map(()=>({v:{}})));start();draw();$('name_0').focus()}
 $('who').addEventListener('input',()=>{$('ask').value=mail(cur.L[+$('who').value],cur)})
 const cp=async(t,m,box)=>{try{await navigator.clipboard.writeText(t);$(m).textContent='コピーしました。'}catch{if(box){box.focus();box.select()}$(m).textContent='コピーできませんでした。文を長押しして選んでください。'}out()}

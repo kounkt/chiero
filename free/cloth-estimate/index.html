@@ -570,9 +570,10 @@ function bind(){
  draw()
  }
  if(typeof window!=='undefined')window.addEventListener('beforeprint',()=>{$('paper').innerHTML=current&&!$('print').disabled?paper(current):X($('notice').textContent)})
+ $('inputs').addEventListener('compositionend',e=>$('inputs').oninput(e))
  $('inputs').oninput=e=>{
  const path=e.target.dataset.path
- if(!path)return
+ if(!path||e.isComposing)return // 日本語入力の途中では描き直さない（字が重なるため）
  const value=e.target.value,key=path.split('.').at(-1)
  const obj=getObj(path),index=path.startsWith('rooms.')?Number(path.split('.')[1]):null
  const convert=key==='u'&&$('conversion').value!=='数字はそのままで単位だけ替える'
