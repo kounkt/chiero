@@ -2,7 +2,7 @@
 (()=>{
  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
  try{if(/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return}catch{return}
- const names=['options','cash','qr','page','sample','receive','calendar'];
+ const names=['options','setup','cash','qr','page','sample','receive','calendar'];
  document.addEventListener('click',ev=>{
    const a=ev.target.closest?.('a[data-choice]');if(!a||!ev.isTrusted)return;
    const k=a.dataset.choice;if(!names.includes(k))return;
