@@ -29,6 +29,7 @@
 .ln{display:grid;grid-template-columns:clamp(84px,9vw,140px) 1fr;gap:clamp(20px,3vw,48px);align-items:baseline;padding-bottom:clamp(22px,3vw,40px)}
 .ln time{color:var(--mute)}
 .far{background:var(--coal);color:#efeeeb;margin-top:clamp(28px,5vw,64px);padding-block:clamp(56px,10vh,110px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px)}
+.far p{margin-top:16px;max-width:20em}
 .far a{display:inline-block;margin-top:18px}
 .far li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,5fr);gap:16px;border-top:1px solid rgba(255,255,255,.24);padding:14px 0}
 .far li:last-child{border-bottom:1px solid rgba(255,255,255,.24)}.far li span+span{color:#c9c9c5}
@@ -57,28 +58,28 @@
 <div id="tl" aria-live="polite"></div>
 </section>
 
-<section class="far pad"><div><h2><span class="k">どこも、</span><span class="k">十五分まで。</span></h2><a href="../access/#map">地図で場所を見る</a></div>
+<section class="far pad"><div><h2><span class="k">宿から、</span><span class="k">片道十五分まで。</span></h2><p>宿の車は無料です。前の晩までにお声がけください。</p><a href="../access/#map">地図で場所を見る</a></div>
 <ul><li><span>入り江</span><span>歩いて3分</span><span>雨の日は道がすべります</span></li><li><span>漁港の朝</span><span>宿の車で5分</span><span>朝6時から8時ごろ</span></li><li><span>器の工房</span><span>宿の車で8分</span><span>10時から16時、雨の日も</span></li><li><span>杉の古道</span><span>宿の車で12分</span><span>傘と長靴をお貸しします</span></li><li><span>岬の灯台</span><span>歩いて15分</span><span>風の強い日はお休みに</span></li></ul></section>
 </main>
-<footer class="pad">観光ページのデザイン見本　制作：株式会社CHIERO</footer>
+<footer class="pad"><nav class="fn" aria-label="ページの一覧"><a href="../">トップ</a><a href="../room/">客室</a><a href="../access/">アクセス</a></nav>観光ページのデザイン見本　制作：株式会社CHIERO</footer>
 <div class="book pad"><p><small>1室2名、2食つき、税込</small>1名 39,000円から</p><a class="btn" href="../room/#rooms">客室を選ぶ</a></div>
 <script>
 (()=>{
 const P={
-cove:['入り江','歩いて3分','cove.webp','松の間の細い道を下りた先の、小さな入り江','丸い石の浜に、朝の光が入ります。温かいお茶を水筒に入れてお持ちください。'],
+cove:['入り江','歩いて3分','cove.webp','松の間の細い道を下りた先の、小さな入り江','丸い石の浜を、朝食の前に歩きます。温かいお茶を水筒に入れてお持ちください。'],
 port:['漁港の朝','宿の車で5分','port.webp','夜明けの小さな漁港と、氷を敷いた箱に並ぶ魚','船が戻る時間です。その朝に揚がった魚が、夕食の一皿になります。'],
-cedar:['杉の古道','宿の車で12分','cedar.webp','背の高い杉の間を上る、苔のついた古い石段','上まで30分ほど。木の間から、海が少しだけ見えます。'],
+cedar:['杉の古道','宿の車で12分','cedar_sun.webp','木もれ日の差す杉の間を上る、古い石段','上まで30分ほど。木の間から、海が少しだけ見えます。'],
 wet:['雨の杉の古道','宿の車で12分','cedar.webp','雨にぬれた苔の石段と、杉の間の霧','苔の緑がいちばん濃くなる日です。傘と長靴は、宿でお貸しします。'],
-day:['器の工房','宿の車で8分','kiln2.webp','作業台に並ぶ、焼く前の灰色の器と道具','宿の食卓で使う器を作っています。湯のみを1つ、絵付けできます。'],
-kiln:['器の工房','宿の車で8分','kiln.webp','雨の窓辺の作業台に並ぶ、焼く前の灰色の器','宿の食卓で使う器を作っています。湯のみを1つ、絵付けできます。'],
-cape:['岬の灯台','歩いて15分','cape.webp','夕暮れの草の岬に立つ、小さな白い灯台','日の入りに合わせて出かけます。帰り道の明かりは、宿でお貸しします。'],
+day:['器の工房','宿の車で8分','kiln2.webp','作業台に並ぶ、焼く前の灰色の器と道具','宿の食卓で使う器を作っています。湯のみの絵付けは、1つ2,200円（税込）です。'],
+kiln:['器の工房','宿の車で8分','kiln.webp','雨の窓辺の作業台に並ぶ、焼く前の灰色の器','宿の食卓で使う器を作っています。湯のみの絵付けは、1つ2,200円（税込）です。'],
+cape:['岬の灯台','歩いて15分','cape.webp','夕暮れの草の岬に立つ、小さな白い灯台','夕方の光を見に出かけます。暗くなる季節は、帰り道の明かりをお貸しします。'],
 bath:['石のお風呂','お部屋で','../room/bath.webp','海を向いた低い窓のそばの、湯を張った石の風呂','雨の海は、湯の中からがいちばん。時間を決めずにお入りください。']};
-const CI=['15:00','お部屋へ'],DN=['18:30','夕食'],BF=['8:00','朝食'],CO=['11:00','チェックアウト'];
+const CI=['15:00','お部屋へ'],DN=['18:30','夕食'],BF=['8:00','朝食'],CO=['11:00','チェックアウト'],B1=['13:30','海辺駅へお送りします'],B2=['11:30','海辺駅へお送りします'];
 const T={
-'1f':[['1日目',CI,['16:00','cape'],DN],['2日目',['6:30','cove'],BF,CO,['11:30','cedar']]],
-'1r':[['1日目',CI,['16:00','bath'],DN],['2日目',['6:30','port'],BF,CO,['11:30','kiln']]],
-'2f':[['1日目',CI,['16:00','cape'],DN],['2日目',['6:30','port'],BF,['10:00','cedar'],['14:00','day'],DN],['3日目',['6:30','cove'],BF,CO]],
-'2r':[['1日目',CI,['16:00','bath'],DN],['2日目',['6:30','port'],BF,['10:00','wet'],['14:00','kiln'],DN],['3日目',BF,CO]]};
+'1f':[['1日目',CI,['16:00','cape'],DN],['2日目',['6:30','cove'],BF,CO,['11:30','cedar'],B1]],
+'1r':[['1日目',CI,['16:00','bath'],DN],['2日目',['6:30','port'],BF,CO,['11:30','kiln'],B1]],
+'2f':[['1日目',CI,['16:00','cape'],DN],['2日目',['6:30','port'],BF,['10:00','cedar'],['14:00','day'],DN],['3日目',['6:30','cove'],BF,CO,B2]],
+'2r':[['1日目',CI,['16:00','bath'],DN],['2日目',['6:30','port'],BF,['10:00','wet'],['14:00','kiln'],DN],['3日目',BF,CO,B2]]};
 const s={n:'1',w:'f'},tl=document.getElementById('tl');
 const draw=()=>{tl.innerHTML=T[s.n+s.w].map(([d,...x])=>`<h3 class="day">${d}</h3>`+x.map(([t,k])=>{const p=P[k];return p?`<article class="st"><time>${t}</time><figure><img src="${p[2]}" alt="${p[3]}" width="1536" height="1024" loading="lazy"></figure><div><h3>${p[0]}</h3><p class="way">${p[1]}</p><p>${p[4]}</p></div></article>`:`<p class="ln"><time>${t}</time><span>${k}</span></p>`}).join('')).join('')};
 document.querySelectorAll('.seg').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;s[g.dataset.k]=b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});

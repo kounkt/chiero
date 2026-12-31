@@ -71,6 +71,7 @@ dt{color:var(--mute)}
 .book .btn{margin-left:auto;background:#f0efec;color:var(--ink);border-color:#f0efec;font-weight:700}.book .btn:hover{background:#fff}
 .toast{position:fixed;left:50%;bottom:calc(var(--book) + 18px);z-index:40;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);background:#fff;color:var(--ink);padding:14px 22px;font-size:16px;line-height:1.7;box-shadow:0 6px 24px rgba(0,0,0,.18);visibility:hidden;opacity:0;transition:opacity .25s}.toast.on{visibility:visible;opacity:1}
 footer{background:var(--coal);color:#c9c9c5;font-size:14px;line-height:1.8;padding-block:24px}
+.fn{display:flex;flex-wrap:wrap;gap:0 28px;font-size:16px;margin-bottom:10px}.fn a{display:inline-block;padding:10px 0;text-decoration:underline}.fn a:not(.x){display:inline-block!important}
 @media(max-width:1000px){.book .rm{display:none}}
 @media(max-width:820px){
 :root{--head:58px;--book:90px}body{font-size:16px}
@@ -123,7 +124,7 @@ nav a:not([aria-current]):not(.go){display:none}
 <section class="stay pad" id="stay"><h2>ご滞在の案内</h2>
 <dl><div><dt>チェックイン</dt><dd>15時から18時</dd></div><div><dt>チェックアウト</dt><dd>11時まで</dd></div><div><dt>お食事</dt><dd>夕食と朝食は、お部屋か食事処で</dd></div><div><dt>お子さま</dt><dd>全室でご一緒に泊まれます</dd></div><div><dt>キャンセル</dt><dd>7日前まで無料</dd></div></dl></section>
 </main>
-<footer class="pad">客室ページのデザイン見本　制作：株式会社CHIERO</footer>
+<footer class="pad"><nav class="fn" aria-label="ページの一覧"><a href="../">トップ</a><a href="../guide/">周辺の観光</a><a href="../access/">アクセス</a></nav>客室ページのデザイン見本　制作：株式会社CHIERO</footer>
 <form class="book pad" id="book" aria-label="空室を探す">
 <label><span>到着日</span><input type="date" id="day" aria-label="到着日"></label>
 <label><span>人数</span><select id="num" aria-label="人数"><option value="2">2名</option><option value="3">3名</option><option value="4">4名</option></select></label>
