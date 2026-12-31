@@ -1,0 +1,278 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【複数のエクセル、列の順番が違ってもまとめられる？】無料で10万行まで｜見出しの字を見て、1つの表にそろえる</title><meta name="description" content="複数のエクセルや CSV を選ぶと、見出しの字で列をそろえて、1つの表にまとめます。列の順番が違う表、上に題が在る表、合計の行が在る表も読めます。どのファイルの何行目かも残り、表ごとの行数で確かめられます。登録不要で、ファイルは送信しません。">
+<link rel="canonical" href="https://chiero.jp/free/excel-join/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="複数のエクセルを、1つの表に">
+<meta property="og:description" content="選ぶだけで、見出しの字で列をそろえてまとめる。">
+<meta property="og:url" content="https://chiero.jp/free/excel-join/">
+<meta property="og:image" content="https://chiero.jp/free/excel-join/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/excel-join/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="複数のエクセルをまとめる道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="複数のエクセルを、1つの表に">
+<meta name="twitter:description" content="選ぶだけで、見出しの字で列をそろえてまとめる。">
+<meta name="twitter:image" content="https://chiero.jp/free/excel-join/og.jpg">
+<meta name="twitter:image:alt" content="複数のエクセルをまとめる道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/excel-join/#app","name":"複数のエクセルをまとめる道具","url":"https://chiero.jp/free/excel-join/","description":"複数のエクセルや CSV を選ぶと、見出しの字で列をそろえて、1つの表にまとめます。列の順番が違う表、上に題が在る表、合計の行が在る表も読めます。どのファイルの何行目かも残り、表ごとの行数で確かめられます。登録不要で、ファイルは送信しません。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2026-12-31","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/excel-join/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"複数のエクセルをまとめる道具","item":"https://chiero.jp/free/excel-join/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/excel-join/#faq","mainEntity":[{"@type":"Question","name":"パワークエリやマクロとは、何が違いますか？","acceptedAnswer":{"@type":"Answer","text":"設定は要らず、ファイルを選ぶだけです。毎月同じ場所のファイルをまとめ直すなら、パワークエリの方が向いています。"}},{"@type":"Question","name":"シートを分けたまま、1つのファイルにできますか？","acceptedAnswer":{"@type":"Answer","text":"この道具は、行をつないで1つの表にします。シートを分けたまま集める事はできません。"}},{"@type":"Question","name":"古い .xls やパスワード付きは読めますか？","acceptedAnswer":{"@type":"Answer","text":"読めません。エクセルで開き、パスワードを外して「.xlsx」で保存し直してください。"}},{"@type":"Question","name":"何行までまとめられますか？","acceptedAnswer":{"@type":"Answer","text":"まとめた後で10万行、ファイルは全部で80MBまでです。大きい時は、パソコンで開いてください。"}},{"@type":"Question","name":"ファイルは送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで読みます。元のファイルも変わりません。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],input[type=time],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74;overflow-wrap:anywhere}#big b{font-size:1.9em;color:#1751ad}#sub{margin:4px 0;overflow-wrap:anywhere}
+#st{font-weight:700;background:#fff5d9;border-radius:10px;padding:10px 14px}#note{font-size:15px;background:#eef4fc;border-radius:10px;padding:10px 14px}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty{display:none}#bad{background:#fdeceb;border-radius:10px;padding:10px 14px;margin:10px 0}#bad ul{margin:6px 0;padding-left:1.2em}#bad li{overflow-wrap:anywhere}#bad small{display:block;color:#a32219;font-weight:700}.check input{width:20px;height:20px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left}th{background:#e8eff9}#fast table{table-layout:fixed}#fast td{overflow-wrap:anywhere}
+.wrap{overflow:auto;border:1px solid #d6dfe9;border-radius:9px;margin:8px 0 4px}.tb{border:0;font-size:15px}.tb td,.tb th{border-width:0 0 1px;padding:7px 4px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tb td:first-child,.tb th:first-child{text-align:left;min-width:4.6em;white-space:normal;overflow-wrap:anywhere}.tb small{display:block;color:#475c74;font-size:13px}.tb th{font-size:12.5px}@media(max-width:820px){.tb{font-size:13.5px}.tb td,.tb th{padding:7px 3px}.tb th{font-size:12px}}@media(max-width:359px){.tb .cs{display:none}}#edit .two{grid-template-columns:1fr 1fr}.tb .ov td{background:#fdf1ef}.tb .ov b{color:#a32219}.hs{font-size:14px;color:#475c74;margin:6px 0 10px}
+#upx{background:#f4f7fb;border-radius:10px;padding:10px 14px;margin:12px 0}#upx h3{margin:0 0 6px;font-size:17px}.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}#ups{font-weight:700;margin:8px 0 0}select{width:100%;min-height:48px;font-size:16px}
+#file{position:absolute;width:1px;height:1px;opacity:0}.fl{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;border:2px dashed #1751ad;border-radius:12px;background:#f1f6fe;cursor:pointer;text-align:center;padding:10px}.fl b{font-size:19px;color:#1751ad}.fl small{color:#475c74}#file:focus-visible+*,.fl:has(+#file:focus-visible){outline:3px solid #b36b00}#tl{list-style:none;margin:0 0 10px;padding:0}#tl li{padding:8px 0;border-bottom:1px solid #d6dfe9}#tl small{display:block;color:#475c74;overflow-wrap:anywhere;font-size:14px}#tl b{overflow-wrap:anywhere}.ck{display:flex;align-items:center;gap:8px;min-height:44px}.ck input{width:22px;height:22px;flex:none}.rw{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:4px}.rw label{display:flex;align-items:center;gap:8px;font-size:15px}#tl .rw input{width:5em;min-height:44px;margin:0}#qb{border:2px solid #b36b00;background:#fff9ec;border-radius:10px;padding:10px 14px;margin:12px 0}#qb h3{margin:0 0 6px;font-size:17px}#qs{list-style:none;margin:0;padding:0}#qs li{padding:8px 0;border-top:1px solid #ecd9b0;overflow-wrap:anywhere}#qs li:first-child{border:0}#qs small{display:block;color:#5b4a22}#g .tb td,#g .tb th{text-align:left;padding:7px 8px;min-width:0;white-space:nowrap}#g .tb td.r{text-align:right}#gc{font-size:14px;color:#475c74;margin:4px 0}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:186mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:10.5pt/1.4 "Hiragino Sans","Yu Gothic",sans-serif}.sheet h2{font-size:19pt;margin:0 0 3mm;line-height:1.3;border-bottom:.8mm solid #16385e;padding-bottom:2mm;overflow-wrap:anywhere}.sheet h3{font-size:13pt;margin:6mm 0 2mm}.sheet .a{table-layout:fixed}.sheet .mt td,.sheet .mt th{padding:1.6mm 2mm;text-align:right;overflow-wrap:anywhere}.sheet .mt th{font-size:9.5pt}.sheet h3{break-after:avoid}.sheet .a th:nth-child(2){width:28mm}.sheet .a td{font-size:10pt}.sheet .a td:nth-child(2){white-space:nowrap}.sheet .a td:first-child,.sheet .a th:first-child{width:56mm;text-align:left;font-weight:700}.sheet .b{font-size:9.5pt;margin-top:1mm}.sheet .b td.h{border:0;font-size:13pt;font-weight:700;padding:5mm 0 2mm;text-align:left}.sheet .b td,.sheet .b th{text-align:left}.sheet .b{table-layout:auto}.sheet .b td.n{white-space:nowrap}.sheet .mt small{font-weight:400;display:block;font-size:8.5pt}.sheet .mt .ov b{color:#a32219}.sheet tr{break-inside:avoid}.sheet .nn{font-size:9pt;margin:2mm 0}.sheet .bx{columns:2;column-gap:6mm}.sheet .cd{break-inside:avoid;margin:0 0 4mm;border:.3mm solid #b9c6d4;border-radius:1.5mm;padding:2mm 3mm}.sheet h4{margin:0 0 1mm;font-size:10.5pt;overflow-wrap:anywhere}.sheet .cd table{font-size:9.5pt}.sheet .cd td{border:0;border-top:.2mm solid #d6dfe9;padding:.8mm 1mm;overflow-wrap:anywhere}.sheet .cd td+td{text-align:right;white-space:nowrap}.sheet .cd .s td{font-weight:700}.sheet .mm{margin:4mm 0 0;border:.3mm solid #8b9db5;padding:2mm 3mm;border-radius:2mm;break-inside:avoid}
+footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}
+@page{size:A4 portrait;margin:12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+.sheet .pt{width:100%;border-collapse:collapse;margin:0 0 5mm;font-size:9.5pt;break-inside:avoid;table-layout:fixed}.sheet .pt td,.sheet .pt th{border:.3mm solid #b9c6d4;padding:1.2mm 2mm;text-align:left;overflow-wrap:anywhere}.sheet .pt th{background:#e8eff9}.sheet .pt .df td{background:#fdeceb;font-weight:700}.sheet .ck{float:right;font-size:12pt;font-weight:700}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>複数のエクセルを</span><span>1つの表にまとめる</span></h1>
+<p>列の順番が違っていても、選ぶだけで見出しの字を見てそろえます。無料・登録不要。ファイルは送信しません。</p>
+<section class="card" id="calc"><div>
+<label class="fl" for="file"><b>エクセルか CSV を選ぶ</b><small>いくつでも。ここに置いても読めます</small></label><input type="file" id="file" multiple accept=".xlsx,.xlsm,.csv,.tsv,.txt"><p id="err" role="alert"></p></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>まとめる表</h2><ul id="tl"></ul>
+<label class="ck"><input type="checkbox" id="sum" checked>合計・小計の行を外す</label>
+<label class="ck"><input type="checkbox" id="src" checked>どのファイルの何行目かを、右の列に入れる</label>
+<label class="f">保存する時の名前<input type="text" id="ttl" value="まとめた表"></label></section>
+<section class="card result"><h2>まとめた結果</h2><p id="st" aria-live="polite"></p>
+<div id="qb"><h3>同じ意味の列が在れば、選んでください</h3><ul id="qs"></ul></div>
+<button class="main" id="xlsx">エクセルで保存</button> <button id="csv">CSVで保存</button> <button id="print">まとめた記録をA4で印刷・PDF</button><p id="msg" role="status"></p>
+<p id="note"></p><div class="wrap" id="g" tabindex="0" role="group" aria-label="まとめた表"></div><p id="gc"></p>
+<!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">毎月のまとめ作業を、会社の決まりで自動にします<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">店や担当ごとの表を集めて、集計まで済ませます。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t068c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">毎月のまとめ作業を、道具にして任せる</h2>
+<p>店や担当ごとの表を、会社の決まりで1つにまとめ、集計まで作る道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t068s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">まとまり方の例</a>　<a href="#how">使い方</a>　<a href="#rules">まとめる決まり</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>まとまり方の例</h2>
+<table><thead><tr><th scope="col">元の表</th><th scope="col">まとめた後</th></tr></thead><tbody>
+<tr><td>店ごとに、列の順番が違う</td><td>見出しの字を見て、同じ列に入れる</td></tr>
+<tr><td>表の上に、題や日付の行が在る</td><td>見出しの行を探して、そこから読む。番号で直せる</td></tr>
+<tr><td>表ごとに、下に合計の行が在る</td><td>外して、外した行の数を知らせる</td></tr>
+<tr><td>「電話番号」と「TEL」</td><td>別の列のまま出す。同じ列にすると選べる</td></tr>
+<tr><td>店の名前のセルが、縦に結合されている</td><td>どの行にも、同じ値を入れる</td></tr>
+<tr><td>0312345678 のような、頭が0の番号</td><td>0を残す</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>まとめたいエクセルや CSV を、全部いっぺんに選びます。1つのファイルに在る複数のシートも、別々の表として読みます。</li><li>要らない表の印を外します。見出しの行が違う時は、番号を直します。</li><li>「電話番号」と「TEL」のように、字は違っても同じ意味の列が在れば選びます。</li><li>表ごとの行数の足し算を見て、エクセルで保存します。</li></ol></section>
+<section class="card" id="rules"><h2>まとめる決まり</h2>
+<h3>列は、見出しの字で合わせます</h3><p>空白・改行・全角と半角の違いは、同じ見出しと見ます。字が違う見出しは、勝手に同じ列にはしません。</p>
+<h3>見出しが2段の時は、つなぎます</h3><p>「4月」の下に「売上・件数」が在れば、「4月 売上」「4月 件数」という列になります。見出しより上に在って入れなかった行は、番号と中身を知らせます。</p>
+<h3>合計の行は、外して知らせます</h3><p>「合計」「小計」の行は外し、何行目かを知らせます。「東京支店 小計」や「4月計」のように、名前か合計か決めきれない行は、残して知らせます。</p>
+<h3>値は、そのまま入れます</h3><p>日付・割合・金額の見た目も残します。式は、計算した後の値に替わります。セルの色や罫線は移しません。</p>
+<h3>同じ行が在っても、消しません</h3><p>同じ日に同じ額の売上が2件在ることも在るためです。全部の欄が同じ行の数だけを、知らせます。</p>
+<h3>隠れているシートは、外して始めます</h3><p>要る時は、印を付けてください。隠れている行は入れて、数を知らせます。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>パワークエリやマクロとは、何が違いますか？</h3><p>設定は要らず、ファイルを選ぶだけです。毎月同じ場所のファイルをまとめ直すなら、パワークエリの方が向いています。</p>
+<h3>シートを分けたまま、1つのファイルにできますか？</h3><p>この道具は、行をつないで1つの表にします。シートを分けたまま集める事はできません。</p>
+<h3>古い .xls やパスワード付きは読めますか？</h3><p>読めません。エクセルで開き、パスワードを外して「.xlsx」で保存し直してください。</p>
+<h3>何行までまとめられますか？</h3><p>まとめた後で10万行、ファイルは全部で80MBまでです。大きい時は、パソコンで開いてください。</p>
+<h3>ファイルは送られますか？</h3><p>送りません。この端末の中だけで読みます。元のファイルも変わりません。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2026-12-31">2026年12月31日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='excel-join';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).normalize('NFKC').replace(/[\u200b\ufeff]/g,''),ue=s=>s.replace(/&(?:lt|gt|amp|quot|apos|#(\d+)|#x([0-9a-f]+));/gi,(z,d,h)=>d?String.fromCodePoint(+d):h?String.fromCodePoint(parseInt(h,16)):{'&lt;':'<','&gt;':'>','&amp;':'&','&quot;':'"','&apos;':"'"}[z.toLowerCase()]).replace(/_x([0-9A-F]{4})_/g,(z,h)=>String.fromCharCode(parseInt(h,16)))
+// ZIP（.xlsx の入れ物）を開く
+async function unzip(buf){const u=new Uint8Array(buf),d=new DataView(buf);let e=u.length-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)fail('エクセルのファイルとして開けません');const n=d.getUint16(e+10,true);let p=d.getUint32(e+16,true);const M=new Map(),T=new TextDecoder();if(n===0xffff||p===0xffffffff)fail('大きすぎて開けません');
+ for(let i=0;i<n;i++){if(d.getUint32(p,true)!==0x02014b50)fail('ファイルが壊れています');const m=d.getUint16(p+10,true),cs=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),o=d.getUint32(p+42,true);M.set(T.decode(u.subarray(p+46,p+46+nl)).replace(/\\/g,'/').replace(/^\//,'').toLowerCase(),{m,cs,o});p+=46+nl+xl+cl}
+ return async name=>{const f=M.get(name.toLowerCase());if(!f)return null;const s=f.o+30+d.getUint16(f.o+26,true)+d.getUint16(f.o+28,true),b=u.subarray(s,s+f.cs);if(f.m===0)return T.decode(b);if(f.m!==8)fail('この圧縮の形は開けません');return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}}
+const at=(s,k)=>{const m=s.match(new RegExp('(?:^|\\s)(?:\\w+:)?'+k+'\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')'));return m?ue(m[1]??m[2]):null},bare=s=>s.replace(/<!--[\s\S]*?-->/g,'').replace(/(<\/?)[A-Za-z_][\w.\-]*:/g,'$1')
+const cn=r=>{let n=0;for(const c of r)if(c>='A'&&c<='Z')n=n*26+c.charCodeAt(0)-64;else break;return n-1},cl=n=>{let s='';for(n++;n>0;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}
+// ふりがな（rPh）は値に入れない
+const txt=s=>[...s.replace(/<rPh\b[\s\S]*?<\/rPh>/g,'').matchAll(/<t\b[^>]*?(?:\/>|>([\s\S]*?)<\/t>)/g)].map(m=>ue(m[1]||'')).join('').replace(/\r\n?/g,'\n')
+const isD=(id,c)=>{if(id>=14&&id<=22||id>=27&&id<=36||id>=45&&id<=47||id>=50&&id<=58)return true;if(!c)return false;const t=c.split(';')[0].replace(/"[^"]*"|\\.|_./g,'').replace(/\[(?!h+\]|m+\]|s+\])[^\]]*\]/gi,'');return !/general|標準|0|#|\?/i.test(t.replace(/s\.0+/gi,'s'))&&/[ymdhsge年月日時分秒]/i.test(t)}
+async function xlsx(buf,name){const g=await unzip(buf),wb=await g('xl/workbook.xml');let root='xl/';if(!wb){if(await g('xl/workbook.bin'))fail('「.xlsb」は開けません。エクセルで「.xlsx」に保存し直してください');fail('エクセルのファイルとして開けません')}
+ const W=bare(wb),R=bare(await g('xl/_rels/workbook.xml.rels')||''),rel={};for(const m of R.matchAll(/<Relationship\b([^>]*)>/g))rel[at(m[1],'Id')]=at(m[1],'Target');const y1904=/<workbookPr\b[^>]*date1904\s*=\s*["'](?:1|true)["']/.test(W)
+ const ss=await g('xl/sharedStrings.xml'),SS=ss?[...bare(ss).matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map(m=>txt(m[1]||'')):[],st=bare(await g('xl/styles.xml')||''),NF={};for(const m of st.matchAll(/<numFmt\b([^>]*)>/g))NF[at(m[1],'numFmtId')]=at(m[1],'formatCode');const XF=[...((st.match(/<cellXfs\b[\s\S]*?<\/cellXfs>/)||[''])[0]).matchAll(/<xf\b([^>]*)>/g)].map(m=>{const id=+(at(m[1],'numFmtId')||0),c=NF[id]||'';return {id,c,d:isD(id,c)}}),out=[]
+ for(const m of W.matchAll(/<sheet\b([^>]*)>/g)){const t=(rel[at(m[1],'id')]||'').replace(/^\//,'');if(!t||/chartsheet|dialogsheet|macrosheet/i.test(t))continue;const x=await g(t.startsWith('xl/')?t:root+t);if(!x)continue;out.push({file:name,sheet:at(m[1],'name'),hidden:/hidden/i.test(at(m[1],'state')||''),...sheet(bare(x),SS,XF,y1904)})}
+ return out}
+function sheet(x,SS,XF,y){const rows=[];let hid=0,nov=0,rn=0;for(const m of x.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)){rn=+(at(m[1],'r')||rn+1);const c=[];let j=-1;if(!m[2])continue;for(const q of m[2].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){const r=at(q[1],'r');j=r?cn(r):j+1;const b=q[2]||'',t=at(q[1],'t')||'n',f=XF[+(at(q[1],'s')||0)]||{id:0,c:'',d:false},vm=b.match(/<v\b[^>]*>([\s\S]*?)<\/v>/),v=vm?ue(vm[1]):null;let o=null
+   if(t==='s')o=v===null?null:{t:'s',v:SS[+v]??''};else if(t==='inlineStr')o={t:'s',v:txt(b)};else if(t==='str')o=v===null?null:{t:'s',v:v.replace(/\r\n?/g,'\n')};else if(t==='b')o=v===null?null:{t:'b',v:v==='1'};else if(t==='e')o={t:'e',v:v||'#N/A'};else if(t==='d')o=v===null?null:iso(v);else if(v!==null&&v.trim()!==''){const z=+v;o=isNaN(z)?{t:'s',v}:{t:f.d?'d':'n',v:f.d&&y?z+1462:z,f:f.id===0?'':f.id<164&&!f.c?f.id:f.c}}
+   if((v===null||!v.trim())&&/<f\b/.test(b)&&t!=='inlineStr'&&t!=='str'){nov++;continue}if(o&&!(o.t==='s'&&!o.v.trim()))c[j]=o}
+  if(c.some(Boolean)){if(/\shidden\s*=\s*["'](?:1|true)/.test(m[1]))hid++;rows.push({n:rn,c})}}
+ // 縦に結合したセルは、どの行にも同じ値を入れる
+ const V=[],hm=[];let filled=0;for(const m of x.matchAll(/<mergeCell\b([^>]*)>/g)){const r=(at(m[1],'ref')||'').match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/);if(r&&r[1]!==r[3])hm.push({r:+r[2],a:cn(r[1]),b:cn(r[3])});if(r&&+r[4]>+r[2])V.push({c:cn(r[1]),a:+r[2],b:+r[4]})}const by=new Map(rows.map(r=>[r.n,r]));for(const v of V){const o=by.get(v.a)?.c[v.c];if(!o)continue;for(let i=v.a+1;i<=v.b;i++){const r=by.get(i);if(r&&!r.c[v.c]){r.c[v.c]={...o,mg:1};filled++}}}
+ let hc=0;for(const m of x.matchAll(/<col\b([^>]*)>/g))if(/\shidden\s*=\s*["'](?:1|true)/.test(m[1]))for(let c=+at(m[1],'min')-1;c<Math.min(+at(m[1],'max'),2000);c++)if(rows.some(r=>r.c[c]))hc++;return {rows,merge:V,hm,hid,hc,nov,filled}}
+const ser=(y,m,d)=>{const v=Date.UTC(y,m-1,d),z=new Date(v);return z.getUTCMonth()===m-1&&z.getUTCDate()===d&&y>=1900?Math.round(v/864e5)+25569:null},iso=s=>{const m=s.match(/^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d)(?::(\d\d))?)?/);if(!m)return {t:'s',v:s};const d=ser(+m[1],+m[2],+m[3]);return d===null?{t:'s',v:s}:{t:'d',v:d+(m[4]?(+m[4]*3600+ +m[5]*60+ +(m[6]||0))/86400:0),f:m[4]?22:14}}
+// CSV・テキスト：頭が0の数・16桁以上の数は文字のまま
+function lit(s){const t=s.trim();if(!t)return null;if(/^-?(?:0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)(?:\.\d+)?$/.test(t)&&t.replace(/\D/g,'').length<=15)return {t:'n',v:+t.replace(/,/g,''),f:(/,/.test(t)?/\./.test(t)?'#,##0.':3:/\.\d*0$/.test(t)?'0.':'')+(/\./.test(t)&&/,|0$/.test(t)?'0'.repeat(t.split('.')[1].length):'')};const m=t.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:[ T](\d{1,2}):(\d\d)(?::(\d\d))?)?$/);if(m){const d=ser(+m[1],+m[2],+m[3]);if(d!==null&&!(m[4]&&(+m[4]>23||+m[5]>59)))return {t:'d',v:d+(m[4]?(+m[4]*3600+ +m[5]*60+ +(m[6]||0))/86400:0),f:m[4]?22:14}}return {t:'s',v:s.replace(/^\s+|\s+$/g,'')}}
+function csv(buf,name){const u=new Uint8Array(buf);let s;if(u[0]===0xff&&u[1]===0xfe)s=new TextDecoder('utf-16le').decode(buf);else if(u[0]===0xfe&&u[1]===0xff)s=new TextDecoder('utf-16be').decode(buf);else try{s=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{s=new TextDecoder('shift_jis').decode(buf)}
+ s=s.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');if(/\u0000/.test(s))fail('文字のファイルとして読めません');const l1=s.split('\n').slice(0,20).join('\n'),cnt=c=>l1.split(c).length,tl=l1.split('\n').filter(l=>l.trim()),D=/\.tsv$/i.test(name)||tl.filter(l=>l.includes('\t')).length>=tl.length*.6&&cnt('\t')>1?'\t':[',','\t',';'].sort((a,b)=>cnt(b)-cnt(a))[0],rows=[],Q=new RegExp('"((?:[^"]|"")*)"[ ]*(?=\\'+(D==='\t'?'t':D)+'|\\n|$)','y');let i=0,line=1,st=1,c=[];while(i<=s.length){{let z=i;while(s[z]===' ')z++;if(z>i&&s[z]==='"'&&(Q.lastIndex=z,Q.test(s)))i=z}const m=s[i]==='"'&&(Q.lastIndex=i,Q.exec(s));if(m){i+=m[0].length;line+=m[0].split('\n').length-1;const v=m[1].replace(/""/g,'"');c.push(lit(v))}else{let j=i;while(j<s.length&&s[j]!==D&&s[j]!=='\n')j++;c.push(lit(s.slice(i,j)));i=j}if(s[i]===D&&i<s.length){i++;continue}if(c.some(Boolean))rows.push({n:st,e:line,c});c=[];i++;line++;st=line}
+ return [{file:name,sheet:'',hidden:false,rows,merge:[],hm:[],hid:0,hc:0,nov:0,filled:0}]}
+async function load(buf,name){const u=new Uint8Array(buf.slice(0,8));if(!buf.byteLength)fail('中身が空です');if(u[0]===0xd0&&u[1]===0xcf&&u[2]===0x11&&u[3]===0xe0)fail(/\.xls$/i.test(name)?'古い「.xls」は開けません。エクセルで「.xlsx」に保存し直してください':'パスワードが付いているか、古い形です。パスワードを外して「.xlsx」で保存し直してください');if(u[0]===0x50&&u[1]===0x4b)return xlsx(buf,name);if(/\.(?:csv|tsv|txt)$/i.test(name))return csv(buf,name);fail('エクセル（.xlsx）か CSV を選んでください')}
+// 見出しの行を探す。返す値は rows の番号
+const wid=r=>r.c.reduce((s,x)=>s+(x&&!x.mg?1:0),0)
+// 見出しらしい行か：字だけ。日付・年・月・日の数が順に並ぶ時は、数が混ざっていてもよい
+const CUE=/[^\s\d]:|単位\s*[^\s:番価名]|(?:作成|更新|出力|提出|発行)日?\s*\d|^※.{4,}|\d+日?現在$/,HW=/^(?:氏名|名前|お?名前|会社名?|店名?|支店|住所|電話(?:番号)?|TEL|FAX|携帯.*|メール.*|郵便番号|部署|所属|役職|担当者?|備考|メモ|日付|年月日|曜日|品名|商品名?|品番|型番|番号|No\.?|ID|コード|数量?|単価|金額|単位|価格|区分|種類|分類|内容|件名|フリガナ|ふりがな|カナ|性別|年齢|生年月日|時間|場所|状態|作成日|更新日)$/i,cc=x=>{const s=nk(x.v).trim(),o=s.replace(/\([^)]*\)/g,'').trim();return o||s},filled=r=>r.c.filter(Boolean).length
+function hl(r,c0){const c=r.c.filter(Boolean),z=c.filter(x=>x.t!=='s'),tx=c.length-z.length;if(!z.length)return c.length>0;if(z.some(x=>x.t!==z[0].t||x.t!=='d'&&x.t!=='n')||z.length<2)return false;const D=z.slice(1).map((x,i)=>x.v-z[i].v);if(tx>0&&z.length>2&&z.every(x=>x.t==='n'&&x.v>=1&&x.v<=31)&&D.every((d,i)=>d===1||z[i+1].v===1&&(z[i].v===12||z[i].v>=28)))return true;if(D.some(d=>!(d>0)))return false;if(z[0].t==='n'&&(z.some(x=>!Number.isInteger(x.v))||D.some(d=>d!==D[0])&&!z.every(x=>x.v<=31)||!z.every(x=>x.v>=1&&x.v<=31||x.v>=1900&&x.v<=2100||x.v>=190001&&x.v<=210012)))return false;if(z[0].t==='d'&&D.some(d=>d>370))return false;return tx>0||z.length>=3&&!r.c[c0]}
+const hw=r=>r.c.filter(x=>x&&x.t==='s'&&HW.test(cc(x).replace(/\s/g,''))).length
+function head(t){t.up=null;t.amb=t.am2=false;const R=t.rows.slice(0,40);if(!R.length)return -1;const mx=Math.max(...t.rows.slice(0,300).map(filled)),c0=Math.min(...t.rows.slice(0,300).map(r=>r.c.findIndex(Boolean)));if(mx===1)return R.findIndex(r=>r.c.find(Boolean).t==='s')
+ const cue=r=>r.c.some(x=>x&&x.t==='s'&&CUE.test(cc(x))),ok=(r,c)=>filled(r)>=2&&filled(r)>=mx*.5&&hl(r,c0)&&(c||!cue(r))
+ let k=R.findIndex(r=>ok(r));if(k<0)k=R.findIndex(r=>ok(r,1));if(k<0)return -1
+ const n=R[k].n,e=Math.max(n,...t.merge.filter(v=>v.a===n).map(v=>v.b)),low=t.rows.findIndex(r=>r.n===e)
+ // 縦の結合が在る2段の見出しは、下の段まで
+ if(low>k){t.up=two(t,k,low);return low}
+ // もっと欄の多い見出しが下に在れば、今の行は題か、2段の見出しの上の段
+ if(filled(R[k])<=mx*.75)for(let j=k+1;j<R.length&&j<=k+10;j++){const a=filled(R[j]);if(ok(R[j])&&a>filled(R[k])&&a>=mx*.75&&t.rows.slice(k+1,j).every(r=>filled(r)<a)&&(filled(R[k])<=mx*.5||hw(R[j])>=2&&hw(R[j])>hw(R[k])||t.rows.slice(j+1,j+7).some(r=>r.c.some((x,c)=>x&&x.t!=='s'&&R[j].c[c]&&R[j].c[c].t==='s')))){if(R[j].n===n+1)t.up=two(t,k,j);return j}}
+ // すぐ下が、左端の空いた字だけの行：見出しの下の段か、曜日の段
+ const d=R[k+1];if(d&&d.n===n+1&&R[k].c[c0]&&!d.c[c0]&&filled(d)>1&&d.c.every(x=>!x||x.t==='s')){const H=t.hm.filter(m=>m.r===n);if(d.c.every((x,c)=>!x||/^[(]?[月火水木金土日祝][)]?$/.test(nk(x.v).trim()))||d.c.some((x,c)=>x&&(!R[k].c[c]||H.some(m=>m.a<=c&&c<=m.b)))){t.up=two(t,k,k+1);if(t.up)return k+1}t.am2=true}
+ if(d&&filled(d)>filled(R[k]))t.amb=true
+ return k}
+// 2段の見出し：上の段の字を、下の段の列へ配る。上に字が在って下が空いている列か、横の結合が2つ以上在る時だけ
+function two(t,k,j){const a=t.rows[k],b=t.rows[j],H=t.hm.filter(m=>m.r===a.n);const bn=b.c.filter(x=>x&&!x.mg).map(x=>hk(disp(x)));if(!(H.length>1&&new Set(bn).size<bn.length)&&!(filled(a)>1&&a.c.some((x,c)=>x&&(b.c[c]?b.c[c].mg:t.rows.slice(j+1,j+30).some(r=>r.c[c])))))return null;const out=[],W=Math.max(a.c.length,b.c.length,...H.map(m=>m.b+1));let last=null;for(let c=0;c<W;c++){const m=H.find(m=>m.a<=c&&c<=m.b);if(m)last=a.c[m.a]||null;else if(a.c[c])last=a.c[c];else if(H.length||b.c[c]&&b.c[c].mg)last=null;out[c]=b.c[c]&&b.c[c].mg?null:last}return out}
+const hk=s=>nk(s).replace(/[\s*※・:]/g,'').toLowerCase(),disp=x=>!x?'':x.t==='d'?dtx(x):x.t==='b'?(x.v?'TRUE':'FALSE'):x.t==='n'?num(x):String(x.v),pct=f=>f===9||f===10||typeof f==='string'&&/%/.test(f.replace(/"[^"]*"/g,''))
+// 0で始まる番号（表示形式 000）と、決まった小数の桁は、見たままに出す
+const num=x=>{if(pct(x.f))return +(x.v*100).toPrecision(12)+'%';const m=typeof x.f==='string'&&x.f.replace(/"[^"]*"/g,'').split(';')[0].match(/^(0{2,})$|^(?:#,##)?0\.(0+)$/);if(m&&m[1]&&Number.isInteger(x.v)&&x.v>=0)return String(x.v).padStart(m[1].length,'0');if(m&&m[2]&&+x.v.toFixed(m[2].length)===x.v)return x.v.toFixed(m[2].length);return String(x.v)}
+const dtx=x=>{const s=Math.round(x.v*86400),el=x.f===46?'h':typeof x.f==='string'&&(x.f.match(/\[(h|m|s)+\]/i)||[])[1];if(el){const p=n=>String(n).padStart(2,'0'),a=Math.abs(s),g=s<0?'-':'';return g+(/h/i.test(el)?Math.floor(a/3600)+':'+p(Math.floor(a%3600/60))+(a%60?':'+p(a%60):''):/m/i.test(el)?Math.floor(a/60)+':'+p(a%60):String(a))}const d=Math.floor(s/86400),r=s-d*86400,z=new Date((d-(d<60&&d>0?25568:25569))*864e5),h=Math.floor(r/3600)+':'+String(Math.floor(r%3600/60)).padStart(2,'0')+(r%60?':'+String(r%60).padStart(2,'0'):'');return d===0?h:z.getUTCFullYear()+'/'+(z.getUTCMonth()+1)+'/'+z.getUTCDate()+(r?' '+h:'')}
+const SUMR=/^(?:総?合計|小計|総計|累計|計|(?:grand|sub)?total)(?:金額|額|数)?(?:\(.*\))?:?(?:\d+[件名人個行点])?$/i,SUM2=/^(?:総?合計|小計|総計|累計):?$/,LIKE=/(?:合計|小計|総計|累計|total|[^設会時統温体家集主余推早生度]計|年度計):?$/i
+// T：表。o.use[i]／o.head[i]（見出しの行番号）／o.alias{見出しの鍵:まとめ先の鍵}／o.sum 合計の行を外す
+function join(T,o){const cols=[],ix=new Map(),info=[],notes=[],out=[],bad=[];T.forEach((t,i)=>{const q={i,file:t.file,sheet:t.sheet,n:0,use:o.use[i],hd:null,cols:[],sum:0,one:0};info.push(q);const hn=o.head[i];let k=hn?t.rows.findIndex(r=>r.n===hn):head(t);q.hd=k>=0?t.rows[k].n:null;if(!q.use)return;const nm=t.file+(t.sheet?'「'+t.sheet+'」':'');if(!t.rows.length){q.use=false;q.why='中身が空です';return}if(k<0){bad.push(nm+(hn?'の'+hn+'行目は空です。見出しの行の番号を直してください':'の見出しの行が分かりません。行の番号を入れてください'));return}
+  const W=Math.max(...t.rows.slice(k).map(r=>r.c.length)),seen={},mp=[];for(let c=0;c<W;c++){const h=t.rows[k].c[c],any=t.rows.slice(k+1).some(r=>r.c[c]);if(!h&&!any)continue;const u=!hn&&t.up&&t.up[c],cv=x=>disp(x).replace(/\s*\n\s*/g,'').trim();let name=h?(u?cv(u)+' ':'')+cv(h):u?cv(u):'（見出しなし '+cl(c)+'列）',key=hk(name);if(!key)key=name;seen[key]=(seen[key]||0)+1;if(seen[key]>1){name+='（'+seen[key]+'）';key+='#'+seen[key]}q.cols.push({key,name});const to=o.alias[key]||key;if(mp.some(x=>x&&x.to===to)){bad.push(nm+'に、「'+name+'」と、同じ列にする列の両方が在ります。選び直してください');return}mp[c]={to,key,name}}
+  mp.forEach(x=>{if(x&&x.to===x.key&&!ix.has(x.key)){ix.set(x.key,cols.length);cols.push({key:x.key,name:x.name,from:new Set()})}});q.mp=mp;q.k=k})
+ // まとめ先が、使わない表にしか無い時は、元の名前のまま使う
+ for(const q of info)if(q.mp)for(const x of q.mp)if(x){if(!ix.has(x.to))x.to=x.key;if(!ix.has(x.to)){ix.set(x.to,cols.length);cols.push({key:x.key,name:x.name,from:new Set()})}cols[ix.get(x.to)].from.add(q.i)}
+ let sumN=0,one=0,err=0;const sl=[],lk=[],tw=[],nq=q=>q.file+(q.sheet?'「'+q.sheet+'」':''),rn=(t,r)=>t.file.replace(/\.\w+$/,'')+(t.sheet?'「'+t.sheet+'」':'')+'の'+r.n+'行目',ls=L=>L.slice(0,5).join('、')+(L.length>5?'ほか':'');for(const q of info){if(!q.mp)continue;const t=T[q.i];let pr=t.rows[q.k];const ty={};for(const r of t.rows.slice(q.k+1)){const own=r.c.filter(x=>x&&!x.mg);if(!own.length)continue;if(r.n>(pr.e||pr.n)+1&&own.length>1&&own.every(x=>x.t==='s')&&r.c.some((x,c)=>x&&ty[c]>0))tw.push(rn(t,r));pr=r;r.c.forEach((x,c)=>{if(x)ty[c]=x.t==='s'?-1e9:(ty[c]||0)+1});const f=own.find(x=>x.t==='s'),cz=x=>nk(x.v).replace(/[\s【】\[\]■●*]/g,''),lead=[];for(const x of own){if(x.t!=='s')break;lead.push(x)}if(o.sum&&(f&&SUMR.test(cz(f))&&(r.c.find(Boolean)===f||own[0]===f)||lead.length<own.length&&lead.some(x=>SUM2.test(cz(x))))){q.sum++;sumN++;sl.push(rn(t,r));continue}if(o.sum&&own.some(x=>x.t==='n')&&own.some(x=>x.t==='s'&&LIKE.test(cz(x))))lk.push(rn(t,r))
+   // 見出しと同じ行（2ページ目の見出しなど）は外す
+   if(q.mp.every((x,c)=>!x||!r.c[c]&&/^（見出しなし/.test(x.name)||r.c[c]&&hk(disp(r.c[c]))===x.key.replace(/#\d+$/,''))){q.rep=(q.rep||0)+1;continue}
+   const v=Array(cols.length).fill(null);r.c.forEach((x,c)=>{if(x&&q.mp[c]){v[ix.get(q.mp[c].to)]=x;if(x.t==='e')err++}});if(own.length===1&&q.mp.filter(Boolean).length>=3){one++;q.one++}out.push({i:q.i,n:r.n,v});q.n++}}
+ const U=info.filter(q=>q.mp),miss=cols.filter(c=>c.from.size<U.length).map(c=>({...c,from:[...c.from]}))
+ const rep=U.reduce((s,q)=>s+(q.rep||0),0),sm=k=>U.reduce((s,q)=>s+T[q.i][k],0);if(sumN)notes.push('合計や小計の行を'+sumN+'行外しました（'+ls(sl)+'）');if(lk.length)notes.push('合計らしい行が'+lk.length+'行残っています（'+ls(lk)+'）。足し算が二重になる時は、保存した後に消してください');const ab=[];for(const q of U){const t=T[q.i],up=t.rows.slice(0,q.k).filter(r=>!(t.up&&r===t.rows[q.k-1]));if(up.length)ab.push(q.file+(q.sheet?'「'+q.sheet+'」':'')+'は'+q.hd+'行目を見出しにしました。その上の'+up.length+'行は入れていません（'+up.slice(0,3).map(r=>r.n+'行目「'+r.c.filter(Boolean).map(disp).join('・').slice(0,40)+'」').join('、')+(up.length>3?'ほか':'')+'）')}if(ab.length)notes.push(ab.slice(0,4).join('。')+(ab.length>4?'。ほか'+(ab.length-4)+'つの表も同じです':'')+'。違う時は、見出しの行の番号を直してください');for(const q of U){const t=T[q.i];if(o.head[q.i])continue;if(t.up)notes.push(nq(q)+'は、見出しが2段なのでつなぎました（「'+q.cols.map(c=>c.name).find(x=>/ /.test(x))+'」など）。違う時は、見出しの行の番号を入れてください');else if(t.am2)notes.push(nq(q)+'の'+(q.hd+1)+'行目は、左端が空いた字だけの行です。見出しの2段目でないか確かめてください');else if(t.amb)notes.push(nq(q)+'は'+q.hd+'行目を見出しにしました。すぐ下の行の方が欄が多いので、題の行でないか確かめてください')}if(tw.length)notes.push(ls(tw)+'から、別の表が始まっているようです。列が混ざるので、別のシートに分けてください');if(rep)notes.push('途中に在った見出しの行を'+rep+'行外しました');if(sm('filled'))notes.push('縦に結合したセルの値を、'+sm('filled')+'か所に入れました');if(sm('hid'))notes.push('隠れている行も'+sm('hid')+'行入れました');if(sm('hc'))notes.push('隠れている列も'+sm('hc')+'列入れました');if(sm('nov'))notes.push('計算の結果が保存されていない式が'+sm('nov')+'か所在り、空にしました。エクセルで開いて保存し直すと入ります');if(err)notes.push('「#N/A」などのエラーの値が'+err+'か所在ります');if(one)notes.push('1つの欄だけの行が'+one+'行在ります。注意書きなら、保存した後に消してください')
+ cols.forEach((c,j)=>{let n=0,tx=0;for(const r of out){const x=r.v[j];if(!x)continue;if(x.t==='n')n++;else if(x.t==='s'&&/^[-¥\\]?\s*\d[\d,]*(?:\.\d+)?\s*円?$/.test(nk(x.v).trim())&&!/^0\d/.test(nk(x.v)))tx++}if(n&&tx)notes.push('「'+c.name+'」に、文字で入った数が'+tx+'件在ります。足し算に入らないので、エクセルで数に直してください')})
+ const dk=new Map();let dup=0;for(const r of out){const k=r.v.map(x=>x?x.t+x.v:'').join('\u0001');dk.has(k)?dup++:dk.set(k,1)}if(dup)notes.push('全部の欄が同じ行が'+dup+'行在ります（外していません）');return {cols:cols.map(c=>({key:c.key,name:c.name})),rows:out,info,miss,notes,bad,all:U.length}}
+const N0=n=>Math.round(n).toLocaleString('ja-JP'),nmT=t=>t.file+(t.sheet?'「'+t.sheet+'」':''),EXT=['表の番号','もとのファイル','もとのシート','もとの行']
+// 大きい表でも軽いエクセルにするため、縮めて ZIP に入れる
+async function pack(files){const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)}
+ for(const [name,str] of files){const n=E.encode(name),d=E.encode(str);let c=~0;for(let i=0;i<d.length;i++)c=T[(c^d[i])&255]^(c>>>8);c=~c>>>0;const z=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()),h=[[20,2],[0x800,2],[8,2],[0,2],[0x5a21,2],[c,4],[z.length,4],[d.length,4],[n.length,2],[0,2]];out.push(le([0x04034b50,4],...h),n,z);dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+z.length}
+ const z=dir.reduce((a,b)=>a+b.length,0);return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const vw=s=>[...String(s).split('\n')[0]].reduce((n,x)=>n+(x.charCodeAt(0)<256?1:2),0)
+async function book(T,J,o){const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',B='http://schemas.openxmlformats.org/',RL=B+'officeDocument/2006/relationships',CT='application/vnd.openxmlformats-officedocument.spreadsheetml.',W=J.cols.length,F=[],fx=f=>{let i=F.indexOf(f);if(i<0)i=F.push(f)-1;return i+4}
+ const S=(c,r,v,s)=>v===null||v===undefined||v===''?'':typeof v==='number'?'<c r="'+cl(c)+r+'" s="'+s+'"><v>'+v+'</v></c>':'<c r="'+cl(c)+r+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>',C=(c,r,x)=>!x?'':x.t==='s'?S(c,r,x.v,x.v.includes('\n')?3:0):x.t==='b'?'<c r="'+cl(c)+r+'" t="b"><v>'+(x.v?1:0)+'</v></c>':x.t==='e'?'<c r="'+cl(c)+r+'" t="e"><v>'+X(x.v)+'</v></c>':S(c,r,x.v,x.f||x.t==='d'?fx(x.f||14):0)
+ const hd=[...J.cols.map(c=>c.name),...(o.src?EXT:[])],R=['<row r="1" ht="24" customHeight="1">'+hd.map((h,i)=>S(i,1,h,1)).join('')+'</row>'];J.rows.forEach((x,i)=>{const r=i+2,t=T[x.i];R.push('<row r="'+r+'">'+x.v.map((v,c)=>C(c,r,v)).join('')+(o.src?S(W,r,x.i+1,0)+S(W+1,r,t.file,0)+S(W+2,r,t.sheet,0)+S(W+3,r,x.n,0):'')+'</row>')})
+ const w=hd.map((h,i)=>Math.min(44,Math.max(9,vw(h)+4,...J.rows.slice(0,200).map(x=>i<W?vw(disp(x.v[i]))+2:i===W+1?vw(T[x.i].file)+2:9)))),last=J.rows.length+1,U=J.info.filter(q=>q.mp),c0=cl(W)
+ const M=['<row r="1" ht="28" customHeight="1">'+S(0,1,'元の表',2)+'</row>','<row r="2" ht="22" customHeight="1">'+['表の番号','ファイル','シート','見出しの行','入れた行数','外した合計の行'].map((h,i)=>S(i,2,h,1)).join('')+'</row>'];let r=2;for(const q of U){r++;M.push('<row r="'+r+'">'+S(0,r,q.i+1,0)+S(1,r,q.file,0)+S(2,r,q.sheet,0)+S(3,r,q.hd,0)+(o.src?'<c r="E'+r+'" s="0"><f>COUNTIF(まとめ!$'+c0+'$2:$'+c0+'$'+Math.max(last,2)+',A'+r+')</f><v>'+q.n+'</v></c>':S(4,r,q.n,0))+S(5,r,q.sum,0)+'</row>')}
+ const e=r;r++;M.push('<row r="'+r+'">'+S(1,r,'合計',1)+'<c r="E'+r+'" s="0"><f>SUM(E3:E'+e+')</f><v>'+J.rows.length+'</v></c></row>');r++;for(const t of [...J.notes,...J.miss.map(c=>'「'+c.name+'」は、'+c.from.map(i=>nmT(T[i])).slice(0,5).join('、')+(c.from.length>5?'ほか':'')+'だけに在る列です')]){r++;M.push('<row r="'+r+'">'+S(1,r,t,0)+'</row>')}
+ const cus=[...new Set(F.filter(f=>typeof f==='string'))],fo=(z,c,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><color rgb="'+c+'"/><name val="Yu Gothic"/><family val="2"/></font>',al=(h,w)=>'<alignment'+(h?' horizontal="'+h+'"':'')+' vertical="center"'+(w?' wrapText="1"':'')+'/>',xf=(n,f,p,a)=>'<xf numFmtId="'+n+'" fontId="'+f+'" fillId="'+p+'" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1">'+a+'</xf>'
+ const st=H+'<styleSheet '+NS+'>'+(cus.length?'<numFmts count="'+cus.length+'">'+cus.map((c,i)=>'<numFmt numFmtId="'+(164+i)+'" formatCode="'+X(c)+'"/>').join('')+'</numFmts>':'')+'<fonts count="3">'+fo(11,'FF172A42')+fo(11,'FFFFFFFF',1)+fo(15,'FF172A42',1)+'</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF16385E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="'+(4+F.length)+'">'+xf(0,0,0,al())+xf(0,1,2,al('center'))+xf(0,2,0,al())+xf(0,0,0,al('',1))+F.map(f=>xf(typeof f==='string'?164+cus.indexOf(f):f,0,0,al())).join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+ const Sh=(d,w,y,a)=>H+'<worksheet '+NS+'><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0"><pane ySplit="'+y+'" topLeftCell="A'+(y+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+w.map((x,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+x+'" customWidth="1"/>').join('')+'</cols><sheetData>'+d.join('')+'</sheetData>'+(a?'<autoFilter ref="'+a+'"/>':'')+'<pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>',SN=['まとめ','元の表']
+ return pack([['[Content_Types].xml',H+'<Types xmlns="'+B+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+CT+'sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="'+CT+'styles+xml"/>'+SN.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="'+CT+'worksheet+xml"/>').join('')+'</Types>'],['_rels/.rels',H+'<Relationships xmlns="'+B+'package/2006/relationships"><Relationship Id="rId1" Type="'+RL+'/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',H+'<workbook '+NS+' xmlns:r="'+RL+'"><sheets>'+SN.map((x,i)=>'<sheet name="'+x+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="'+B+'package/2006/relationships">'+SN.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+RL+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId9" Type="'+RL+'/styles" Target="styles.xml"/></Relationships>'],['xl/styles.xml',st],['xl/worksheets/sheet1.xml',Sh(R,w,1,'A1:'+cl(hd.length-1)+last)],['xl/worksheets/sheet2.xml',Sh(M,[10,40,18,12,12,16],2)]])}
+const qv=v=>/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v,csvOut=(T,J,o)=>'\ufeff'+[[...J.cols.map(c=>c.name),...(o.src?EXT:[])],...J.rows.map(x=>[...x.v.map(c=>c&&c.t==='n'&&pct(c.f)?String(c.v):disp(c)),...(o.src?[String(x.i+1),T[x.i].file,T[x.i].sheet,String(x.n)]:[])])].map(r=>r.map(qv).join(',')).join('\r\n')+'\r\n'
+function sheetH(T,J,o){const U=J.info.filter(q=>q.mp),C=J.cols.slice(0,7);return '<div class="sheet"><h2>'+X(o.ttl)+'</h2><p class="nn">'+U.length+'つの表・'+N0(J.rows.length)+'行を、1つにまとめました</p><table class="mt a"><thead><tr><th>元の表</th><th>見出しの行</th><th>入れた行数</th><th>外した合計の行</th></tr></thead><tbody>'+U.map(q=>'<tr><td>'+X(nmT(q))+'</td><td>'+q.hd+'行目</td><td><b>'+N0(q.n)+'行</b></td><td>'+(q.sum||'')+'</td></tr>').join('')+'</tbody></table><h3>まとめた表の最初の10行'+(J.cols.length>7?'（左の7列）':'')+'</h3><table class="mt b"><thead><tr>'+C.map(c=>'<th>'+X(c.name)+'</th>').join('')+'</tr></thead><tbody>'+J.rows.slice(0,10).map(r=>'<tr>'+C.map((_,j)=>{const x=r.v[j],s=disp(x).slice(0,60);return '<td'+(/^[\d\/:,.\- ]{1,16}$/.test(s)?' class="n"':'')+'>'+X(x&&x.t==='n'&&!pct(x.f)&&!/^0/.test(num(x))?x.v.toLocaleString('ja-JP',{minimumFractionDigits:(num(x).split('.')[1]||'').length,maximumFractionDigits:10}):s)+'</td>'}).join('')+'</tr>').join('')+'</tbody></table>'+(J.notes.length?'<p class="mm">'+J.notes.map(X).join('<br>')+'</p>':'')+'</div>'}
+// 画面
+const $=id=>document.getElementById(id);let T=[],J=null,O=null,demo=true,alias={},errs=[],busy=0
+const D1='日付,店員,電話番号,金額\n2026/4/1,佐藤,0312345678,"1,200"\n2026/4/2,鈴木,09011112222,"3,400"\n合計,,,"4,600"',D2='店員,金額,日付,TEL\n高橋,"2,500",2026/4/1,0698765432\n田中,980,2026/4/3,08022223333',D3='日付,店員,金額,備考\n2026/4/2,伊藤,"1,750",返品あり'
+const enc=s=>new TextEncoder().encode(s).buffer,sample=()=>[['福岡店.csv',D1],['大阪店.csv',D2],['東京店.csv',D3]].flatMap(([n,s])=>csv(enc(s),n)).map(t=>({...t,use:true,hn:''}))
+function draw(){
+ const o=O={ttl:$('ttl').value.trim()||'まとめた表',src:$('src').checked,sum:$('sum').checked,alias,use:T.map(t=>t.use),head:T.map(t=>t.hn===''?0:+t.hn)};let e='';J=null
+ try{if(T.length){if(T.some(t=>t.hn!==''&&!/^[1-9]\d*$/.test(t.hn)))fail('見出しの行は、数で入れてください。');J=join(T,o);if(J.bad.length)fail(J.bad.join('。')+'。');if(!J.all)fail('使う表に印を付けてください。');if(J.rows.length>1e5)fail('まとめた後の行が、10万行を超えます。分けて行ってください。');if(!J.rows.length)fail('見出しの下に、行が在りません。')}else e='エクセルか CSV を選んでください。'}catch(x){e=x.message}
+ $('err').textContent=[...errs,e].filter(Boolean).join('　');const go=J&&!e;for(const i of ['xlsx','csv','print'])$(i).disabled=!go
+ const q=i=>J&&J.info[i];$('tl').innerHTML=T.map((t,i)=>'<li><label class="ck"><input type="checkbox" data-u="'+i+'"'+(t.use?' checked':'')+'><b>'+X(t.file)+'</b></label><small>'+(t.sheet?'シート「'+X(t.sheet)+'」'+(t.hidden?'（隠れているシート）':'')+'　':'')+(q(i)&&q(i).mp?N0(q(i).n)+'行　列：'+X(q(i).cols.map(c=>c.name).join('・').slice(0,120)):t.rows.length?'':'中身が空です')+'</small><span class="rw"><label>見出しの行<input type="text" inputmode="numeric" maxlength="4" data-h="'+i+'" value="'+(t.hn!==''?X(t.hn):q(i)&&q(i).hd||'')+'"></label><button type="button" data-x="'+i+'" aria-label="'+X(nmT(t))+'を外す">外す</button></span></li>').join('')
+ if(!go){$('big').textContent='―';$('sub').textContent=e||'';$('st').textContent=e;$('g').innerHTML='';$('note').hidden=true;$('qb').hidden=!(J&&Object.keys(alias).length);if(!$('qb').hidden)cols();return}
+ $('big').innerHTML='<b>'+J.all+'</b>つの表を、<b>1</b>つに';$('sub').textContent=(demo?'見本：':'')+'全部で'+N0(J.rows.length)+'行、'+J.cols.length+'列です。'+(J.miss.length?'一部の表だけに在る列が'+J.miss.length+'つ在ります。':'');$('st').textContent=(demo?'見本　':'')+J.info.filter(q=>q.mp).map(q=>N0(q.n)).slice(0,8).join('＋')+(J.all>8?'＋…':'')+'＝'+N0(J.rows.length)+'行'
+ cols();const N=J.notes;$('note').innerHTML=N.map(x=>X(x)+'。').join('<br>');$('note').hidden=!N.length
+ $('g').innerHTML='<table class="tb"><thead><tr>'+J.cols.map(c=>'<th>'+X(c.name)+'</th>').join('')+(o.src?'<th>もとのファイル</th>':'')+'</tr></thead><tbody>'+J.rows.slice(0,30).map(r=>'<tr>'+r.v.map(x=>'<td'+(x&&x.t==='n'?' class="r"':'')+'>'+X(x&&x.t==='n'&&!pct(x.f)&&!/^0/.test(num(x))?x.v.toLocaleString('ja-JP',{minimumFractionDigits:(num(x).split('.')[1]||'').length,maximumFractionDigits:10}):disp(x).slice(0,80))+'</td>').join('')+(o.src?'<td>'+X(T[r.i].file)+'</td>':'')+'</tr>').join('')+'</tbody></table>';$('gc').textContent=J.rows.length>30?'最初の30行です。残りは、保存したエクセルに入っています。':''
+}
+// 一部の表だけに在る列：ほかの列と同じにできる
+function cols(){const all=new Map();for(const q of J.info)if(q.use)for(const c of q.cols)if(!all.has(c.key))all.set(c.key,{name:c.name,in:[]}),all.get(c.key).in.push(q.i);else all.get(c.key).in.push(q.i);const L=[...all].filter(([k,c])=>alias[k]||c.in.length<J.all);$('qb').hidden=!L.length;$('qs').innerHTML=L.map(([k,c])=>'<li><label><b>'+X(c.name)+'</b><small>'+X(c.in.map(i=>nmT(T[i])).slice(0,3).join('、'))+(c.in.length>3?'ほか'+(c.in.length-3)+'つ':'')+'だけに在ります</small><select data-k="'+X(k)+'"><option value="">別の列のまま</option>'+[...all].filter(([z])=>z!==k&&!alias[z]&&!Object.values(alias).includes(k)).map(([z,d])=>'<option value="'+X(z)+'"'+(alias[k]===z?' selected':'')+'>「'+X(d.name)+'」と同じ列にする</option>').join('')+'</select></label></li>').join('')}
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+async function take(files){if(busy||!files.length)return;busy=1;errs=[];if(demo){T=[];demo=false;alias={}}$('st').textContent='読んでいます…';let sz=T.reduce((s,t)=>s+(t.sz||0),0);const F=[...files].filter(f=>!/^~\$|^\./.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,'ja',{numeric:true}));for(const f of F){try{sz+=f.size;if(sz>8e7)fail('全部で80MBまでです');const b=await f.arrayBuffer(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].join();const old=T.find(t=>t.h===h);if(old)fail('「'+old.file+'」と中身が同じなので、入れませんでした');const L=await load(b,f.name);if(T.length+L.length>200)fail('表は200個までです');L.forEach((t,i)=>T.push({...t,use:!t.hidden&&t.rows.length>0,hn:'',h,sz:i?0:f.size}))}catch(x){errs.push(f.name+'：'+(/^[\x00-\x7f]*$/.test(x.message)?'ファイルを開けません。壊れているか、この端末のブラウザが古い形です':x.message)+'。')}}busy=0;start();draw()}
+$('file').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';take(f)})
+for(const v of ['dragover','drop'])addEventListener(v,e=>{e.preventDefault();if(v==='drop'&&e.dataTransfer)take([...e.dataTransfer.files])})
+$('tl').addEventListener('change',e=>{const d=e.target.dataset;if(d.u!==undefined)T[+d.u].use=e.target.checked;else if(d.h!==undefined)T[+d.h].hn=nk(e.target.value).trim();else return;start();draw()})
+$('tl').addEventListener('click',e=>{const x=e.target.dataset.x;if(x===undefined)return;T.splice(+x,1);demo=false;draw()})
+$('qs').addEventListener('change',e=>{const k=e.target.dataset.k;if(k===undefined)return;if(e.target.value)alias[k]=e.target.value;else delete alias[k];start();draw()})
+for(const i of ['src','sum','ttl'])$(i).addEventListener('input',()=>{start();draw()})
+function prepare(){$('paper').innerHTML=J&&!$('print').disabled?sheetH(T,J,O):''}
+addEventListener('beforeprint',prepare)
+const save=(b,x)=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=(demo?'見本_':'')+O.ttl.replace(/[\\/:*?"<>|\n]/g,'').slice(0,40)+x;a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out()}
+$('print').onclick=()=>{prepare();out();print()}
+$('csv').onclick=()=>{save(new Blob([csvOut(T,J,O)],{type:'text/csv'}),'.csv');$('msg').textContent='CSV を保存しました。電話の頭の0を残すには、エクセルの方をお使いください。'}
+$('xlsx').onclick=async()=>{$('msg').textContent='作っています…';try{save(await book(T,J,O),'.xlsx');$('msg').textContent='エクセルを保存しました。「元の表」に、表ごとの行数が入っています。'}catch{$('msg').textContent='エクセルを作れませんでした。CSV で保存してください。'}}
+T=sample();draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
