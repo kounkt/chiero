@@ -1,0 +1,497 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【シフト希望の集計、まだ手で写してる？】届いた文を貼るだけで、あと何人足りないかを42日分まで無料で表に</title><meta name="description" content="グループに届いたシフト希望の文を貼ると、名前と日にちの表にして、日ごとに足りない人数と、返事がまだの人を出します。「3日と10日休みます」「5〜7日 ×」のように書き方が違っても読めます。無料・登録不要、エクセルとA4の印刷つき。">
+<link rel="canonical" href="https://chiero.jp/free/shift-wishes/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="シフト希望の文を貼ると、足りない日が分かる">
+<meta property="og:description" content="書き方の違う希望を、人と日の表にそろえます。">
+<meta property="og:url" content="https://chiero.jp/free/shift-wishes/">
+<meta property="og:image" content="https://chiero.jp/free/shift-wishes/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/shift-wishes/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="シフト希望を集計する道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="シフト希望の文を貼ると、足りない日が分かる">
+<meta name="twitter:description" content="書き方の違う希望を、人と日の表にそろえます。">
+<meta name="twitter:image" content="https://chiero.jp/free/shift-wishes/og.jpg">
+<meta name="twitter:image:alt" content="シフト希望を集計する道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/shift-wishes/#app","name":"シフト希望を集計する道具","url":"https://chiero.jp/free/shift-wishes/","description":"グループに届いたシフト希望の文を貼ると、名前と日にちの表にして、日ごとに足りない人数と、返事がまだの人を出します。「3日と10日休みます」「5〜7日 ×」のように書き方が違っても読めます。無料・登録不要、エクセルとA4の印刷つき。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2027-01-01","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/shift-wishes/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"シフト希望を集計する道具","item":"https://chiero.jp/free/shift-wishes/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/shift-wishes/#faq","mainEntity":[{"@type":"Question","name":"シフト希望をエクセルで集計するには、どうしますか？","acceptedAnswer":{"@type":"Answer","text":"名前を縦、日にちを横に並べ、休みに×を入れて、日ごとに「人数−×の数」を数えます。この道具は、届いた文からその表を作り、式の入ったエクセルで保存します。"}},{"@type":"Question","name":"シフトを自動で組めますか？","acceptedAnswer":{"@type":"Answer","text":"組みません。希望の集計と、足りない日を出す所までです。誰を入れるかは、エクセルの「シフト表」に書き込んで決めてください。"}},{"@type":"Question","name":"月の途中で締める店でも使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えます。「16日〜翌月15日」のように、始まりと終わりの日を選びます。42日まで入ります。"}},{"@type":"Question","name":"後から変更の返事が来たら、どうしますか？","acceptedAnswer":{"@type":"Answer","text":"届いた文の最後に、続けて貼ります。同じ人の同じ日は、後の文を使い、そう読んだ事を知らせます。"}},{"@type":"Question","name":"スタッフの名前や文は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで読みます。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bt button{padding:8px 12px;margin:0}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74}#big b{font-size:1.9em;color:#1751ad}#sub{margin:4px 0;overflow-wrap:anywhere}.ng{color:#a32219}
+#wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:4px 0}#wk label{text-align:center;font-weight:700;font-size:15px}#wk input{padding:8px 2px;text-align:center}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty,#skipL:empty,#msg:empty,#pg:empty,#pullm:empty,#ncut:empty{display:none}.check input{width:20px;height:20px}#skipL{font-size:14px;color:#475c74;overflow-wrap:anywhere}
+#fix{background:#fdeceb;scroll-margin-top:10px}#fix h2{margin:0;color:#a32219}#fixq{font-weight:700;margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}#fixw{margin:0 0 8px}#fixm:empty{display:none}#fixm{color:#a32219;font-weight:700}
+#fixd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#fixd button{position:relative;margin:0;padding:3px 0;min-height:50px;min-width:0;font-weight:700;background:#fff;color:#172a42;border:1px solid #8b9db5;line-height:1.2}#fixd small{display:block;font-weight:400;font-size:12px}#fixd i{position:absolute;right:3px;top:0;font-style:normal;font-size:17px}#fixd [data-v=off]{background:#e3e7ec}#fixd [data-v=on]{background:#d9ebff}#fixd [data-v=may]{background:#fff5d9}
+#says{list-style:none;margin:8px 0;padding:0}#says li{border-bottom:1px solid #d6dfe9;padding:8px 0;overflow-wrap:anywhere}#says small{display:block;color:#475c74;font-size:14px}#says label{display:block;background:#fff5d9;border-radius:8px;padding:6px 10px;margin-top:4px;font-weight:700}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left}th{background:#e8eff9}.su{color:#a32219}.sa{color:#1751ad}
+.nw{white-space:nowrap}#days{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #b9c6d4}#days li{display:grid;grid-template-columns:7.9em minmax(0,1fr) auto;gap:0 8px;border-bottom:1px solid #d6dfe9;padding:6px 8px;align-items:baseline}#days .c b{font-size:1.15em}#days li>*{white-space:nowrap}#days li>div{white-space:normal}#days div{grid-column:1/-1;font-size:14px;color:#475c74;line-height:1.5}#days .lk{background:#fff1ef}#days .lk strong{color:#a32219}@media(max-width:359px){#days li{grid-template-columns:7.9em minmax(0,1fr) auto;font-size:14.5px;padding:6px 4px}}
+.wrap{overflow:auto;max-height:560px;border:1px solid #d6dfe9;border-radius:9px;margin:8px 0}#mx{font-size:14px;border:0;width:auto;min-width:100%}#mx td,#mx th{text-align:center;padding:6px 5px;white-space:nowrap}#mx th[scope=row]{position:sticky;left:0;z-index:1;text-align:left;background:#e8eff9;max-width:8em;white-space:normal;overflow-wrap:anywhere}
+.of{background:#e3e7ec}.ti,.ma{background:#fff5d9}td.wa{color:#475c74;background:#f7f9fc}.sum td,.sum th{background:#f1f5fb;font-weight:700}.sum td.lk{background:#a32219;color:#fff}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{width:273mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:10.5pt/1.5 "Hiragino Sans","Yu Gothic",sans-serif}.sheet>b{display:flex;justify-content:space-between;gap:4mm;background:#16385e;color:#fff;padding:2.2mm 3mm;font-size:14pt}.sheet table{table-layout:fixed;margin:3mm 0 2mm;font-size:12pt}.sheet td,.sheet th{padding:.6mm .3mm;text-align:center;height:var(--h,8mm);line-height:1.15;overflow:hidden}.sheet thead th{font-size:9.5pt}.sheet th:first-child{width:26mm;font-size:10.5pt;text-align:left;padding-left:1.5mm;overflow-wrap:anywhere}.sheet .ti{font-size:2.75mm;font-weight:700}.sheet td.wa{text-align:left;padding-left:3mm;font-size:10pt}.sheet tr{break-inside:avoid}.sheet p{font-size:10pt;margin:1.5mm 0 0;overflow-wrap:anywhere}.sheet.sm table{margin:2mm 0 1mm}.sheet.sm td,.sheet.sm th{padding-top:0;padding-bottom:0;font-size:10pt}.sheet.sm thead th{font-size:8.5pt}.sheet.sm th:first-child{font-size:9pt}.sheet.sm .ti{font-size:2.75mm}.sheet.sm p{font-size:9pt;margin-top:1mm}.sheet .k{color:#475c74;font-size:9pt}
+@media(min-width:821px){#res{grid-column:2;grid-row:1/3}#edit{align-self:start}#fix{align-self:start}}footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}
+@page{size:A4 landscape;margin:12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>シフト希望を貼ると、</span><span>足りない日が分かる</span></h1>
+<p>グループに届いた文を、人と日の表にします。無料・登録不要。文は送信しません。</p>
+<section class="card" id="calc"><div>
+<label class="f">集め方<select id="mode"><option value="off">休みたい日を出してもらう</option><option value="on">出られる日を出してもらう</option></select></label></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div><a class="go" href="#edit">届いた文を貼る ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>届いた希望を貼る</h2>
+<div class="pair"><label class="f">始まりの日<input type="date" id="from"></label><label class="f">終わりの日<input type="date" id="to"></label></div>
+<div class="bt"><button type="button" id="p1">1日〜15日</button><button type="button" id="p2">16日〜末日</button><button type="button" id="p3">1か月</button></div>
+<label class="f">届いた文<textarea id="list" rows="11" spellcheck="false"></textarea></label>
+<p><small>グループの返事を、続けて貼れます。「佐藤 3日と10日休みます」のように、名前から始まる文も読みます。</small></p>
+<label class="f">スタッフの名前（1行に1人）<textarea id="names" rows="6" spellcheck="false"></textarea></label><p id="ncut" role="status"></p>
+<div class="bt"><button type="button" id="pull">貼った文から名前を拾う</button></div><p id="pullm" role="status"></p>
+<p><small>グループでの表示の名前が違う人は、「高橋=ゆかり」と書きます。</small></p>
+<h3>要る人数</h3><div id="wk"><label>月<input type="text" inputmode="numeric" id="w1" value="3" maxlength="2"></label><label>火<input type="text" inputmode="numeric" id="w2" value="3" maxlength="2"></label><label>水<input type="text" inputmode="numeric" id="w3" value="3" maxlength="2"></label><label>木<input type="text" inputmode="numeric" id="w4" value="3" maxlength="2"></label><label>金<input type="text" inputmode="numeric" id="w5" value="3" maxlength="2"></label><label>土<input type="text" inputmode="numeric" id="w6" value="4" maxlength="2"></label><label>日<input type="text" inputmode="numeric" id="w0" value="4" maxlength="2"></label></div>
+<label class="check"><input type="checkbox" id="hol" checked>祝日は、日曜と同じ人数にする</label>
+<label class="f">人数の違う日・休業の日（任意）<textarea id="special" rows="2" spellcheck="false" placeholder="11日=休み&#10;12日=5"></textarea></label><p id="err" role="alert"></p></section>
+<section class="card" id="fix" hidden><h2 id="fixh"></h2><p id="fixq"></p><p id="fixw"></p><div id="fixp"></div><p id="fixm" role="alert"></p><div class="bt"><button type="button" id="fixok" class="main">この内容で入れる</button><button type="button" id="fixno">希望と関係の無い文</button></div><label class="check"><input type="checkbox" id="go">読めない行を入れずに、印刷や保存をする</label></section>
+<section class="card result" id="res"><h2>日ごとの人数</h2>
+<div id="out">
+<div class="bt"><button class="main" id="xlsx">エクセルで保存</button><button id="print">A4で印刷・PDF</button></div><p id="msg" role="status"></p><p id="pg"></p><p><small>数字は「出られる人数／要る人数」です。</small></p>
+<ul id="days"></ul>
+<h3>読み取った内容</h3><p>違う所が在れば、届いた文の最後に「佐藤 5日 休み」のように足してください。後の文を使います。</p><ul id="says"></ul><p id="skipL"></p>
+<h3>人と日の表</h3><div class="wrap" id="mat" tabindex="0" role="group" aria-label="人と日の表"></div>
+<h3>そのまま送れる文</h3><p id="m0">足りない日も、返事がまだの人も居ません。</p>
+<div id="m1"><label class="f">返事がまだの人へ<textarea id="t1" rows="8" readonly></textarea></label><button id="c1">この文をコピー</button></div>
+<div id="m2"><label class="f">足りない日のお願い<textarea id="t2" rows="7" readonly></textarea></label><button id="c2">この文をコピー</button></div>
+</div><!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">シフトの希望集めを、店の決まりで自動にします<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">希望を集めて、足りない日を知らせる所まで作ります。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t070c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">毎月のシフトの集計を、道具にして任せる</h2>
+<p>希望を集める所から、足りない日の知らせ、勤務時間の集計までを、店の決まりに合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t070s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">読める書き方</a>　<a href="#how">使い方</a>　<a href="#rules">間違えやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>読める書き方</h2>
+<table><thead><tr><th scope="col">届いた文</th><th scope="col">読み方</th></tr></thead><tbody>
+<tr><td>3日と10日お休みいただきたいです</td><td>3日・10日が休み</td></tr>
+<tr><td>2/5〜2/7 ×</td><td>5日・6日・7日が休み</td></tr>
+<tr><td>毎週水曜は17時以降なら出れます</td><td>水曜は、17時から出られる</td></tr>
+<tr><td>5日は休み、それ以外は大丈夫です</td><td>5日が休み、ほかは出られる</td></tr>
+<tr><td>休み希望なし</td><td>全部の日に出られる</td></tr>
+<tr><td>5日か6日に休みたいです</td><td>決めずに、読めない行として出す</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>集め方と期間を選びます。</li><li>グループに届いた希望を、まとめて貼ります。スタッフの名前と、曜日ごとの要る人数を入れます。</li><li>読めない行が出たら、名前と日にちを押して決めます。</li><li>足りない日を見て、お願いの文を送ります。エクセルの「シフト表」に書き込むと、入れた人数が数えられます。</li></ol></section>
+<section class="card" id="rules"><h2>間違えやすい所</h2>
+<h3>「5日 17-22」は、日にちにも時刻にも見えます</h3><p>「17-22」だけだと、17日〜22日か、17時〜22時かが決まりません。この道具は、日にちの後ろに在る時だけ時刻と読み、ほかは聞きます。集める時に「17時〜22時」と書いてもらうと、確かです。</p>
+<h3>返事が無い事と、休みが無い事は違います</h3><p>希望を出していない人を「休みなし」と数えると、当日に人が足りなくなります。この道具は、返事がまだの人を人数に入れません。休みが無い人には「希望なし」と送ってもらいます。</p>
+<h3>書いていない日を、決めつけません</h3><p>休みたい日を集めているのに「5日は出れます」とだけ届いたら、ほかの日は分かりません。その人には「書いていない日は」と出るので、選んでください。</p>
+<h3>時刻の条件が在る人は、1日分ではない事が在ります</h3><p>「17時から」の人も1人と数えます。その人を入れて足りる日は「時刻しだい」と出します。時間帯ごとの人数は、表を見て決めてください。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>シフト希望をエクセルで集計するには、どうしますか？</h3><p>名前を縦、日にちを横に並べ、休みに×を入れて、日ごとに「人数−×の数」を数えます。この道具は、届いた文からその表を作り、式の入ったエクセルで保存します。</p>
+<h3>シフトを自動で組めますか？</h3><p>組みません。希望の集計と、足りない日を出す所までです。誰を入れるかは、エクセルの「シフト表」に書き込んで決めてください。</p>
+<h3>月の途中で締める店でも使えますか？</h3><p>使えます。「16日〜翌月15日」のように、始まりと終わりの日を選びます。42日まで入ります。</p>
+<h3>後から変更の返事が来たら、どうしますか？</h3><p>届いた文の最後に、続けて貼ります。同じ人の同じ日は、後の文を使い、そう読んだ事を知らせます。</p>
+<h3>スタッフの名前や文は送られますか？</h3><p>送りません。この端末の中だけで読みます。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2027-01-01">2027年1月1日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='shift-wishes';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s).normalize('NFKC'),DAY=864e5,WD='日月火水木金土',at=(y,m,d)=>Date.UTC(y,m-1,d),D=t=>{const x=new Date(t);return {y:x.getUTCFullYear(),m:x.getUTCMonth()+1,d:x.getUTCDate(),w:x.getUTCDay()}},valid=(y,m,d)=>{const x=D(at(y,m,d));return x.m===m&&x.d===d}
+const HOL=new Map(Object.entries({'2027-1-1':'元日','2027-1-11':'成人の日','2027-2-11':'建国記念の日','2027-2-23':'天皇誕生日','2027-3-21':'春分の日','2027-3-22':'振替休日','2027-4-29':'昭和の日','2027-5-3':'憲法記念日','2027-5-4':'みどりの日','2027-5-5':'こどもの日','2027-7-19':'海の日','2027-8-11':'山の日','2027-9-20':'敬老の日','2027-9-23':'秋分の日','2027-10-11':'スポーツの日','2027-11-3':'文化の日','2027-11-23':'勤労感謝の日','2028-1-1':'元日','2028-1-10':'成人の日','2028-2-11':'建国記念の日','2028-2-23':'天皇誕生日','2028-3-20':'春分の日'}).map(([k,v])=>[at(...k.split('-').map(Number)),v]))
+const HEND=at(2028,3,31),md=t=>D(t).m+'/'+D(t).d,mw=t=>md(t)+'（'+WD[D(t).w]+(HOL.has(t)?'・祝':'')+'）'
+const EMO=/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D\u20E3]/gu
+const KEEP=s=>s.replace(/⭕\uFE0F?/g,'○').replace(/❌\uFE0F?|✖\uFE0F?|✕|✗|❎/g,'×').replace(/🙆[^\s\d]*/gu,'').replace(EMO,'').replace(/[◯〇]/g,'○')
+const tidy=s=>nk(KEEP(String(s)).replace(/[①-⑳]\s*(?=[\d０-９])/g,' ')).replace(/[\u200b-\u200f\u2060\ufeff]/g,'').replace(/[‐‑‒–—―−]/g,'-').replace(/[〜～∼]/g,'~').replace(/\u3000/g,' ')
+// 名前：1行に1人か、読点で区切る。「佐藤=さとう」でグループの表示の名前を足す
+const NHEAD=/^(?:(?:生徒|児童|園児|学生|受講者?|受講生|参加者|会員|従業員|担当者?|社員|スタッフ|当番|メンバー|バイト)?(?:の?お?名前|名|氏名)|生徒|児童|学生|参加者|会員|担当者?|社員|従業員|スタッフ|メンバー|当番|学年|クラス|番号|no\.?|#|名簿|(?:スタッフ|社員|従業員|会員)(?:一覧|名簿|番号)|ふりがな|フリガナ|名前\(ふりがな\))$/i
+// 名簿の貼り方：見出しと番号を外して知らせる（ほかの道具と同じ読み方）。1行に何人も入っていて分けられない時は止める
+function roster(s){
+ const out=[],cut=new Set();for(const l of String(s).split(/\r\n?|\n/)){
+  let c=l.split('\t').map(x=>x.trim().replace(/^"(.*)"$/,'$1').trim());while(c.length&&!c[c.length-1])c.pop();while(c.length&&!c[0])c.shift();if(!c.length)continue
+  if(c.length===2&&/^\d+$/.test(nk(c[0])))c.shift()
+  if(c.every(x=>NHEAD.test(nk(x).replace(/^[【\[■●]\s*|\s*[】\]:]$/g,'')))){cut.add('見出しの「'+c.join('・')+'」');continue}
+  if(c.length===1&&/^\d+$/.test(nk(c[0]))){cut.add('番号だけの行');continue}
+  if(c.length>1)fail('スタッフの名前は、名前の列だけを貼ってください（「'+c.join('　').slice(0,20)+'」に'+c.length+'列在ります）。')
+  for(const p of c[0].split(/[、,，]/)){const q=p.replace(/^\s*[・●■◆*＊]+\s*/,'').replace(/^No\.?\s*(?=\d)/i,'').replace(/^(?:[0-9０-９]+\s*[.．)）:：]|[0-9０-９]+[ 　]+|[①-⑳㉑-㉟㊱-㊿])\s*/,'').trim();if(!q)continue;if(!/[A-Za-zＡ-Ｚａ-ｚ=＝]/.test(q)&&q.split(/[ 　]+/).length>2)fail('「'+q.slice(0,20)+'」は、1行に何人も入っているようです。1行に1人ずつ分けてください。');out.push(q)}}
+ return {out,cut:[...cut]}}
+function staff(s){
+ const ro=roster(s),out=[],seen=new Map();for(const p of ro.out){const q=tidy(p).trim();if(!q)continue;const a=q.split(/\s*=\s*/).map(x=>x.trim().replace(/(?:さん|ちゃん|くん|君|様)$/,'')).filter(Boolean);if(!a.length)continue
+  if(/^\d+$/.test(a[0])||a[0].length>20)fail('スタッフの名前の「'+q.slice(0,20)+'」を読めません。1行に1人ずつ、名前だけを入れてください。')
+  for(const x of a){if(seen.has(x)&&seen.get(x)!==a[0]||x===a[0]&&seen.has(x))fail('スタッフの名前に「'+x+'」が2回在ります。同じ名字の人は「佐藤（花）」のように分けてください。');seen.set(x,a[0])}
+  out.push(a[0])}
+ if(!out.length)fail('スタッフの名前を、1行に1人ずつ入れてください。');if(out.length>60)fail('スタッフは60人までです。')
+ return {list:out,cut:ro.cut,alias:[...seen].sort((a,b)=>b[0].length-a[0].length)}
+}
+const HON='(?:さん|ちゃん|くん|君|様|さま)?'
+// 行の頭に在る名前。後ろに字が続く時（佐藤花子）は、その人と決めない
+function lead(s,S){for(const [a,n] of S.alias){const k=a.replace(/\s+/g,'').split('').map(c=>c.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('\\s*'),m=s.match(new RegExp('^'+k+HON+'(?=$|[\\s:,、。!！.・\\-~\\d(/×○△]|です|は[、\\s\\d]|の希望|の休み)','i'));if(m)return {n,rest:s.slice(m[0].length).replace(/^\s*(?:です|は(?=[、\s\d])|の(?=希望|休み))?[\s:,、。!・]*/,'')}}return null}
+const mentions=(s,S)=>[...new Set(S.alias.filter(([a])=>a.length>1&&s.replace(/\s/g,'').includes(a.replace(/\s/g,''))).map(x=>x[1]))]
+const CLK='(?:\\[?(?:\\d{4}[/.\\-])?\\d{1,2}[/.\\-]\\d{1,2}(?:\\([日月火水木金土]\\))?,?\\s+)?(?:午前|午後)?\\s*\\d{1,2}:\\d{2}(?::\\d{2})?\\]?'
+const TIME1='(?:(?:午前|午後)?\\s*\\d{1,2}(?::[0-5]\\d|時(?:半|[0-5]?\\d分)?)|\\d{1,2})',LAST='(?:ラスト|閉店|クローズ|最後|LAST|L)',OPEN='(?:オープン|開店|OPEN|朝イチ|朝一)'
+const RT=new RegExp('^(?:('+TIME1+'|'+OPEN+')\\s*(?:~|-|から|より)\\s*('+TIME1+'(?!\\d|\\s*(?:日|\\/|月))|'+LAST+')(?:まで)?|('+TIME1+'|'+OPEN+')\\s*(?:以降|から|より|~|以後)(?!\\s*\\d{1,2}(?!\\d|\\s*(?:日|\\/|月)))|(?:~|-)\\s*('+TIME1+'|'+LAST+')(?:まで)?|('+TIME1+'|'+LAST+')\\s*(?:まで|以前))(?:の?(?:間|時間帯))?','i')
+const SLOT=/^(?:早番|中番|遅番|通し|ランチ|ディナー|午前中?|午後|朝番?|昼間?|夕方|夜)(?:のシフト|の時間|から|以降|まで)?/
+const hour=x=>{if(!x)return '';if(new RegExp('^'+LAST+'$','i').test(x))return 'ラスト';if(new RegExp('^'+OPEN+'$','i').test(x))return '開店';const r=nk(x).match(/^(午前|午後)?\s*(\d{1,2})(?::(\d{2})|時(?:(半)|(\d{1,2})分)?)?$/);let h=+r[2];const m=+(r[3]||r[5]||(r[4]?30:0));if(r[1]==='午後'&&h<12)h+=12;if(h>29||m>59)return null;return h+(m?':'+String(m).padStart(2,'0'):'時')}
+const TAIL='(?:お願いいたします|いただきたいです|お願いできますと|お願いできれば|お願い致します|ありがたいです|お願いできると|お願いします|しております|いただけたら|お願いしたい|いただけると|うれしいです|いただきたい|いただければ|いただきます|思っています|いただけます|もらえると|になります|助かります|となります|いたします|もらいます|もらいたい|嬉しいです|思ってます|致します|頂きたい|頂きます|なります|思います|頂けます|幸いです|ください|頂けると|してます|下さい|でした|希望日|お願い|します|させて|したい|希望|ます|です|に|が|日|も|で|の|と|は|を|[、。!！.\\s])*'
+const POL=[
+ ['none',/^(?:(?:お?休み?|希望休|NG|ng)(?:の?(?:希望)?日?)?|(?:シフト)?(?:の)?希望)(?:日|は|も|が|、|:|\s)*(?:今回は|特に|とくに)*\s*(?:なし|無し|ないです|無いです|ありません|ございません)|^(?:今回は|今月は|来月は)?(?:特に|とくに)(?:なし|無し|ないです|無いです|ありません|ございません)|^(?:特に|とくに)\s*(?:お?休み?の?)?希望(?:日)?(?:は|も|が|、|\s)*(?:なし|無し|ないです|無いです|ありません|ございません)|^(?:なし|無し)(?=です|$|[。!\s])/],
+ ['zero',/^(?:出れる|出られる|入れる|出勤できる)日?(?:は|も|が|、|\s)*(?:なし|無し|ないです|ありません)/],
+ ['off',/^(?:お休みします|休みたい|休みます|休ませて|お休み|休み|休む|希望休|公休(?:希望)?|有給|有休|欠勤|NG|×|無理|不可|ダメ|だめ|駄目|バツ|(?:出勤|シフト|出|入|行|い)(?:でき|れ|られ|け)(?:ない|ません|なさそう|なくて)|(?:出勤|シフト)不可|都合が?悪い)/i],
+ ['may',/^(?:△|未定|微妙|(?:まだ)?(?:予定が)?(?:分|わ)か(?:らない|りません|らず)|調整中|相談)/],
+ ['on',/^(?:(?:出勤|シフト|出|入|行|い)(?:でき|れ|られ|け)(?:る|ます|そう)|出勤(?:可能?|OK|希望|します)|出勤|出たい|入りたい|出ます|入ります|可能|可(?!能性)|OK|オッケー|○|大丈夫|空いてます|空いています|問題ない|問題ありません)/i]]
+const MAYB=/^(?:かもしれません|かもしれない|かもです|かも)/
+const SOFT=/^(?:できれば|出来れば|できたら|出来たら|可能なら|可能であれば|なるべく|多分|たぶん|おそらく)/
+const GREET=/^(?:お(?:疲|つか)れ(?:様|さま|さん)(?:です|でした)?|おはよう(?:ございます)?|こんにちは|こんばんは|(?:どうぞ|以上)?[、\s]*(?:よろしく|宜しく)(?:お願い(?:いた|致)?します|お願い申し上げます|です)?|お願い(?:いた|致)?します|申し訳(?:ありません|ございません|ないです)|すみません|すいません|ごめんなさい|了解です|了解しました|承知しました|ありがとうございます|遅くなりました|遅くなって|以上です|失礼します|(?:来|今)月(?:の|分)の?(?:シフト|希望|休み希望)(?=$|[\s:、。はを]|希望|です)|(?:次|今度)の?シフト|シフト(?:の)?(?:希望)?(?:です|は|を|の)?(?:出し|提出し|送り)ます|シフトの?希望|シフト)/
+const HAZ=/^(?:週に?\s*\d|月に?\s*\d+\s*日|あと\s*\d|残り\s*\d|約\s*\d|\d+\s*(?:日間|日とも|日くらい|日ほど|日目|日以上|日分|日おき|日後|日前|日連続|連休|連勤|日連|回|人|時間|分|%|円|歳|年(?!\d))|[一二三四五六七八九十]+日|\d+\s*日?か\s*\d|どちらか|どっちか|どれか)/
+const PART=/^(?:絶対に?(?=[\s休出入無])|どうしても|ですが|んですが|のですが|ですけど|だけど|けれど|けど|ですので|なので|ので|また|それと|あと(?=、)|あとは?(?=\s*\d)|そして|ただ|ただし|なら|だけ|のみ|です|ます|でも(?=[、\s\d])|については|に関しては|に|は|を|が|も|と|の|で|、|,|。|!|\.(?!\d)|・|:|;|\/(?!\d)|\+|&|\(|\)|「|」|\[|\]|【|】|\*|>|※|~(?!\s*\d)|…|\s|笑|w+(?![a-z])|m\(_\s*_\)m|\^+|_+|-(?!\s*\d)|●|■|・|日(?=[、\s,。]|$))/
+const REASON=/^[^\d、。\s!]{1,20}?(?:のため|があるため|なので|があるので|があって|ので|の都合で|の関係で)(?=[、\s\d]|お?休|出|入|無|不|×|N)/
+const WHY=/^(?:[^\d、。\s日月火水木金土休出入無前後]{1,8}の)?(?:行事|用事|予定|通院|旅行|帰省|結婚式|試験|テスト|学校|部活|法事|実習|授業|検査|病院|私用|都合|事情)(?:が(?:あって|ある(?:ので|ため)|あり、?|入って(?:いて|いるので|いるため))|のため|なので|で)(?=[、\s\d休お出入無不×N])/
+const BADR=/半|前|後|以|除|だけ|ない|無|休|出|勤|早|遅|朝|昼|夜|夕|午|曜|土日|平日|祝|週|日|月|未定|代|誰|替/
+const WDS='[日月火水木金土]'
+// 1行を部品に分ける。残りが出たら読まない（推測しない）
+function parts(src,o){
+ let s=src,out=[],last=null;const T=o.days,from=T[0],to=T[T.length-1],bare=d=>{const h=T.filter(t=>D(t).d===d);return h.length===1?h[0]:h.length?fail(d+'日が期間に2回在る。「'+md(h[0])+'」のように月も書く'):fail(d+'日は、期間（'+md(from)+'〜'+md(to)+'）の外'+(d>31||d<1?'（在らない日）':''))}
+ const full=(m,d)=>{const h=T.filter(t=>D(t).m===m&&D(t).d===d);if(!h.length)fail(m+'/'+d+'は、期間（'+md(from)+'〜'+md(to)+'）の外');return h[0]},pick=f=>{const h=T.filter(f);return h},push=x=>{out.push(x);last=x}
+ const wk=(t,w)=>{if(w&&!w.includes(WD[D(t).w])&&!(w==='祝'&&HOL.has(t)))fail(md(t)+'は'+WD[D(t).w]+'曜日。「'+w+'」と合わない')}
+ let mon=null
+ while(s){
+  let r
+  if(last&&last.k==='d'&&(r=s.match(/^\s*(\d{1,2})\s*[-~]\s*(\d{1,2})(?![\d日\/月:時])/))&&!/^[、,]/.test(s)&&(last.mark||last.set)&&(/^\s/.test(s)||/[日)曜]\s*$|\s$|[^\d]は$/.test(src.slice(0,src.length-s.length)))&&+r[1]<+r[2]&&+r[1]>=5&&+r[2]<=29&&!/[、,]\s*$/.test(src.slice(0,src.length-s.length))){push({k:'t',v:hour(r[1])+'〜'+hour(r[2])});s=s.slice(r[0].length);continue}
+  if(last&&last.k==='d'&&(last.mark||last.set)&&(r=s.match(/^\s*(\d{1,2})\s*~(?!\s*(?:\d|L|ラ|閉|ク|最))/i))&&+r[1]>4&&+r[1]<25&&!/[、,・と]\s*$/.test(src.slice(0,src.length-s.length))){push({k:'t',v:hour(r[1])+'〜'});s=s.slice(r[0].length);continue}
+  if(/^\s/.test(s)){s=s.replace(/^\s+/,'');continue}
+  if(last&&last.k==='d'&&/^\(/.test(s)&&(r=s.match(/^\(\s*(\d{1,2})\s*[-~]\s*(\d{1,2})\s*\)/))&&+r[1]>=5&&+r[2]<=29&&+r[1]<+r[2]){push({k:'t',v:hour(r[1])+'〜'+hour(r[2])});s=s.slice(r[0].length);continue}
+  if(r=s.match(/^(?:1日中|一日中|終日|丸1日|丸一日|まる1日|1日(?=OK|フル)|フルで?(?=[^、\d]|$))/)){push({k:'t',v:''});s=s.slice(r[0].length);continue}
+  if(r=s.match(/^(\d{1,2})月(?:分)?(?:の?(?:シフト|休み)?の?希望(?:日)?(?!休)|の(?=希望休|公休|お?休み)|のシフト)?(?:は|の|を|です|、|:|\s)*(?=\s*(?:\d|第|毎|平日|週末|祝|土日|[日月火水木金土](?:曜|・|、)|休|出|希望|特に|とくに|全|いつでも|お願い|提出|。|!|$))/)){if(/月\s*$/.test(r[0])&&/^\d/.test(s.slice(r[0].length))){}else{if(!T.some(t=>D(t).m===+r[1]))fail(r[1]+'月は、期間（'+md(from)+'〜'+md(to)+'）の外');mon=+r[1];s=s.slice(r[0].length);continue}}
+  if(r=s.match(/^(?:今回|今月|来月|次回)(?:は|も)[、\s]*(?=(?:特に|とくに|全部|全日|すべて|いつでも|休み希望|希望|なし|\d))/)){s=s.slice(r[0].length);continue}
+  if((r=s.match(/^しか\s*(?:出勤)?(?:出れ|出られ|入れ|でき|行け)(?:ない|ません)/))&&last&&last.k==='t'&&last.v){let q=s.slice(r[0].length);q=q.slice(q.match(new RegExp('^'+TAIL))[0].length);push({k:'p',v:'on'});s=q;continue}
+  if(r=s.match(WHY)){out.why=true;s=s.slice(r[0].length);continue}
+  {const h=[...HOL].filter(([t,n])=>n!=='振替休日'&&s.startsWith(n)&&T.includes(t))[0];if(h){push({k:'d',v:[h[0]],lv:4,mark:true});s=s.slice(h[1].length);continue}}
+  if(r=s.match(GREET)){s=s.slice(r[0].length);continue}
+  if(/^\d+\s*日?か\s*\d|^ど/.test(s))fail('どちらの日か、決まっていない');if(HAZ.test(s))fail('「'+s.slice(0,10)+'」が日にちか分からない')
+  if((r=s.match(RT))&&/\d[:時]|ラスト|閉店|クローズ|最後|LAST|-\s*L|~\s*L|からL|開店|オープン|OPEN|朝イチ|朝一/i.test(r[0])&&!/^\s*(?:日|\/|月)/.test(s.slice(r[0].length))){const a=hour(r[1]||r[3]),b=hour(r[2]||r[4]||r[5]);if(a===null||b===null)fail('時刻の「'+r[0].trim()+'」を読めない');push({k:'t',v:(a||'')+'〜'+(b||'')});s=s.slice(r[0].length);continue}
+  // 日にちの範囲・日にち
+  const MD='(?:(\\d{1,2})\\s*[\\/月]\\s*)?(\\d{1,2})\\s*(日)?\\s*(?:\\(\\s*('+WDS+'|祝|'+WDS+'・?祝)(?:曜日?)?\\s*\\)|('+WDS+')曜日?|([火水木金土](?!曜)|月(?!曜|\\d)|日(?=\\s*[\\-~]|\\s*$)))?'
+  if((r=s.match(new RegExp('^(?:(\\d{4})\\s*[\\/年]\\s*)?'+MD+'\\s*(?:~|-|から)\\s*'+MD+'\\s*(?:まで|の間)?')))&&!/^\s*[:時]/.test(s.slice(r[0].length))){if(/\d$/.test(r[0])&&/^\d/.test(s.slice(r[0].length)))fail('「'+s.slice(0,10)+'」が日にちか分からない')
+
+   const f=+r[2]||null,g=+r[8]||null,a=+r[3],b=+r[9],mark=f||g||r[4]||r[10]||r[5]||r[6]||r[11]||r[12]
+   if(!g&&!r[10]&&!r[11]&&!r[12]&&!r[13]&&b>4&&b<25&&(b<a||/\s[~-]\s*\d+\s*$/.test(r[0])&&!/\s[~-]\s/.test(r[0]))&&(mark||b>=a))fail('「'+r[0].trim()+'」が、'+b+'日までか'+b+'時までか分からない')
+   if(!mark&&(a>=b||b>31||a<1))fail('「'+r[0].trim()+'」が日にちか時刻か分からない')
+   if(!mark&&a>=5&&b<=29)fail('「'+r[0].trim()+'」が日にちか時刻か分からない。「'+a+'日〜'+b+'日」か「'+a+'時〜'+b+'時」と書く')
+   if(!mark&&last&&last.k==='d'&&!/[、,・]\s*$/.test(src.slice(0,src.length-s.length)))fail('「'+r[0].trim()+'」が日にちか時刻か分からない')
+   const A=f||mon?full(f||mon,a):bare(a),B=g?full(g,b):f||mon?(T.find(t=>t>=A&&D(t).d===b)??full(f||mon,b)):bare(b);if(B<A)fail('「'+r[0].trim()+'」の順番が逆');if([[r[2],r[7]],[r[8],r[13]]].some(([m,w])=>!m&&w==='月'&&!(m===r[8]&&r[2])))fail('「'+r[0].trim()+'」の「月」が、曜日か分からない');wk(A,(r[5]||r[6]||r[7]||'').replace(/・?祝$/,'')||r[5]);wk(B,(r[11]||r[12]||r[13]||'').replace(/・?祝$/,'')||r[11]);if(f)mon=g||f
+   push({k:'d',v:pick(t=>t>=A&&t<=B),lv:3,mark:!!mark});s=s.slice(r[0].length);continue}
+  if((r=s.match(new RegExp('^(?:(\\d{4})\\s*[\\/年]\\s*)?'+MD)))&&!/^\s*(?:時|:|\.\d)/.test(s.slice(r[0].length))){if(/\d$/.test(r[0])&&/^\d/.test(s.slice(r[0].length)))fail('「'+s.slice(0,10)+'」が日にちか分からない')
+
+   const f=+r[2]||null,d=+r[3],mark=f||r[4]||r[5]||r[6]||r[7],rest=s.slice(r[0].length)
+   if(!f&&r[7]==='月')fail('「'+r[0].trim()+'」の「月」が、曜日か分からない');if(r[1]&&!T.some(t=>D(t).y===+r[1]))fail(r[1]+'年は期間の外');if(f)mon=f
+   if(!mark&&/^\s*~(?!\s*\d)/.test(rest))fail('「'+d+'〜」が日にちか時刻か分からない')
+   const t=f||mon&&!T.every(x=>D(x).m===D(from).m)?full(f||mon,d):bare(d);wk(t,(r[5]||r[6]||r[7]||'').replace(/・?祝$/,'')||r[5])
+   let q
+   if((q=rest.match(/^\s*(?:以降|以後|から先|からずっと|~(?!\s*\d)|から(?!\s*(?:\d|オープン|ラスト)))/))&&mark){push({k:'d',v:pick(x=>x>=t),lv:2,mark:true});s=rest.slice(q[0].length);continue}
+   if((q=rest.match(/^\s*(?:まで|以前)(?!に)/))&&mark){push({k:'d',v:pick(x=>x<=t),lv:2,mark:true});s=rest.slice(q[0].length);continue}
+   push({k:'d',v:[t],lv:4,mark:!!mark});s=rest;continue}
+  if((r=s.match(/^(?:~|-)\s*(\d{1,2})日(?:まで)?/))){const t=mon?full(mon,+r[1]):bare(+r[1]);push({k:'d',v:pick(x=>x<=t),lv:2,mark:true});s=s.slice(r[0].length);continue}
+  // 曜日
+  if(r=s.match(new RegExp('^第\\s*(\\d(?:\\s*[・、,と&]?\\s*第?\\s*\\d)*)\\s*('+WDS+'(?:[・、,]?'+WDS+')*)(?:曜日?)?'))){const n=r[1].match(/\d/g).map(Number),w=[...r[2]].filter(c=>WD.includes(c)).map(c=>WD.indexOf(c));if(n.some(x=>x<1||x>5))fail('「'+r[0]+'」を読めない');push({k:'d',v:pick(t=>w.includes(D(t).w)&&n.includes(Math.ceil(D(t).d/7))),lv:3,mark:true,set:true});s=s.slice(r[0].length);continue}
+  if(r=s.match(new RegExp('^('+WDS+')(?:曜日?)?\\s*(?:~|-|から)\\s*('+WDS+')(?:曜日?)?(?:まで)?(?=[\\s、,:はのにがも×○△]|$)'))){const a=WD.indexOf(r[1]),b=WD.indexOf(r[2]),L=(b-a+7)%7;if(/\d\s*$/.test(src.slice(0,src.length-s.length))||!L)fail('「'+r[0]+'」が曜日か分からない');push({k:'d',v:pick(t=>(D(t).w-a+7)%7<=L),lv:2,mark:true,set:true});s=s.slice(r[0].length);continue}
+  if(r=s.match(new RegExp('^(?:(毎週?の?|すべての|全部の|基本)\\s*)?(平日|週末|土日祝日?|祝日|土・?日|'+WDS+'(?:曜日?)?(?:\\s*(?:[・、,と\\/]|\\s)?\\s*'+WDS+'(?:曜日?|(?=[・、,と\\/\\s]|は|の|に|が|も|$|'+WDS+')))*)(?:曜日?)?(?:は?(?:全部|すべて|全て|毎週|ずっと))?'))){
+   if(/^[日月]/.test(r[0])&&/[\d]\s*$/.test(src.slice(0,src.length-s.length)))fail('「'+s.slice(0,8)+'」が曜日か分からない');const x=r[2],one=/^[日月火水木金土]$/.test(x),after=s.slice(r[0].length);if(one&&!r[1]&&!/曜/.test(r[0])&&!/^(?:[\s、,:はのにがも×○△]|$)/.test(after))fail('「'+s.slice(0,8)+'」を読めない')
+   if(/祝/.test(x)&&to>HEND)fail('祝日の表は2028年3月までなので、日にちで書く')
+   const f=/平日/.test(x)?t=>D(t).w%6&&!HOL.has(t):/週末/.test(x)?t=>!(D(t).w%6):/土日祝/.test(x)?t=>!(D(t).w%6)||HOL.has(t):/^祝日/.test(x)?t=>HOL.has(t):(w=>t=>w.includes(D(t).w))([...x.replace(/曜日?/g,'')].filter(c=>WD.includes(c)).map(c=>WD.indexOf(c)));const v=pick(f);push({k:'d',v,lv:2,mark:true,set:true,none:!v.length&&x});s=after;continue}
+  if(r=s.match(/^(?:それ以外|これ以外|その他|そのほか|(?:他|ほか)の日|残りの?日?|あとは|後は|(?:他|ほか)は)(?:の日|は|全部|すべて|全て|いつでも|ずっと|なら|で|、|\s)*/)){push({k:'d',rest:true,lv:1,mark:true});s=s.slice(r[0].length);continue}
+  if(r=s.match(/^以外(?:の日|は|全部|すべて|全て|いつでも|なら|で|、|\s)*/)){if(!last||last.k!=='d')fail('「以外」の前の日にちが分からない');while(out.length>1){const a=out[out.length-2];if(a.k!=='d')break;if(a.rest||a.all||a.not)fail('「以外」が、どの日の事か分からない');last.v=[...new Set([...a.v,...last.v])].sort((x,y)=>x-y);if(last.none&&a.v.length)last.none=false;last.lv=Math.max(a.lv,last.lv);out.splice(out.length-2,1)}last.not=true;s=s.slice(r[0].length);if(/^の?\s*(?:\d|平日|週末|土日|祝|第|毎週|[日月火水木金土](?:曜|[\s・、,はのがも]|$))/.test(s)&&!/^\s*\d{1,2}\s*(?:時|:)/.test(s))fail('「以外」の後ろにも日が在り、どの日の事か分からない');continue}
+  if(r=s.match(/^(?:全日程?|全部の?日?|毎日|いつでも|すべての日|全ての日|すべて|全て|ずっと|どの日でも|どこでも)(?=[^、\d]|$)/)){if(last&&last.k==='d'&&!last.sep&&/^いつでも/.test(r[0])){const q=s.slice(r[0].length);if(!/^\s*(?:出|入|OK|大丈夫|可|○|休|無|不|×)/i.test(q))push({k:'p',v:'on'});s=q;continue}if(last&&last.k==='d'&&!last.sep)fail('「'+r[0]+'」が、どの日の事か分からない');push({k:'d',v:[...T],lv:1,mark:true,all:true});s=s.slice(r[0].length);continue}
+  // 出られる・休み
+  if(r=s.match(SOFT)){push({k:'s'});s=s.slice(r[0].length);continue}
+  let hit=null;for(const [k,re] of POL)if(r=s.match(re)){hit=k;break}
+  if(hit){let q=s.slice(r[0].length);const m=q.match(MAYB);if(m){q=q.slice(m[0].length);hit='may'}const tl=q.match(new RegExp('^'+TAIL));q=q.slice(tl[0].length);if(/^(?:以外|じゃ|では|か[?？\s。]|か$|\?|？|なら|だったら|かどうか|たく|にくい)/.test(q)||/で(?:は|も)$/.test(tl[0])||/[?？]/.test(s.slice(0,s.length-q.length+1)))fail('「'+s.slice(0,12)+'」が休みか出られるか分からない');push({k:'p',v:hit});s=q;continue}
+  // 時刻
+  if((r=s.match(RT))&&(/[時:]|ラスト|閉店|クローズ|最後|LAST|開店|オープン|OPEN|朝イチ|朝一/i.test(r[0])||last&&last.k==='d'&&last.mark&&/L|~|-|から/.test(r[0]))){
+   const a=hour(r[1]||r[3]),b=hour(r[2]||r[4]||r[5]);if(a===null||b===null)fail('時刻の「'+r[0].trim()+'」を読めない');push({k:'t',v:(a||'')+'〜'+(b||'')});s=s.slice(r[0].length);continue}
+  if(r=s.match(SLOT)){push({k:'t',v:r[0].replace(/(?:のシフト|の時間)$/,'')});s=s.slice(r[0].length);continue}
+  if((r=s.match(REASON))&&!BADR.test(r[0].replace(/(?:のため|があるため|なので|があるので|があって|ので|の都合で|の関係で)$/,''))){out.why=true;s=s.slice(r[0].length);continue}
+  if(/^希望/.test(s)){s=s.slice(2);out.hope=true;continue}
+  if(r=s.match(PART)){s=s.slice(r[0].length);if(/^[、,・と]$/.test(r[0])&&last)last.sep=true;continue}
+  fail('「'+s.slice(0,12)+'」を読めない')
+ }
+ return out
+}
+// 部品 → 日にち＋出られる/休み。印（出られる・休み）の無い日にちは p:null
+function items(P,o){
+ const S=P.filter(x=>x.k!=='s'||1);let soft=false,cur=[],out=[],pre=null;const kinds=S.map(x=>x.k),fd=kinds.indexOf('d'),fp=kinds.indexOf('p'),nP=S.filter(x=>x.k==='p').length,nD=S.filter(x=>x.k==='d').length
+ const none=S.filter(x=>x.k==='p'&&/none|zero/.test(x.v));if(none.length){if(nP>1||nD||kinds.includes('t'))fail('「なし」がどの日の事か分からない');if(none[0].v==='none'&&P.hope!==true&&o.mode==='on'&&!/休|NG/i.test(o.src))fail('「なし」が、出られる日が無いのか、休みが無いのか分からない');return {ev:[{v:[...o.days],p:none[0].v==='none'?'on':'off',t:'',lv:1,all:true}],only:null}}
+ if(!nD){if(kinds.includes('t'))fail('どの日の時刻か分からない');if(nP>1)fail('どの日の事か分からない');return {ev:[],only:nP?(kinds.includes('s')&&S.find(x=>x.k==='p').v==='off'?'may':S.find(x=>x.k==='p').v):null}}
+ const prefix=fp>=0&&fp<fd;if(prefix&&kinds.lastIndexOf('p')>kinds.lastIndexOf('d'))fail('「休み」と「出られる」が、どの日の事か分からない')
+ const mk=(ds,p,t,sf)=>{if(ds.length>1&&ds.some(d=>d.all))fail('「全部」が、どの日の事か分からない');for(const d of ds)out.push({v:d.v,rest:d.rest,not:d.not,all:d.all,none:d.none,p:p&&sf&&p==='off'?'may':p,t:d.t||t||'',lv:d.lv})}
+ if(prefix){let p=null,sf=false;for(const x of S){if(x.k==='s')sf=true;else if(x.k==='p'){p=x.v;if(p==='on')sf=false}else if(x.k==='d'){const y={...x};out.push({v:y.v,rest:y.rest,not:y.not,all:y.all,none:y.none,p:sf&&p==='off'?'may':p,t:'',lv:y.lv})}else if(x.k==='t'){const l=out[out.length-1];if(!l||l.t)fail('どの日の時刻か分からない');l.t=x.v;if(x.v)for(let i=out.length-2;i>=0&&out[i].t===''&&out[i].p===l.p&&!out[i].lock;i--)out[i].amb=true}}
+  for(const e of out)if(e.amb)fail('時刻が、どの日の分か分からない。1日ずつ行を分ける')
+  return {ev:out,only:null}}
+ let sinceT=[];for(const x of S){
+  if(x.k==='d'){cur.push({...x});sinceT.push(cur[cur.length-1])}
+  else if(x.k==='t'){if(!cur.length)fail('どの日の時刻か分からない');if(!sinceT.length)fail('時刻が2つ在って、どちらの日の分か分からない');for(const d of sinceT)d.t=x.v;sinceT=[]}
+  else if(x.k==='s')soft=true
+  else{if(!cur.length)fail('「休み」か「出られる」が続いていて、どの日の事か分からない');if(sinceT.length&&sinceT.length<cur.length)fail('時刻の在る日と無い日が混ざっている。1日ずつ行を分ける');mk(cur,x.v,'',soft);cur=[];sinceT=[];soft=false}}
+ if(cur.length){if(nP)fail('後ろの日にちが、休みか出られるか分からない');if(sinceT.length&&sinceT.length<cur.length)fail('時刻の在る日と無い日が混ざっている。1日ずつ行を分ける');if(soft)fail('「できれば」が、休みか出られるか分からない');mk(cur,null,'',false)}
+ return {ev:out,only:null}
+}
+const HW='(?:\\d{4}年|\\d{1,2}月(?:分|度)?|シフト|お?休み|希望休|公休|希望日?|出勤|出れる日|出られる日|提出(?:します)?|期間|分|について|です|の|は|を|、|。|!|:|\\s|\\(|\\)|【|】|\\[|\\]|■|●|・|お願い(?:いた|致)?します|よろしく(?:お願い(?:いた|致)?します)?)*'
+const HEADR=new RegExp('^('+HW+')((?:\\d{4}[\\/年.])?\\d{1,2}[\\/月]\\d{1,2}日?(?:\\s*\\([日月火水木金土](?:・?祝)?\\))?\\s*(?:~|-|から)\\s*(?:\\d{4}[\\/年.])?(?:\\d{1,2}[\\/月])?\\d{1,2}日?(?:\\s*\\([日月火水木金土](?:・?祝)?\\))?(?:まで)?)('+HW+')$')
+const wideR=(v,days)=>v.length>=7&&v.length>=days.length*.6
+// 知らない名前らしい短い行。あいさつや返事は入れない
+const CHAT=/^(?:す[いみ]?ません|ごめん|承知|了解|りょうかい|りょ$|はい$|うい$|おっけ|ありがと|遅く|遅れ|返信|本当|無事|元気|久しぶり|助か|幸い|残念|こちら|これ(?:で|が|は|$)|それ(?:で|と|から|では|$)|以下|下記|お願い|来月|今月|今回|次回|体調|(?:バイト|部活|病院|通院|旅行|法事|結婚式|風邪|熱|子ども?|子供)(?:で|が)|用事|予定|都合|学校|仕事|家族|家庭|では|じゃ|いつも|お先|お世話|新年|あけまして|明けまして|失礼|連絡|以上|確認|店長|オーナー|リーダー|みなさ|皆さ|皆様|訂正|追加|やっぱ|希望|わか(?:り|っ|ん)|分か|また(?:、|連|後|$)|あと$|ちなみに|そして|笑$|w+$|どうぞ|よろ|宜し|急(?:に|で|な|遽)|夜分|朝早|何度も|度々|たびたび)/i
+const NAMEY=s=>{for(const x of s.replace(EMO,'').split(/[、。,!?…]+/)){let q=x.trim();for(let k=0;k<3;k++)q=q.replace(GREET,'').trim();q=q.replace(/(?:なん)?(?:です|だ|や)(?:けど|が|よ|ね|で|わ)?[\s:]*$|(?:と申します|より|から)[\s:]*$/,'').trim();if(!q||/の$/.test(q)||/\d/.test(q)||ASK.test(q)||CHAT.test(q)||q.length>16)continue;const sh=q.length<=7;if(/(?:です|ます|ました|ません|ください|下さい|さい|けど|から|ので)$/.test(q)||!sh&&/[ねよたいてがをにはもで]$/.test(q)||/[はがをにで]\s/.test(q)||/^[^\p{L}]+$/u.test(q)||sh&&/[をに]$/.test(q)&&q.length>3)continue;return q}return ''}
+const ASK=/特にな|とくにな|[な無]いです|無い$|大丈夫|OK|オッケ|いつでも|全部|全て|すべて|なし|無し|ありません|可能|不可|ダメ|だめ|出ます|出る|入り|以外|フル|早番|遅番|\d|[日月火水木金土]曜|土日|平日|祝|週末|来週|今週|月末|月初|年末|年始|お盆|連休|テスト|明日|明後日|前半|後半|休|出れ|出られ|出勤|入れ|無理|NG|×|○|△|代わ|変わ|変更|取り消|やっぱ|シフト/i
+function read(text,o){
+ const S=staff(o.names);if(!(o.to>=o.from))fail('期間の終わりの日を、始まりの日より後にしてください。');if(o.to-o.from>41*DAY)fail('期間は42日までです。');const days=[];for(let t=o.from;t<=o.to;t+=DAY)days.push(t)
+ const raw=String(text).split(/\r?\n/),bad=[],skip=[],msgs=[];let who=null,msg=null,unk=null
+ const open=n=>{who=n;unk=null;msg={n,L:[]};msgs.push(msg)}
+ for(let i=0;i<raw.length;i++){
+  const no=i+1;let s=tidy(raw[i]).replace(/["“”]/g,'').replace(/^[【■◆●▼]\s*([^【】\d]{1,12}?)】?(?=$|[\s:])/,'$1').trim();if(!s)continue;if(s[0]==='#')continue
+  if(/^\[LINE\]|^保存日時|^(?:写真|スタンプ|動画|アルバム|ノート|\[(?:写真|スタンプ|動画|アルバム|ノート)\])$|が(?:参加|退出)しました|メッセージの送信を取り消しました/.test(s)){skip.push([no,raw[i]]);continue}
+  const td=s.match(/^(\d{4})[\/.年]\s*(\d{1,2})[\/.月]\s*(\d{1,2})日?\s*(?:\(?[日月火水木金土](?:曜日)?\)?)?$/)
+  if(td){const nx=raw.slice(i+1).map(x=>tidy(x).trim()).find(Boolean)||'';if(new RegExp('^'+CLK+'\\s').test(nx)||at(+td[1],+td[2],+td[3])<o.from){who=msg=unk=null;skip.push([no,raw[i]]);continue}}
+  const h=s.match(new RegExp('^('+CLK+')(\\s+)(.+)$'))
+  if(h){const body=h[3],l=lead(body,S);if(/^(?:写真|スタンプ|動画)$/.test(body.replace(/^\S+\s+/,'')))    {skip.push([no,raw[i]]);if(l)open(l.n);continue}
+   if(l){open(l.n);s=l.rest;if(!s.trim())continue}
+   else if(!/^(?:から|以降|まで|より|~|-|[には][、\s\d]|で[、\sす]|出[れらま勤た]|休[みまむ]|入[れり]|×|○|\d)/.test(body)){const tab=raw[i].split('\t'),nm=(tab.length>2?tidy(tab[1]).trim():body.split(/\s+/)[0]).replace(/:$/,'');who=msg=null;unk={nm,no};if(/^(?:.*(?:退会|unknown).*)$/i.test(nm)){skip.push([no,raw[i]]);continue}bad.push({no,line:raw[i],why:'「'+nm.slice(0,16)+'」は、スタッフの名前に無い',nm});continue}}
+  else{const l=lead(s,S);if(l){open(l.n);s=l.rest;if(!s.trim())continue}}
+  if(!who){const b=raw[i];if(unk&&ASK.test(s)){bad.push({no,line:b,why:'「'+unk.nm.slice(0,16)+'」が誰か分かると読める',child:true});continue}if(!ASK.test(s)){skip.push([no,b]);continue}bad.push({no,line:b,why:'誰の希望か分からない。行の頭に名前を付ける'});continue}
+  const ny=ASK.test(s)?'':NAMEY(s);if(ny&&!lead(s,S)){let hit=false;for(const x of raw.slice(i+1)){const y=tidy(x).trim();if(!y)continue;if(lead(y,S)||new RegExp('^'+CLK+'\\s').test(y))break;if(ASK.test(y)){hit=true;break}}if(hit){who=msg=null;unk={nm:ny,no};bad.push({no,line:raw[i],why:'「'+ny+'」は、スタッフの名前に無い',nm:ny});continue}}
+  // 「今月の希望休」「【2月分】」だけの行は、期間の月の見出し
+  {const r=s.trim().match(/^[【\[]?(今月|来月|(\d{1,2})月)分?(?:の((?:シフト)?(?:の?希望休?|の?休み希望)?|シフト))?(?:です)?[】\]]?$/);if(r&&(!r[2]||days.some(t=>D(t).m===+r[2]))){if(!r[3]||!/休/.test(r[3])){skip.push([no,raw[i]]);continue}s=(r[2]||D(o.from).m)+'月の'+r[3]}}
+  s=s.replace(/^\s*\d{1,2}[.)]\s+(?=\d{1,2}(?:日|\/|月|\())/,'')
+  msg.L.push({no,s,raw:raw[i]})
+ }
+ // 1人ずつ
+ const R=new Map(S.list.map(n=>[n,{n,ans:false,ev:[],note:[],whole:null}]));let mi=0
+ for(const m of msgs){const p=R.get(m.n);mi++;let fix=false;const got=[],odd=p.odd=p.odd||[];
+  for(const L of m.L){
+   const other=mentions(L.s,S).filter(n=>n!==m.n);if(other.length){bad.push({no:L.no,line:L.raw,why:'「'+other[0]+'」の名前が在り、誰の事か分からない',who:m.n});continue}
+   let s=L.s;for(const [a,n] of S.alias)if(n===m.n){const k=s.indexOf(a+'です');if(k>=0)s=s.slice(0,k)+' '+s.slice(k+a.length+2)}
+   const hd=s.replace(GREET,'').replace(/^[、。!\s]+/,'').match(HEADR);if(hd){let v=null;try{v=parts(hd[2],{days}).find(x=>x.k==='d').v}catch(x){if(x.constructor!==Error)throw x}
+    if(v&&!wideR(v,days)&&!/休|出/.test(hd[1]+hd[3])&&(/シフト|提出|分/.test(hd[1]+hd[3])||/希望/.test(hd[1]+hd[3])&&v.length>4)){bad.push({no:L.no,line:L.raw,why:'期間の見出しか、休みたい日・出られる日の事か分からない',who:m.n});continue}
+    if(v&&wideR(v,days)){const w=hd[1]+hd[3],more=m.L.some(x=>x!==L&&/\d|曜|土日|平日|祝|週末|なし|無し|ありません|ないです|いつでも|全部/.test(x.s));const oth=m.L.filter(x=>x!==L).map(x=>x.s).join(),k=/休/.test(w)?'off':/出[^勤]|出勤/.test(w)?'on':'',full=v.length===days.length;if(more&&(k?full&&!(k==='off'?/出|入[れり]|○|OK|大丈夫|以外|いつでも/i:/休|×|無理|NG|不可|以外|ません|ない/i).test(oth):full||/シフト|提出|分/.test(w))){skip.push([L.no,L.raw]);if(k)got.push({L,only:k,soft:true});continue}
+     bad.push({no:L.no,line:L.raw,why:'期間の見出しか、全部の日の事か分からない',who:m.n});continue}}
+   try{const re=/^(?:やっぱり?|変更(?:です|で)?|訂正(?:です|で)?|追加で)[、。\s]*/,ch=re.test(s);fix=fix||/やっぱ|変更|訂正|間違/.test(s);const P=parts(s.replace(re,''),{days}),q=items(P,{days,mode:o.mode,src:s});if(q.ev.length){got.push({L,ev:q.ev,ch:fix&&!/も|追加/.test(s)});}else if(q.only)got.push({L,only:q.only});else if(P.hope||ASK.test(s.replace(GREET,'').replace(/シフト|希望/g,'')))got.push({L,head:true})}
+   catch(x){if(x.constructor!==Error)throw x;if(ASK.test(s)||/[?？]/.test(s)){const u=x.message.match(/^「(\p{L}{2,8}?(?:さん|です)?)[\s:\d].*」を読めない$/u);bad.push({no:L.no,line:L.raw,why:x.message+(u&&s.startsWith(u[1])?'。名前なら、その人を選んでください':''),who:u&&s.startsWith(u[1])?'':m.n})}else skip.push([L.no,L.raw]),odd.push(L)}}
+  // 「休み希望」だけの行は、印の無い日にちの行へ付ける
+  for(let i=0;i<got.length;i++){const g=got[i];if(!g.only)continue;const open=x=>x.ev&&x.ev.some(e=>!e.p),b=[],a=[];for(let j=i-1;j>=0&&!got[j].only;j--)if(open(got[j]))b.push(got[j]);for(let j=i+1;j<got.length&&!got[j].only;j++)if(open(got[j]))a.push(got[j])
+   if(/none|zero/.test(g.only))continue
+   if(g.soft){for(const x of a)for(const e of x.ev)if(!e.p)e.p=g.only;continue}
+   if(b.length&&a.length){bad.push({no:g.L.no,line:g.L.raw,why:'上の日にちと下の日にちの、どちらの事か分からない',who:m.n});for(const x of [...b,...a])x.drop=true;continue}
+   if(!b.length&&!a.length){bad.push({no:g.L.no,line:g.L.raw,why:'どの日の事か分からない',who:m.n});continue}
+   for(const x of b.length?b:a)for(const e of x.ev)if(!e.p)e.p=g.only}
+  {const E=got.flatMap(g=>(g.ev||[]).map(e=>({g,e}))),k=e=>e.p||(o.mode==='off'?'off':'on');for(const {g,e} of E)if(!g.err&&!e.rest&&!e.not&&!e.all&&e.lv===3&&(wideR(e.v,days)||!e.p&&e.v.length>2)&&E.some(x=>x.e!==e&&!x.e.rest&&!x.e.not&&!x.e.all&&k(x.e)===k(e)&&x.e.t===e.t&&(wideR(e.v,days)||x.g!==g&&(x.e.v.length&&x.e.v.every(t=>e.v.includes(t))||e.v.length>4&&x.e.p))))g.err='「'+md(e.v[0])+'〜'+md(e.v[e.v.length-1])+'」が、期間の見出しか、全部の日の事か分からない'}
+  for(const g of got)if(g.ev&&!g.err&&g.ev.some(e=>e.not&&!e.p)&&got.some(x=>x!==g&&x.ev))g.err='「以外」の日が、休みか出られるか分からない'
+  for(const g of got){if(g.drop){bad.push({no:g.L.no,line:g.L.raw,why:'休みか出られるか分からない',who:m.n});continue}if(!g.ev)continue
+   for(const e of g.ev){if(e.none){p.note.push('「'+e.none+'」の日は、この期間に在りません')}if(!e.p){if(e.t&&o.mode==='off'){g.err='時刻が、休みたい時間か出られる時間か分からない';break}e.p=o.mode==='off'?'off':'on'}}
+   // 「訂正」「やっぱり」：前に答えた日を反対の答えに変える時だけ読む。違う日なら、前の日を取り消すのか分からない
+   if(!g.err&&g.ch){const old=[...p.ev,...got.slice(0,got.indexOf(g)).flatMap(x=>x.ev||[])];if(old.length&&!g.ev.every(e=>!e.rest&&!e.not&&e.v.every(t=>old.some(x=>(x.p!==e.p||x.t!==e.t)&&x.v&&x.v.includes(t)))))g.err='前の希望を取り消すのか、足すのか分からない'}
+   if(g.err){bad.push({no:g.L.no,line:g.L.raw,why:g.err,who:m.n});continue}
+   for(const e of g.ev)p.ev.push({...e,mi,no:g.L.no});p.ans=true}}
+ // 日ごとの答え：同じ文の中では日にちの方が曜日より強い。別の文では後の文が強い
+ for(const p of R.values())if(!p.ans&&p.odd&&p.odd.length&&!bad.some(b=>b.who===p.n))for(const L of p.odd){bad.push({no:L.no,line:L.raw,why:'休みの希望か、関係の無い文か分からない',who:p.n});const k=skip.findIndex(x=>x[0]===L.no);if(k>=0)skip.splice(k,1)}
+ const INV={on:'off',off:'on',may:'off'}
+ for(const p of R.values()){
+  const c=new Map(),put=(t,e,pl)=>{const old=c.get(t),n={p:pl,t:e.t,mi:e.mi,lv:e.lv,no:e.no};if(old&&(old.p!==n.p||old.t!==n.t)){if(old.mi===n.mi){if(old.lv>n.lv)return;if(old.lv===n.lv&&!old.sure){p.clash=p.clash||[];p.clash.push(t);return}}else p.note.push(mw(t)+'は、後の文を使いました')}if(p.clash)p.clash=p.clash.filter(x=>x!==t);c.set(t,n)}
+  for(const e of p.ev)if(!e.rest){if(e.not){for(const t of days)put(t,{...e,lv:e.v.includes(t)?3:1,t:e.v.includes(t)?'':e.t},e.v.includes(t)?INV[e.p]:e.p)}else for(const t of e.v)put(t,e,e.p)}
+  const rs=p.ev.filter(e=>e.rest);for(const e of rs)for(const t of days)if(!c.has(t))c.set(t,{p:e.p,t:e.t,mi:e.mi,lv:1,no:e.no})
+  const P=p.ev.map(x=>x.p);p.base='';if(p.ans&&c.size<days.length){const b=(o.base||{})[p.n];if(b)p.base=b;else if(o.mode==='off'){if(P.some(x=>x!=='on'))p.base='on'}else if(P.some(x=>x!=='off'))p.base='off';if(!p.base&&!P.length)p.base=o.mode==='off'?'on':'';p.ask=!p.base||!!b;if(!p.base)p.need=true}
+  p.cells=days.map(t=>{const x=c.get(t);if(x)return x.p==='off'&&x.t?{s:'on',t:x.t+'は×',lim:true}:x.p==='on'?{s:'on',t:x.t,lim:!!x.t}:x.p==='may'?{s:'may',t:x.t}:{s:'off',t:''};return !p.ans?{s:'',t:''}:p.base?{s:p.base,t:''}:{s:'?',t:''}})
+  if(p.clash&&p.clash.length)bad.push({no:p.ev[0].no,line:p.n,why:mw(p.clash[0])+'が、休みと出られるの両方に書いてある',who:p.n,clash:true})
+ }
+ return {days,ppl:[...R.values()],bad:bad.sort((a,b)=>a.no-b.no),skip,cut:S.cut}
+}
+// 要る人数と比べる
+function need(o,days){const N=new Map(days.map(t=>[t,o.week[HOL.has(t)&&o.hol?0:D(t).w]]));for(const l of String(o.special||'').split('\n')){const s=tidy(l).trim();if(!s)continue;const r=s.match(/^(?:(\d{1,2})\s*[\/月]\s*)?(\d{1,2})\s*日?\s*(?:\([日月火水木金土]\))?\s*(?:=|:|は|\s)\s*(?:(休業?|定休日?|休み)|(\d{1,2})\s*人?)$/);const h=r&&days.filter(t=>D(t).d===+r[2]&&(!r[1]||D(t).m===+r[1]));if(!r)fail('特別な日の「'+l.trim().slice(0,20)+'」を読めません。「11日=休み」「12日=5」のように書いてください。');if(h.length!==1)fail('特別な日の「'+l.trim().slice(0,20)+'」は、期間の中の日にちで書いてください。');N.set(h[0],r[3]?0:+r[4])}return N}
+function total(R,N){const day=R.days.map((t,i)=>{const n=N.get(t),g=f=>R.ppl.filter(p=>f(p.cells[i])).map(p=>p.n),full=g(c=>c.s==='on'&&!c.lim),lim=g(c=>c.s==='on'&&c.lim),may=g(c=>c.s==='may'),un=g(c=>c.s==='?'),no=g(c=>c.s===''),off=g(c=>c.s==='off');return {t,i,n,full,lim,may,un,no,off,lack:Math.max(0,n-full.length-lim.length),by:full.length<n&&full.length+lim.length>=n}});return {day,lack:day.filter(d=>d.lack),by:day.filter(d=>d.by),wait:R.ppl.filter(p=>!p.ans).map(p=>p.n)}}
+// 表の字
+const short=t=>{const r=t.match(/^(.*?)〜(.*?)(は×)?$/);if(!r)return [t.replace('は×','×')];const z=x=>x.replace(/時$/,'').replace('ラスト','L').replace('開店','開');return r[1]&&r[2]?[z(r[1])+'〜',z(r[2])+(r[3]?'×':'')]:[z(r[1])+'〜'+z(r[2]),r[3]?'×':''].filter(Boolean)}
+const wide=s=>[...s].reduce((a,c)=>a+(/[ -~]/.test(c)?.58:1),0)
+const mark=c=>c.s==='on'?c.t||'○':c.s==='off'?'×':c.s==='may'?'△':c.s==='?'?'？':''
+const span=R=>{const a=D(R.days[0]),b=D(R.days[R.days.length-1]);return a.y+'年'+a.m+'月'+a.d+'日〜'+(b.y!==a.y?b.y+'年':'')+(b.m!==a.m||b.y!==a.y?b.m+'月':'')+b.d+'日'}
+const cls=t=>D(t).w===0||HOL.has(t)?'su':D(t).w===6?'sa':''
+function grid(R,K,ix,w){ // w：紙のマスの幅mm（0なら画面）
+ const cell=c=>{if(c.s!=='on'||!c.t)return mark(c);const a=short(c.t);if(w&&a.some(x=>wide(x)*2.75>w-1))return '※';return w?a.map(X).join('<br>'):X(a.join(''))}
+ return '<table'+(w?'':' id="mx"')+'><thead><tr><th scope="col">名前</th>'+ix.map(i=>'<th scope="col" class="'+cls(R.days[i])+'">'+(i===ix[0]||D(R.days[i]).d===1?(w?D(R.days[i]).m+'/':md(R.days[i]).split('/')[0]+'/'):'')+D(R.days[i]).d+'<br>'+WD[D(R.days[i]).w]+'</th>').join('')+'</tr></thead><tbody>'+R.ppl.map(p=>'<tr><th scope="row">'+X(p.n)+'</th>'+(p.ans?ix.map(i=>{const c=p.cells[i];return '<td class="'+({off:'of',may:'ma','?':'ma'}[c.s]||(c.t?'ti':''))+'">'+cell(c)+'</td>'}).join(''):'<td class="wa" colspan="'+ix.length+'">返事がまだ</td>')+'</tr>').join('')+[['出られる',d=>d.full.length+d.lim.length],['要る',d=>d.n],['足りない',d=>d.lack||'']].map(([h,f],k)=>'<tr class="sum"><th scope="row">'+h+'</th>'+ix.map(i=>'<td'+(k===2&&K.day[i].lack?' class="lk"':'')+'>'+f(K.day[i])+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const nw=t=>'<span class="nw">'+mw(t)+'</span>',nn=n=>'<span class="nw">'+X(n)+'</span>'
+// 「それ以外は」と書いた人は、いちばん多い方を「ほかの日」にまとめて見せる
+const rest=p=>{if(p.base)return p.base;if(!p.ev.some(e=>e.rest||e.all||e.not))return '';const c=k=>p.cells.filter(x=>x.s===k&&!x.t).length;return c('on')>=c('off')?'on':'off'}
+const says=R=>R.ppl.filter(p=>p.ans).map(p=>{const g=new Map();R.days.forEach((t,i)=>{const c=p.cells[i];if(c.s===rest(p)&&!c.t||c.s==='?')return;const k=c.s==='on'?c.t?c.t.endsWith('は×')?c.t.slice(0,-2)+'は出られない':c.t+'で出られる':'出られる':c.s==='off'?'休み':'△';g.set(k,[...(g.get(k)||[]),t])});return {p,a:[...g].map(([k,v])=>[k,v])}})
+const lackSay=K=>K.lack.map(d=>'・'+mw(d.t)+'　あと'+d.lack+'人').join('\n')
+const ask1=(R,K,mode)=>'シフト希望がまだの方へ\n\n'+K.wait.map(n=>n+'さん').join('、')+'\n\n'+mw(R.days[0])+'〜'+mw(R.days[R.days.length-1])+'の'+(mode==='off'?'休みたい日':'出られる日')+'を、名前と日にちで返信してください。\n例：「'+(K.wait[0]||'佐藤')+' '+D(R.days[2]||R.days[0]).d+'日、'+D(R.days[9]||R.days[0]).d+'日 '+(mode==='off'?'休み」\n休みたい日が無い方は、「希望なし」と返信をお願いします。':'17時〜22時 出られます」')
+const ask2=K=>'人が足りない日のお願いです。\n\n'+lackSay(K)+'\n\n出られる方は、名前・日にち・時刻を返信してください。'
+function sheet(r){
+ const {R,K}=r,n=R.days.length,cut=n>31?Math.ceil(n/2):n,w=Math.min(17,(272-26)/cut);let h='';for(let i=0;i<n;i+=cut)h+=grid(R,K,R.days.map((_,j)=>j).slice(i,i+cut),w).replace('<table>','<table style="width:'+(26+w*Math.min(cut,n-i)).toFixed(1)+'mm">')
+ const tg=new Map();for(const {p,a} of says(R))for(const [k,v] of a)if(!/^(?:出られる|休み|△)/.test(k)){const q=k.replace(/で出られる$/,'')+'　'+v.map(md).join('・');tg.set(q,[...(tg.get(q)||[]),p.n])}
+ const tm=[...tg].map(([q,ns])=>q+'　'+ns.join('・'))
+ return '<article class="sheet"><b><span>'+(r.demo?'見本　':'')+'シフト希望の一覧</span><span>'+span(R)+'</span></b>'+(K.lack.length?'<p><strong>足りない日</strong>　'+K.lack.map(d=>mw(d.t)+'あと'+d.lack+'人').join('、')+'</p>':'')+(K.wait.length?'<p><strong>返事がまだ</strong>　'+K.wait.map(X).join('、')+'</p>':'')+(R.bad.length?'<p>読めなかった'+R.bad.length+'行は、入っていません。</p>':'')+h+'<p class="k">○ 出られる　× 休み　△ 未定・できれば休み　？ 書いていない日'+(h.includes('>※<')?'　※ 時刻の条件':'')+'</p>'+(tm.length?'<p><strong>時刻の条件</strong>　'+tm.map(X).join('／')+'</p>':'')+'</article>'
+}
+// エクセル：希望の一覧と、書き込むシフト表
+function book(r){
+ const {R,K}=r,n=R.days.length,CN=i=>{let s='';for(i++;i;i=(i-1)/26|0)s=String.fromCharCode(65+(i-1)%26)+s;return s},P=R.ppl,first=4,lastR=first+P.length-1
+ const T=(ref,v,s=0)=>'<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>',N=(ref,v,s=0)=>'<c r="'+ref+'" s="'+s+'"><v>'+v+'</v></c>',Fm=(ref,f,v,s=0)=>'<c r="'+ref+'" s="'+s+'"><f>'+X(f)+'</f><v>'+v+'</v></c>'
+ const build=kind=>{let x='<row r="1" ht="26" customHeight="1">'+T('A1',(r.demo?'見本　':'')+(kind?'シフト表':'シフト希望の一覧')+'　'+span(R),1)+'</row>'
+  x+='<row r="2">'+T('A2','日',2)+R.days.map((t,i)=>T(CN(i+1)+2,(i===0||D(t).d===1?D(t).m+'/':'')+D(t).d,cls(t)==='su'?3:cls(t)==='sa'?4:2)).join('')+'</row><row r="3">'+T('A3','曜日',2)+R.days.map((t,i)=>T(CN(i+1)+3,WD[D(t).w]+(HOL.has(t)?'・祝':''),cls(t)==='su'?3:cls(t)==='sa'?4:2)).join('')+'</row>'
+  P.forEach((p,j)=>{const q=first+j;x+='<row r="'+q+'" ht="24" customHeight="1">'+T('A'+q,p.n,5)+p.cells.map((c,i)=>{const ref=CN(i+1)+q,m=mark(c);return kind?c.s==='off'?T(ref,'×',7):'<c r="'+ref+'" s="'+(c.s==='on'&&!c.t?6:8)+'"/>':m?T(ref,m,c.s==='off'?7:c.s==='on'&&!c.t?6:8):'<c r="'+ref+'" s="6"/>'}).join('')+'</row>'})
+  const a=lastR+1,g=i=>CN(i+1)+first+':'+CN(i+1)+lastR
+  x+='<row r="'+a+'">'+T('A'+a,kind?'入れた人数':'出られる人数',5)+R.days.map((t,i)=>Fm(CN(i+1)+a,'COUNTIF('+g(i)+',"?*")-COUNTIF('+g(i)+',"×")'+(kind?'':'-COUNTIF('+g(i)+',"△")-COUNTIF('+g(i)+',"？")'),kind?0:K.day[i].full.length+K.day[i].lim.length,9)).join('')+'</row><row r="'+(a+1)+'">'+T('A'+(a+1),'要る人数',5)+R.days.map((t,i)=>N(CN(i+1)+(a+1),K.day[i].n,9)).join('')+'</row><row r="'+(a+2)+'">'+T('A'+(a+2),'あと何人',5)+R.days.map((t,i)=>Fm(CN(i+1)+(a+2),'MAX(0,'+CN(i+1)+(a+1)+'-'+CN(i+1)+a+')',kind?K.day[i].n:K.day[i].lack,10)).join('')+'</row>'
+  x+='<row r="'+(a+4)+'">'+T('A'+(a+4),kind?'白いマスに「17-22」や「早番」のように書くと、人数が数えられます。×は休みの希望、黄色は時刻の条件・未定・返事なしのマスです。':'○ 出られる　× 休み　△ 未定・できれば休み　？ 書いていない日　空き＝返事がまだ',11)+'</row>'
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"'+(kind?'':' tabSelected="1"')+'><pane xSplit="1" ySplit="3" topLeftCell="B4" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="'+(n+1)+'" width="'+(n>20&&!kind?7.5:n>20?7:9)+'" customWidth="1"/></cols><sheetData>'+x+'</sheetData><printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'}
+ let q=1;const W=[];for(const {p,a} of says(R)){W.push([p.n,a.map(([k,v])=>k+'：'+v.map(mw).join('、')).join('／')||(rest(p)==='on'?'全部の日に出られる':'全部の日が休み'),!a.length?'':rest(p)?'ほかの日は'+(rest(p)==='on'?'出られる':'休み'):p.need?'ほかの日は書いていない':''])}for(const n of K.wait)W.push([n,'返事がまだ',''])
+ const s3='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="70" customWidth="1"/><col min="3" max="3" width="24" customWidth="1"/></cols><sheetData><row r="1">'+T('A1','名前',2)+T('B1','読み取った希望',2)+T('C1','ほかの日',2)+'</row>'+W.map((w,i)=>'<row r="'+(i+2)+'">'+w.map((v,j)=>T('ABC'[j]+(i+2),v,12)).join('')+'</row>').join('')+'</sheetData><pageMargins left="0.5" right="0.5" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" fitToWidth="1" fitToHeight="0"/></worksheet>'
+ const f=(sz,b,c)=>'<font>'+(b?'<b/>':'')+'<sz val="'+sz+'"/>'+(c?'<color rgb="FF'+c+'"/>':'')+'<name val="Yu Gothic"/></font>',fl=c=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+c+'"/></patternFill></fill>',B='<border>'+['left','right','top','bottom'].map(k=>'<'+k+' style="thin"><color rgb="FFB9C6D4"/></'+k+'>').join('')+'</border>'
+ const xf=(ft,fi,bd,al)=>'<xf numFmtId="0" fontId="'+ft+'" fillId="'+fi+'" borderId="'+bd+'" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment '+al+' vertical="center" wrapText="1"/></xf>',ce='horizontal="center"',le='horizontal="left"',nw=xf(1,0,0,le).replace(' wrapText="1"','')
+ const st='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="6">'+f(11)+f(15,1,'16385E')+f(11,1)+f(11,1,'A32219')+f(11,1,'1751AD')+f(10,0,'475C74')+'</fonts><fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+['E8EFF9','FDECEB','E3EEFC','E3E7EC','FFF5D9','F1F5FB'].map(fl).join('')+'</fills><borders count="2"><border/>'+B+'</borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="13"><xf/>'+[nw,xf(2,2,1,ce),xf(3,3,1,ce),xf(4,4,1,ce),xf(2,0,1,le),xf(0,0,1,ce),xf(0,5,1,ce),xf(0,6,1,ce),xf(2,7,1,ce),xf(3,7,1,ce),nw.replace('fontId="1"','fontId="5"'),xf(0,0,1,le)].join('')+'</cellXfs></styleSheet>'
+ const names=['希望の一覧','シフト表','読み取った希望'],H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/'
+ return zip([['[Content_Types].xml',H+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'],['_rels/.rels',H+'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+ns+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],['xl/workbook.xml',H+'<workbook xmlns="'+ns+'spreadsheetml/2006/main" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets>'+names.map((v,i)=>'<sheet name="'+v+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><definedNames>'+[0,1].map(i=>'<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+names[i]+'\'!$A:$A,\''+names[i]+'\'!$1:$3</definedName>').join('')+'</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="'+ns+'package/2006/relationships">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+ns+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'<Relationship Id="rId9" Type="'+ns+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],['xl/styles.xml',st],['xl/worksheets/sheet1.xml',build(0)],['xl/worksheets/sheet2.xml',build(1)],['xl/worksheets/sheet3.xml',s3]])
+}
+// 画面
+const $=id=>document.getElementById(id),iso=t=>new Date(t).toISOString().slice(0,10),ti=v=>v?Date.parse(v+'T00:00:00Z'):NaN;let cur=null,demo=true,tid=0,base={},pickd={}
+const NAMES='佐藤\n鈴木\n田中\n高橋\n伊藤\n渡辺'
+{const d=new Date(),y=d.getMonth()===11?d.getFullYear()+1:d.getFullYear(),m=(d.getMonth()+1)%12+1;$('from').value=iso(at(y,m,1));$('to').value=iso(at(y,m,15))}
+function sample(){const a=ti($('from').value),b=ti($('to').value);if(!(b-a>=12*DAY))return '';const d=i=>D(a+i*DAY).d;return $('mode').value==='off'?'10:23 佐藤 お疲れ様です！\n'+d(2)+'日と'+d(9)+'日、お休みいただきたいです🙏\n10:41 鈴木 土日は休み希望です\n11:05 田中 '+md(a+4*DAY)+'〜'+md(a+6*DAY)+' ×\n12:30 高橋 毎週水曜は17時以降なら出れます。\n土曜は休みます\n13:02 伊藤 '+d(8)+'日は用事があるので休みます。\nそれ以外は大丈夫です！':'10:23 佐藤 お疲れ様です！\n'+d(2)+'日と'+d(9)+'日、出れます\n10:41 鈴木 平日は17-22で入れます\n11:05 田中 '+md(a+4*DAY)+'〜'+md(a+6*DAY)+' ○\n12:30 高橋 月水金 17時〜ラスト\n13:02 伊藤 土日は終日出れます！'}
+$('names').value=NAMES;$('list').value=sample()
+const opt=()=>({names:$('names').value,mode:$('mode').value,from:ti($('from').value),to:ti($('to').value),base,week:[0,1,2,3,4,5,6].map(i=>{const v=nk($('w'+i).value).trim();if(!/^\d{1,2}$/.test(v))fail(WD[i]+'曜の要る人数を、数字で入れてください。');return +v}),hol:$('hol').checked,special:$('special').value})
+function draw(){
+ let e='',R=null;cur=null
+ try{const o=opt();if(isNaN(o.from)||isNaN(o.to))fail('期間の始まりと終わりの日を選んでください。');R=read($('list').value,o);const K=total(R,need(o,R.days));if(!$('list').value.trim())fail('届いた希望の文を貼ってください。');cur={R,K,demo,mode:o.mode}}catch(x){if(x.constructor!==Error)throw x;e=x.message}
+ {let c=[];try{c=staff($('names').value).cut}catch(x){}$('ncut').textContent=c.length?c.join('、')+'は、名前に入れていません。':''}
+ $('err').textContent=e;const B=R?R.bad:[],stop=B.length&&!$('go').checked;for(const id of ['print','xlsx'])$(id).disabled=!cur||!!stop
+ drawFix(cur?B:[]);$('out').hidden=!cur;$('skipL').textContent=''
+ if(!cur){$('big').textContent='―';$('sub').textContent=e;return}
+ const {K}=cur,L=K.lack.length;$('big').innerHTML=L?'足りない日 <b>'+L+'</b>日':'<b>足りています</b>'
+ $('sub').innerHTML=(demo?'見本では、':'')+(L?K.lack.slice(0,3).map(d=>'<span class="nw">'+mw(d.t)+'あと'+d.lack+'人</span>').join('、')+(L>3?' ほか'+(L-3)+'日':''):'どの日も、要る人数がそろっています')+'。<br>返事 '+(R.ppl.length-K.wait.length)+'/'+R.ppl.length+'人'+(K.wait.length?'（まだ：'+K.wait.slice(0,5).map(X).join('、')+(K.wait.length>5?' ほか'+(K.wait.length-5)+'人':'')+'）':'')+(B.length?'<br><strong class="ng">読めない行が'+B.length+'行在り、まだ入っていません。</strong>':'')
+ $('says').innerHTML=says(R).map(({p,a})=>'<li><b>'+X(p.n)+'</b>　'+(a.length?a.map(([k,v])=>X(k)+'：'+v.map(nw).join('、')).join('<br>'):'全部の日に'+(rest(p)==='on'?'出られる':'出られない'))+(p.ask||p.need?'<label>書いていない日は<select data-n="'+X(p.n)+'"><option value="">選んでください</option><option value="on"'+(p.base==='on'?' selected':'')+'>出られる</option><option value="off"'+(p.base==='off'?' selected':'')+'>休み</option></select></label>':a.length&&rest(p)?'<small>ほかの日は'+(rest(p)==='on'?'出られる':'休み')+'</small>':'')+(p.note.length?'<small>'+[...new Set(p.note)].map(X).join('。')+'</small>':'')+'</li>').join('')+(K.wait.length?'<li class="w"><b>返事がまだ</b>　'+K.wait.map(X).join('、')+'</li>':'')
+ $('skipL').textContent=R.skip.length?'希望と読まなかった行：'+R.skip.slice(0,8).map(([n,l])=>n+'行目「'+l.trim().slice(0,16)+'」').join('、')+(R.skip.length>8?' ほか'+(R.skip.length-8)+'行':''):''
+ $('days').innerHTML=K.day.map(d=>{const g=(h,a)=>a.length?'<div>'+h+a.join('・')+'</div>':'';return '<li'+(d.lack?' class="lk"':'')+'><b class="'+cls(d.t)+'">'+mw(d.t)+'</b><span class="c"><b>'+(d.full.length+d.lim.length)+'</b>／'+d.n+'人</span><strong>'+(d.lack?'あと'+d.lack+'人':d.by?'時刻しだい':'')+'</strong>'+g('休み：',d.off.map(nn))+g('時刻：',d.lim.map(n=>'<span class="nw">'+X(n)+'（'+X(R.ppl.find(p=>p.n===n).cells[d.i].t)+'）</span>'))+g('△：',d.may.map(nn))+g('？：',d.un.map(nn))+'</li>'}).join('')
+ $('mat').innerHTML=grid(R,K,R.days.map((_,i)=>i),0)
+ $('pg').textContent=prepare()>1?'人数か日数が多いので、A4で2枚以上になります。足りない日は、1枚目に出ます。':''
+ $('m1').hidden=!K.wait.length;$('t1').value=K.wait.length?ask1(R,K,cur.mode):'';$('m2').hidden=!L;$('t2').value=L?ask2(K):'';$('m0').hidden=!!(K.wait.length||L)
+}
+// 読めない行は、人が選ぶ。推測の値は入れない
+function drawFix(B){
+ const box=$('fix');box.hidden=!B.length;if(!B.length){box.dataset.k='';return}
+ const b=B[0],k=b.no+b.line+b.why+$('names').value+$('from').value+$('to').value+B.length;$('go').parentElement.hidden=false;if(box.dataset.k===k)return;box.dataset.k=k;pickd={}
+ const nm=b.nm!==undefined,S=staff($('names').value).list,days=[];for(let t=ti($('from').value);t<=ti($('to').value);t+=DAY)days.push(t)
+ $('fixh').textContent='読めない行（あと'+B.length+'行）';$('fixq').textContent='「'+b.line.trim().slice(0,120)+'」';$('fixw').textContent=b.why
+ $('fixp').innerHTML='<label class="f">'+(nm?'この人は誰ですか':'誰の希望ですか')+'<select id="fixn"><option value="">選んでください</option>'+S.map(n=>'<option'+(b.who===n?' selected':'')+'>'+X(n)+'</option>').join('')+(nm?'<option value="+">スタッフに「'+X(b.nm)+'」を足す</option>':'')+'</select></label>'+(nm?'':'<p>日にちを押すと、休み→出られる→△→空き の順に変わります。</p><div id="fixd">'+days.map(t=>'<button type="button" data-t="'+t+'" class="'+cls(t)+'">'+D(t).d+'<small>'+WD[D(t).w]+'</small><i></i></button>').join('')+'</div><label class="f">時刻の条件（出られる日に付く・任意）<input type="text" id="fixt" placeholder="17時〜22時"></label>')
+ $('fixm').textContent=''
+}
+const SAY={off:'休み',on:'出られる',may:'△'}
+$('fix').addEventListener('click',e=>{
+ const q=e.target.closest('#fixd button');if(q){const o=['','off','on','may'],v=o[(o.indexOf(pickd[q.dataset.t]||'')+1)%4];pickd[q.dataset.t]=v;q.dataset.v=v;q.querySelector('i').textContent=v==='off'?'×':v==='on'?'○':v==='may'?'△':'';return}
+ if(e.target.id!=='fixok'&&e.target.id!=='fixno'||!cur)return
+ const b=cur.R.bad[0],L=$('list').value.split('\n'),n=$('fixn').value,say=m=>{$('fixm').textContent=m}
+ if(e.target.id==='fixok'){
+  if(!n){say('名前を選んでください。');$('fixn').focus();return}
+  if(b.nm!==undefined){const S=staff($('names').value);$('names').value=n==='+'?$('names').value.trimEnd()+'\n'+b.nm:S.list.map(m=>[m,...S.alias.filter(x=>x[1]===m&&x[0]!==m).map(x=>x[0]),...(m===n?[b.nm]:[])].join('=')).join('\n')}
+  else{const d=Object.entries(pickd).filter(x=>x[1]).sort((x,y)=>x[0]-y[0]);if(!d.length){say('日にちを押してください。希望と関係の無い文なら、下のボタンを押します。');return}
+   const tm=nk($('fixt').value).trim().replace(/~/g,'〜');if(tm&&!d.some(x=>x[1]==='on')){say('時刻は、出られる日に付きます。');return}
+   const w=n+'：'+d.map(([t,v])=>md(+t)+' '+(v==='on'&&tm?tm+' ':'')+SAY[v]).join('、'),t=read(w,{...opt(),base:{}});if(t.bad.length){say('時刻は「17時〜22時」のように書いてください。');return}
+   if(b.clash)L.push(w);else{L[b.no-1]='# '+L[b.no-1];L.splice(b.no,0,w)}$('list').value=L.join('\n')}
+ }else{
+  if(b.clash){say('この日は、どちらかを選んでください。');return}
+  const ids=[b.no,...(b.nm!==undefined?cur.R.bad.filter(x=>x.child&&x.no>b.no).map(x=>x.no):[])];if(b.nm!==undefined){const nx=cur.R.bad.find(x=>x.nm!==undefined&&x.no>b.no);for(let i=ids.length-1;i>0;i--)if(nx&&ids[i]>nx.no)ids.splice(i,1)}
+  for(const i of ids)L[i-1]='# '+L[i-1];if(b.who)L.splice(b.no,0,b.who+'：');$('list').value=L.join('\n')}
+ demo=false;$('go').checked=false;start();draw();($('fix').hidden?$('res'):$('fix')).scrollIntoView({block:'start'})
+})
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+let wasL=$('list').value
+for(const z of ['calc','edit'])$(z).addEventListener('input',e=>{const id=e.target.id
+ if(id==='list'){if(demo){demo=false;if($('names').value===NAMES&&!NAMES.split('\n').some(n=>$('list').value.includes(n)))$('names').value=''}base={};$('go').checked=false}
+ else if(id==='names'&&demo){demo=false;$('list').value=''}
+ else if(demo&&/^(?:mode|from|to)$/.test(id)){const s=sample();if(s)$('list').value=s}
+ if(/^(?:mode|from|to|names)$/.test(id))base={}
+ start();clearTimeout(tid);tid=setTimeout(draw,0)})
+$('go').addEventListener('input',draw)
+$('says').addEventListener('change',e=>{const n=e.target.dataset.n;if(n){base[n]=e.target.value;start();draw()}})
+for(const [id,f] of [['p1',(y,m)=>[at(y,m,1),at(y,m,15)]],['p2',(y,m)=>[at(y,m,16),at(y,m+1,0)]],['p3',(y,m)=>[at(y,m,1),at(y,m+1,0)]]])$(id).onclick=()=>{const a=ti($('from').value)||Date.now(),x=D(a),[f1,t1]=f(x.y,x.m);$('from').value=iso(f1);$('to').value=iso(t1);$('from').dispatchEvent(new Event('input',{bubbles:true}))}
+// 貼った文から、名前らしい所を拾う（入れた後に人が確かめる）
+$('pull').onclick=()=>{const g=new Set();for(const l of $('list').value.split('\n')){const tab=l.split('\t'),s=tidy(l).trim();let r;if(tab.length>2&&/\d:\d\d/.test(tab[0]))g.add(tidy(tab[1]).trim());else if(r=s.match(new RegExp('^'+CLK+'\\s+([^\\s:]{1,12})(?=[\\s:]|$)')))g.add(r[1]);else if(r=s.match(/^([^\s\d:、。]{1,10}?)(?:さん)?\s*:/))g.add(r[1]);else if((r=s.match(/^([^\s\d:、。]{1,6})です(?:$|[。、\s])/)))g.add(r[1])}
+ const a=[...g].filter(n=>n&&!/休み|希望|シフト|NG|出れ|出られ|お疲れ|よろしく|お願い|すみません|LINE|日時/.test(n));if(!a.length){$('pullm').textContent='名前を見つけられませんでした。1行に1人ずつ書いてください。';return}
+ demo=false;$('names').value=a.join('\n');$('pullm').textContent=a.length+'人を入れました。まだ返事の無い人は、足してください。';base={};start();draw()}
+// 行の高さを詰めて、入るなら1枚に収める。入らない人数なら枚数を知らせる
+const PAGE=184*96/25.4
+function prepare(){$('paper').innerHTML=cur?sheet(cur):'';const a=$('paper').firstElementChild;if(!a)return 0;for(const h of [8,7.4,6.8,6.2,5.6,5.1,4.6]){a.style.setProperty('--h',h+'mm');a.classList.toggle('sm',h<6);if(a.offsetHeight<=PAGE)return 1}a.style.setProperty('--h','6.2mm');a.classList.remove('sm');return 2}
+addEventListener('beforeprint',prepare)
+$('print').onclick=()=>{prepare();out();print()}
+for(const [b,t] of [['c1','t1'],['c2','t2']])$(b).onclick=async()=>{try{await navigator.clipboard.writeText($(t).value);$('msg').textContent='文をコピーしました。グループに貼れます。'}catch{$(t).focus();$(t).select();$('msg').textContent='コピーできませんでした。選んだ文を、そのままコピーしてください。'}out()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur));a.href=u;a.download=(demo?'見本_':'')+'シフト希望.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。「シフト表」のマスに書くと、日ごとの人数が数えられます。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
