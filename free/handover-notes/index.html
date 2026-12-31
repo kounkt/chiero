@@ -77,8 +77,8 @@ article.talk{font-size:13px;line-height:1.32}article.talk section{columns:2;colu
 <div id="preview"></div><small id="pages"></small></section>
 <section class="card" id="edit"><h2>仕事を貼る（30件まで）</h2>
 <p>パスワードは書かず、誰に聞くかを書いてください。暗証番号やお客さまの連絡先も入れないでください。</p>
-<label>見出し付きの表か、■で始まる箇条書き<textarea id="paste" rows="3" placeholder="■請求書を送る&#10;いつ：毎月25日&#10;手順：金額を照合する"></textarea></label>
-<small>手順は1行に1つ。表はタブかカンマで区切ります。例　仕事の名前,いつ,手順</small><br>
+<label>見出し付きの表か、「・」や「■」の箇条書き<textarea id="paste" rows="3" placeholder="■請求書を送る&#10;いつ：毎月25日&#10;手順：金額を照合する"></textarea></label>
+<small>箇条書きは1つの印が1つの仕事です。字を下げた行は手順になります。<br>手順は1行に1つ。表はタブかカンマで区切ります。例　仕事の名前,いつ,手順</small><br>
 <button id="apply" class="main">表を読み込む</button> <button id="clear">空から書く</button>
 <div id="feedback" role="status"></div><div id="fix"></div><button id="undo" hidden>外したメモを戻す</button>
 <div id="list"></div><button id="more">残りの見本を見る</button> <button id="add">仕事を追加</button>
@@ -252,24 +252,53 @@ function clean(s){
 const secret=s=>{const t=norm(s).replace(/[ \t]+/g,' ');return /パスワード|暗証 ?番号|暗証|password|passwd|pw/i.test(t)||/(?:^|[^a-z])(?:pass|pin|pwd)(?![a-z]) ?(?:は|[:=])? ?[!-~]{3,}/i.test(t)||/パス ?(?:は|[:=])? ?(?![!-~]*[\/\\])(?=[!-~]*\d)[!-~]{4,}/.test(t)}
 const aliases=['仕事|業務|業務名|仕事名|名前|作業名|内容','頻度|期限|締切|締め切り|実施日','作業手順|やり方','場所|保存先|保管場所','相談先','注意|注意点|気をつけること','途中|進捗|未完了|今の途中のこと']
 function col(s){return head.findIndex((h,i)=>h===norm(s)||aliases[i]?.split('|').includes(norm(s)))}
+// 箇条書きの印：最初の印と同じ行＝仕事、字下げや別の印＝手順（「いつ：」などの項目はその欄へ、欄の無い項目は振り分けへ）
+const MARK=/^([\s　]*)(?:([■・･•\uf0b7●○◯◆◇◎▼▶▪★＊*🔸🔹])[\s　]*|([□☐☑✓✔✅])\ufe0f?[\s　]*|([-－–—])(?:[\s　]+|(?![-－–—0-9０-９]))|([(（][0-9０-９]{1,2}[)）])[\s　]*|([0-9０-９]{1,2}[.．)）、])(?![0-9０-９])[\s　]*|([①-⑳])[\s　]*)(?=\S)/u
+const mark=s=>{const m=MARK.exec(s);return m&&{deep:m[1].replace(/　/g,'  ').replace(/\t/g,'    ').length,kind:m[2]||(m[3]?'□':m[4]?'-':m[5]?'(1)':m[6]?'1.':'①'),body:s.slice(m[0].length).trim()}}
+const MONTH=/^(?:毎年)?[0-9０-９]{1,2}月(?:の?(?:仕事|予定|行事|作業))?$/
+function bullets(lines,msg){
+ const wh=[],top=lines.find(s=>s.trim())||'',ms=lines.map(mark)
+ if(!mark(top)&&(/\t/.test(top)||top.split(/[,，]/).some(x=>col(x)>=0)))return wh
+ const item=m=>{const k=m.body.match(/^([^:：]+)[:：]\s*(.*)$/);return k&&(col(k[1])>0||/^(?:担当者?|日時|日程|日付|日にち|時間|費用|金額|備考|連絡先)$/.test(norm(k[1])))}
+ let f=ms.find(m=>m&&!item(m)),n=0,sub=0,mon=0
+ if(!f||!mark(top)&&!top.trim())return wh
+ // 「■4月」のような月の見出しだけの印は外し、次の印を仕事にする
+ const same=ms.filter(m=>m&&m.kind===f.kind&&m.deep<=f.deep),next=ms.find(m=>m&&!(m.kind===f.kind&&m.deep<=f.deep)&&!item(m))
+ if(next&&same.every(m=>MONTH.test(m.body))){ms.forEach((m,i)=>{if(same.includes(m)){lines[i]='';ms[i]=null;mon++}});f=next}
+ lines.forEach((s,i)=>{
+ const m=ms[i];if(!m)return
+ if(item(m)){lines[i]=m.body;return}
+ if(m.kind===f.kind&&m.deep<=f.deep){
+ n++;let name=m.body
+ if(f.kind!=='■'){const q=m.body.match(/^(.+?)[\s　]*[:：][\s　]*(.+)$/)||m.body.match(/^(.+?)[\s　]*[(（]([^()（）]+)[)）]$/);if(q&&when(q[2])){name=q[1];wh[i]=when(q[2])}}
+ lines[i]='■'+name
+ }else if(n){lines[i]='手順：'+m.body;sub++}
+ })
+ wh.on=true
+ if(mon)msg.push('「○月」の見出し'+mon+'行を外しました。月は「いつ」に書いてください。')
+ if(f.kind!=='■')msg.push('印の付いた行を、'+n+'件の仕事として読みました。')
+ if(sub)msg.push('字下げや別の印の'+sub+'行を、手順に入れました。')
+ return wh
+}
 function parse(raw){
  let jobs=[],meta=['','','',''],fix=[],msg=[],lines=raw.replace(/\r\n?/g,'\n').split('\n')
  function fail(n,s){throw Error(n+'行目　'+s)}
  lines.forEach((s,i)=>{if(secret(s))fail(i+1,'秘密の情報を消し、聞く相手だけを書いてください。')
  if(clean(s)!==s){msg.push((i+1)+'行目の電話番号・メールを外しました。');lines[i]=clean(s);if(!lines[i].trim())fail(i+1,'連絡先を外すと空です。行を消すか仕事を書いてください。')}})
+ const wh=bullets(lines,msg)
  let text=lines.join('\n')
- if(/^\s*■/.test(text)){
+ if(wh.on||/^\s*■/.test(text)){
  let a
  lines.forEach((s,i)=>{
  if(!s.trim())return
- if(s.trim().startsWith('■')){a=blank();a[0]=s.trim().slice(1).trim();jobs.push(a);return}
+ if(s.trim().startsWith('■')){a=blank();a[0]=s.trim().slice(1).trim();if(wh[i])a[1]=wh[i];jobs.push(a);return}
  let m=s.match(/^([^:：]+)[:：](.+)$/),k=m?col(m[1]):-1
- if(k>0&&k<7&&(!a[k]||k===2))a[k]=[a[k],m[2].trim()].filter(Boolean).join('\n')
+ if(a&&k>0&&k<7&&(!a[k]||k===2))a[k]=[a[k],m[2].trim()].filter(Boolean).join('\n')
  else fix.push([i+1,s])
  })
  }else{
  let rows=split(text),h=rows.shift()
- if(!h||h.bad)fail(1,'「仕事の名前,いつ,手順」の見出しから貼ってください。')
+ if(!h||h.bad)fail(1,'「仕事の名前,いつ,手順」の見出しから貼るか、仕事の前に「・」を付けてください。')
  let cols=h.a.map((s,i)=>{
  if(/^(番号|No\.?)$/i.test(norm(s)))return -2
  if(!s&&!rows.some(r=>r.a[i]))return -1
@@ -293,7 +322,7 @@ function parse(raw){
  if(/^(合計|小計|総計|計)(?:\s*[:：]?\s*[\d,]+\s*(?:件|名|人|行|円)?)?$/.test(norm(r[0])))fix.push([n,r[0],null,r,jobs.length]);else jobs.push(r)
  })
  }
- if((!jobs.length&&!fix.some(r=>r[3]))||jobs.some(a=>!a[0]))throw Error('■請求書を送る のように仕事の名前を書いてください。')
+ if((!jobs.length&&!fix.some(r=>r[3]))||jobs.some(a=>!a[0]))throw Error('・請求書を送る のように仕事の名前を書いてください。')
  if(jobs.length>30)throw Error('30件を超えています。あと'+(jobs.length-30)+'件を別の表に分けてください。')
  return {jobs,meta,fix,msg}
 }
