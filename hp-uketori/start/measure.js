@@ -3,7 +3,13 @@
  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
  try{if(/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return}catch{return}
  const names=['options','setup','cash','qr','page','sample','receive','calendar','bank','trunk','phone','tax','fund'];
+ const arm=document.querySelector('#chiero-start [data-bank-copy]')?.dataset.bankCopy;
+ const tracked=new Set();
  function record(k){
+   if((k==='seen'||k==='bank')&&['a','b'].includes(arm)){
+     if(tracked.has(k))return;
+     tracked.add(k);k+='-'+arm;
+   }
    if(window.__chieroGA&&window.dataLayer)(function(){window.dataLayer.push(arguments)})('event','owner_'+k,{transport_type:'beacon'});
    const f=document.createElement('iframe');f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.title='';f.referrerPolicy='origin';f.style.cssText='position:absolute;width:1px;height:1px;left:-9999px;border:0';f.src='/go/hp-tap/owner-'+k+'/';document.body.appendChild(f);setTimeout(()=>f.remove(),7000)
  }
