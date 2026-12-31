@@ -10,13 +10,50 @@ main{max-width:950px}article{margin:20px 0}h2{line-height:1.45}h3{margin:20px 0 
 @font-face{font-family:"Chiero Body";src:url("/skills/fonts/body-ja.woff2") format("woff2");font-display:swap}
 body,input,button{font-family:"Chiero Body","Hiragino Sans","Noto Sans JP",sans-serif}footer,small{font-size:14px}
 p,h1,h2,h3,button,small{line-break:strict;text-wrap:balance}#company-estimate .box{margin-bottom:16px}
+.pick{padding:clamp(15px,3.2vw,25px);margin:12px 0 16px;border:1px solid #ced9e9;background:#fff;border-radius:16px;color:#192e47;font-size:16px;line-height:1.7}
+.pick.primary{background:linear-gradient(150deg,#fffaeb,#fff 65%);border-color:#e6c377}
+.pick .picktop{display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;margin:0 0 11px}
+.pick .choice-tag{font-size:14px;color:#653a00;font-weight:700;display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:5px 10px;background:#ffe6a3}
+.pick .adnote{color:#4c5b73;font-size:14px;font-weight:600}
+.pick h3,.pick h4{font-size:clamp(19px,4.6vw,24px);font-weight:800;line-height:1.5;margin:5px 0 10px;letter-spacing:0;color:#102642;text-wrap:balance}
+.pick p{margin:8px 0 12px;text-wrap:balance}
+.pick .signal{display:inline-block;color:#104a8b;font-weight:700}
+.pick .policy{color:#465972;font-size:14px;line-height:1.65;margin:11px 0 4px}
+.pick .policy a{display:inline;min-height:0;font-size:inherit;text-decoration:underline;color:#174f93}
+.pick .ad-action{display:block;margin:8px 0;font-size:16px}
+.pick .ad-action a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;gap:9px;min-height:54px;line-height:1.5;text-decoration:none;text-wrap:balance;text-align:center;overflow-wrap:anywhere;color:#fff;font-size:17px;letter-spacing:0;font-weight:700;background:#154e89;border-radius:10px;padding:13px 12px}
+.pick.primary .ad-action a{background:#aa2425;box-shadow:0 3px 0 #741b20}
+.pick .ad-action a:after{content:"↗";display:inline-block;flex-shrink:0;font-size:18px}
+.pick .ad-action a:hover{background:#0b355e;text-decoration:underline}
+.pick .ad-action a:focus-visible{outline:3px solid #1569cd;outline-offset:4px}
+.pick .ad-action img{width:1px;height:1px;position:absolute}
+.pick .purpose{display:block;font-size:15px;font-weight:700;margin:15px 0 5px;color:#183b67}
+.pick .info{font-size:14px;color:#54657a;margin:4px 0 0}
+#bank,#phone,#pro,#company-estimate{scroll-margin-top:5px}
+#bank .auxbank{margin:22px 0;padding:0 15px;background:#f3f7fe;border-radius:10px}
+#bank .auxbank summary{cursor:pointer;padding:14px 0;min-height:48px;font-size:16px;font-weight:700;color:#164d90}
+#bank .auxbank p{padding-bottom:13px}
+#card{padding:17px 15px;background:#f3f7fe;border-radius:12px;margin-top:16px}
+#card h3{margin:0 0 8px}
+@media print{.pick,.ad-action,.auxbank{display:none!important}}
+html{scroll-behavior:auto}
+.pick .choice-tag{white-space:nowrap}
+.pick .choice-tag svg{flex:none}
+@media(max-width:450px){.pick{line-height:1.62}.pick .policy{line-height:1.54}.pick .purpose{margin-top:10px}.pick .picktop{margin-bottom:8px}}
+
+#calc summary{cursor:pointer;display:flex;align-items:center;min-height:54px;padding:10px 14px;color:#154e89;background:#fff;border:1px solid #bccce4;border-radius:10px;font-weight:700;margin:12px 0 18px}
+#calc summary:after{content:"＋";margin-left:auto}#calc[open] summary:after{content:"−"}
+#company-estimate{margin-top:0;padding-top:14px;border:none}
+#company-estimate h2{margin:0 0 6px}
+.pick .ad-action a{display:flex}
+#company-estimate p,.pick p{text-wrap:balance}
 </style></head><body><main><header><a href="/"><b class="logo">CHIERO</b></a><a href="../">請求カレンダーへ</a></header>
 <div class="pr"><b>広告を含みます</b>　「広告」と記したリンクを通じて申込みなどがあると、株式会社CHIEROが紹介料を受け取る場合があります。計算に申込みは不要です。</div>
 
 <p class="eyebrow">事業者向け　／　登録不要の手数料計算</p>
 <h1>10万円の請求書を早く現金にすると、<br>手元にいくら残る？</h1>
-<p>手数料が5%なら、差し引かれるのは5,000円。ほかに費用がなければ、受け取るのは95,000円です。下の数字を見積書の金額に変えて試せます。</p>
-<div class="grid"><section class="fee"><h2>見積もりの数字を入れる</h2>
+<p>手数料が5%なら、差し引かれるのは5,000円。ほかに費用がなければ、受け取るのは95,000円です。<a href="#company-estimate">法人向けの見積もり先を見る ↓</a></p>
+<details id="calc"><summary>見積書の数字で手取りを計算する</summary><div class="grid"><section class="fee"><h2>見積もりの数字を入れる</h2>
 <small>初期値は架空の例です。入力値は端末内だけで計算します。</small>
 <div id="inputs"><label>売却する売掛金の額面（円）<input id="face" type="number" inputmode="numeric" min="1" max="999999999999" step="1" value="100000"></label>
 <label>額面に対する手数料率（%）<input id="rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="5"></label>
@@ -24,7 +61,7 @@ p,h1,h2,h3,button,small{line-break:strict;text-wrap:balance}#company-estimate .b
 <section class="result" aria-live="polite"><h2>今回受け取れる金額の目安</h2><div id="net"></div>
 <div class="entry"><span>買取手数料</span><b id="charge"></b></div><div class="entry"><span>追加費用を含む費用総額</span><b id="total"></b></div>
 <p id="note" class="box"></p><small>額面から費用を引く契約の概算です。手数料は1円未満を四捨五入します。見積書の算定方法と実際の振込額もご確認ください。</small></section></div>
-<section><h2>入金日が早まると、次の支払日に何が変わる？</h2>
+</details><section><h2>入金日が早まると、次の支払日に何が変わる？</h2>
 <p>ファクタリングは、事業で発生した売掛金を期日前に売却する仕組みです。売却した分は、元の入金日に再び使えるお金にはなりません。代金を自分で回収して買取会社に渡す契約なら、渡す金額を残しておきます。</p>
 <p>まず<a href="../">請求カレンダー</a>で、支払いに足りない金額と期間を確認しましょう。取引先と振込日の前倒しを相談する文面も、無料で作れます。</p>
 <h3>見積書と契約書で確認する3点</h3>
@@ -32,31 +69,28 @@ p,h1,h2,h3,button,small{line-break:strict;text-wrap:balance}#company-estimate .b
 <p>手数料が高いと翌月もお金が足りなくなるおそれがあります。買戻しなどの条件によっては、実質的な貸付けに当たる場合もあります。契約前に<a href="https://www.fsa.go.jp/user/factoring.html">金融庁の注意喚起</a>をご確認ください。給与の買取はこの計算の対象外です。</p></section>
 <article><h2>登録や見積もりは無料でも、買取には費用がかかります</h2>
 <p>この計算は登録なしで使えます。各社の審査結果や入金日は、見積もりと契約条件によって変わります。</p>
-<section id="company-estimate"><h3>法人の売掛金について見積もりを取りたい方へ</h3>
-<p>取引先からの入金予定日と売掛金の額を確認し、見積もりでは「手数料とその他の費用をすべて引いた後、いくら振り込まれますか」と聞いてください。提示された金額を上の計算結果と比べられます。</p>
-<div class="box"><b>広告（PR）　法人専用の相談先</b>
-<p id="companyNotice">広告を表示すると、A8.netを運営する株式会社ファンコミュニケーションズに計測用の情報が送られます。IPアドレスやブラウザ情報などが含まれ、Cookieが使われる場合があります。計算した金額や手数料率は送りません。<a href="/privacy/#company-estimate-ads">送信内容と目的</a></p>
-<button type="button" id="showCompany" aria-describedby="companyNotice" hidden>外部通信に同意して法人向け広告2件を表示</button>
-<small id="companyState" role="status">広告を開かずに手数料を計算できます。</small></div>
-<div class="item"><h3>エスコム</h3><p>見積もりフォームでは、会社名と電話番号、売掛金の額などを入力します。見積もりの後にどんな書類が必要かも確認しておきましょう。</p>
-<div class="onlycorp"><template><strong>広告　</strong><a href="https://px.a8.net/svt/ejp?a8mat=4GT7ZL+CJW73M+4OCA+5YJRM" rel="nofollow">【エスコム】法人専門</a>
+<section id="company-estimate"><h2>法人の売掛金を早く現金化したいとき</h2>
+<p>見積もりでは、手数料と諸費用を引いた手取り額を確認してください。買取には費用がかかります。</p>
+<aside class="pick primary" aria-label="広告">
+<div class="picktop"><span class="choice-tag"><svg aria-hidden="true" width="20" height="17" viewBox="0 0 24 20" fill="none"><path d="M3 15 1 5l6 4 5 -8 5 8 6 -4 -2 10Z" fill="#8d5200"/><path d="M4 18h16" stroke="#8d5200" stroke-width="2.4" stroke-linecap="round"/></svg>CHIEROのおすすめ</span><span class="adnote">広告（PR）</span></div>
+<h3>請求書をもとに見積もりを依頼</h3><p>売掛金がある法人向けです。会社名、電話番号、売掛金の額を用意すると、ウェブで見積もりを依頼できます。</p>
+<p class="policy">下のボタンを押すと、<a href="/privacy/#company-estimate-ads">A8.netへの計測情報の送信</a>に同意して公式サイトへ移動します。</p>
+<div class="ad-action"><span class="purpose">見積もりの手順を見る</span><template><a href="https://px.a8.net/svt/ejp?a8mat=4GT7ZL+CJW73M+4OCA+5YJRM" rel="nofollow">【エスコム】法人専門</a>
 
-<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4GT7ZL+CJW73M+4OCA+5YJRM" alt=""></template></div></div>
-<div class="item"><h3>ネクストワン</h3><p>電話やメールで相談できます。電話での確認に備えて、請求書と入金履歴が分かる資料を用意し、取引先への通知の有無も聞いてください。</p>
-<div class="onlycorp"><template><strong>広告　</strong><a href="https://px.a8.net/svt/ejp?a8mat=4GT7ZL+CYS182+4OCU+60H7M" rel="nofollow">ネクストワン【法人専用】</a>
-<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4GT7ZL+CYS182+4OCU+60H7M" alt=""></template></div></div>
-</section>
-<h3>個人事業主やフリーランスの方も利用できるサービス</h3>
-<div class="box"><b>公式サイトの広告リンクを見る場合</b>
-<p id="adHelp">下のボタンを押すと、PAYTODAYとラボルの広告リンクを表示します。広告の計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。計算に使った金額や料率は送りません。<a href="/privacy/#invoice-ads">送信内容と目的</a></p>
-<button type="button" id="adsShow" aria-describedby="adHelp" hidden>外部通信に同意して広告2件を表示</button><small role="status" id="adState">広告を表示せずに料金を比較できます。</small></div>
-<div class="item"><h3>PAYTODAY</h3><p>初期費用と月額費用は無料。ウェブでの買取手数料率は1〜9.5%です。対面を希望すると出張費の実費と事務手数料3万円がかかります。少額の場合は、申込可能な金額を先にご確認ください。</p>
-<div class="promo"><template><strong>広告　</strong><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396767.9323.13251&dna=154410" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396767.9323.13251&dna=154410" rel="nofollow noopener" target="_blank">PAYTODAY（ペイトゥデイ）</a></template></div>
-</div>
-<div class="item"><h3>ラボル</h3><p>フリーランスや個人事業主向け。会員登録は無料で、買取は1万円から。手数料は買取額の10%で、公式案内では振込手数料はかかりません。</p>
-<div class="promo"><template><strong>広告　</strong><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396767.7615.10793&dna=131037" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396767.7615.10793&dna=131037" rel="nofollow noopener" target="_blank">「ラボル」</a></template></div>
-</div>
-<div class="item"><h3>QuQuMo</h3><p>無料で見積もりを依頼できます。手数料は1%からで、審査後に買取額と手数料が提示されます。下限の率だけで比べず、実際の受取額を確認してください。</p>
+<img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4GT7ZL+CJW73M+4OCA+5YJRM" alt=""></template></div><noscript>広告リンクを利用するにはJavaScriptを有効にしてください。</noscript></aside><aside class="pick" aria-label="広告">
+<div class="picktop"><span class="adnote">広告（PR）</span></div>
+<h3>電話やメールで相談するなら</h3><p>請求書と入金履歴を用意し、取引先への通知の有無と必要書類を確認しましょう。</p>
+<p class="policy">下のボタンを押すと、<a href="/privacy/#company-estimate-ads">A8.netへの計測情報の送信</a>に同意して公式サイトへ移動します。</p>
+<div class="ad-action"><span class="purpose">査定の条件を確認する</span><template><a href="https://px.a8.net/svt/ejp?a8mat=4GT7ZL+CYS182+4OCU+60H7M" rel="nofollow">ネクストワン【法人専用】</a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=4GT7ZL+CYS182+4OCU+60H7M" alt=""></template></div><noscript>広告リンクを利用するにはJavaScriptを有効にしてください。</noscript></aside></section><h2>個人事業主やフリーランスの方にも</h2><aside class="pick" aria-label="広告">
+<div class="picktop"><span class="adnote">広告（PR）</span></div>
+<h3>ウェブで見積もりを依頼するなら</h3><p>初期費用と月額費用は無料。ウェブでの買取手数料率は1〜9.5%です。対面を希望すると出張費の実費と事務手数料3万円がかかります。少額の場合は、申込可能な金額を先にご確認ください。</p>
+<p class="policy">下のボタンを押すと、<a href="/privacy/#invoice-ads">レントラックスへの計測情報の送信</a>に同意して公式サイトへ移動します。新しいタブで開きます。</p>
+<div class="ad-action"><span class="purpose">PAYTODAYの利用条件を見る</span><template><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396767.9323.13251&dna=154410" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396767.9323.13251&dna=154410" rel="nofollow noopener" target="_blank">PAYTODAY（ペイトゥデイ）</a></template></div><noscript>広告リンクを利用するにはJavaScriptを有効にしてください。</noscript></aside><aside class="pick" aria-label="広告">
+<div class="picktop"><span class="adnote">広告（PR）</span></div>
+<h3>少額の請求書を売却したいとき</h3><p>フリーランスや個人事業主向け。会員登録は無料で、買取は1万円から。手数料は買取額の10%で、公式案内では振込手数料はかかりません。</p>
+<p class="policy">下のボタンを押すと、<a href="/privacy/#invoice-ads">レントラックスへの計測情報の送信</a>に同意して公式サイトへ移動します。新しいタブで開きます。</p>
+<div class="ad-action"><span class="purpose">ラボルの利用条件を見る</span><template><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396767.7615.10793&dna=131037" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396767.7615.10793&dna=131037" rel="nofollow noopener" target="_blank">「ラボル」</a></template></div><noscript>広告リンクを利用するにはJavaScriptを有効にしてください。</noscript></aside><div class="item"><h3>QuQuMo</h3><p>無料で見積もりを依頼できます。手数料は1%からで、審査後に買取額と手数料が提示されます。下限の率だけで比べず、実際の受取額を確認してください。</p>
 <a href="https://ququmo.com/02nl/">QuQuMoの見積もり手順</a></div>
 <small>法人専用の2社は2027年1月1日、その他の3社は2026年12月31日に公式案内を確認しました。紹介料を受け取る条件も掲載順に反映しています。各社の最新の費用と契約条件をご確認ください。</small></article>
 <footer>編集・運営　<a href="/">株式会社CHIERO</a>　<a href="/free/">無料ツール</a>　<a href="/contact/">お問い合わせ</a>　<a href="/privacy/">プライバシー</a></footer></main>
@@ -71,15 +105,18 @@ el('net').textContent=ok?money(v-fee-c):'計算条件を確認';
 el('charge').textContent=invalid?'—':money(fee);el('total').textContent=invalid?'—':money(fee+c);
 el('note').textContent=invalid?'額面は1円以上、費用は0円以上の整数で、料率は0〜100%の範囲で小数第2位まで入力してください。':!ok?'費用が額面以上です。金額と料率をご確認ください。':fee+c===0?'受取額は額面と同じです。':'元の入金日に受け取る場合に比べて、手元に残る金額は'+money(fee+c)+'少なくなります。';
 }inputs.forEach(i=>i.addEventListener('input',show));show()
-const btn=el('adsShow');btn.hidden=false;
-btn.addEventListener('click',()=>{
- document.querySelectorAll('.promo template').forEach(t=>t.replaceWith(t.content.cloneNode(true)));
- btn.hidden=true;el('adState').textContent='各社の説明の下に広告リンクを表示しました。リンク先は新しいタブで開きます。';
-},{once:true});
-const showCorp=el('showCompany');showCorp.hidden=false;
-showCorp.addEventListener('click',()=>{
- document.querySelectorAll('.onlycorp template').forEach(t=>t.replaceWith(t.content.cloneNode(true)));
- showCorp.hidden=true;el('companyState').textContent='エスコムとネクストワンの説明の下に広告リンクを表示しました。';
- document.querySelector('.onlycorp a')?.focus();
-},{once:true});
+// ASP発行のリンクをそのまま使う。表示だけでは外部計測画像を取得しない。
+for(const block of document.querySelectorAll('.ad-action')) {
+ const t=block.querySelector('template'),link=t?.content.querySelector('a'),img=t?.content.querySelector('img');
+ if(!link||!img)continue;
+ const first=img.compareDocumentPosition(link)&Node.DOCUMENT_POSITION_FOLLOWING;
+ if(first)t.after(link);else t.before(link);
+ const activate=e=>{
+   if(!e.isTrusted||e.defaultPrevented||!t.isConnected)return;
+   if((e.type==='click'&&e.button===0)||(e.type==='auxclick'&&e.button===1))t.replaceWith(t.content);
+ };
+ link.addEventListener('click',activate);
+ link.addEventListener('auxclick',activate);
+}
+
 </script></body></html>

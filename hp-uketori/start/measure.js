@@ -6,7 +6,7 @@
  const arm=document.querySelector('#chiero-start [data-bank-copy]')?.dataset.bankCopy;
  const tracked=new Set();
  function record(k){
-   if((k==='seen'||k==='bank')&&['a','b'].includes(arm)){
+   if((k==='seen'||k==='bank')&&['c','d'].includes(arm)){
      if(tracked.has(k))return;
      tracked.add(k);k+='-'+arm;
    }
@@ -17,9 +17,9 @@
    if(!ev.isTrusted)return;
    const a=ev.target.closest?.('a[data-choice]');
    if(a&&names.includes(a.dataset.choice)){record(a.dataset.choice);return}
-   const consent=ev.target.closest?.('aside button');
-   if(consent&&consent.closest('#bank,#phone,#pro'))record(consent.closest('article').id+'ad');
- },true);
+   const consent=ev.target.closest?.('.ad-action a');
+   if(consent&&consent.closest('#bank,#phone,#pro'))record(consent.closest('article').id+'out');
+ },false);
  function watch(selector,key){
    const el=document.querySelector(selector);if(!el||!('IntersectionObserver' in window))return;
    const io=new IntersectionObserver(([entry])=>{
@@ -28,5 +28,5 @@
    },{threshold:[0.5]});io.observe(el)
  }
  watch('#chiero-start [data-choice="bank"]','seen');
- watch('#bank .primary-bank h3','bankread');
+ watch('#bank .pick h3','bankdirect');
 })();
