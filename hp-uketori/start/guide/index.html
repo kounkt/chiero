@@ -17,48 +17,93 @@ nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1f
 article{border-bottom:1px solid var(--line)}.example{border-left:4px solid #3475ba;background:#f3f8fe;padding:15px 18px;margin:18px 0 8px}.example strong{display:block;color:#164c89;margin-bottom:4px;font-size:15px}
 label{gap:10px;color:#1b416d}input{width:22px;height:22px;accent-color:#1850a5}button{border:1px solid #164d98;border-radius:10px;background:#fff;color:#164d98;padding:9px 14px;justify-content:center;line-height:1.6}
 [hidden]{display:none!important}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:12px}.tools a{font-size:14px}
-aside,footer{font-size:14px;line-height:1.8}aside{padding:15px;background:#fff9ef;border-radius:10px;margin-top:16px;border:1px solid #e2d6c6}aside a{font-size:16px}aside button{font-size:15px}aside p{margin:6px 0}footer{background:#f3f8fe}
-@media print{nav,button,aside,.tools,header,footer,.notice,#top p,article:not(:has(input:checked)),a{display:none!important}article{break-inside:avoid;padding:10px}#top{padding:0}h1,h2{font-size:20px}main{box-shadow:none}body{font-size:14px}}
+aside,footer{font-size:14px;line-height:1.8}aside{padding:15px;background:#fff9ef;border-radius:10px;margin-top:16px;border:1px solid #e2d6c6}aside a{font-size:16px}aside button{font-size:15px}.partner{padding-top:10px;border-top:1px solid #ddceb8}.partner a{display:inline-flex;overflow-wrap:anywhere;max-width:100%}aside p{margin:6px 0}footer{background:#f3f8fe}
+@media print{nav,button,aside,.tools,main>section:not(#top),header,footer,.notice,#top p,article:not(:has(input:checked)),a{display:none!important}article{break-inside:avoid;padding:10px}#top{padding:0}h1,h2{font-size:20px}main{box-shadow:none}body{font-size:14px}}
 </style><script defer src="../lp.js"></script></head>
 <body><main><header><b>CHIERO</b><a href="../">名刺と来店案内の見本</a></header>
 <section id="top"><div class="eyebrow">開業準備のチェックリスト</div>
 <h1>初めての取引までに<br>確認しておきたい7項目</h1>
 <p>明日、初めての注文が入ったら、請求書はどこに送りますか？ 気になる項目を開くと、相手に聞くときの文例や確認の手順が読めます。</p>
-<nav aria-label="確認したい項目"><a href="#bank"><b>01</b>法人口座とカード</a><a href="#invoice"><b>02</b>会計と請求書</a><a href="#mail"><b>03</b>ドメインと会社用メール</a><a href="#print"><b>04</b>名刺とロゴ</a><a href="#map"><b>05</b>地図と口コミ</a><a href="#phone"><b>06</b>電話代行とAI受付</a><a href="#pro"><b>07</b>税理士と社会保険労務士</a></nav><p>各項目の「あとで確認する」にチェックを入れると、選んだ項目だけを印刷できます。選択内容はこのページ内だけで使います。</p></section>
+<div class="notice"><strong>広告を含みます。</strong> 広告経由で申込みなどがあると、株式会社CHIEROが紹介料を受け取る場合があります。広告を開かずに全項目を読めます。</div><nav aria-label="確認したい項目"><a href="#bank"><b>01</b>法人口座とカード</a><a href="#invoice"><b>02</b>会計と請求書</a><a href="#mail"><b>03</b>ドメインと会社用メール</a><a href="#print"><b>04</b>名刺とロゴ</a><a href="#map"><b>05</b>地図と口コミ</a><a href="#phone"><b>06</b>電話代行とAI受付</a><a href="#pro"><b>07</b>税理士と社会保険労務士</a></nav><p>各項目の「あとで確認する」にチェックを入れると、選んだ項目だけを印刷できます。選択内容はこのページ内だけで使います。</p></section>
 <article id="bank"><div class="num">01　法人口座とカード</div><h2>請求書に書く振込先は決まりましたか？</h2>
 <p>取引先が登録する口座名義と、銀行に届けたカナ表記を照合します。毎月の振込件数とカードで払う固定費をメモしておくと、手数料と年会費を比べやすくなります。</p><div class="example"><strong>取引先に聞くこと</strong>「振込先の登録には、口座名義を確認できる書類も必要でしょうか」</div>
 
-
+<aside aria-label="広告"><strong>広告（PR）</strong><h3>法人の振込先を用意する方へ</h3>
+<p>フィンサーバンクの利用には北國銀行フィンサー支店の法人口座が必要です。申込前に必要書類と手数料をご確認ください。</p>
+<p id="consent-bank">広告を表示すると、計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。チェック内容は送りません。<a href="/privacy/#startup-ads">送信内容と目的</a></p>
+<button hidden type="button" aria-describedby="consent-bank">外部通信に同意して広告1件を表示</button>
+<template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
+<div class="partner"><strong>法人口座の利用条件</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.10960.15668&dna=177556" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.10960.15668&dna=177556" rel="nofollow noopener" target="_blank">フィンサーバンク</a></div>
+</template></aside>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <article id="invoice"><div class="num">02　会計と請求書</div><h2>初めての入金はいつになりますか？</h2>
 <p>先方の締め日、請求書の提出先、支払日を聞きます。会計ソフトを選ぶときは、見積書を請求書に変換できるか、入金明細と照合できるかを確認しましょう。</p><div class="example"><strong>日付を並べる例</strong>外注費は2月10日払い、売上は2月末入金。先に支払う分を手元に残せるか、カレンダーで計算できます。</div>
 <a href="/free/invoice-calendar/">無料の請求カレンダーで計算する →</a>
-
+<aside aria-label="広告"><strong>広告（PR）</strong><h3>見積書の送付や記帳に時間がかかる方へ</h3>
+<p>建設・設備・製造業で見積書や請求書をLINEで送るならエルミツ、個人事業の記帳と申告にはふそうのAI青色申告が候補です。</p>
+<p id="consent-invoice">広告を表示すると、計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。チェック内容は送りません。<a href="/privacy/#startup-ads">送信内容と目的</a></p>
+<button hidden type="button" aria-describedby="consent-invoice">外部通信に同意して広告2件を表示</button>
+<template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
+<div class="partner"><strong>見積書と請求書の管理</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.11246.16064&dna=181012" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.11246.16064&dna=181012" rel="nofollow noopener" target="_blank">エルミツ</a></div>
+<div class="partner"><strong>個人事業主向けの申告ソフト</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.11833.16833&dna=188220" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.11833.16833&dna=188220" rel="nofollow noopener" target="_blank">ふそうのAI青色申告 27</a></div>
+</template></aside>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <article id="mail"><div class="num">03　ドメインと会社用メール</div><h2>問い合わせに誰が返信しますか？</h2>
 <p>会社のアドレスを名刺に載せる前に、別のメールアドレスから送受信を試します。契約時の料金と翌年の更新料、メールの利用料を分けて控えておきましょう。</p><div class="example"><strong>引き継ぎ用のメモ</strong>ドメインの契約名義、更新月、管理画面を開ける人、問い合わせの担当者。パスワードは別に管理します。</div>
 
-
+<aside aria-label="広告"><strong>広告（PR）</strong><h3>社名の入ったメールアドレスを作りたい方へ</h3>
+<p>ABLENETは独自ドメインを使えるレンタルサーバーです。契約前に、使いたいドメインの取得料と更新条件もご確認ください。</p>
+<p id="consent-mail">広告を表示すると、計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。チェック内容は送りません。<a href="/privacy/#startup-ads">送信内容と目的</a></p>
+<button hidden type="button" aria-describedby="consent-mail">外部通信に同意して広告1件を表示</button>
+<template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
+<div class="partner"><strong>メールとサーバーの仕様</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.11480.16367&dna=183533" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.11480.16367&dna=183533" rel="nofollow noopener" target="_blank">ABLENETレンタルサーバー</a></div>
+</template></aside>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <article id="print"><div class="num">04　名刺とロゴ</div><h2>名刺を受け取った人に、何を見せますか？</h2>
 <p>予約を増やしたいなら空き状況、商談を続けたいなら制作例へ。印刷前に原寸の紙からQRコードを読み、開きたいページがスマホで見えるか確かめます。</p><div class="example"><strong>印刷を頼む前に</strong>ロゴは小さくしても社名を読めるか、白黒の請求書に載せても形が伝わるかを確認します。</div>
 <a href="../#qr">CHIEROの名刺用QRコードの見本と料金 →</a>
-
+<aside aria-label="広告"><strong>広告（PR）</strong><h3>印刷までに、どこを頼みますか？</h3>
+<p>原稿ができていればプリントアースで印刷を、デザインから頼むならコクリ名刺やコクリロゴで制作範囲を確認できます。</p>
+<p id="consent-print">広告を表示すると、計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。チェック内容は送りません。<a href="/privacy/#startup-ads">送信内容と目的</a></p>
+<button hidden type="button" aria-describedby="consent-print">外部通信に同意して広告3件を表示</button>
+<template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
+<div class="partner"><strong>名刺のデザイン</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.10642.15247&dna=173644" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.10642.15247&dna=173644" rel="nofollow noopener" target="_blank">コクリ名刺</a></div>
+<div class="partner"><strong>データ入稿と印刷</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.10644.15229&dna=173489" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.10644.15229&dna=173489" rel="nofollow noopener" target="_blank">プリントアース</a></div>
+<div class="partner"><strong>ロゴのデザイン</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.10642.15227&dna=173487" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.10642.15227&dna=173487" rel="nofollow noopener" target="_blank">コクリロゴ</a></div>
+</template></aside>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <article id="map"><div class="num">05　地図と口コミ</div><h2>初めてのお客さまは入口まで来られますか？</h2>
 <p>店名で検索して、地図のピンと実際の入口を見比べます。入口が裏通りなら、曲がり角の写真を案内に添えます。口コミは評価を指定せず、実際に利用した方に感想を伺います。</p><div class="example"><strong>道案内の文例</strong>「大通り側に入口はありません。角の花屋さんを右に曲がると、青いドアが見えます」</div>
 <a href="../#page">初来店の案内ページの見本を見る →</a>
-
+<aside aria-label="広告"><strong>広告（PR）</strong><h3>店舗情報の更新を任せたい方へ</h3>
+<p>SOINTOはGoogleマップの店舗情報の整備や口コミへの返信を支援します。月額料金に含まれる作業と契約期間を確認しておきましょう。</p>
+<p id="consent-map">広告を表示すると、計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。チェック内容は送りません。<a href="/privacy/#startup-ads">送信内容と目的</a></p>
+<button hidden type="button" aria-describedby="consent-map">外部通信に同意して広告1件を表示</button>
+<template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
+<div class="partner"><strong>店舗向けの運用代行</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.11386.16238&dna=182488" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.11386.16238&dna=182488" rel="nofollow noopener" target="_blank">SOINTO（ソイント）</a></div>
+</template></aside>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <article id="phone"><div class="num">06　電話代行とAI受付</div><h2>接客中に電話が鳴ったらどうしますか？</h2>
 <p>営業時間の案内、予約の変更、急ぎの連絡を分けます。代行を頼む場合は、受付だけで済む用件と、担当者が折り返す用件を先に決めておきます。</p><div class="example"><strong>予約変更を受けるときの例</strong>「ご希望の日時をお預かりします。担当者からの折り返しで変更が確定します」</div>
 <a href="/voice/business/">CHIEROのウェブ音声受付を試す →</a>
-
+<aside aria-label="広告"><strong>広告（PR）</strong><h3>電話番号にかかってくる着信を受けたい方へ</h3>
+<p>LeadsiaのSOPHIAは電話で用件を聞き取るサービスです。通話料や録音データの扱い、担当者への通知方法をご確認ください。</p>
+<p id="consent-phone">広告を表示すると、計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。チェック内容は送りません。<a href="/privacy/#startup-ads">送信内容と目的</a></p>
+<button hidden type="button" aria-describedby="consent-phone">外部通信に同意して広告1件を表示</button>
+<template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
+<div class="partner"><strong>AI電話受付の利用条件</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.11482.16369&dna=183558" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.11482.16369&dna=183558" rel="nofollow noopener" target="_blank">Leadsia（リードシア）</a></div>
+</template></aside>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <article id="pro"><div class="num">07　税理士と社会保険労務士</div><h2>最初の相談で何を聞きますか？</h2>
 <p>税務や申告は税理士、雇用や社会保険の手続きは社会保険労務士に相談できます。初回に相談したい内容と、毎月頼みたい作業を分けて伝えましょう。</p><div class="example"><strong>費用を聞く文例</strong>「今月は一度だけ相談したいです。継続してお願いする場合は、月額に含まれる作業と別料金の作業も教えてください」</div>
-
-
+<a href="https://www.shakaihokenroumushi.jp/consultation/">全国社会保険労務士会連合会で相談先を探す →</a>
+<aside aria-label="広告"><strong>広告（PR）</strong><h3>税理士を探している方へ</h3>
+<p>税理士ドットコムでは税理士の紹介を依頼できます。申告だけを頼む場合と、顧問契約を結ぶ場合の費用を分けて聞いてみましょう。</p>
+<p id="consent-pro">広告を表示すると、計測のためレントラックスにIPアドレスやブラウザ情報などが送られ、Cookieが使われる場合があります。チェック内容は送りません。<a href="/privacy/#startup-ads">送信内容と目的</a></p>
+<button hidden type="button" aria-describedby="consent-pro">外部通信に同意して広告1件を表示</button>
+<template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
+<div class="partner"><strong>税理士の紹介相談</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.1586.2485&dna=40369" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.1586.2485&dna=40369" rel="noopener" target="_blank">税理士ドットコム</a></div>
+</template></aside>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <section><h2>次の打ち合わせに持っていく</h2>
 <p id="total" aria-live="polite">印刷したい項目にチェックを入れてください。</p>
@@ -68,4 +113,7 @@ aside,footer{font-size:14px;line-height:1.8}aside{padding:15px;background:#fff9e
 const checks=[...document.querySelectorAll('input[type=checkbox]')],paper=document.getElementById('paper');
 function update(){const n=checks.filter(el=>el.checked).length;paper.hidden=!n;document.getElementById('total').textContent=n?n+'項目を選択中です。印刷画面からPDFにも保存できます。':'印刷したい項目にチェックを入れてください。'}
 document.addEventListener('change',update);window.addEventListener('pageshow',update);paper.onclick=()=>window.print();
-</script></body></html>
+for(const btn of document.querySelectorAll('aside button')){btn.hidden=false;btn.addEventListener('click',()=>{const box=btn.closest('aside'),tpl=box.querySelector('template');tpl.replaceWith(tpl.content.cloneNode(true));btn.hidden=true;box.querySelector('a[target="_blank"]')?.focus()},{once:true});}
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>
