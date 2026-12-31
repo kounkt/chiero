@@ -223,25 +223,46 @@ html[lang="ja"] body.s2-page .s2 :is(h1,h2,h3){font-family:var(--f)}
 }
 @media(prefers-reduced-motion:reduce){.s2 .s2-btn,.s2-dock{transition:none}}
 @media(max-width:359px){.s2-play{left:auto;right:4px;top:4px;bottom:auto;min-height:32px}}
+/* v3（12/31 採点の直し）：1画面目を軽く・迷いにその場で答える・納期を3行・FAQ の終わりのボタン */
+.s2 .s2-first{display:inline-block;margin-right:6px;padding:0 6px;border-radius:4px;background:var(--red);color:#fff;font-style:normal;font-weight:700;line-height:1.45}
+.s2 .s2-yen-reg{font-size:1rem}
+.s2 .s2-ticks li{padding-left:22px;font-size:1rem}
+.s2 .s2-ticks li:before{top:.42em}
+.s2-act{gap:14px}
+.s2 #top .s2-btn{min-height:62px}
+.s2 #top .s2-btn-main{font-size:1.1875rem}
+.s2-play{left:auto;top:auto;right:6px;bottom:6px;gap:5px;min-width:64px;min-height:44px;padding:0 12px}
+.s2-play svg{display:block;flex:none}
+@media(max-width:899px){.s2-hero-in{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"head head" "price phones" "act act";gap:12px}.s2-cap-g{display:none}}
+@media(max-width:359px){.s2-hero-in{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:8px 10px}.s2-act{gap:12px}.s2 #top .s2-btn-main{font-size:1.0625rem}.s2-play{right:4px;bottom:4px;min-width:52px;min-height:40px;padding:0 8px}.s2 .s2-first{display:block;width:fit-content;margin:0 0 3px}.s2 .s2-yen-reg{font-size:.875rem}}
+@media(min-width:900px){.s2-hero-in{grid-template-areas:"head phones" "price phones" "act phones";grid-template-rows:auto auto 1fr}}
+.s2 .s2-worries li{display:flex;flex-direction:column;gap:10px;padding:14px}
+.s2 .s2-worries li:before{content:none}
+.s2 .s2-q{position:relative;display:flex;align-items:center;min-height:32px;padding-left:44px}
+.s2 .s2-q:before{content:"？";position:absolute;left:0;top:50%;display:grid;place-items:center;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--k);color:#fff;font-size:1.125rem;font-weight:900;line-height:1}
+.s2 .s2-a{position:relative;display:block;padding:9px 12px 9px 44px;border-radius:10px;background:var(--sun);font-size:1rem;font-weight:700;line-height:1.6}
+.s2 .s2-a:before{content:"";position:absolute;left:15px;top:1.1em;width:12px;height:7px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+.s2 .s2-due{max-width:340px}
+.s2 .s2-due li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;line-height:1.65;padding:1px 0}
+.s2 .s2-due b{font-weight:900;white-space:nowrap}
+.s2 .s2-due-n{display:block;margin-top:4px;font-size:.9375rem;line-height:1.6;color:var(--g)}
 </style><script type="module" src="/assets/renewal/site.js?v=bd9862291f8f"></script><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "FAQPage", "@id": "https://chiero.jp/video-edit/short/#faq", "mainEntity": [{"@type": "Question", "name": "額は、後から上がりませんか。", "acceptedAnswer": {"@type": "Answer", "text": "はじめの1か月はショート1本5,000円、2か月目から正規の7,000円です（税別）。2か月目に上がる事と、その額を、先にお伝えしています。60秒を超える長さなど、このページの条件と違うご希望の時は、作り始める前に額をお伝えします。ご予算が決まっている時は、本数・長さ・作り込みで合わせる案をお出しします。"}}, {"@type": "Question", "name": "2か月目から、続けなくてもよいですか。", "acceptedAnswer": {"@type": "Answer", "text": "料金は1本ごとです。はじめの1か月は、品質と速さを確かめていただくための額です。続けるかどうかは、1か月目の仕上がりを見てお決めください。続ける時は、2か月目から正規の額になります。"}}, {"@type": "Question", "name": "どんな素材を送ればよいですか。", "acceptedAnswer": {"@type": "Answer", "text": "編集する動画か声の素材と、お題（その動画で伝えたい事）を1つお送りください。スマホで撮った動画（MP4・MOV）と、録音（mp3・m4a・wav）を受け取れます。送り方は、共有フォルダ（Google ドライブなど）かギガファイル便のリンクです。参考にしたい動画があれば添えてください。送る物は、お客様が使う権利を持っている物だけにしてください。"}}, {"@type": "Question", "name": "どんなジャンルでも頼めますか。", "acceptedAnswer": {"@type": "Answer", "text": "このページに縦の見本があるのは、カフェ・料理と美容・ネイルの2つです（旅行・ホテルは準備中）。頼めるジャンルはこの3つに限りません。ほかのジャンルも、お題をいただければ、無料の1本で仕上がりを確かめられます。お受けしていないのは、他人の動画の無断の切り抜き、成果・治る・儲かると約束する内容、個別の銘柄の売り買いを勧める内容、撮影・出演、編集ソフトの指定です（納品は MP4 です）。"}}, {"@type": "Question", "name": "納期と直しは、どうなっていますか。", "acceptedAnswer": {"@type": "Answer", "text": "初稿は、素材がそろってから48時間以内にお届けします（ご依頼の最初の1本は72時間）。無料の見本は48時間以内です。素材が足りない時や、ファイルが壊れていて差し替えを待つ間は、その分だけ延びます。直しは1本につき2回まで、料金に含みます。「何秒の、何を、どう直すか」をご返信ください。年末年始（12/29〜1/3）も納品します。"}}, {"@type": "Question", "name": "月に何本まで頼めますか。", "acceptedAnswer": {"@type": "Answer", "text": "はじめの月は20本まで、翌月からは月40本までお受けします。"}}, {"@type": "Question", "name": "打ち合わせや通話は要りますか。", "acceptedAnswer": {"@type": "Answer", "text": "要りません。やり取りは、X の DM かメールの文章だけです。"}}, {"@type": "Question", "name": "AI を使っていますか。", "acceptedAnswer": {"@type": "Answer", "text": "編集は当社の AI 社員が行います。納品の前に、編集とは別の AI が点検します。"}}, {"@type": "Question", "name": "送った素材は、ほかの事に使われませんか。", "acceptedAnswer": {"@type": "Answer", "text": "編集のためだけに使います。当社がお客様の動画を見本として紹介するのは、「紹介してよい」とお答えいただいた方だけです。"}}]}, {"@type": "BreadcrumbList", "@id": "https://chiero.jp/video-edit/short/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CHIERO", "item": "https://chiero.jp/"}, {"@type": "ListItem", "position": 2, "name": "動画編集", "item": "https://chiero.jp/video-edit/"}, {"@type": "ListItem", "position": 3, "name": "ショート動画の編集", "item": "https://chiero.jp/video-edit/short/"}]}]}</script></head><body class="corporate-site fluid-mode sk-page ve-page sh-page s2-page"><a class="skip" href="#main">本文へスキップ</a><header class="header"><a class="brand" href="https://chiero.jp/"><span>CHIER<b>O</b><small>株式会社CHIERO</small></span></a><nav class="desktop-nav" aria-label="メインナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="#reply">無料の見本 <span aria-hidden="true">↓</span></a></nav><a class="language-switch" href="https://chiero.jp/en/" lang="en" hreflang="en" aria-label="EN · English">EN</a><details class="mobile-menu"><summary>メニュー <span aria-hidden="true">＋</span></summary><nav aria-label="モバイルナビゲーション"><a href="https://work.chiero.jp/">経営相談</a><a href="https://chiero.jp/#learn">無料講座</a><a href="https://chiero.jp/video-edit/">動画編集</a><a href="https://chiero.jp/works/">作品とアプリ</a><a href="https://chiero.jp/books/">著書</a><a href="https://chiero.jp/about/">会社と代表</a><a class="nav-cta" href="#reply">無料の見本 <span aria-hidden="true">↓</span></a></nav></details></header><main id="main" class="s2">
 
 <section class="s2-hero" id="top" aria-labelledby="s2-title"><div class="s2-in s2-hero-in">
 <div class="s2-head">
 <p class="s2-to"><b>DM・メールを受け取った方へ</b></p>
-<h1 id="s2-title"><small>ショート編集を頼む相手は、</small><span class="s2-l">見積もりで選ばない。</span><span class="s2-l"><em>無料の1本</em>で選ぶ。</span></h1>
+<h1 id="s2-title"><small>ショート編集は、</small><span class="s2-l">見積もりで選ばない。</span><span class="s2-l"><em>無料の1本</em>で選ぶ。</span></h1>
 </div>
 <div class="s2-price">
-<p class="s2-tag">初月は限定価格</p>
-<p class="s2-yen"><span class="s2-yen-what">ショート1本 </span><b class="s2-yen-num">5,000<i>円</i></b><span class="s2-yen-reg"><span class="nw">（2か月目から</span><span class="nw">正規の7,000円・税別）</span></span></p>
+<p class="s2-yen"><span class="s2-yen-what"><i class="s2-first">初月</i><span class="nw">ショート1本 </span></span><b class="s2-yen-num">5,000<i>円</i></b><span class="s2-yen-reg"><span class="nw">2か月目から</span><span class="nw">正規の7,000円・税別</span></span></p>
 <ul class="s2-ticks">
 <li><span class="nw">御社の素材で</span><b class="nw">無料の1本</b></li>
-<li><span class="nw">素材から</span><b class="nw">48時間以内</b><span class="nw">に届く</span></li>
 </ul>
 </div>
 <div class="s2-phones">
 <figure class="s2-phone s2-phone-a">
-<div class="s2-phone-body"><video controls playsinline webkit-playsinline preload="none" poster="/video-edit/short/assets/cafe.jpg" width="1080" height="1920" data-hero-video aria-label="カフェ・料理の縦の見本（24秒・音あり）"><source src="/video-edit/short/assets/cafe.mp4" type="video/mp4"></video><button type="button" class="s2-play" data-hero-play hidden><span aria-hidden="true">▶</span>音あり</button></div>
-<figcaption>見本・カフェ</figcaption>
+<div class="s2-phone-body"><video controls playsinline webkit-playsinline preload="none" poster="/video-edit/short/assets/cafe.jpg" width="1080" height="1920" data-hero-video aria-label="カフェ・料理の縦の見本（24秒・音あり）"><source src="/video-edit/short/assets/cafe.mp4" type="video/mp4"></video><button type="button" class="s2-play" data-hero-play hidden aria-label="見本を音ありで再生"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<figcaption>見本<span class="s2-cap-g">・カフェ</span></figcaption>
 </figure>
 <figure class="s2-phone s2-phone-b">
 <div class="s2-phone-body"><video controls playsinline webkit-playsinline preload="none" poster="/video-edit/short/assets/beauty.jpg" width="1080" height="1920" aria-label="美容・ネイルの縦の見本（24秒・音あり）"><source src="/video-edit/short/assets/beauty.mp4" type="video/mp4"></video></div>
@@ -249,14 +270,14 @@ html[lang="ja"] body.s2-page .s2 :is(h1,h2,h3){font-family:var(--f)}
 </figure>
 </div>
 <div class="s2-act">
-<a class="s2-btn" href="#reply"><span class="s2-btn-main">無料の見本を1本たのむ</span><span class="s2-btn-sub">費用0円・「見本希望」と返すだけ</span></a>
+<a class="s2-btn" href="#reply"><span class="s2-btn-main">無料の見本を1本たのむ</span></a>
 <p class="s2-trust"><span class="s2-trust-l">評価 </span><b>★5.0</b>（7件・大手のクラウドソーシング）</p>
 </div>
 </div></section>
 
 <section class="s2-sec s2-soft" id="samples" aria-labelledby="samples-title"><div class="s2-in">
 <p class="s2-label">見本</p>
-<h2 id="samples-title"><span>こういう1本が、</span><span><em>48時間以内</em>に届きます。</span></h2>
+<h2 id="samples-title"><span><em>無料の1本</em>が、</span><span>48時間以内に届きます。</span></h2>
 <p class="s2-lead">縦のショートの見本です。各24秒・音あり。<br>48時間は、お題と素材がそろってから数えます。</p>
 <div class="s2-samples" id="genre-samples">
 <figure class="s2-phone" data-genre="cafe">
@@ -293,9 +314,9 @@ html[lang="ja"] body.s2-page .s2 :is(h1,h2,h3){font-family:var(--f)}
 <p class="s2-label">よくある迷い</p>
 <h2 id="why-title"><span>外に頼む時、</span><span>決めにくい事が<em>3つ。</em></span></h2>
 <ul class="s2-worries">
-<li>自分のジャンルでも、<br>見本と同じ仕上がり？</li>
-<li>はじめは安くても、<br>後から上がらない？</li>
-<li>何日で届く？</li>
+<li><span class="s2-q">自分のジャンルでも、<br>見本と同じ仕上がり？</span><span class="s2-a">御社の素材の、無料の1本で<span class="nw">確かめられます。</span></span></li>
+<li><span class="s2-q">はじめは安くても、<br>後から上がらない？</span><span class="s2-a">2か月目から正規の7,000円です。<span class="nw">先にお伝えしています。</span></span></li>
+<li><span class="s2-q">何日で届く？</span><span class="s2-a">無料の見本は、素材がそろってから<span class="nw">48時間以内。</span></span></li>
 </ul>
 <div class="s2-loss">
 <h3>分かるのが、払った後だと。</h3>
@@ -336,7 +357,7 @@ html[lang="ja"] body.s2-page .s2 :is(h1,h2,h3){font-family:var(--f)}
 <li><img src="/video-edit/assets/incl-4.webp" width="200" height="200" alt="" loading="lazy" decoding="async"><b>BGM</b><span>動画の雰囲気に合わせて、曲を敷きます。</span></li>
 </ul>
 <dl class="s2-facts">
-<div><dt>初稿</dt><dd>素材がそろってから48時間以内<br>（ご依頼の最初の1本は72時間。<br>無料の見本は48時間）</dd></div>
+<div><dt>届くまで</dt><dd><ul class="s2-due"><li><span>無料の見本</span><b>48時間以内</b></li><li><span>ご依頼の最初の1本</span><b>72時間以内</b></li><li><span>2本目から</span><b>48時間以内</b></li></ul><span class="s2-due-n">どれも、素材がそろってから数えます。</span></dd></div>
 <div><dt>直し</dt><dd>1本につき2回まで、料金に含みます</dd></div>
 <div><dt>長さ</dt><dd>縦のショートは60秒まで<br>横の動画は20分まで</dd></div>
 <div><dt>やり取り</dt><dd>X の DM かメールの文章だけ<br>打ち合わせや通話はありません</dd></div>
@@ -411,6 +432,7 @@ html[lang="ja"] body.s2-page .s2 :is(h1,h2,h3){font-family:var(--f)}
 <details class="sk-can ve-faq-item"><summary>AI を使っていますか。</summary><div class="sk-can-body"><p class="sk-line">編集は当社の AI 社員が行います。納品の前に、編集とは別の AI が点検します。</p></div></details>
 <details class="sk-can ve-faq-item"><summary>送った素材は、ほかの事に使われませんか。</summary><div class="sk-can-body"><p class="sk-line">編集のためだけに使います。当社がお客様の動画を見本として紹介するのは、「紹介してよい」とお答えいただいた方だけです。</p></div></details>
 </div>
+<div class="s2-cta s2-faq-cta"><a class="s2-btn" href="#reply"><span class="s2-btn-main">無料の見本を1本たのむ</span><span class="s2-btn-sub">費用0円・「見本希望」と返すだけ</span></a></div>
 </div></section>
 
 <section class="s2-sec" id="company" aria-labelledby="company-title"><div class="s2-in">
@@ -428,7 +450,7 @@ var d=document;
 // 属性を data-s2-copy にしているのは、共通の site.js の [data-copy] の知らせ（画面の下の黒い帯）と二重に出さないため
 d.querySelectorAll('[data-s2-copy]').forEach(function(b){
 var m=b.parentNode.querySelector('.s2-copy-msg'),l=b.querySelector('[data-s2-copy-l]');
-b.hidden=false;
+b.hidden=false;m.textContent='コピーしたら、DM かメールに貼るだけ。';
 b.addEventListener('click',function(){
 function ok(){l.textContent='コピーしました';m.textContent='ご案内が届いた所に貼って、送ってください。';try{if(window.__chieroGA){(function(){window.dataLayer.push(arguments)})('event','short_copy')}}catch(e){}}
 function ng(){m.textContent='コピーできませんでした。上の4文字を入力してください。'}
@@ -446,9 +468,9 @@ if(d.readyState==='complete'){go()}else{window.addEventListener('load',go)}}
 // 1本を再生したら、ほかの見本を止める
 var vs=d.querySelectorAll('.s2 video');
 vs.forEach(function(a){a.addEventListener('play',function(){if(a.muted){return}vs.forEach(function(o){if(o!==a&&!o.paused){o.pause()}})})});
-// 画面の下のボタン：1画面目のボタン・返し方・運営会社・フッターが見えている間は出さない（上の80pxは追従するヘッダーの分）
+// 画面の下のボタン：頁の中のボタン（1画面目・「払う前に1本」の節・返し方のコピーの箱とメールのボタン・FAQ の終わり）かフッターが見えている間は出さない（上の80pxは追従するヘッダーの分）。FAQ と運営会社の間は出す
 // （この行はフッターより前で走るので、頁を読み終えてから始める。元の頁はここでフッターが見つからず、ボタンが1度も出なかった）
-function dock(){var k=d.querySelector('[data-dock]'),w=[d.querySelector('#top .s2-act'),d.getElementById('reply'),d.getElementById('company'),d.querySelector('footer')];
+function dock(){var k=d.querySelector('[data-dock]'),w=[d.querySelector('#top .s2-act'),d.querySelector('#reply .s2-word'),d.querySelector('#reply .s2-mail'),d.querySelector('footer')].concat([].slice.call(d.querySelectorAll('.s2 .s2-cta')));
 if(k&&w.every(Boolean)&&'IntersectionObserver' in window){var on=new Set();
 var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on.add(e.target):on.delete(e.target)});k.classList.toggle('is-on',on.size===0)},{rootMargin:'-80px 0px 0px 0px'});
 w.forEach(function(e){o.observe(e)})}}
