@@ -18,14 +18,20 @@ article{border-bottom:1px solid var(--line)}.example{border-left:4px solid #3475
 label{gap:10px;color:#1b416d}input{width:22px;height:22px;accent-color:#1850a5}button{border:1px solid #164d98;border-radius:10px;background:#fff;color:#164d98;padding:9px 14px;justify-content:center;line-height:1.6}
 [hidden]{display:none!important}.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:12px}.tools a{font-size:14px}
 aside,footer{font-size:14px;line-height:1.8}aside{padding:15px;background:#fff9ef;border-radius:10px;margin-top:16px;border:1px solid #e2d6c6}aside a{font-size:16px}aside button{font-size:15px}.partner{padding-top:10px;border-top:1px solid #ddceb8}.partner a{display:inline-flex;overflow-wrap:anywhere;max-width:100%}aside p{margin:6px 0}footer{background:#f3f8fe}
+#card{margin-top:24px;padding:18px;border:1px solid #b6cfe8;border-radius:12px;background:#f4f9ff;break-inside:avoid}
+#card h3{font-size:clamp(21px,5vw,25px);margin:0 0 12px}#card p{font-size:15px}
+.fees{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.fees label{display:block;cursor:text;font-size:15px}
+.fees input{display:block;box-sizing:border-box;width:100%;height:46px;min-width:0;padding:7px 10px;border:1px solid #6782a3;border-radius:6px;background:white;color:var(--ink);font:500 18px var(--f-body);margin-top:4px}
+#card output{display:block;font-weight:700;font-size:20px;color:#103f79;overflow-wrap:anywhere;margin-top:13px}
 @media print{nav,button,aside,.tools,main>section:not(#top),header,footer,.notice,#top p,article:not(:has(input:checked)),a{display:none!important}article{break-inside:avoid;padding:10px}#top{padding:0}h1,h2{font-size:20px}main{box-shadow:none}body{font-size:14px}}
 </style><script defer src="../lp.js"></script></head>
 <body><main><header><b>CHIERO</b><a href="../">名刺と来店案内の見本</a></header>
 <section id="top"><div class="eyebrow">開業準備のチェックリスト</div>
 <h1>初めての取引までに<br>確認しておきたい7項目</h1>
 <p>明日、初めての注文が入ったら、請求書はどこに送りますか？ 気になる項目を開くと、相手に聞くときの文例や確認の手順が読めます。</p>
-<div class="notice"><strong>広告を含みます。</strong> 広告経由で申込みなどがあると、株式会社CHIEROが紹介料を受け取る場合があります。広告を開かずに全項目を読めます。</div><nav aria-label="確認したい項目"><a href="#bank"><b>01</b>法人口座とカード</a><a href="#invoice"><b>02</b>会計と請求書</a><a href="#mail"><b>03</b>ドメインと会社用メール</a><a href="#print"><b>04</b>名刺とロゴ</a><a href="#map"><b>05</b>地図と口コミ</a><a href="#phone"><b>06</b>電話代行とAI受付</a><a href="#pro"><b>07</b>税理士と社会保険労務士</a></nav><p>各項目の「あとで確認する」にチェックを入れると、選んだ項目だけを印刷できます。選択内容はこのページ内だけで使います。</p></section>
-<article id="bank"><div class="num">01　法人口座とカード</div><h2>請求書に書く振込先は決まりましたか？</h2>
+<div class="notice"><strong>広告を含みます。</strong> 広告経由で申込みなどがあると、株式会社CHIEROが紹介料を受け取る場合があります。広告を開かずに全項目を読めます。</div><nav aria-label="確認したい項目"><a href="#bank"><b>01</b>法人口座と法人カード</a><a href="#invoice"><b>02</b>会計と請求書</a><a href="#mail"><b>03</b>ドメインと会社用メール</a><a href="#print"><b>04</b>名刺とロゴ</a><a href="#map"><b>05</b>地図と口コミ</a><a href="#phone"><b>06</b>電話代行とAI受付</a><a href="#pro"><b>07</b>税理士と社会保険労務士</a></nav><p>各項目の「あとで確認する」にチェックを入れると、選んだ項目だけを印刷できます。選択内容はこのページ内だけで使います。</p></section>
+<article id="bank"><div class="num">01　法人口座と法人カード</div><h2>請求書に書く振込先は決まりましたか？</h2>
 <p>取引先が登録する口座名義と、銀行に届けたカナ表記を照合します。毎月の振込件数とカードで払う固定費をメモしておくと、手数料と年会費を比べやすくなります。</p><div class="example"><strong>取引先に聞くこと</strong>「振込先の登録には、口座名義を確認できる書類も必要でしょうか」</div>
 
 <aside aria-label="広告"><strong>広告（PR）</strong><h3>法人の振込先を用意する方へ</h3>
@@ -34,7 +40,18 @@ aside,footer{font-size:14px;line-height:1.8}aside{padding:15px;background:#fff9e
 <button hidden type="button" aria-describedby="consent-bank">外部通信に同意して広告1件を表示</button>
 <template><p>リンク先は新しいタブで開きます。お申込み前に料金と利用条件をご確認ください。</p>
 <div class="partner"><strong>法人口座の利用条件</strong><br><img src="https://www.rentracks.jp/adx/p.gifx?idx=0.51670.396768.10960.15668&dna=177556" border="0" height="1" width="1"><a href="https://www.rentracks.jp/adx/r.html?idx=0.51670.396768.10960.15668&dna=177556" rel="nofollow noopener" target="_blank">フィンサーバンク</a></div>
-</template></aside>
+</template></aside><div id="card" hidden>
+<h3>法人クレジットカードの年会費を試算</h3>
+<p>代表者の分が無料でも、スタッフのカードに年会費がかかると、合計はいくらになるでしょうか。候補のカードの料金を税込で入力してください。</p>
+<div class="fees">
+<label>本会員の年会費（円）<input id="principal" type="text" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="例　0"></label>
+<label>追加1枚の年会費（円）<input id="perExtra" type="text" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="例　1,100"></label>
+<label>追加する枚数（枚）<input id="extraCount" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="例　2"></label>
+</div>
+<output id="annual" for="principal perExtra extraCount" aria-live="polite">入力例では、年間の合計は2,200円です。</output>
+<p>追加カードの年会費が一律の場合の試算です。発行手数料や利用額に応じた割引は含みません。入力した数字はこの画面でのみ計算します。</p>
+<button type="button" id="resetFee">入力を消す</button>
+</div>
 <div class="tools"><label><input type="checkbox" autocomplete="off">あとで確認する</label><a href="#top">一覧に戻る ↑</a></div></article>
 <article id="invoice"><div class="num">02　会計と請求書</div><h2>初めての入金はいつになりますか？</h2>
 <p>先方の締め日、請求書の提出先、支払日を聞きます。会計ソフトを選ぶときは、見積書を請求書に変換できるか、入金明細と照合できるかを確認しましょう。</p><div class="example"><strong>日付を並べる例</strong>外注費は2月10日払い、売上は2月末入金。先に支払う分を手元に残せるか、カレンダーで計算できます。</div>
@@ -110,6 +127,22 @@ aside,footer{font-size:14px;line-height:1.8}aside{padding:15px;background:#fff9e
 <button id="paper" hidden type="button">選んだ項目を印刷する</button>　<a href="#top">一覧に戻る ↑</a></section>
 <footer>運営　株式会社CHIERO<br><a href="/">会社案内</a>　<a href="/privacy/">プライバシーポリシー</a></footer></main>
 <script>
+const cardPanel=document.getElementById('card'),fields=Array.from(cardPanel.querySelectorAll('input')),annual=document.getElementById('annual'),exampleText=annual.textContent;
+function cost(){
+ const values=fields.map(f=>f.value.trim().normalize("NFKC"));
+ if(values.every(s=>!s)){annual.textContent=exampleText;return}
+ const bad=values.some((s,i)=>s&&!(i===2?/^[0-9]{1,4}$/:/^(?:[0-9]{1,7}|[0-9]{1,3}(?:,[0-9]{3}){1,2})$/).test(s));
+ if(bad){annual.textContent='金額と枚数を0以上の整数で入力してください。';return}
+ const [base,unit,n]=values.map(s=>Number(s.replaceAll(',','')));
+ if(values[0]===''){annual.textContent='本会員の年会費を入力してください。無料の場合は0です。';return}
+ if(values[2]===''){annual.textContent='追加する枚数を入力してください。追加しない場合は0です。';return}
+ if(n>0&&values[1]===''){annual.textContent='追加1枚の年会費を入力してください。無料の場合は0です。';return}
+ const format=v=>v.toLocaleString('ja-JP');
+ annual.textContent='年会費の合計　'+format(base+unit*n)+'円（本会員 '+format(base)+'円 ＋ 追加分 '+format(unit*n)+'円）';
+}
+cardPanel.addEventListener('input',cost);
+document.getElementById('resetFee').onclick=()=>{fields.forEach(f=>f.value='');cost();fields[0].focus()};
+window.addEventListener('pageshow',cost);cardPanel.hidden=false;
 const checks=[...document.querySelectorAll('input[type=checkbox]')],paper=document.getElementById('paper');
 function update(){const n=checks.filter(el=>el.checked).length;paper.hidden=!n;document.getElementById('total').textContent=n?n+'項目を選択中です。印刷画面からPDFにも保存できます。':'印刷したい項目にチェックを入れてください。'}
 document.addEventListener('change',update);window.addEventListener('pageshow',update);paper.onclick=()=>window.print();
