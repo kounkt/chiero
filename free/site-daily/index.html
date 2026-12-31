@@ -1,0 +1,425 @@
+<!doctype html><html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>【LINEの現場報告、日報に写し直してる？】貼るだけで、A4の工事日報を62枚まで一度に作る無料の道具</title><meta name="description" content="現場から届いた文を貼ると、日にちと現場ごとに分けて、A4の工事日報を1枚ずつ作ります。天気・作業の内容・作業員・材料を見分け、人工と材料の合計も出します。無料・登録不要、エクセルつき。">
+<link rel="canonical" href="https://chiero.jp/free/site-daily/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="株式会社CHIERO">
+<meta property="og:title" content="現場の文を貼ると、工事日報が出来る">
+<meta property="og:description" content="日にちと現場ごとに、A4で1枚ずつ。人工と材料の合計つき。">
+<meta property="og:url" content="https://chiero.jp/free/site-daily/">
+<meta property="og:image" content="https://chiero.jp/free/site-daily/og.jpg">
+<meta property="og:image:secure_url" content="https://chiero.jp/free/site-daily/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="工事日報をまとめて作る道具。できあがりの見本">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@chiero_piero">
+<meta name="twitter:title" content="現場の文を貼ると、工事日報が出来る">
+<meta name="twitter:description" content="日にちと現場ごとに、A4で1枚ずつ。人工と材料の合計つき。">
+<meta name="twitter:image" content="https://chiero.jp/free/site-daily/og.jpg">
+<meta name="twitter:image:alt" content="工事日報をまとめて作る道具。できあがりの見本">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://chiero.jp/free/site-daily/#app","name":"工事日報をまとめて作る道具","url":"https://chiero.jp/free/site-daily/","description":"現場から届いた文を貼ると、日にちと現場ごとに分けて、A4の工事日報を1枚ずつ作ります。天気・作業の内容・作業員・材料を見分け、人工と材料の合計も出します。無料・登録不要、エクセルつき。","applicationCategory":"BusinessApplication","operatingSystem":"Web","browserRequirements":"JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"dateModified":"2027-01-01","publisher":{"@type":"Organization","name":"株式会社CHIERO","url":"https://chiero.jp/"},"screenshot":"https://chiero.jp/free/site-daily/sample.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CHIERO","item":"https://chiero.jp/"},{"@type":"ListItem","position":2,"name":"無料ツール一覧","item":"https://chiero.jp/free/"},{"@type":"ListItem","position":3,"name":"工事日報をまとめて作る道具","item":"https://chiero.jp/free/site-daily/"}]},{"@type":"FAQPage","@id":"https://chiero.jp/free/site-daily/#faq","mainEntity":[{"@type":"Question","name":"工事日報には、何を書けばよいですか？","acceptedAnswer":{"@type":"Answer","text":"日付、現場の名前、天気、作業の内容、作業した人、使った材料と機械が基本です。この道具の日報には、明日の予定、備考、確認の欄も入っています。"}},{"@type":"Question","name":"LINEのトークを、そのまま貼れますか？","acceptedAnswer":{"@type":"Answer","text":"貼れます。時刻と送った人の名前は外して読みます。「お疲れ様です」のような行も読み飛ばし、飛ばした行を下に出します。"}},{"@type":"Question","name":"作業員の名前を入れないと、どうなりますか？","acceptedAnswer":{"@type":"Answer","text":"「人：佐藤、鈴木」のように書いた行は読めます。名前だけの行は、作業の内容と見分けられないので聞きます。"}},{"@type":"Question","name":"月の合計は、エクセルでも計算できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。「人工」「材料」に行を足すと、「集計」の数が変わる式を入れてあります。"}},{"@type":"Question","name":"貼った文は送られますか？","acceptedAnswer":{"@type":"Answer","text":"送りません。この端末の中だけで読みます。ページを閉じると消えるので、先に保存してください。"}}]}]}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#172a42;font:16px/1.75 "Hiragino Sans","Yu Gothic Medium","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ccd5e0;font-size:14px}
+header a{color:#153967;display:inline-flex;align-items:center;min-height:44px}.brand{font-weight:800;letter-spacing:.14em;text-decoration:none;font-size:18px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.4;margin:26px 0 8px}h1 span,h2 span{display:inline-block}
+h2{font-size:21px;line-height:1.5;margin:0 0 10px}h3{font-size:17px;margin:20px 0 4px}
+p{margin:5px 0 12px}a{color:#174f9c;text-underline-offset:4px}
+.card{background:#fff;border:1px solid #d6dfe9;border-radius:18px;padding:clamp(16px,3vw,28px);margin-top:20px;min-width:0}
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;min-width:0}.f{font-weight:700;margin-bottom:14px}.f small{font-weight:400}
+input,select,button{font:inherit;color:inherit}
+input[type=text],input[type=date],select{display:block;width:100%;min-width:0;min-height:46px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;padding:9px 12px;margin-top:4px;font-weight:400;-webkit-appearance:none;appearance:none}
+select{-webkit-appearance:auto;appearance:auto}@media(max-width:430px){input[type=date],select{padding-inline:7px;font-size:15px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{min-height:46px;border:1px solid #9fb2ca;background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+button:hover{background:#edf4ff}
+:focus-visible{outline:3px solid #276bcb;outline-offset:2px}
+.main{background:#1751ad;color:#fff;border-color:#1751ad}.main:hover{background:#113f89}button:disabled,button:disabled:hover{background:#e3e7ed;color:#59677a;border-color:#c5cdd8;cursor:not-allowed}
+.check{display:flex;gap:9px;align-items:center;min-height:44px}.check input{width:20px;height:20px;accent-color:#1751ad;flex:none}
+small,.hint,footer{color:#475c74;font-size:14px}
+textarea,input[type=text],input[type=date],select{display:block;font:inherit;width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1px solid #8b9db5;border-radius:9px;background:#fbfcfe;margin-top:4px;font-weight:400}
+summary,nav a,.go{display:inline-flex;align-items:center;min-height:44px;padding:5px;cursor:pointer}
+#calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bt button{padding:8px 12px;margin:0}
+#big{font-size:clamp(20px,5.4vw,27px);font-weight:800;line-height:1.3;margin:0;color:#475c74}#big b{font-size:1.9em;color:#1751ad}#sub{margin:4px 0;overflow-wrap:anywhere}.ng{color:#a32219}
+#err{color:#a32219;font-weight:700;margin:4px 0}#err:empty,#msg:empty,#pg:empty,#ncut:empty,#note:empty,#fixm:empty{display:none}.check input{width:20px;height:20px}
+#fix{background:#fdeceb;scroll-margin-top:10px}#fix h2{margin:0;color:#a32219}#fixq{font-weight:700;margin:6px 0;overflow-wrap:anywhere}#fixw{margin:0 0 8px;overflow-wrap:anywhere}#fixm{color:#a32219;font-weight:700}#fixb button{overflow-wrap:anywhere;max-width:100%}
+#reps{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #b9c6d4}#reps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;border-bottom:1px solid #b9c6d4;padding:10px 6px}#reps b{overflow-wrap:anywhere}#reps span{white-space:nowrap;font-weight:700;color:#1751ad}#reps dl{grid-column:1/-1;display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:1px 6px;margin:2px 0 0;font-size:15px;line-height:1.55}#reps dt{color:#475c74}#reps dd{margin:0;overflow-wrap:anywhere}
+#note{font-size:14px;color:#475c74;padding-left:1.2em;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:15px}td,th{border:1px solid #b9c6d4;padding:7px 6px;text-align:left;overflow-wrap:anywhere}th{background:#e8eff9}
+.wrap{overflow:auto;max-height:460px;margin:8px 0}#mx table{width:auto;min-width:100%}#mx td,#mx thead th{text-align:center;min-width:4.2em}#mx thead th:not(:first-child):not(:nth-last-child(-n+2)){min-width:7.5em}#mx tbody th{white-space:nowrap}
+#paper{position:absolute;left:-5000px;top:0;visibility:hidden}
+.sheet{display:flex;flex-direction:column;width:186mm;height:271mm;color:#172a42;background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact;font:11pt/1.5 "Hiragino Sans","Yu Gothic",sans-serif;break-after:page}.sheet:last-child{break-after:auto}.sheet.lg{height:auto}
+.sheet h1{font-size:20pt;letter-spacing:.3em;text-align:center;margin:0 0 3mm;line-height:1.3}.sheet h1 i{font-size:11pt;letter-spacing:0;font-style:normal;color:#a32219;margin-right:4mm}.sheet h2{font-size:11pt;margin:3.2mm 0 1mm;line-height:1.3}.sheet h2 span{font-weight:400;margin-left:3mm}
+.sheet table{table-layout:fixed;font-size:11pt}.sheet td,.sheet th{border:.3mm solid #5b6c82;padding:1.2mm 2mm;height:8mm;line-height:1.3}.sheet th{text-align:center;font-size:10pt}
+.t1 th{width:18mm}.t1 tr>:last-child{width:48mm}.t2 th:nth-child(3n+2){width:15mm}.t2 th:nth-child(3n){width:20mm}.t2 td:nth-child(3n+2),.t2 td:nth-child(3n),.t3 td:nth-child(2n){text-align:center}.t3 th:nth-child(2n){width:26mm}
+.sheet .w,.sheet .s{border:.3mm solid #5b6c82;padding:2mm 3mm;overflow-wrap:anywhere}.sheet .w{flex:1 0 auto;min-height:38mm}.sheet .s{min-height:11mm}.sheet div p{margin:0;font-size:inherit}
+.sheet .ok{margin:4mm 0 0 auto;width:96mm}.ok th{width:16mm}.ok td{height:14mm!important}
+.sheet.sm{font-size:10pt}.sheet.sm td,.sheet.sm th{height:6.4mm;padding:.5mm 1.5mm;font-size:10pt}.sheet.sm .w{min-height:28mm}.sheet.sm .s{min-height:7mm;padding:1mm 2mm}.sheet.sm h2{margin-top:2mm}
+.sheet.xs{font-size:9pt;line-height:1.35}.sheet.xs td,.sheet.xs th{height:5mm;padding:.2mm 1mm;font-size:9pt}.sheet.xs .w{min-height:20mm;padding:1mm 2mm}.sheet.xs .s{min-height:5mm;padding:.6mm 2mm}.sheet.xs h2{margin:1.5mm 0 .6mm;font-size:10pt}.sheet.xs h1{font-size:15pt;margin-bottom:1.5mm}.sheet tr{break-inside:avoid}
+@media(min-width:821px){#res{grid-column:2;grid-row:1/3}#edit,#fix{align-self:start}}footer{margin:25px auto}.offer{border-left:6px solid #1751ad}
+@media(max-width:820px){#calc{display:flex;flex-direction:column;align-items:stretch}.tool{display:flex;flex-direction:column;align-items:stretch;gap:0}h1{font-size:clamp(22px,6.3vw,27px);margin:14px 0 6px}}
+[hidden]{display:none!important}
+@page{size:A4 portrait;margin:12mm}
+@media print{body>*:not(#paper){display:none!important}body{background:#fff}#paper{position:static;visibility:visible}}
+</style></head><body>
+<header><a class="brand" href="/">CHIERO</a><a href="/free/">無料ツール一覧</a></header>
+<main><h1><span>現場の文を貼ると、</span><span>工事日報が出来る</span></h1>
+<p>日にちと現場ごとに、A4で1枚ずつ作ります。無料・登録不要。文は送信しません。</p>
+<section class="card" id="calc"><div>
+<label class="f">会社の名前（日報に入ります・任意）<input type="text" id="co" maxlength="40" autocomplete="organization"></label></div>
+<div><div aria-live="polite"><p id="big"></p><p id="sub"></p></div><a class="go" href="#edit">届いた文を貼る ↓</a></div></section>
+<div class="tool">
+<section class="card" id="edit"><h2>届いた文を貼る</h2>
+<label class="f">何日分でも、まとめて貼れます<textarea id="list" rows="15" spellcheck="false"></textarea></label>
+<p><small>「2/3」のような日にちの行で、1日ずつに分けます。</small></p>
+<label class="f">作業員の名前（1行に1人）<textarea id="names" rows="6" spellcheck="false"></textarea></label><p id="ncut" role="status"></p>
+<p id="err" role="alert"></p><div class="bt"><button type="button" id="blank">見本を消して始める</button></div></section>
+<section class="card" id="fix" hidden><h2 id="fixh"></h2><p id="fixq"></p><p id="fixw"></p><div id="fixp"></div><p id="fixm" role="alert"></p><div class="bt" id="fixb"></div><label class="check"><input type="checkbox" id="go">決めていない行を入れずに、印刷や保存をする</label></section>
+<section class="card result" id="res"><h2>出来た日報</h2>
+<div id="out">
+<div class="bt"><button class="main" id="print">日報をA4で印刷・PDF</button><button id="xlsx">エクセルで保存</button></div><p id="msg" role="status"></p><p id="pg"></p>
+<ul id="reps"></ul><ul id="note"></ul>
+<h3>人工の合計</h3><div class="wrap" id="mx" tabindex="0" role="group" aria-label="人工の合計の表"></div>
+<h3>使った材料の合計</h3><div class="wrap" id="mt" tabindex="0" role="group" aria-label="材料の合計の表"></div>
+</div><!-- calcta:start -->
+<div id="calcta" style="margin-top:18px;padding:16px;border:2px solid #1751ad;background:#fff;border-radius:10px">
+<p style="margin:0 0 6px;font-weight:700;font-size:1.12em">現場の報告から日報までを、会社の様式で自動にします<br><small style="font-weight:400">CHIEROの有料の制作</small></p>
+<p style="margin:0 0 12px">スマホで送った文が、そのまま会社の日報と集計に入る所まで作ります。</p>
+<a style="display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border-radius:8px;background:#1751ad;color:#fff;font-weight:700;text-decoration:none" href="/go/t073c/" target="_blank" rel="noopener">作れるか聞いてみる</a>
+<p style="margin:8px 0 0;font-size:14px">3つ選ぶと、相談の文ができます。</p>
+</div>
+<!-- calcta:end -->
+</section></div>
+<aside class="card offer" aria-labelledby="t3"><small>CHIEROの有料の制作</small>
+<h2 id="t3">日報と集計を、会社の様式の道具にして任せる</h2>
+<p>現場の報告から、日報、人工と材料の集計までを、会社の様式に合わせた道具にします。作る範囲と料金は、ページで確かめられます。</p>
+<a class="go" href="/go/t073s/" target="_blank" rel="noopener">業務の道具の作り方と料金を見る →</a></aside>
+<nav><a href="#fast">読める書き方</a>　<a href="#how">使い方</a>　<a href="#rules">間違えやすい所</a>　<a href="#faq">よくある質問</a></nav>
+<section class="card" id="fast"><h2>読める書き方</h2>
+<table><thead><tr><th scope="col">届いた文</th><th scope="col">読み方</th></tr></thead><tbody>
+<tr><td>2/3（水）晴れ</td><td>ここから、2月3日の日報。天気は晴れ</td></tr>
+<tr><td>みなとビル</td><td>日にちの次の行は、現場の名前</td></tr>
+<tr><td>佐藤、鈴木 残2h、中村 0.5</td><td>佐藤 1人工、鈴木 1人工と残業2時間、中村 0.5人工</td></tr>
+<tr><td>材料：電線100m、ボックス20個</td><td>品名と数量に分けて、月の合計にも足す</td></tr>
+<tr><td>【作業内容】の下に何行も</td><td>次の見出しまで、作業の内容</td></tr>
+<tr><td>配管 30m</td><td>作業の量か、材料かを聞く</td></tr></tbody></table></section>
+<section class="card" id="how"><h2>使い方</h2><ol><li>作業員の名前を、1行に1人ずつ入れます。</li><li>現場から届いた文を、まとめて貼ります。何日分、いくつの現場でも一度に読みます。</li><li>「決めてほしい所」が出たら、ボタンで選びます。</li><li>「日報をA4で印刷・PDF」を押すと、1日の1現場ごとに1枚の日報が出ます。</li></ol></section>
+<section class="card" id="rules"><h2>間違えやすい所</h2>
+<h3>月末にまとめて書くと、人の数がずれます</h3><p>半日の人や、応援の人は、後から思い出すほど抜けます。その日の文に「中村 0.5」「他2名」と書いてもらうだけで、人工の合計まで合わせられます。</p>
+<h3>「配管 30m」は、材料とは限りません</h3><p>30m分の作業をした、という意味にも、30mの管を使った、という意味にも読めます。この道具は勝手に決めずに聞きます。初めから「材料：」を付けると、聞かれません。</p>
+<h3>同じ日に2つの現場へ行った時</h3><p>2つ目の現場の前に「現場：山手マンション」のように書くと、日報を2枚に分けます。1人が合わせて1人工を超えた日は、知らせます。</p>
+<h3>元請けの決まった様式が在る時</h3><p>様式が決まっている現場では、エクセルの「日報の一覧」から、様式へ写してください。日報を残す期間は、契約や書類の種類で違うので、元請けや専門家に確かめてください。</p></section>
+<section class="card" id="faq"><h2>よくある質問</h2>
+<h3>工事日報には、何を書けばよいですか？</h3><p>日付、現場の名前、天気、作業の内容、作業した人、使った材料と機械が基本です。この道具の日報には、明日の予定、備考、確認の欄も入っています。</p>
+<h3>LINEのトークを、そのまま貼れますか？</h3><p>貼れます。時刻と送った人の名前は外して読みます。「お疲れ様です」のような行も読み飛ばし、飛ばした行を下に出します。</p>
+<h3>作業員の名前を入れないと、どうなりますか？</h3><p>「人：佐藤、鈴木」のように書いた行は読めます。名前だけの行は、作業の内容と見分けられないので聞きます。</p>
+<h3>月の合計は、エクセルでも計算できますか？</h3><p>できます。「人工」「材料」に行を足すと、「集計」の数が変わる式を入れてあります。</p>
+<h3>貼った文は送られますか？</h3><p>送りません。この端末の中だけで読みます。ページを閉じると消えるので、先に保存してください。</p></section>
+<p>作成・更新：株式会社CHIERO　<time datetime="2027-01-01">2027年1月1日</time></p></main>
+<footer>入力した内容は送信しません。道具を使い始めた事、保存・印刷・コピーのボタンを押した事を、1回の表示につき1度ずつ数えます。ページの閲覧は、CloudflareとGoogle アナリティクスの統計（参照元・国・端末の種類など）で見ています。<br><a href="/privacy/">プライバシーポリシー</a>　<a href="/contact/">不具合のお問い合わせ</a>　© CHIERO Inc.</footer>
+<div id="paper"></div>
+<script>
+;(()=>{
+  const tool='site-daily';
+  if(location.origin!=='https://chiero.jp'||window.top!==window||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1'||document.prerendering)return;
+  const excluded=()=>/(?:^|[?&#])(qa|test|internal|staff|preview)(?:[=&]|$)/i.test(location.search+location.hash)||
+    [...new URLSearchParams(location.search).keys()].some(k=>/^(qa|internal|test|staff|preview)$/i.test(k))||
+    /^(?:1|true)$/i.test(document.documentElement.getAttribute('data-internal')||'');
+  try{
+    if(excluded()){sessionStorage.setItem('chiero-tools-no-count','1');return}
+    if(sessionStorage.getItem('chiero-tools-no-count')==='1'||localStorage.getItem('chiero-internal')==='1')return
+  }catch{return}
+  const done={};
+  const count=a=>{if(excluded()||document.visibilityState!=='visible'||done[a]||(a==='export'&&!done.start))return;done[a]=true;
+    fetch('https://chiero-free-actions.nkt1214.workers.dev/'+tool+'/'+a,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',mode:'cors',keepalive:true}).catch(()=>{})};
+  addEventListener('tool-start',()=>count('start'));
+  addEventListener('tool-export',()=>count('export'));
+})();
+</script>
+<script>
+'use strict';
+const X=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function zip(files){
+  const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),E=new TextEncoder(),out=[],dir=[];let at=0;
+  const le=(...v)=>{const b=[];for(const [n,z] of v)for(let i=0;i<z;i++)b.push(n>>>(8*i)&255);return new Uint8Array(b)};
+  for(const [name,str] of files){
+    const n=E.encode(name),d=E.encode(str);let c=~0;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=~c>>>0;
+    const h=[[20,2],[0x800,2],[0,2],[0,2],[0x5a21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
+    out.push(le([0x04034b50,4],...h),n,d);
+    dir.push(le([0x02014b50,4],[20,2],...h,[0,2],[0,2],[0,2],[0,4],[at,4]),n);at+=30+n.length+d.length;
+  }
+  const z=dir.reduce((a,b)=>a+b.length,0);
+  return new Blob([...out,...dir,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[z,4],[at,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+
+
+const fail=m=>{throw Error(m)},nk=s=>String(s??'').normalize('NFKC').replace(/[\u200b\ufeff]/g,''),CI=s=>String(s).replace(/[\u2460-\u2473]/g,c=>String.fromCharCode(c.charCodeAt(0)+0xC3A0)),CO=s=>s.replace(/[\uE800-\uE813]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xC3A0)),DAY=864e5,WD='日月火水木金土',at=(y,m,d)=>Date.UTC(y,m-1,d),D=t=>{const x=new Date(t);return {y:x.getUTCFullYear(),m:x.getUTCMonth()+1,d:x.getUTCDate(),w:x.getUTCDay()}},valid=(y,m,d)=>{const x=D(at(y,m,d));return x.m===m&&x.d===d}
+const r2=v=>Math.round(v*100)/100,ymdj=t=>{const z=D(t);return z.y+'年'+z.m+'月'+z.d+'日（'+WD[z.w]+'）'},md=t=>{const z=D(t);return z.m+'/'+z.d+'（'+WD[z.w]+'）'},ymd=t=>{const z=D(t);return z.y+'/'+z.m+'/'+z.d}
+const DT=/^(?:(\d{4})\s*[\/.\-年]\s*)?(\d{1,2})\s*[\/月]\s*(\d{1,2})(?!\d)\s*日?\s*(?:\(\s*([日月火水木金土])(?:曜日?)?(?:[・,、]?祝)?\s*\)|([日月火水木金土])曜日?)?/
+// 年の無い日にちは、今日より7日先までで、いちばん近い過去の日
+function day(r,now){let y=+r[1]||0;const m=+r[2],d=+r[3],w=r[4]||r[5];if(!y){y=D(now).y+1;while(y>D(now).y-9&&(!valid(y,m,d)||at(y,m,d)>now+7*DAY))y--}if(!valid(y,m,d))return {e:'「'+r[0].trim()+'」という日は在りません'};const t=at(y,m,d);return w&&WD[D(t).w]!==w?{e:y+'年'+m+'月'+d+'日は、'+WD[D(t).w]+'曜日です'}:{t}}
+const WE='(?:快晴|晴れ?|曇り?|くもり|小雨|大雨|雨|雪|雷雨|強風|風)',WEA=new RegExp('^'+WE+'(?:\\s*(?:時々|のち|後|一時|→|\\/|から)\\s*'+WE+')*(?:\\s*\\d{1,2}(?:\\s*[\\/~]\\s*\\d{1,2})?\\s*(?:度|℃|°C))?$')
+const TIME='\\d{1,2}(?::[0-5]\\d|時(?:半|[0-5]?\\d分)?)',TR=new RegExp('^'+TIME+'\\s*(?:~|-|から)\\s*'+TIME+'(?:まで)?$')
+const LAB=[['site','現場名?|工事名?|工事件名|物件名?|場所|作業場所|案件名?'],['weather','天気|天候|気象'],['time','時間|作業時間|時刻'],['people','人員?|人工|人数|作業員名?|作業者名?|作業人員|出面|メンバー|職人|出勤者?|氏名|名前'],['ot','残業(?:時間)?|早出'],['sub','応援|外注|協力(?:会社|業者)?|下請'],['mat','(?:使用|搬入|今日の|本日の)?(?:材料|資材|部材)(?:名|搬入)?'],['mach','(?:使用)?(?:機械|重機|車両|機材|工具)(?:・(?:機械|車両|工具))?'],['work','(?:本日の|今日の)?(?:作業|工事)(?:の?内容|概要)?|内容|施工内容|作業箇所|進捗'],['next','(?:明日|翌日|次回)(?:の)?(?:予定|作業|作業予定)?|予定'],['memo','備考|連絡(?:事項)?|特記(?:事項)?|安全|気づき|KY|伝達(?:事項)?|その他|メモ|問題点?|申し送り'],['who','記入者?|報告者?|作成者?|責任者|職長']].map(([k,r])=>[k,new RegExp('^(?:'+r+')$')])
+const lab=s=>{const q=s.replace(/\s/g,'');for(const [k,re] of LAB)if(re.test(q))return k;return ''}
+const UNIT='(?:mm|cm|km|kg|ml|m2|m3|平米|立米|本|枚|個|箱|袋|缶|巻き?|束|台分|台|セット|式|組|脚|丁|坪|ケース|パック|シート|ロール|車|杯|把|つ|コ|ヶ|ヵ所|か所|箇所|m|t|g|l|リットル|トン|メートル|キロ)'
+const M1=new RegExp('^(.*?[^\\d.\\s×x*])\\s*[×x*]?\\s*(\\d+(?:\\.\\d+)?)\\s*('+UNIT+')$','i')
+const M0=new RegExp('^(.+?)(?:\\s+|\\s*[×x*]\\s*)(\\d+(?:\\.\\d+)?)\\s*('+UNIT+')$','i'),MQ=new RegExp('[A-Za-z]\\d{3,}\\s*'+UNIT+'$','i')
+const MG=/\d\s*m\s+(?=[^\s\d×x~\-・].*\d)/i
+const HON=/(?:さん|くん|君|氏)$/,cn=s=>nk(s).replace(/\s+/g,' ').trim().replace(HON,'').trim(),key=s=>cn(s).replace(/\s/g,'')
+const AMT=/^(?:(\d+(?:\.\d+)?)\s*(?:人工|人区|工|日)?|(半日?|午前(?:中|のみ|だけ)?|午後(?:のみ|から|だけ)?)|(1日|終日|一日))$/,OT=/^(?:残業?|早出)\s*(?:(\d+(?:\.\d+)?)\s*(?:h|時間)?|(\d+)\s*分)$/i
+const NHEAD=/^(?:(?:生徒|児童|園児|学生|受講者?|受講生|参加者|会員|従業員|担当者?|社員|スタッフ|当番|メンバー|作業員|作業者|職人)?(?:の?お?名前|名|氏名)|生徒|児童|学生|参加者|会員|担当者?|社員|従業員|スタッフ|メンバー|当番|学年|クラス|番号|no\.?|#|名簿|(?:スタッフ|社員|従業員|会員)(?:一覧|名簿|番号)|ふりがな|フリガナ|名前\(ふりがな\))$/i
+// 名簿の貼り方：見出しと番号を外して知らせる（ほかの道具と同じ読み方）。1行に何人も入っていて分けられない時は止める
+function roster(s){
+ const out=[],cut=new Set();for(const l of String(s).split(/\r\n?|\n/)){
+  let c=l.split('\t').map(x=>x.trim().replace(/^"(.*)"$/,'$1').trim());while(c.length&&!c[c.length-1])c.pop();while(c.length&&!c[0])c.shift();if(!c.length)continue
+  if(c.length===2&&/^\d+$/.test(nk(c[0])))c.shift()
+  if(c.every(x=>NHEAD.test(nk(x).replace(/^[【\[■●]\s*|\s*[】\]:]$/g,'')))){cut.add('見出しの「'+c.join('・')+'」');continue}
+  if(c.length===1&&/^\d+$/.test(nk(c[0]))){cut.add('番号だけの行');continue}
+  if(c.length>1)fail('作業員の名前は、名前の列だけを貼ってください（「'+c.join('　').slice(0,20)+'」に'+c.length+'列在ります）。')
+  for(const p of c[0].split(/[、,，]/)){const q=p.replace(/^\s*[・●■◆*＊]+\s*/,'').replace(/^No\.?\s*(?=\d)/i,'').replace(/^(?:[0-9０-９]+\s*[.．)）:：]|[0-9０-９]+[ 　]+|[①-⑳㉑-㉟㊱-㊿])\s*/,'').trim();if(!q)continue;if(!/[A-Za-zＡ-Ｚａ-ｚ=＝]/.test(q)&&q.split(/[ 　]+/).length>2)fail('「'+q.slice(0,20)+'」は、1行に何人も入っているようです。1行に1人ずつ分けてください。');out.push(q)}}
+ return {out,cut:[...cut]}}
+function nameList(s){const q=roster(s||''),out=[];for(const p of q.out){const c=cn(p);if(!c)continue;if(c.length>20||/^\d+$/.test(c))fail('作業員の名前の「'+c.slice(0,14)+'」を読めません。1行に1人ずつ入れてください。');if(!out.some(x=>key(x)===key(c)))out.push(c)}if(out.length>200)fail('作業員は200人までです。');out.cut=q.cut;return out}
+// 人の並び：「佐藤、鈴木0.5、田中 残2h」。読めない語が在れば、その語を返す
+function people(s,N,free){
+ const K=new Map(N.map(n=>[key(n),n])),P=[],un=[];let sum=null,sumA=null;let q=s;for(const n of [...N].sort((a,b)=>b.length-a.length))if(/[\s・()\/&+]/.test(n))for(const z of new Set([n,key(n)]))q=q.split(z).join(String.fromCharCode(0xE000+N.indexOf(n)))
+ const spc=!/[、,・\/&+]/.test(q.trim());q=q.replace(/[\uE800-\uE813]/g,' ').replace(/(^|\s)\d{1,2}\s*[.)]\s*(?=[^\s\d])/g,'$1')
+ q=q.replace(/([^\s、,・()\d]+)\s+(\d+)\s*(名|人)(?![工区])/g,(m,w,c,u)=>K.has(key(w))||/^(?:合?計|総勢|全員|以上)$/.test(w)?m:w+c+u)
+ q=q.replace(/([（(])\s*([^)）]*)\s*[)）]/g,' $2 ').replace(/(残業?|早出)\s*[:]?\s+(?=\d)/g,'$1')
+ for(const w0 of q.split(/[、,・\/&+\s]+/)){let w=w0.replace(/[\uE000-\uE0FF]/g,c=>N[c.charCodeAt(0)-0xE000]).replace(/[。.]+$/,'').trim();if(!w)continue
+  let r;if(r=w.match(/^(?:合?計|総勢)?(\d+)\s*(?:名|人)$/)){if(P.length&&/計|総/.test(w)||P.length)sum=+r[1];else if(!P.length&&/^\d/.test(w))P.push({n:'（名前なし）',a:1,h:0,c:+r[1]});else un.push(w);continue}
+  if(r=w.match(/^(?:合?計|総勢)(\d+(?:\.\d+)?)\s*(?:人工|人区)$/)){sumA=+r[1];continue}
+  if((r=w.match(/^(他|ほか|応援|手元|外注|協力(?:会社|業者)?|ガードマン|警備員?|誘導員|職人|作業員|大工|左官|電気屋(?:さん)?|設備屋(?:さん)?)(\d+)\s*(?:名|人)?$/))||free&&(r=w.match(/^([^\d\s]{1,14}?)(\d+)\s*(?:名|人)$/))&&!K.has(key(r[1]))){P.push({n:r[1]==='ほか'?'他':r[1],a:1,h:0,c:+r[2],cnt:true});continue}
+  const last=P[P.length-1];if(r=w.match(OT)){if(!last){un.push(w);continue}if(last.h){un.push(w);continue}last.h=r2(r[2]?+r[2]/60:+r[1]);continue}
+  if(r=w.match(AMT)){if(!last||last.set){un.push(w);continue}last.a=r[2]?.5:r[3]?1:+r[1];last.set=true;last.hf=!!r[2];continue}
+  const add=(nm,rest)=>{const p={n:nm,a:1,h:0,c:1};if(rest){let x;if(x=rest.match(OT))p.h=r2(x[2]?+x[2]/60:+x[1]);else if(x=rest.match(AMT)){p.a=x[2]?.5:x[3]?1:+x[1];p.set=true;if(x[2])p.hf=true}else return false}P.push(p);return true}
+  const k=key(w);if(K.has(k)){add(K.get(k));continue}
+  let hit=null;for(const n of [...K.keys()].sort((a,b)=>b.length-a.length))if(k.startsWith(n)){hit=n;break}
+  if(hit&&add(K.get(hit),k.slice(hit.length).replace(/^(?:さん|くん|君)/,'').replace(/^[×x*]/,'')))continue
+  // 「人：」と書いた行なら、名前らしい短い語はそのまま名前にする
+  if(free&&(r=k.match(/^([\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}ーA-Za-z]{1,8}?)((?:残業?|早出)?[\d.]+(?:人工|人区|h|時間|分)?|半日?)?$/u))&&!/休|予定|なし|作業|工事|から|まで|午前|午後|です|ます/.test(r[1])&&add(r[1],r[2]||''))continue
+  un.push(w)}
+ // 「2名（佐藤、鈴木）」の人数は、足さずに確かめに使う。「佐藤 鈴木 2人工」は2人分
+ if(P.length>1&&P[0].n==='（名前なし）'){sum=P[0].c;P.shift()}
+ {const l=P[P.length-1],n=P.reduce((a,x)=>a+x.c,0);if(l&&l.a>=2&&l.c===1&&n>1&&l.a===n&&P.slice(0,-1).every(x=>!x.set)){l.a=1;l.set=false}}
+ const half=spc&&P.length>1&&P[P.length-1].hf&&P.slice(0,-1).every(x=>!x.set&&!x.h);
+ const seen=new Set();for(const p of P){if(p.c===1&&!p.cnt){if(seen.has(p.n))return {P,un,dup:p.n,sum,sumA};seen.add(p.n)}}
+ return {P,un,sum,sumA,half}}
+// 材料：「電線100m、ボックス 20個」。数の無い物は、数なしで残す
+function mats(s){const q=nk(s).replace(/(\d),(\d{3})(?!\d)/g,'$1$2').replace(/㎡/g,'m2').replace(new RegExp('(\\d\\s*'+UNIT+')\\s+(?=[^\\s\\d×x~\\-])','gi'),x=>/\d\s*[mck]?m\s+$/i.test(x)?x:x.trimEnd()+'、');return q.split(/[、,;。]+/).map(x=>x.trim()).filter(Boolean).map(x=>{const r=x.match(M0)||x.match(M1);return r?{n:r[1].replace(/[\s:]+$/,'').replace(/\s+/g,' ').trim(),q:+r[2],u:r[3].replace(/^メートル$/,'m').replace(/^キロ$/,'kg').replace(/^トン$/,'t').replace(/^平米$/,'m2').replace(/^立米$/,'m3').replace(/^巻き$/,'巻').replace(/^[MLKG]+$/,z=>z.toLowerCase())}:{n:x.replace(/\s+/g,' '),q:null,u:''}})}
+// 名前に見える短い語（作業でよく使う字が無い）
+const isName=s=>/^[\p{sc=Han}々ヶ]{1,4}$|^[\p{sc=Hiragana}ー]{2,5}$|^[\p{sc=Katakana}ー]{2,5}$/u.test(s)&&!/[工塗配組付片掃養解掘打検査搬撤去業装線管床壁材設置調整墨電気窓枠扉柱梁屋根外内天井基礎鉄筋型足場仕上下地貼張溶接断熱防水雨雪晴風現調立会引渡納品準備移動修理交換補]|けれ|です|ます|した$|する$|^(?:パテ|クロス|ボード|サッシ|モルタル|コンクリ|タイル|ペンキ|シール|ケレン|ハツリ|はつり|そうじ)/.test(s)
+const WORKW=/(?:作業|塗装|配管|配線|組み?立て?|打設|掃除|清掃|片付け?|片づけ|取り?付け?|解体|掘削|搬入|搬出|養生|張り|貼り|塗り|設置|撤去|調整|点検|補修|溶接|下地|仕上げ?|墨出し)$/
+const isMat=s=>{const a=mats(s);return a.length>0&&a.every(x=>x.q!==null&&x.n)}
+// 日報の文を、日にちと現場ごとの1枚に分ける
+function read(raw,o){const a=read1(raw,o,[]);return a.sure.size?read1(raw,o,[...a.sure]):a}
+const HDR=/^(?:(?:午前|午後)\s*)?\d{1,2}:[0-5]\d\s+([^\s\d~\-:][^\s:]{0,11})(?:\s+(.*))?$/,DSEP=/^(\d{4})[.\/年]\s*(\d{1,2})[.\/月]\s*(\d{1,2})日?\s*\(?([日月火水木金土])?(?:曜日?)?\)?$/,DLAB=/^(?:日付|作業日|日時?|年月日)\s*[:：]\s*/
+const PREV=/^(?:同上|〃|々|同じ(?:現場|く|所|場所|メンバー|人|です)?|同現場|(?:前日|昨日)と同じ|(?:昨日|前日)の続き|引き?続き|続き|メンバーは?同じ)$/,GREET=/^(?:お疲れ|おつかれ|お先に|ご苦労|よろしく|宜しく|ありがとう|有難う|了解|承知|わかりました|分かりました|おはよう|こんにちは|こんばんは|すみません|以上|(?:本日|今日|昨日)?の?(?:作業|工事)?(?:日報|報告)(?:です|します|$)|はい$|OK$)/i
+const SITEW=/(?:邸|宅|ビル|マンション|アパート|ハイツ|コーポ|工場|倉庫|学校|園|病院|医院|クリニック|店|寺|神社|駅|公園|ホテル|会館|センター|新築|改修|工事|現場|棟|号室)$/,NOISE=/^\[LINE\]|^保存日時|^\[?(?:写真|スタンプ|動画|アルバム|ノート|画像|ファイル|位置情報|連絡先)\]?$|送信を取り消しました|が(?:参加|退出)しました|を追加しました$|^(?:不在着信|☎|通話)/
+const norm1=l=>{let s=nk(CI(l)).replace(/[‐‑‒–—―−〜～∼]/g,m=>/[〜～∼]/.test(m)?'~':'-').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,m=>/[〃※]/.test(m)?m:'').replace(/\u3000/g,' ').trim();return s.replace(/^(?:令和|R)\s*(\d{1,2})\s*[.\/年]\s*(\d{1,2})\s*[.\/月]\s*(\d{1,2})(?!\d)/,(m,y,a,b)=>(2018+ +y)+'/'+a+'/'+b).replace(/^(\d{4})\.(\d{1,2})\.(\d{1,2})(?!\d)/,'$1/$2/$3')}
+const strip=s=>s.replace(/^[・●○◆◇■□▪*\->]+\s*/,'').replace(/^【\s*([^】]*)】\s*/,(m,x)=>lab(x)||/^(?:日付|作業日|日時?|年月日)$/.test(x)?x+'：':x+' ').trim()
+const csite=s=>s.replace(/[。.!！\s]+$/,'').replace(/^(?:本日|今日)?の?(?:現場|工事|作業場所)は\s*/,'').replace(/\s*(?:にて|での作業|でした|です|で)$/,'').trim()
+// LINE の投稿の頭。タブなら2列目が送った人。空白だけの時は、名前が2語かを次の語で見る
+const YD=/^(昨日|前日|今日|本日)(?:の?分)?(?:の?(?:作業|工事)?(?:日報|報告|作業))?(?:です)?[。]?$/
+function post(l,K){const s=norm1(l);if(TR.test(s))return null;const c=String(l).split('\t').map(x=>x.trim());if(c.length>2&&/^(?:(?:午前|午後)\s*)?\d{1,2}:[0-5]\d$/.test(nk(c[0]))&&c[1])return {w:cn(c[1]),s:norm1(c.slice(2).join(' ')).replace(/^"/,'').trim()}
+ const r=s.match(HDR);if(!r)return null;let w=cn(r[1]),q=(r[2]||'').replace(/^"/,'').trim();const z=q.match(/^(\S{1,8})\s+(.+)$/);if(z&&!K.includes(key(w))&&K.includes(key(w+z[1])))return {w:w+' '+z[1],s:z[2].replace(/^"/,'')}
+ if(z&&isName(z[1])&&!WORKW.test(z[1])&&!SITEW.test(z[1])&&!K.includes(key(z[1]))){const n=z[2].replace(/^"/,'').split(/\s/)[0];if(DT.test(n)||SITEW.test(n)||z[2][0]==='"')return {w:w+' '+z[1],s:z[2].replace(/^"/,'')};return {w,s:q,odd:z[1]}}return {w,s:q}}
+function read1(raw,o,seed){
+ const N=nameList(o.names),K=N.map(key),bad=[],skip=[],notes=[],reps=[],L=String(raw??'').replace(/\r\n?/g,'\n').split('\n'),known=new Set(seed),sure=new Set()
+ let t=null,rep=null,sec='',poster='',gap='',pre='',nod=false,lt=null;const start=(site,no)=>{rep={t,site,weather:'',time:'',work:[],people:[],mat:[],mach:[],next:[],memo:[],ot:[],who:poster,no,sum:null};reps.push(rep);gap='';rep.fresh=true}
+ const has=s=>K.some(k=>key(s).includes(k)),allP=s=>{const r=people(s,N,false);return r.P.length&&!r.un.length?r:null},prev=()=>[...reps].reverse().find(x=>x!==rep&&x.site),isD=s=>{const z=s.replace(DLAB,''),r=z.match(DT);return r&&!/^\s*(?:まで|から|以降|に(?!て)|納|搬入予定|~|-)/.test(z.slice(r[0].length))?r:null}
+ // LINE の書き出し：投稿ごとに区切り、日報でない会話は読み飛ばす
+ const line=L.some(l=>post(l,K)),drop=new Set()
+ if(line){let g=[];const end=()=>{if(!g.length)return;const ok=g.some(([,s])=>{s=strip(s.replace(/^"|"$/g,''));const r=s.match(/^([^:：\d]{1,10})\s*[:：]\s*\S/);return isD(s)||r&&lab(r[1].replace(/\s/g,''))||allP(s)||has(s)&&s.split(/\s+/).length>1||WORKW.test(s)&&!/です|ます/.test(s)||/(?:残業|早出)\s*[\d半]|\d\s*h?\s*残業|\d\s*(?:名|人工|人(?!の))|^(?:使用)?材料/.test(s)||has(s)&&!/了解|承知|ありがと|お願い|[?？]|休/.test(s)});if(!ok)for(const [i] of g)drop.add(i);g=[]};L.forEach((l,i)=>{const s=norm1(l),r=post(l,K);if(r){end();g=[[i,r.s]]}else if(DSEP.test(s))end();else if(g.length)g.push([i,s])});end()}
+ const setSite=(v,no)=>{const w=rep.weather;if(rep.site||rep.people.length||rep.work.length||rep.mat.length){if(key(rep.site)===key(v))return;start(v,no);rep.weather=w}else rep.site=v;known.add(key(v))}
+ L.forEach((l0,i)=>{
+  const no=i+1,ask=(why,x)=>{if(rep)rep.hold=true;bad.push({no,line:l0.trim(),why,pre,s:CO(s),...x})},pass=()=>{skip.push([no,l0.trim()])};let s=norm1(l0);pre='';if(!s||/^#/.test(s)||/^[-=_*~#]+$/.test(s))return
+  let r;if(line&&(r=s.match(DSEP))){const q=day([r[0],r[1],r[2],r[3],r[4]],o.now);if(!q.e){lt=t=q.t;rep=null;sec='';nod=false;poster='';return}}
+  if(r=post(l0,K)){const was=poster,w=r.w,odd=r.odd;s=r.s;pre=l0.trim().split(/\s+/)[0]+'\t'+w+'\t';if(odd&&!drop.has(i)){if(w!==was||!rep){rep=null;t=lt}ask('「'+odd+'」は、送った人の名前の続きですか、現場の名前ですか',{f:'post',a:'「'+w+' '+odd+'」が送った人',l1:pre.replace(w,w+' '+odd)+s.slice(odd.length).trim(),l2:pre+s});return}if(!drop.has(i)){poster=w;if(w!==was||!rep){rep=null;t=lt;nod=false;sec=''}}}
+  if(drop.has(i)){if(s)pass();return}
+  if(/^[^"]*"$/.test(s))s=s.slice(0,-1).trim();s=strip(s);if(!s)return;if(NOISE.test(s)||GREET.test(s)&&s.length<=30&&!/\d/.test(s)&&!WORKW.test(s.replace(/[。.!！]+$/,''))&&(!has(s)||s.length<=18&&/です|ます/.test(s))){pass();return}
+  {const n=N.find(n=>key(s).replace(/[。.]$/,'')===key(n)+'です');if(n){poster=n;if(rep&&!rep.who)rep.who=n;pass();return}}
+  // 日にちの行
+  if(r=isD(s)){
+   const q=day(r,o.now);if(q.e){rep=null;ask(q.e,{f:'text'});t=null;nod=true;return}t=q.t;nod=false;sec='';rep=null;pre=(pre?pre+' ':'')+r[0].trim();let rest=s.replace(DLAB,'').slice(r[0].length).replace(/^[\s、,:：\-]+/,'').replace(/^の?分?の?(?:作業|工事)?(?:日報|報告)(?:です)?[。]?\s*/,'').replace(/^の?分(?:です)?[。]?(?=\s|$)\s*/,'').replace(/^の(?=現場|工事|作業)/,'').trim(),we=''
+   {const w=rest.replace(/(\d)\s*°C/g,'$1度').split(/\s+/),k=w.findIndex(x=>WEA.test(x.replace(/^[(（]|[)）]$/g,'')));if(k>=0){we=w[k].replace(/^[(（]|[)）]$/g,'');w.splice(k,1);if(/^\d{1,2}(?:[\/~]\d{1,2})?度$/.test(w[k]||''))we+=' '+w.splice(k,1)[0];rest=w.join(' ')}}
+   if(we){start('',no);rep.weather=we;pre+=' '+we}if(rep){rep.pre=pre;rep.rem=rest;rep.fresh=false}if(!rest)return;s=rest}
+  if(r=s.match(YD)){if(t===null){if(!nod)ask('いつの日報か分かりません。日にちを選んでください',{f:'date',only:true});nod=true;return}if(/昨|前/.test(r[1])&&lt){ask('「'+s+'」は、'+md(t-DAY)+'の日報ですか',{f:'yday',d:md(t-DAY)});if(!rep)t=null,nod=true;return}pass();return}
+  if(t===null){if(!nod)ask('いつの日報か分かりません。日にちを選んでください',{f:'date'});nod=true;return}
+  if(!rep)start('',no)
+  if(rep.fresh&&rep.no===no){rep.pre=pre;rep.rem=s;rep.fresh=false}
+  // 「材料：」のような見出し
+  let k='',v=s,own=false;r=s.match(/^([^:：\d]{1,10})\s*[:：]\s*(.*)$/);if(r&&!/https?$/.test(r[1])){k=lab(r[1]);v=r[2].trim();own=true;if(!k){rep.memo.push(CO(r[1].trim()+'：'+v));sec=v?'':'memo';return}}else if(r=s.match(/^((?:使用)?材料|資材|機械|重機|作業内容|備考|現場名?|人員|作業員)\s+(\S.*)$/)){k=lab(r[1]);v=r[2].trim();own=true}else if(lab(s)&&s.length<=8&&!has(s)&&!/^応援$/.test(s)){k=lab(s);v=''}
+  if(k){sec=v?'':k;if(!v)return}else if(sec)k=sec
+  if(k&&k!=='memo'&&/^(?:なし|無し|特になし|-)[。]?$/.test(v)){if(k==='people')rep.hold=true;return}
+  // 前と同じ
+  if(PREV.test(v.replace(/[。\s]/g,''))&&k!=='memo'&&k!=='next'){const p=prev();if(!k&&!rep.site&&!rep.wait||k==='site'){if(!p){ask('前の日報が無いので、「'+v+'」が分かりません',{f:'text'});rep.wait=true;return}ask('「'+v+'」は、前と同じ「'+p.site+'」ですか',{f:'prev',site:p.site});rep.wait=true;return}
+   if(p){ask('「'+v+'」は、前の「'+md(p.t)+' '+p.site+'」と同じ、という意味ですか',{f:'prevx',k,people:p.people.map(x=>x.n+(x.c>1?x.c+'名':'')).join('、'),work:p.work.join('、'),mat:p.mat.map(m=>m.n+(m.q===null?'':' '+m.q+m.u)).join('、')});return}}
+  if(k==='site'){setSite(csite(v),no);rep.lab=true;sure.add(key(rep.site));sec='';return}
+  if(k==='sub'){v=/^\d+\s*(?:名|人)?$/.test(v)?'応援'+v:v;k='people'}
+  if(k!=='ot'&&has(v)&&!own){const z=v.replace(/[\s、,]*(?:残業|早出)\s*(?:は|も)?\s*(?:なし|無し|ありません|0\s*(?:h|時間)?)[。]?$/,'');if(z!==v&&allP(z))s=v=z}
+  // 残業：誰の何時間かが決まる時だけ足す
+  if(k==='ot'||!k&&/残業|早出/.test(v)&&!allP(v)||k==='work'&&!own&&/残業|早出/.test(v)){
+   if(/(?:残業|早出)?\s*(?:は|も)?\s*(?:なし|無し|ありません|0\s*(?:h|時間)?)[。]?$/.test(v)&&!/\d*[1-9]/.test(v)){pass();return}
+   const m=v.match(/(\d+(?:\.\d+)?)\s*(?:h|時間(半)?)/i),mi=v.match(/(\d+)\s*分/),h=m?r2(+m[1]+(m[2]?.5:0)):mi?r2(+mi[1]/60):0;if(/^全員/.test(v)&&h){rep.ot.push(['*',h,no,l0.trim()]);return}
+   if(h&&has(v)){const p=people(v.replace(/残業(?:時間)?|早出/g,' ').replace(/(\d+(?:\.\d+)?)\s*(?:h|時間)/gi,'残$1h').replace(/(\d+)\s*分/g,'残$1分'),N,false);if(!p.un.length&&p.P.every(x=>x.h>0)){for(const x of p.P)rep.ot.push([x.n,x.h,no,l0.trim()]);return}ask('誰の残業が何時間か、読めません。「残業：佐藤 2h、鈴木 1h」のように書いてください',{f:'text'});return}
+   ask(h?'残業'+h+'時間は、この日の全員ですか':'残業が何時間か、分かりません',{f:h?'ot':'ot0',h});return}
+  // 人ごとの時刻：7〜9時間なら1人工
+  if((k==='people'||!k)&&has(v)&&!TR.test(v)){const T1=new RegExp('('+TIME+')\\s*(?:~|-|から)\\s*('+TIME+')(?:まで)?','g'),mi=x=>{const q=x.match(/^(\d{1,2})(?::(\d\d)|時(半)?(?:(\d{1,2})分)?)?$/);return q?+q[1]*60+(+q[2]||(q[3]?30:0)||+q[4]||0):0},g=[...v.matchAll(T1)];if(g.length){const x=g.find(z=>{const d=mi(z[2])-mi(z[1]);return d<420||d>540});if(x){const d=(mi(x[2])-mi(x[1]))/60;ask('「'+x[0].trim()+'」は、何人工ですか',{f:'amt',m:x[0].trim(),h:r2(d)});return}if(!rep.time)rep.time=g[0][0].replace(/\s/g,'');v=v.replace(T1,' ').trim();s=v}}
+  if(!k){
+   if(WEA.test(s)){rep.weather=s;return}if(TR.test(s)||/^(?:午前中?|午後|終日|夜間|1日)$/.test(s)){rep.time=s;return}
+   if(!rep.site&&!rep.wait){s=v=csite(s);const z=s.match(/^(.+?)\s+(午前中?|午後|終日|夜間)$/);if(z&&!has(z[1])){s=v=z[1];rep.time=z[2]}
+    const c=s.match(/^(.+?)\s*の?(?:続き|つづき)$/);if(c&&known.has(key(c[1]))){setSite(c[1],no);rep.work.push('続き');return}
+    if(c&&!has(s)){ask('「'+CO(s)+'」は、現場ですか、作業ですか',{f:'split',a:s,b:'',free:true});rep.wait=true;return}
+    const w=s.split(/\s+/);if(has(w[0])&&SITEW.test(w[0])&&(w.length===1||allP(w.slice(1).join(' ')))){setSite(w[0],no);if(pre)sure.add(key(w[0]));if(w.length===1)return;s=v=w.slice(1).join(' ')}}
+   const p=allP(s),more=x=>x.c===1&&!x.cnt&&x.h&&!x.set&&rep.people.some(y=>y.n===x.n);if(p){if(gap&&rep.people.length&&p.P.some(x=>!x.cnt)&&!p.P.every(more)){bad.push({...gap,why:'同じ日に、人の行が2つ在ります。「'+gap.line.slice(0,16)+'」は、別の現場ですか',f:'site'});gap=''}k='people';v=s}
+   else if(known.has(key(s))){setSite(s,no);return}
+   else if(has(s)){// 「みなとビル 佐藤 鈴木」：前の語が現場か作業かは、人が決める
+    const w=s.split(/[\s:：]+/);let c=w.length;while(c>0&&allP(w.slice(c-1).join(' ')))c--;const a=w.slice(0,c).join(' '),b=w.slice(c).join(' ')
+    if(c>0&&c<w.length&&!has(a)){if(known.has(key(a))){setSite(a,no);k='people';v=b}
+     else{ask('「'+CO(a)+'」は、現場ですか、作業ですか',{f:'split',a,b,free:!rep.site});rep.wait=!rep.site;return}}
+    // 「A邸 佐藤 塗装」：名前のかたまりの前と後ろ
+    else{let x=0;while(x<w.length&&!allP(w[x]))x++;let y=x;while(y<w.length&&allP(w.slice(x,y+1).join(' ')))y++;const m={a:w.slice(0,x).join(' '),n:w.slice(x,y).join(' '),b:w.slice(y).join(' ')};if(y>x&&m.b&&!has(m.a)&&!has(m.b)&&(m.a?!rep.site:rep.site)&&!isName(m.b)&&!/休|明日|昨日|です|ます/.test(m.b)){ask((m.a?'現場「'+m.a+'」、':'')+'人「'+m.n+'」、作業「'+m.b+'」ですか',{f:'mid',...m});if(!rep.site)rep.wait=true;return}
+     const q=people(s,N,false);if(q.P.length&&q.un.length===1&&isName(q.un[0]))ask('「'+q.un[0]+'」が、作業員の名前に在りません',{f:'who',w:q.un[0]});else ask('人の名前と、ほかの言葉が混ざっています',{f:'kind'});return}}
+   else if(!rep.site&&!rep.wait&&WORKW.test(s)&&!known.has(key(s))&&/\s/.test(s)){const w=s.split(/\s+/),h=w[0],q=w.slice(1).join(' ');if(known.has(key(h))){rep.site=h;rep.work.push(q)}else{ask('現場「'+h+'」と、作業「'+q+'」ですか',{f:'sw',site:s,a:h,b:q});rep.wait=true}return}
+   else if(!rep.site&&!rep.wait&&WORKW.test(s)&&!known.has(key(s))){ask('「'+CO(s)+'」は、現場ですか、作業ですか',{f:'split',a:s,b:'',free:true});rep.wait=true;return}
+   else if(!rep.site&&!rep.wait){rep.site=CO(s);known.add(key(rep.site));if(pre)sure.add(key(rep.site));return}
+   else if(r=s.match(/^([^\d\s]{1,14}?)\s*(\d+)\s*(名|人)(?:応援|来場|入場|来ました|入りました|です|でした)?[。]?$/)){ask('「'+s+'」は、来た人の数に足しますか',{f:'cnt',v:r[1].replace(/さん$/,'')+r[2]+'名'});return}
+   else if(isMat(s)){ask('材料ですか、作業の量ですか',{f:'mat'});return}
+   else if(isName(s)&&!/^(?:なし|休み|完了|以上|終了|応援|手元)$/.test(s)){ask('「'+s+'」は、人の名前ですか、作業ですか',{f:'pw',w:s});return}
+   else{k='work';if(rep.people.length)gap={no,line:l0.trim(),s:CO(s),pre}}}
+  if(k==='people'){const p=people(v,N,true);if(p.un.length){ask('「'+CO(p.un[0])+'」が読めません。人の名前なら、作業員の名前に足してください',{f:'who',w:p.un[0],as:'人：'});return}if(p.dup){ask('「'+p.dup+'」が2回在ります',{f:'text'});return}
+   if(p.P.every(x=>x.c===1&&!x.cnt&&x.h&&!x.set&&rep.people.some(y=>y.n===x.n))){for(const x of p.P)rep.ot.push([x.n,x.h,no,l0.trim()]);return}
+   if(p.half){ask('「半日」は、全員ですか、最後の'+p.P[p.P.length-1].n+'さんだけですか',{f:'half',ns:p.P.map(x=>x.n)});return}
+   for(const x of p.P){if(x.a>=2){ask('「'+x.n+'」が'+x.a+'人工です。ほかの人の分も入っていますか',{f:'text'});return}if(!x.cnt&&x.c===1&&rep.people.some(y=>y.n===x.n&&!y.cnt)){ask('「'+x.n+'」は、同じ日の同じ現場にもう入っています',{f:'text'});return}}
+   if(p.sumA!==null&&p.sumA!==r2(p.P.reduce((a,x)=>a+x.a*x.c,0))){ask('計'+p.sumA+'人工と書いて在り、足すと'+r2(p.P.reduce((a,x)=>a+x.a*x.c,0))+'人工です',{f:'text'});return}
+   rep.people.push(...p.P);if(p.sum!==null)rep.sum=[p.sum,no,l0.trim()];return}
+  if(k==='mat'){const z=nk(v).split(/[、,;。]+/).find(x=>MQ.test(x.trim())&&!M0.test(x.trim()));if(z){ask('「'+z.trim()+'」は、品番と数の境目が分かりません。「VP25 10本」のように、間を空けてください',{f:'text'});return}const g=nk(v).split(/[、,;。]+/).find(x=>MG.test(x));if(g){ask('「'+g.trim()+'」は、1つの材料ですか、2つの材料ですか',{f:'m2',v:nk(v)});return}rep.mat.push(...mats(v.replace(/[\uE800-\uE813]/g,'、')));return}
+  if(k==='weather'||k==='time'||k==='who'){rep[k]=v;return}
+  if(own&&(k==='work'||k==='memo')&&(/残業|早出/.test(v)&&/\d/.test(v)||/(?:応援|外注)/.test(v)&&/\d/.test(v)))notes.push(md(t)+'の「'+CO(v).slice(0,24)+'」は、文のまま載せました。人工と残業の数には入っていません。')
+  rep[k].push(CO(v))})
+ for(const p of reps)for(const [n,h,no,l] of p.ot){const x=n==='*'?p.people:p.people.filter(y=>y.n===n);if(!x.length||x.some(y=>y.h))bad.push({no,line:l,pre:'',why:!x.length?(n==='*'?'残業の人が決まりません。この日の人の行が在りません':'「'+n+'」は、この日の人に入っていません'):'「'+x.find(y=>y.h).n+'」の残業が、2回書いて在ります',f:'text'});else for(const y of x)y.h=h}
+ // 同じ日・同じ現場の文は1枚にまとめる
+ const out=[];for(const p of reps){if(!p.site&&!p.people.length&&!p.work.length&&!p.mat.length&&!p.mach.length&&!p.memo.length&&!p.next.length)continue;const q=out.find(x=>x.t===p.t&&key(x.site)===key(p.site));if(!q){out.push(p);continue}
+  const d=p.people.find(x=>x.c===1&&q.people.some(y=>y.n===x.n&&y.c===1));if(d){bad.push({no:p.no,line:L[p.no-1].trim(),why:md(p.t)+'の「'+(p.site||'現場なし')+'」に、「'+d.n+'」が2回在ります。どちらかの名前を消してください',f:'text'});continue}
+  for(const k of ['work','people','mat','mach','next','memo'])q[k].push(...p[k]);for(const k of ['weather','time','who'])if(!q[k])q[k]=p[k];notes.push(md(p.t)+'の「'+(p.site||'現場なし')+'」は、2つの文を1枚にまとめました。')}
+ for(const p of out){const n=p.people.reduce((a,x)=>a+x.c,0);if(p.sum&&p.sum[0]!==n)bad.push({no:p.sum[1],line:p.sum[2],why:p.sum[0]+'人と書いて在り、名前から数えると'+n+'人です',f:'text'});if(!p.site&&!p.wait)bad.push({no:p.no,line:L[p.no-1].trim(),why:md(p.t)+'の現場の名前が在りません',f:'nosite',pre:p.pre,rem:p.rem});if(!p.people.length&&!p.hold&&p.site)bad.push({no:p.no,line:L[p.no-1].trim(),why:md(p.t)+'の「'+p.site+'」に、人の行が見つかりません',f:'nopeople',cand:[...(p.who&&!p.who.includes('：')?[p.who]:[]),...p.work.filter(x=>x.length<=20)]});const w=p.site.split(' ');if(w.length>1&&!p.lab&&out.some(x=>x.site!==p.site&&(x.site===w[0]||x.site.startsWith(w[0]+' '))))bad.push({no:p.no,line:L[p.no-1].trim(),why:'「'+p.site+'」は、現場「'+w[0]+'」の作業「'+w.slice(1).join(' ')+'」ですか',f:'sw',site:p.site,a:w[0],b:w.slice(1).join(' ')})}
+ out.sort((a,b)=>a.t-b.t||0)
+ {const s=[...new Set(out.map(p=>p.site).filter(Boolean))];for(const a of s)for(const b of s)if(a!==b&&key(b).startsWith(key(a))&&!bad.some(x=>x.f==='sw'))notes.push('現場の「'+a+'」と「'+b+'」は、別の現場として数えています。同じなら、字をそろえてください。')}
+ {const s=new Map();for(const p of out)for(const x of p.people)if(x.c===1){const q=p.t+'|'+x.n;s.set(q,r2((s.get(q)||0)+x.a))}for(const [q,v] of s)if(v>1){const [d,n]=q.split('|');notes.push(md(+d)+'の'+n+'さんは、合わせて'+v+'人工です。')}}
+ if(out.length>62)fail('一度に作れるのは、62枚までです。月ごとに分けて貼ってください。')
+ return {cut:N.cut,sure,reps:out,bad:bad.sort((a,b)=>a.no-b.no),skip,notes,N}
+}
+// 月の集計：現場×人の人工と残業、現場ごとの材料
+function total(R){
+ const site=[...new Set(R.reps.map(p=>p.site))],who=[],cell=new Map(),mat=new Map(),noq=[]
+ for(const p of R.reps){for(const x of p.people){if(!who.includes(x.n))who.push(x.n);const k=p.site+'|'+x.n,c=cell.get(k)||{a:0,h:0};c.a=r2(c.a+x.a*x.c);c.h=r2(c.h+x.h*x.c);cell.set(k,c)}
+  for(const m of p.mat){if(m.q===null){noq.push(md(p.t)+' '+p.site+' '+m.n);continue}const k=p.site+'|'+key(m.n).toUpperCase()+'|'+m.u,c=mat.get(k)||{site:p.site,n:m.n,u:m.u,q:0,d:0};c.q=r2(c.q+m.q);c.d++;mat.set(k,c)}}
+ return {site,who,cell,mat:[...mat.values()].sort((a,b)=>site.indexOf(a.site)-site.indexOf(b.site)),noq}
+}
+const $=id=>document.getElementById(id),iso=t=>new Date(t).toISOString().slice(0,10),today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())};let cur=null,demo=true,tid=0,fixK=''
+const NAMES='佐藤\n鈴木\n中村\n田中',q1=m=>m.n+(m.q===null?'':' '+m.q+m.u),man=p=>r2(p.people.reduce((a,x)=>a+x.a*x.c,0)),ot=p=>r2(p.people.reduce((a,x)=>a+x.h*x.c,0)),pn=x=>x.n+(x.c>1?' '+x.c+'人':''),who=x=>pn(x)+(x.a!==1?' '+x.a:'')+(x.h?' 残業'+x.h+'時間':'')
+function sample(){const b=today(),w=[];for(let t=b-DAY;w.length<3;t-=DAY)if(D(t).w)w.unshift(t);const d=t=>{const z=D(t);return z.m+'/'+z.d+'（'+WD[z.w]+'）'}
+ return d(w[0])+' 晴れ\nみなとビル\n佐藤、鈴木、中村 0.5\n2階の配線\n分電盤の取付\n材料：電線 100m、ボックス 20個\n\n'+d(w[1])+' 曇り\nみなとビル\n佐藤、鈴木 残2h\n3階の配線\n材料：電線 150m\n明日の予定：3階の器具付け\n\n【日付】'+d(w[2])+'\n【現場】山手マンション\n【天気】雨\n【作業内容】\n内装の下地\nボード張り\n【人員】中村・田中\n【使用材料】\nボード 30枚\nビス 2箱\n【備考】駐車場は北側'}
+$('names').value=NAMES;$('list').value=sample()
+const opt=()=>({names:$('names').value,now:today()})
+// 紙：1枚＝1日の1現場
+function sheet(p,c){const e=X,rows=(n,min)=>Math.max(min,n),P=p.people,h=rows(Math.ceil(P.length/2),4),cell=x=>x?'<td>'+e(pn(x))+'</td><td>'+r2(x.a*x.c)+'</td><td>'+(x.h?r2(x.h*x.c)+'時間':'')+'</td>':'<td></td><td></td><td></td>',m=p.mat,k=rows(Math.ceil(m.length/2),3),mc=x=>x?'<td>'+e(x.n)+'</td><td>'+(x.q===null?'':x.q+e(x.u))+'</td>':'<td></td><td></td>'
+ return '<article class="sheet"><h1>'+(c.demo?'<i>見本</i>':'')+'工事日報</h1><table class="t1"><tr><th>日付</th><td>'+ymdj(p.t)+'</td><th>天気</th><td>'+e(p.weather)+'</td></tr><tr><th>現場</th><td>'+e(p.site)+'</td><th>時間</th><td>'+e(p.time)+'</td></tr><tr><th>会社</th><td>'+e(c.co)+'</td><th>記入者</th><td>'+e(p.who)+'</td></tr></table><h2>作業の内容</h2><div class="w">'+p.work.map(x=>'<p>'+e(x)+'</p>').join('')+'</div><h2>作業員　<span>計 '+man(p)+'人工'+(ot(p)?'・残業 '+ot(p)+'時間':'')+'</span></h2><table class="t2"><tr>'+'<th>名前</th><th>人工</th><th>残業</th>'.repeat(2)+'</tr>'+Array.from({length:h},(_,i)=>'<tr>'+cell(P[i])+cell(P[i+h])+'</tr>').join('')+'</table><h2>材料</h2><table class="t3"><tr>'+'<th>品名</th><th>数量</th>'.repeat(2)+'</tr>'+Array.from({length:k},(_,i)=>'<tr>'+mc(m[i])+mc(m[i+k])+'</tr>').join('')+'</table>'+[['機械・車両',p.mach],['明日の予定',p.next],['備考',p.memo]].map(([h2,v])=>'<h2>'+h2+'</h2><div class="s">'+v.map(x=>'<p>'+e(x)+'</p>').join('')+'</div>').join('')+'<table class="ok"><tr><th>確認</th><td></td><th>作成</th><td></td></tr></table></article>'}
+// エクセル：「人工」「材料」に行を足すと、「集計」が変わる
+function book(c){
+ const R=c.R,K=total(R),CN=i=>{let s='';for(i++;i;i=(i-1)/26|0)s=String.fromCharCode(65+(i-1)%26)+s;return s},ser=t=>Math.round(t/DAY)+25569
+ const T=(ref,v,s=0)=>'<c r="'+ref+'" s="'+s+'" t="inlineStr"><is><t xml:space="preserve">'+X(v)+'</t></is></c>',N=(ref,v,s=0)=>'<c r="'+ref+'" s="'+s+'"><v>'+v+'</v></c>',F=(ref,f,v,s=0)=>'<c r="'+ref+'" s="'+s+'"><f>'+X(f)+'</f><v>'+v+'</v></c>',E=(ref,s)=>'<c r="'+ref+'" s="'+s+'"/>'
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',ns='http://schemas.openxmlformats.org/',W=(cols,x,first)=>H+'<worksheet xmlns="'+ns+'spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView showGridLines="0" workbookViewId="0"'+(first?' tabSelected="1"':'')+'><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+x+'</sheetData><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>'
+ const head=a=>'<row r="1" ht="24" customHeight="1">'+a.map((v,i)=>T(CN(i)+1,v,1)).join('')+'</row>',row=(k,cs)=>'<row r="'+k+'">'+cs.map((v,i)=>v===''||v===null?E(CN(i)+k,3):typeof v==='number'?i===0?N(CN(i)+k,v,4):N(CN(i)+k,v,2):T(CN(i)+k,v,3)).join('')+'</row>'
+ const canon=new Map(K.mat.map(m=>[m.site+'|'+key(m.n).toUpperCase()+'|'+m.u,m.n]))
+ const s1=head(['日付','現場','天気','時間','作業の内容','作業員','人工','残業（時間）','材料','機械・車両','明日の予定','備考','記入者'])+R.reps.map((p,i)=>row(i+2,[ser(p.t),p.site,p.weather,p.time,p.work.join('、'),p.people.map(who).join('、'),man(p),ot(p),p.mat.map(q1).join('、'),p.mach.join('、'),p.next.join('、'),p.memo.join('、'),p.who])).join('')
+ const A=R.reps.flatMap(p=>p.people.map(x=>[ser(p.t),p.site,x.n,r2(x.a*x.c),r2(x.h*x.c)])),B=R.reps.flatMap(p=>p.mat.map(m=>[ser(p.t),p.site,m.q===null?m.n:canon.get(p.site+'|'+key(m.n).toUpperCase()+'|'+m.u),m.q,m.u]))
+ const pad=(n,cols)=>Array.from({length:20},(_,i)=>row(n+2+i,Array(cols).fill('')).replace(/(<c r="A\d+" s=")3/,'$14')).join('')
+ const s2=head(['日付','現場','名前','人工','残業（時間）'])+A.map((a,i)=>row(i+2,a)).join('')+pad(A.length,5),s3=head(['日付','現場','品名','数量','単位'])+B.map((a,i)=>row(i+2,a)).join('')+pad(B.length,5)
+ const S=K.site,n=S.length;let k=1,s4='<row r="1" ht="24" customHeight="1">'+['名前',...S,'人工の計','残業（時間）'].map((v,i)=>T(CN(i)+1,v,1)).join('')+'</row>'
+ for(const w of K.who){k++;const a=S.map(s=>K.cell.get(s+'|'+w)||{a:0,h:0});s4+='<row r="'+k+'">'+T('A'+k,w,3)+S.map((s,i)=>F(CN(i+1)+k,"SUMIFS('人工'!$D:$D,'人工'!$B:$B,"+CN(i+1)+"$1,'人工'!$C:$C,$A"+k+')',a[i].a,2)).join('')+F(CN(n+1)+k,'SUM(B'+k+':'+CN(n)+k+')',r2(a.reduce((x,y)=>x+y.a,0)),5)+F(CN(n+2)+k,"SUMIFS('人工'!$E:$E,'人工'!$C:$C,$A"+k+')',r2(a.reduce((x,y)=>x+y.h,0)),2)+'</row>'}
+ if(K.who.length){const z=k;k++;const col=i=>r2(K.who.reduce((x,w)=>{const c=i<n?[K.cell.get(S[i]+'|'+w)]:S.map(s=>K.cell.get(s+'|'+w));return x+c.reduce((y,v)=>y+(v?i===n+1?v.h:v.a:0),0)},0));s4+='<row r="'+k+'">'+T('A'+k,'計',1)+Array.from({length:n+2},(_,i)=>F(CN(i+1)+k,'SUM('+CN(i+1)+'2:'+CN(i+1)+z+')',col(i),5)).join('')+'</row>'}
+ if(K.mat.length){k+=2;s4+='<row r="'+k+'">'+['現場','品名','数量','単位'].map((v,i)=>T(CN(i)+k,v,1)).join('')+'</row>';for(const m of K.mat){k++;s4+='<row r="'+k+'">'+T('A'+k,m.site,3)+T('B'+k,m.n,3)+F('C'+k,"SUMIFS('材料'!$D:$D,'材料'!$B:$B,$A"+k+",'材料'!$C:$C,$B"+k+",'材料'!$E:$E,$D"+k+')',m.q,2)+T('D'+k,m.u,3)+'</row>'}}
+ const ft=(z,b)=>'<font>'+(b?'<b/>':'')+'<sz val="'+z+'"/><name val="Yu Gothic"/></font>',xf=(nf,f,fi,al)=>'<xf numFmtId="'+nf+'" fontId="'+f+'" fillId="'+fi+'" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="'+al+'" vertical="center" wrapText="1"/></xf>'
+ const st=H+'<styleSheet xmlns="'+ns+'spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="170" formatCode="yyyy/m/d"/></numFmts><fonts count="2">'+ft(11)+ft(11,1)+'</fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE8EFF9"/></patternFill></fill></fills><borders count="2"><border/><border>'+['left','right','top','bottom'].map(k=>'<'+k+' style="thin"><color rgb="FFB9C6D4"/></'+k+'>').join('')+'</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf/>'+xf(0,1,2,'center')+xf(0,0,0,'center')+xf(0,0,0,'left')+xf(170,0,0,'center')+xf(0,1,0,'center')+'</cellXfs></styleSheet>',names=['日報の一覧','人工','材料','集計'],ix=[1,2,3,4]
+ return zip([['[Content_Types].xml',H+'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+ix.map(i=>'<Override PartName="/xl/worksheets/sheet'+i+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>'],['_rels/.rels',H+'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+ns+'officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],['xl/workbook.xml',H+'<workbook xmlns="'+ns+'spreadsheetml/2006/main" xmlns:r="'+ns+'officeDocument/2006/relationships"><sheets>'+names.map((v,i)=>'<sheet name="'+v+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],['xl/_rels/workbook.xml.rels',H+'<Relationships xmlns="'+ns+'package/2006/relationships">'+ix.map(i=>'<Relationship Id="rId'+i+'" Type="'+ns+'officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+i+'.xml"/>').join('')+'<Relationship Id="rId9" Type="'+ns+'officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],['xl/styles.xml',st],['xl/worksheets/sheet1.xml',W([12,20,9,13,40,30,8,10,34,18,24,24,12],s1,1)],['xl/worksheets/sheet2.xml',W([12,24,16,9,12],s2)],['xl/worksheets/sheet3.xml',W([12,24,30,9,9],s3)],['xl/worksheets/sheet4.xml',W([20,...S.map(()=>16),11,12],s4)]])}
+function draw(){let e='',R=null;cur=null;try{R=read($('list').value,opt());if(!R.reps.length&&!R.bad.length)fail('日報の文を貼ってください。');cur={R,demo,co:$('co').value.trim()}}catch(x){if(x.constructor!==Error)throw x;e=x.message}
+ $('err').textContent=e;$('ncut').textContent=R&&R.cut.length?R.cut.join('、')+'は、名前に入れていません。':'';const B=R?R.bad.length:0,stop=!cur||!R.reps.length||B&&!$('go').checked;for(const i of ['print','xlsx'])$(i).disabled=!!stop
+ drawFix(cur?R:null);$('out').hidden=!cur;if(!cur){$('big').textContent='―';$('sub').textContent=e;return}
+ const K=total(R),sum=r2(R.reps.reduce((a,p)=>a+man(p),0)),o=r2(R.reps.reduce((a,p)=>a+ot(p),0))
+ $('big').innerHTML='工事日報 <b>'+R.reps.length+'</b>枚';$('sub').innerHTML=(demo?'見本では、':'')+K.site.slice(0,3).map(s=>X(s||'現場なし')+' '+R.reps.filter(p=>p.site===s).length+'枚').join('・')+(K.site.length>3?'・ほか'+(K.site.length-3)+'現場':'')+'。<br>合わせて '+sum+'人工'+(o?'・残業 '+o+'時間':'')+(B?'<br><strong class="ng">決めてほしい所が'+B+'件在ります。</strong>':'')
+ $('reps').innerHTML=R.reps.map(p=>'<li><b>'+md(p.t)+'　'+X(p.site||'現場なし')+'</b><span>'+man(p)+'人工</span><dl>'+[['天気',p.weather],['時間',p.time],['作業',p.work.join('／')],['人',p.people.map(who).join('、')],['材料',p.mat.map(q1).join('、')],['機械',p.mach.join('／')],['予定',p.next.join('／')],['備考',p.memo.join('／')],['記入者',p.who]].filter(x=>x[1]).map(([h,v])=>'<dt>'+h+'</dt><dd>'+X(v)+'</dd>').join('')+'</dl></li>').join('')
+ $('note').innerHTML=R.notes.map(n=>'<li>'+X(n)+'</li>').join('')+(R.skip.length?'<li>日報に入れなかった行が'+R.skip.length+'行在ります。<details><summary>見る</summary>'+R.skip.map(s=>s[0]+'行目 '+X(s[1].slice(0,60))).join('<br>')+'</details></li>':'')+(K.noq.length?'<li>数の無い材料は、合計に入りません：'+X(K.noq.slice(0,5).join('、'))+'</li>':'')
+ $('mx').innerHTML=K.who.length?'<table><thead><tr><th scope="col">名前</th>'+K.site.map(s=>'<th scope="col">'+X(s||'現場なし')+'</th>').join('')+'<th scope="col">人工</th><th scope="col">残業</th></tr></thead><tbody>'+K.who.map(w=>{const a=K.site.map(s=>K.cell.get(s+'|'+w)||{a:0,h:0});return '<tr><th scope="row">'+X(w)+'</th>'+a.map(x=>'<td>'+(x.a||'')+'</td>').join('')+'<td><b>'+r2(a.reduce((x,y)=>x+y.a,0))+'</b></td><td>'+(r2(a.reduce((x,y)=>x+y.h,0))||'')+'</td></tr>'}).join('')+'</tbody></table>':''
+ $('mt').innerHTML=K.mat.length?'<table><thead><tr><th scope="col">現場</th><th scope="col">品名</th><th scope="col">数量</th></tr></thead><tbody>'+K.mat.map(m=>'<tr><td>'+X(m.site)+'</td><td>'+X(m.n)+'</td><td>'+m.q+X(m.u)+'</td></tr>').join('')+'</tbody></table>':'<p>数の入った材料は在りません。</p>';prepare()}
+// 分からない所は人が決める。推測の値は入れない
+const B1=(a,t,m)=>'<button type="button"'+(m?' class="main"':'')+' data-a="'+a+'">'+t+'</button>'
+function drawFix(R){const box=$('fix'),b=R&&R.bad[0];box.hidden=!b;if(!b){fixK='';return}const k=JSON.stringify([b.no,b.line,b.why,R.bad.length]);if(k===fixK)return;fixK=k;$('fixm').textContent=''
+ $('fixh').textContent='決めてほしい所（あと'+R.bad.length+'件）';$('fixq').textContent=b.no+'行目「'+b.line.slice(0,90)+'」';$('fixw').textContent=b.why;let p='',q='',off='この行を入れない'
+ const S=[...new Set(R.reps.map(x=>x.site).filter(Boolean))]
+ if(b.f==='split')q=B1('site','現場',1)+B1('work','作業',1)+(b.b&&/^\S{1,8}$/.test(b.a)?B1('add','人の名前'):'')
+ else if(b.f==='who')q=B1('add','「'+X(b.w.slice(0,10))+'」を作業員に足す',1)+B1('text2','書き直す')
+ else if(b.f==='pw')q=B1('add','人の名前（作業員に足す）',1)+B1('work1','作業',1)+B1('site1','現場')
+ else if(b.f==='mat')q=B1('mat','使った材料',1)+B1('work1','作業の量',1)
+ else if(b.f==='m2')q=B1('m2','2つの材料',1)+B1('m1','1つの材料',1)
+ else if(b.f==='kind'){p='<label class="f">人として入れる時は、名前だけに直す<input type="text" id="fixt" value="'+X(b.s)+'"></label>';q=B1('ppl','人として入れる',1)+B1('site1','現場の名前')+B1('work1','作業の内容')+B1('memo1','備考')}
+ else if(b.f==='site')q=B1('site1','別の現場',1)+B1('work1','同じ現場の作業',1)
+ else if(b.f==='sw')q=B1('sw','現場「'+X(b.a)+'」と、作業「'+X(b.b)+'」',1)+B1('swall','全部で現場の名前')
+ else if(b.f==='post')q=B1('l1',X(b.a),1)+B1('l2','現場の名前',1)
+ else if(b.f==='yday')q=B1('yd',X(b.d)+'の分',1)+B1('text2','書き直す')
+ else if(b.f==='prev')q=B1('p1','「'+X(b.site)+'」と同じ',1)+B1('text2','別の現場')
+ else if(b.f==='prevx')q=(b.people&&(!b.k||b.k==='people')?B1('px:people','人が同じ（'+X(b.people.slice(0,30))+'）',1):'')+(b.work&&(!b.k||b.k==='work')?B1('px:work','作業が同じ（'+X(b.work.slice(0,30))+'）',1):'')+(b.mat&&b.k==='mat'?B1('px:mat','材料が同じ（'+X(b.mat.slice(0,30))+'）',1):'')+B1('text2','書き直す')
+ else if(b.f==='ot')q=B1('ot','全員に残業'+b.h+'時間',1)+B1('text2','人ごとに書く')+B1('work1','作業の内容のまま')
+ else if(b.f==='ot0'){p='<label class="f">全員の残業（時間）<input type="text" inputmode="decimal" id="fixt"></label>';q=B1('ot1','全員に足す',1)+B1('text2','人ごとに書く')+B1('work1','作業の内容のまま')}
+ else if(b.f==='mid')q=B1('mid','この分け方で入れる',1)+B1('text2','書き直す')
+ else if(b.f==='cnt')q=B1('cnt','人数に足す',1)+B1('work1','作業の内容',1)
+ else if(b.f==='half')q=B1('h1','全員が半日',1)+B1('h2',X(b.ns[b.ns.length-1])+'さんだけ半日',1)
+ else if(b.f==='amt')q=B1('am:1','1人工',1)+B1('am:0.5','0.5人工',1)+(b.h>9?B1('am:残'+r2(b.h-9)+'h','1人工と残業'+r2(b.h-9)+'時間'):'')+B1('text2','書き直す')
+ else if(b.f==='nosite'){p='<label class="f">現場の名前<input type="text" id="fixt" list="fixs"></label><datalist id="fixs">'+S.map(s=>'<option value="'+X(s)+'">').join('')+'</datalist>';q=B1('ns','この現場にする',1);off=''}
+ else if(b.f==='nopeople'){p='<label class="f">この日の人<input type="text" id="fixt" placeholder="佐藤、鈴木 0.5" value="'+X(b.cand.length===1&&/^[^\d]{1,12}$/.test(b.cand[0])&&!WORKW.test(b.cand[0])?'':'')+'"></label>';q=B1('np','この人を入れる',1)+b.cand.slice(0,4).map((c,i)=>'<button type="button" data-a="cand" data-i="'+i+'">「'+X(c)+'」が人の名前</button>').join('')+B1('none','人は居ない');off=''}
+ else if(b.f==='date'){p='<label class="f">日にち<input type="date" id="fixt"></label>';q=B1('date','この日にする',1)}
+ else{p='<label class="f">書き直す<input type="text" id="fixt" value="'+X(b.line)+'"></label>';q=B1('text','この内容で入れる',1)}
+ $('fixp').innerHTML=p;$('fixb').innerHTML=q+(off?B1('off',off):'')}
+$('fixb').addEventListener('click',ev=>{const a=ev.target.dataset.a;if(!a||!cur)return;const b=cur.R.bad[0],L=$('list').value.split('\n'),i=b.no-1,l=L[i],pre=b.pre?b.pre+'\n':'',say=m=>{$('fixm').textContent=m;const e=$('fixt');if(e)e.focus()},v=$('fixt')?$('fixt').value.trim():''
+ // 同じ字の行は、同じ答えにする
+ const all=f=>{for(const x of cur.R.bad)if(x.f===b.f&&x.line===b.line&&!x.pre)L[x.no-1]=f;if(b.pre)L[i]=pre+f}
+ const addName=n=>{$('names').value=($('names').value.trimEnd()+'\n'+n).trim()}
+ if(a==='off')L[i]=b.pre&&b.s?pre+'# '+b.s:'# '+l
+ else if(a==='site')L[i]=pre+'現場：'+b.a+(b.b?'\n人：'+b.b:'');else if(a==='work')L[i]=pre+'作業：'+b.a+(b.b?'\n人：'+b.b:'')
+ else if(a==='add')addName(b.w||b.a);else if(a==='mat')all('材料：'+b.s);else if(a==='m2'||a==='m1')all('材料：'+b.v.replace(/(\d\s*m)\s+(?=[^\s\d×x~\-・])/gi,(m,x)=>x+(a==='m2'?'、':'・')));else if(a==='work1')all('作業：'+b.s);else if(a==='memo1')all('備考：'+b.s);else if(a==='site1')all('現場：'+b.s)
+ else if(a==='sw')L[i]=l.replace(b.site,b.a+'\n作業：'+b.b)===l?l.replace(new RegExp(b.a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\s\\u3000]+'),b.a+'\n作業：'):l.replace(b.site,b.a+'\n作業：'+b.b);else if(a==='swall'){const s=b.pre||'';L[i]=(s?s+'\n':'')+'現場：'+b.site}
+ else if(a==='l1')L[i]=b.l1;else if(a==='l2')L[i]=b.l2.replace(/\t([^\t]*)$/,(m,x)=>'\t現場：'+x);else if(a==='yd')L[i]=pre+b.d.replace(/（.*$/,'');else if(a==='p1')L[i]=pre+'現場：'+b.site;else if(a.startsWith('px:'))all({people:'人：',work:'作業：',mat:'材料：'}[a.slice(3)]+b[a.slice(3)]);else if(a==='ot')L[i]=pre+'全員 残業 '+b.h+'h';else if(a==='cnt')all('人：'+b.v);else if(a==='mid')L[i]=pre+(b.a?'現場：'+b.a+'\n':'')+'人：'+b.n+'\n作業：'+b.b
+ else if(a==='ot1'){const h=nk(v);if(!/^\d{1,2}(?:\.\d+)?$/.test(h)||!+h){say('2 や 1.5 のように、時間の数を書いてください。');return}L[i]=pre+'全員 残業 '+h+'h'}
+ else if(a==='h1')all('人：'+b.ns.map(n=>n+' 0.5').join('、'));else if(a==='h2')all('人：'+b.ns.map((n,k)=>n+(k===b.ns.length-1?' 0.5':'')).join('、'));else if(a.startsWith('am:')){const f=x=>norm1(x).replace(b.m,' '+a.slice(3)+' ');for(const x of cur.R.bad)if(x.f==='amt'&&x.m===b.m)L[x.no-1]=f(L[x.no-1])}
+ else if(a==='text2'){$('fixp').innerHTML='<label class="f">書き直す<input type="text" id="fixt" value="'+X(b.line)+'"></label>';$('fixb').innerHTML=B1('text','この内容で入れる',1)+B1('off','この行を入れない');$('fixt').focus();return}
+ else if(a==='none'||a==='cand'){if(a==='none')L[i]=l+'\n人：なし';else{const c=b.cand[+ev.target.dataset.i],j=L.findIndex((x,n)=>n>=i&&nk(x).trim().endsWith(c));if(j>i&&nk(L[j]).trim()===c)L[j]='人：'+c;else L[i]=l+'\n人：'+c}}
+ else if(!v){say(a==='date'?'日にちを選んでください。':'書いてください。');return}
+ else if(a==='ns')L[i]=/^[\s【]*(?:現場|工事|物件)[^:：】]*[:：】]\s*$/.test(l)?'現場：'+v:b.pre?pre+'現場：'+v+(b.rem&&b.rem!==b.pre?'\n'+b.rem:''):'現場：'+v+'\n'+l
+ else if(a==='np')L[i]=l+'\n人：'+v;else if(a==='ppl')all('人：'+v);else if(a==='date'){const z=D(Date.parse(v+'T00:00:00Z'));L[i]=b.only?z.y+'/'+z.m+'/'+z.d:b.pre?pre+z.y+'/'+z.m+'/'+z.d+'\n'+b.s:z.y+'/'+z.m+'/'+z.d+'\n'+l}
+ else{if(v===l.trim()){say('まだ直っていません。書き直してください。');return}L[i]=v}
+ $('list').value=L.join('\n');demo=false;$('go').checked=false;start();draw();($('fix').hidden?$('res'):$('fix')).scrollIntoView({block:'start'})})
+const start=()=>dispatchEvent(new Event('tool-start')),out=()=>{for(const e of ['tool-start','tool-export'])dispatchEvent(new Event(e))}
+for(const z of ['calc','edit'])$(z).addEventListener('input',e=>{const id=e.target.id;if(id==='list'){if(demo){demo=false;if($('names').value===NAMES&&!NAMES.split('\n').some(n=>$('list').value.includes(n)))$('names').value=''}$('go').checked=false}else if(id==='names'&&demo){demo=false;$('list').value=''}
+ start();clearTimeout(tid);tid=setTimeout(draw,0)})
+$('go').addEventListener('input',draw)
+$('blank').onclick=()=>{demo=false;$('list').value='';$('names').value='';start();draw();$('list').focus()}
+const PAGE=272*96/25.4;function prepare(){$('paper').innerHTML=cur?cur.R.reps.map(p=>sheet(p,cur)).join(''):'';let n=0;for(const a of $('paper').children){for(const c of ['','sm','xs']){a.className='sheet '+c;if(a.scrollHeight<=PAGE+1)break}if(a.scrollHeight>PAGE+1){a.classList.add('lg');n++}}$('pg').textContent=n?n+'枚は、書いた量が多いので、A4で2枚に分かれます。':''}
+addEventListener('beforeprint',prepare)
+$('print').onclick=()=>{prepare();out();print()}
+$('xlsx').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(book(cur));a.href=u;a.download=(demo?'見本_':'')+'工事日報.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);out();$('msg').textContent='エクセルを保存しました。「人工」「材料」に行を足すと、「集計」の数が変わります。'}
+draw()
+</script>
+<script defer src="/assets/ga.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "87c0b3b3197c484598ee1d3d073b56df"}'></script>
+</body></html>

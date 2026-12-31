@@ -208,9 +208,9 @@ function parse(raw){
   const e=q!==null&&p!==null&&Math.abs(q*p-y)>=Math.max(1,Math.abs(p)*.0051)&&!(DIS.test(name))?r2(q*p):null
   if(per&&q===null)notes.push('「'+name+'」は、1'+per+'の値段だけを足しました')
   it.push({no,line:x0.trim(),name,q,u,p,y,f:'',e})})
- // 上の全部を足した額と同じ行は、小計（「直接工事費」「工事価格」など）
- for(let i=2;i<it.length;i++){const z=it.slice(0,i).reduce((a,x)=>a+x.y,0);if(z>0&&it[i].y===z){notes.push('「'+it[i].name+'」は、上の全部を足した額と同じなので、小計と読みました（足していません）');it.splice(i,1);i--}}
- for(let i=0;i<it.length;i++){const w=(d)=>{let z=0;for(let k=i+d,c=1;it[k]&&c<30;k+=d,c++){z+=it[k].y;if(c>1&&z===it[i].y&&z>0)return c;if(z>it[i].y)return 0}return 0};const c=w(1),b=c?0:w(-1);if(c||b)dbl.push('「'+it[i].name+'」は、'+(c?'下':'上')+'の'+(c||b)+'行を足した額と同じです。二重に数えていたら、その行を消してください')}
+ // 上の全部を足した額と同じ行：合計の欄と合う方で読む。合計が無ければ「直接工事費」「工事価格」などの名前の時だけ小計
+ for(let i=2;i<it.length;i++){const z=it.slice(0,i).reduce((a,x)=>a+x.y,0);if(z>0&&it[i].y===z){const y=z,hit=k=>tot.some(t=>{if(t[4]<=i)return false;const v=it.slice(0,t[4]).reduce((a,x)=>a+x.y,0)-(k?0:y);return [v,v*1.1,v+(tax||0)].some(w=>Math.abs(w-t[2])<2)}),A=hit(true),B=hit(false);if(A&&!B){it[i].own=true;continue}if(A||!B&&!/直接|純工事|工事価格|工事原価|原価|小計|計$|以上/.test(it[i].name))continue;for(const t of tot)if(t[4]>i)t[4]--;notes.push('「'+it[i].name+'」は、上の全部を足した額と同じなので、小計と読みました（足していません）');it.splice(i,1);i--}}
+ for(let i=0;i<it.length;i++){const w=(d)=>{let z=0;for(let k=i+d,c=1;it[k]&&c<30;k+=d,c++){z+=it[k].y;if(c>1&&z===it[i].y&&z>0)return c;if(z>it[i].y)return 0}return 0};const c=w(1),b=c?0:w(-1);if((c||b)&&!it[i].own)dbl.push('「'+it[i].name+'」は、'+(c?'下':'上')+'の'+(c||b)+'行を足した額と同じです。二重に数えていたら、その行を消してください')}
  return {it,bad,skip,notes,dbl,tot,tax,inc}
 }
 // 名前をそろえる
