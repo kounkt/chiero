@@ -2,7 +2,7 @@
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>レシートPDFの一括改名｜CHIERO</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#182e35;font:16px/1.65 system-ui,sans-serif}
+@font-face{font-family:"Chiero Body";src:url("/skills/fonts/body-ja.woff2") format("woff2");font-display:swap}.ch-next .ch-note a{display:inline;background:transparent;padding:0;border:none;color:#134477;text-decoration:underline}*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#182e35;font:16px/1.65 "Chiero Body",system-ui,sans-serif}
 main{max-width:1090px;margin:auto;padding:22px 4% 55px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
 header{padding-bottom:12px;border-bottom:1px solid #cad3ce;color:#315852;font-size:14px}header b{letter-spacing:.13em}
 h1{font-size:clamp(26px,4vw,39px);line-height:1.35;letter-spacing:-.04em;margin:32px 0 10px}h2{font-size:19px;margin:0 0 10px}p{margin:6px 0 14px}
@@ -23,12 +23,12 @@ iframe{width:100%;height:400px;border:0;border-radius:9px;background:#e6ebe9}#na
 @media(max-width:730px){.grid{grid-template-columns:1fr;gap:0}main{padding-top:13px}iframe{height:270px}h1{margin-top:20px}#actions>*{flex:1 1 140px}#demo{flex-basis:100%}.row button{flex-grow:1}#fields{margin-top:10px}}
 </style>
 <style>@media print{.ch-next{display:none!important}}
-.ch-next{box-sizing:border-box;max-width:740px;margin:24px auto;padding:clamp(16px,4vw,26px);background:#f5f9ff;color:#152c4c;border:1px solid #b8cde5;border-radius:14px;font-family:system-ui,sans-serif;text-align:left;break-inside:avoid}
+.ch-next{box-sizing:border-box;max-width:740px;margin:24px auto;padding:clamp(16px,4vw,26px);background:#f5f9ff;color:#152c4c;border:1px solid #b8cde5;border-radius:14px;font-family:inherit;text-align:left;break-inside:avoid}
 .ch-next .ch-note{display:block;font-size:14px;font-weight:600;line-height:1.7;color:#34547b;margin:0}
 .ch-next .ch-note b{display:inline-block;border-radius:5px;background:#ffe8ab;color:#643600;padding:2px 7px;margin-right:6px;font-weight:700}.ch-next strong{display:block;font-size:clamp(18px,3.8vw,22px);line-height:1.5;margin:10px 0 6px;color:#102a50;text-wrap:balance}
 .ch-next .ch-tip{display:block;font-size:16px;line-height:1.8;color:#263f5e;margin:0 0 16px}
 .ch-next a.ch-open{display:flex;box-sizing:border-box;width:fit-content;max-width:100%;min-height:52px;height:auto;align-items:center;justify-content:space-between;gap:12px;background:#184978;color:#fff;border:0;border-radius:9px;text-align:left;font-size:16px;font-weight:700;line-height:1.5;white-space:normal;text-decoration:none;padding:12px 16px;margin:0}
-.ch-next a.ch-open::after{content:'→';position:static;flex:none}.ch-next a.ch-open:hover{background:#092a53;color:white}.ch-next a.ch-open:focus-visible{outline:3px solid #ae1e23;outline-offset:4px}
+.ch-next a.ch-open{margin:13px 0;text-wrap:balance;background:#aa2425}.ch-next a.ch-open::after{content:'↗';position:static;flex:none}.ch-next a.ch-open:hover{background:#092a53;color:white}.ch-next a.ch-open:focus-visible{outline:3px solid #ae1e23;outline-offset:4px}
 @media(max-width:540px){.ch-next a.ch-open{width:100%}}</style><main><header><b>CHIERO</b><span>無料　／　端末内で処理</span></header>
 <h1>レシートPDFの一括改名</h1>
 <p>日付・店名・金額を入力して、月別フォルダのままZIPで保存できます。読み取れない分は元の名前で残し、理由を一覧にまとめます。</p>
@@ -56,7 +56,13 @@ iframe{width:100%;height:400px;border:0;border-radius:9px;background:#e6ebe9}#na
 <p class="hint">ZIP内の「改名一覧.csv」に元の順番と変更内容、「要確認.csv」に保留分を記録します。展開後の表示順は端末によって変わります。</p>
 <button class="go" id="save" disabled>ZIPを保存</button> <button id="saved" hidden>ZIPの保存を確認しました</button>
 <div id="done" role="status"></div></section></div>
-<aside class="ch-next" aria-label="CHIEROの事業者向けガイド"><span class="ch-note"><b>CHIEROのおすすめ</b> <span style="white-space:nowrap">リンク先に広告を含みます</span></span><strong>毎月の記帳をどこまで頼める？</strong><span class="ch-tip">月に何枚の領収書があるかを伝えて、記帳を含む場合と決算だけを頼む場合の費用を比べましょう。</span><a class="ch-open" href="/hp-uketori/start/guide/#pro">税理士の紹介と費用について</a></aside>
+<aside class="ch-next" aria-label="記帳代行の広告" data-felmat="6420">
+<span class="ch-note"><b>CHIEROのおすすめ</b> 広告（PR）</span>
+<strong>記帳を外注する前に、初回1年分の料金を確認</strong>
+<span class="ch-tip">毎月の入力を外注したい方は、領収書と請求書の月間枚数を伝えると、料金を相談しやすくなります。記帳代行お助けマンの初回契約は1年間です。</span>
+<span class="ch-note">申込みなどでCHIEROが紹介料を受け取る場合があります。下のボタンを押すと、<a href="/privacy/#felmat-ads" target="_blank" rel="noopener noreferrer">felmatへの計測情報の送信</a>に同意し、公式サイトを別のタブで開きます。このページのPDFや入力内容は送りません。</span>
+<a class="ch-open" href="https://t.felmat.net/fmcl?ak=X6420N.1.Y104712Q.H140486H" target="_blank" rel="sponsored nofollow noopener noreferrer">記帳代行お助けマンの料金表を見る</a>
+<span class="ch-note">決算や税務も相談したい方は、<a href="/hp-uketori/start/guide/#pro" target="_blank" rel="noopener noreferrer">税理士の探し方</a>をご覧ください。</span></aside>
 <footer class="hint">PDFの読み込みとZIPの保存を確認した回数だけを集計します。ファイル名や入力内容は送りません。<br>ファイルや入力内容は画面を閉じると消えます。ZIPには店名や金額が含まれます。共有前に内容をご確認ください。</footer></main>
 <script>
 ;(()=>{
