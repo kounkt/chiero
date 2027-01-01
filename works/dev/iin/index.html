@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>医院のホームページの更新報告（架空の医院の見本）</title>
+<meta name="description" content="休診日を1つ変える時に、同じ情報が載っている場所を全部さがして直し、前と後を並べて報告する見本です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302f;--sub:#506564;--line:#c9d6d5;--wash:#e9f0f0;--paper:#fff;--deep:#0d5c58;--red:#c8293c;--mark:#bfeadf;--g:20px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.8 "BIZ UDPGothic",sans-serif;color:var(--ink);background:var(--wash);padding-bottom:88px;word-break:auto-phrase}
+.in{max-width:1080px;margin:0 auto;padding-inline:var(--g)}
+.top{background:var(--deep);color:#fff;padding:20px 0 36px}
+.who{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px}
+h1{font-size:clamp(28px,7.6vw,52px);line-height:1.4;font-weight:700;margin:28px 0 14px;text-wrap:balance}
+.top p.l{max-width:36em}
+fieldset{border:0;padding:0;min-width:0}
+.case{margin-top:-18px;position:relative}
+.ol{font-weight:700;margin-bottom:10px}
+.box{background:var(--paper);border-radius:6px;padding:20px var(--g)}
+.opts{display:grid;gap:8px}
+.opts label{position:relative;display:block;cursor:pointer}
+.opts input,.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opts span{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 16px;border:1.5px solid var(--line);border-radius:4px;font-weight:700}
+.opts b{font-weight:400;font-size:14px;color:var(--sub);white-space:nowrap}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts input:checked+span b{color:#fff}
+input:focus-visible+span{outline:3px solid #e39a00;outline-offset:2px}
+.req{margin:32px 0 8px;display:grid;gap:6px}
+.req p{background:var(--paper);border-radius:4px 18px 18px 18px;padding:14px 18px;max-width:34em}
+.lab{font-size:14px;color:var(--sub);font-weight:700}
+h2{font-size:clamp(22px,5.6vw,32px);line-height:1.5;margin:44px 0 6px;text-wrap:balance}
+.rows{list-style:none;padding:0;margin-top:20px;display:grid;gap:16px}
+.rows>li{background:var(--paper);border-radius:6px;padding:18px var(--g) 20px}
+.rows h3{font-size:18px;line-height:1.5}
+.pair{display:grid;gap:14px;margin-top:12px}
+.v{border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-width:0;line-height:1.75}
+.v small{display:block;font-size:14px;color:var(--sub);margin-bottom:4px}
+.v s{text-decoration:none;border-bottom:3px solid var(--red);color:var(--red);font-weight:700}
+.v mark{background:var(--mark);color:inherit;font-weight:700;padding:1px 3px}
+.v.b{display:none}
+.af .v.b{display:block}.af .v.a{display:none}
+.why{margin-top:12px;font-size:15px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:center;table-layout:fixed}
+th,td{border:1px solid var(--line);padding:5px 0;font-weight:400}
+th:first-child{width:3.6em}
+.sw{position:fixed;z-index:5;inset:auto 0 0;background:var(--paper);border-top:1px solid var(--line);padding:10px var(--g) max(10px,env(safe-area-inset-bottom))}
+.sw .two{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.sw label{position:relative}
+.sw span{display:grid;place-items:center;min-height:50px;font-weight:700}
+.sw input:checked+span{background:var(--ink);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chk{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}
+.chk li{padding-left:30px;position:relative}
+.chk li::before{content:"";position:absolute;left:4px;top:.5em;width:14px;height:8px;border:solid var(--deep);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.end{display:grid;gap:0 56px}
+.time{width:100%;text-align:left;margin-top:14px;font-size:16px;table-layout:auto}
+.time th,.time td{border:0;border-bottom:1px solid var(--line);padding:10px 0;text-align:left}
+.time td{text-align:right;white-space:nowrap}
+.time tr:last-child>*{font-weight:700;border-bottom:0;font-size:18px}
+.time th:first-child{width:auto}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:20px 0;font-size:14px;color:var(--sub)}
+@media(min-width:800px){
+ :root{--g:32px} body{padding-bottom:0}
+ .top{padding:28px 0 56px}.case{margin-top:-32px}
+ .opts{grid-template-columns:repeat(3,1fr)}
+ .pair,.end{grid-template-columns:1fr 1fr}
+ .v.a,.v.b,.af .v.a,.af .v.b{display:block}
+ .sw{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <p class="who"><strong>みどり坂クリニック　更新の報告</strong><span>架空の医院の見本です</span></p>
+  <h1>1か所の変更でも、<br>載っている所を全部直します。</h1>
+  <p class="l">ご依頼は1行で大丈夫です。同じ情報が載っている場所をさがして直し、前と後を並べてお見せします。</p>
+</div></header>
+<main>
+<div class="case"><div class="in"><div class="box" role="radiogroup" aria-labelledby="ol"><p class="ol" id="ol">ご依頼の例を選べます</p><div class="opts" id="opts"></div></div></div></div>
+<div class="in" id="body">
+  <div class="req"><span class="lab">医院のスタッフの方から</span><p id="req"></p></div>
+  <h2 id="ttl"></h2>
+  <p id="lead"></p>
+  <ol class="rows" id="rows"></ol>
+  <div class="end">
+    <section><h2>お渡しの前に確かめた事</h2><ul class="chk" id="chk"></ul></section>
+    <section><h2>かかった時間</h2><table class="time"><tbody id="time"></tbody></table><p class="why">時給3,000円（税抜）で計算した例です。作業していない時間は入りません。</p></section>
+  </div>
+</div>
+</main>
+<fieldset class="sw"><legend class="sr">直す前と直した後の切り替え</legend><div class="two">
+  <label><input type="radio" name="ba" value="a" checked><span>直す前</span></label>
+  <label><input type="radio" name="ba" value="b"><span>直した後</span></label>
+</div></fieldset>
+<p class="sr" aria-live="polite" id="live"></p>
+<footer><div class="in">医院、先生、料金はすべて架空です。制作：株式会社CHIERO</div></footer>
+<noscript><p style="padding:20px">この見本は、JavaScriptを使える状態でご覧ください。</p></noscript>
+<script>
+const tb=(w,t)=>{const c=(d)=>d===w?`<${t}>休</${t}>`:'○';
+ return `<table><tr><th></th>${[...'月火水木金土'].map(d=>`<th>${d}</th>`).join('')}</tr><tr><th>午前</th>${'<td>○</td>'.repeat(6)}</tr><tr><th>午後</th>${[...'月火水木金'].map(d=>`<td>${c(d)}</td>`).join('')}<td>休</td></tr></table>`};
+const C=[
+{n:'休診日が変わる',req:'2月1日から、午後の休診を木曜から水曜に変えます。ホームページを直してください。',
+ h:'休診日が載っていた5か所を直しました',lead:'トップの表だけを直すと、残りの4か所は木曜のままです。',
+ r:[['トップページの診療時間','',tb('木','s'),tb('水','mark'),'土曜の午後の休みは変わらないので、そのままです。'],
+ ['アクセスのページの文','','<s>木曜の午後</s>と土曜の午後、日曜、祝日はお休みです。','<mark>水曜の午後</mark>と土曜の午後、日曜、祝日はお休みです。','表ではなく文の中に書かれていて、見落としやすい所です。'],
+ ['全ページのいちばん下','','休診：<s>木曜午後</s>・土曜午後・日曜・祝日','休診：<mark>水曜午後</mark>・土曜午後・日曜・祝日','1か所を直すと、全部のページに反映されます。'],
+ ['予約のページの注意書き','','<s>木曜</s>の受付は、12時までです。','<mark>水曜</mark>の受付は、12時までです。','古いままだと、お休みの午後に来てしまう方が出ます。'],
+ ['検索結果に出る説明文','','みどり坂クリニックは内科と皮膚科の医院です。<s>木曜</s>と土曜の午後は休診。','みどり坂クリニックは内科と皮膚科の医院です。<mark>水曜</mark>と土曜の午後は休診。','検索結果の表示が変わるまでには、数日以上かかる事があります。']],
+ k:['直す前のページの控えを取りました','「木曜」でサイトの中をさがし、残りが無い事を見ました','スマートフォンとパソコンの両方で表示を見ました','2月1日の朝に切り替わるように予約しました','Googleマップの診療時間は、医院の画面で直す文をお渡ししました'],
+ t:[['さがす',10],['直す',20],['確かめる',15],['報告',5]]},
+{n:'先生が1人増える',req:'2月から、皮膚科に女性の先生が来ます。火曜と金曜の午前です。載せてください。',
+ h:'先生の情報を4か所に足しました',lead:'紹介のページだけでは、予約の時に新しい先生を選べません。',
+ r:[['先生の紹介のページ','','院長　坂本（内科）<br>医師　森（皮膚科）','院長　坂本（内科）<br>医師　森（皮膚科）<br><mark>医師　青木（皮膚科）火曜・金曜の午前</mark>','お名前の読み方と資格は、医院に確かめてから載せます。'],
+ ['担当の表','','火曜の午前：皮膚科　森<br>金曜の午前：皮膚科　森','火曜の午前：皮膚科　森、<mark>青木</mark><br>金曜の午前：皮膚科　森、<mark>青木</mark>','森先生の担当が変わらない事も、確かめて書きました。'],
+ ['予約のページの選択肢','','先生を選ぶ：坂本／森','先生を選ぶ：坂本／森／<mark>青木（火・金の午前）</mark>','選べる日も、火曜と金曜の午前だけにしました。'],
+ ['トップページのお知らせ','','（お知らせはありません）','<mark>2月から、皮膚科に女性の医師が加わります。火曜と金曜の午前です。</mark>','いつから、何曜日かを、1文目で分かるようにしました。']],
+ k:['直す前のページの控えを取りました','紹介、担当の表、予約で、曜日と時間が同じ事を見ました','予約の画面で、火曜と金曜の午前だけ選べる事を試しました','スマートフォンとパソコンの両方で表示を見ました'],
+ t:[['さがす',10],['直す',35],['確かめる',20],['報告',5]]},
+{n:'自由診療のページを直す',req:'しみのレーザー治療のページを見直したいです。直した方がよい所をさがして、文の案も作ってください。',
+ h:'自由診療のページで5つの点を直しました',lead:'先に案をお見せし、医院に読んでいただいてから載せました。',
+ r:[['治療の説明','','<s>しみが1回で必ず消えます。</s>','<mark>しみを薄くするためのレーザー治療です。効果には個人差があります。</mark>','効果を言い切る書き方は、医療広告の決まりで問題になります。'],
+ ['費用','','<s>今だけの特別価格！</s>','<mark>1回 11,000円（税込）。診察料は別に3,300円（税込）です。</mark>','安さを強調せず、別にかかる費用まで書きました。'],
+ ['回数と期間','','（書かれていません）','<mark>1〜3回が目安です。2回目までは3か月ほどあけます。</mark>','数字は、医院に確かめてから載せます。'],
+ ['主なリスクと副作用','','<s>安全な治療です。</s>','<mark>赤み、かさぶた、色素沈着が出る事があります。</mark>','良い点と同じくらい、見つけやすい大きさで載せます。'],
+ ['問い合わせ先','','（書かれていません）','<mark>ご質問は、電話か問い合わせフォームへどうぞ。</mark>','ページの下に、番号とフォームへのリンクを置きました。']],
+ k:['直す前のページの控えを取りました','費用、回数、リスクの文を、医院に読んでいただきました','同じ治療を紹介しているほかのページと、金額が同じ事を見ました','スマートフォンで、リスクの文が小さくならない事を見ました'],
+ t:[['読んで洗い出す',25],['文の案を作る',40],['直す',20],['確かめる',15],['報告',5]]}
+];
+const $=s=>document.querySelector(s);
+$('#opts').innerHTML=C.map((c,i)=>`<label><input type="radio" name="cs" value="${i}"${i?'':' checked'}><span>${c.n}<b>${c.r.length}${i===2?'つの点':'か所'}</b></span></label>`).join('');
+function draw(i){const c=C[i];
+ $('#req').textContent=c.req;$('#ttl').textContent=c.h;$('#lead').textContent=c.lead;
+ $('#rows').innerHTML=c.r.map(([p,,a,b,w],n)=>`<li><h3>${n+1}. ${p}</h3><div class="pair"><div class="v a"><small>直す前</small>${a}</div><div class="v b"><small>直した後</small>${b}</div></div><p class="why">${w}</p></li>`).join('');
+ $('#chk').innerHTML=c.k.map(x=>`<li>${x}</li>`).join('');
+ const s=c.t.reduce((x,y)=>x+y[1],0);
+ $('#time').innerHTML=c.t.map(([n,m])=>`<tr><th>${n}</th><td>${m}分</td></tr>`).join('')+`<tr><th>合計</th><td>${s>=60?Math.floor(s/60)+'時間'+(s%60?s%60+'分':''):s+'分'}・${(s*50).toLocaleString()}円</td></tr>`}
+const ba=v=>{document.body.classList.toggle('af',v==='b');$('#live').textContent=v==='b'?'直した後を表示しています':'直す前を表示しています'};
+document.addEventListener('change',e=>{if(e.target.name==='cs'){draw(+e.target.value);$('[name=ba][value=a]').checked=true;ba('a')}if(e.target.name==='ba')ba(e.target.value)});
+draw(0);
+</script>
+</body>
+</html>
