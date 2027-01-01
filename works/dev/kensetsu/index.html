@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>みなと坂建設の採用ページ（架空の会社の見本）</title>
+<meta name="description" content="架空の建設会社で作った採用LPの見本です。会社、人物、給料、休みは架空で、写真は生成したイメージです。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<link rel="preload" as="image" href="hero_m.webp" media="(max-width:799px)"><link rel="preload" as="image" href="hero.webp" media="(min-width:800px)">
+<style>
+:root{--ink:#14202b;--deck:#e8ecee;--wall:#f7f9f9;--yel:#ffc91f;--chalk:#1259c9;--mute:#4d5b66;--line:rgba(20,32,43,.18);
+--f:'IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Noto Sans JP',sans-serif;--g:clamp(20px,5vw,80px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 16px/1.85 var(--f);overflow-wrap:anywhere;padding-bottom:72px}
+h1,h2,h3,p,dl,dd,ul,ol,figure,fieldset,legend{margin:0;padding:0}ul,ol{list-style:none}fieldset{border:0;min-width:0}
+h1,h2,h3{font-weight:700;line-height:1.35;word-break:auto-phrase;text-wrap:balance}
+h2{font-size:clamp(28px,5.6vw,52px);letter-spacing:-.01em}
+h3{font-size:20px}
+img{display:block;width:100%;height:auto}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--chalk);outline-offset:3px}
+.in{max-width:1180px;margin:0 auto;padding-inline:var(--g)}
+.sec{padding-block:clamp(72px,11vw,136px)}
+.lead{max-width:36em;margin-top:18px}
+.nw{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 24px;border:2px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:active{transform:translateY(2px)}.btn.b{background:transparent;color:var(--ink)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+
+/* 最初の画面 */
+.hero{position:relative;background:var(--yel)}
+.brand{position:absolute;z-index:2;left:0;top:0;background:var(--yel);padding:10px 16px 10px var(--g);font-weight:700;font-size:17px;line-height:1.4}
+.brand small{display:block;font-weight:500;font-size:13px}
+.hero .ph{display:block;height:52svh;min-height:300px;overflow:hidden;background:#c9d4da}
+.hero .ph img{height:100%;object-fit:cover;object-position:50% 0}
+.say{position:relative;padding:26px var(--g) 30px}
+.say h1{font-size:clamp(33px,9.4vw,46px);letter-spacing:-.02em;line-height:1.28}
+.say p{margin-top:10px;word-break:auto-phrase;text-wrap:balance;font-weight:500;line-height:1.7}
+.say .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.say .cta .btn{padding-inline:8px}
+.snap{position:absolute;left:0;right:0;top:-3px;height:5px;background:var(--chalk);transform-origin:0 50%;animation:draw .7s .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:none}}
+@media(min-width:800px){
+.hero{min-height:min(860px,94svh);background:#c9d4da;display:flex;align-items:flex-end}
+.hero .ph{position:absolute;inset:0;height:auto}.hero .ph img{object-position:60% 30%}
+.brand{padding-block:18px;padding-right:28px;font-size:20px}
+.say{background:var(--yel);padding:44px 56px 44px var(--g);width:min(760px,60vw)}
+.say h1{font-size:clamp(44px,5vw,70px)}.say p{font-size:18px}
+.say .cta{grid-template-columns:repeat(2,minmax(0,230px))}
+.snap{right:-40vw}}
+
+/* できるようになる順 */
+.grow{position:relative;margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+.stp{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.stp img{aspect-ratio:3/2;object-fit:cover}
+.stp .when{display:inline-block;background:var(--yel);font-weight:700;padding:3px 12px;line-height:1.6;font-size:17px}
+.stp h3{font-size:clamp(22px,3vw,32px);margin:12px 0 8px}
+.stp .who{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+@media(min-width:800px){.grow{gap:96px}.stp{grid-template-columns:7fr 5fr;gap:56px;align-items:center}.stp:nth-child(2){grid-template-columns:5fr 7fr}.stp:nth-child(2) img{order:2}.stp:nth-child(3){grid-template-columns:8fr 4fr}}
+
+/* 1日 */
+.day{background:var(--ink);color:#fff}
+.now{display:inline-block;margin-top:20px;padding:10px 16px;background:#22323f;border-radius:4px;font-weight:500}
+.daywrap{display:grid;grid-template-columns:minmax(0,1fr);gap:48px;margin-top:48px}
+.tlw{position:relative}.tl{padding-left:34px}
+.rope{position:absolute;left:6px;top:12px;bottom:14px;width:4px;background:#2d3f4d;border-radius:2px;overflow:hidden}
+.rope i{display:block;height:100%;background:#5b9bff;transform:scaleY(var(--p,0));transform-origin:50% 0}
+.tl li{position:relative;display:grid;grid-template-columns:4.2em 1fr;gap:0 10px;padding-bottom:26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-33px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid #7d92a1}
+.tl li.on::before{background:var(--yel);border-color:var(--yel)}
+.tl time{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.tl b{font-size:18px;line-height:1.75}.tl span{grid-column:2;color:#c6d1d9;font-size:15px;line-height:1.75}
+@media(min-width:800px){.daywrap{grid-template-columns:1fr 1fr;gap:72px;align-items:start}.daywrap figure{position:sticky;top:48px}}
+.day figcaption{margin-top:10px;font-size:14px;color:#c6d1d9}
+
+/* 人 */
+.ppl{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;margin-top:48px}
+.ppl img{aspect-ratio:4/5;object-fit:cover;object-position:50% 20%}
+.ppl blockquote{margin:18px 0 0;font-weight:700;font-size:21px;line-height:1.6;word-break:auto-phrase}
+.ppl .nm{margin-top:10px;font-size:15px;color:var(--mute);line-height:1.7}
+.ppl details{margin-top:10px;border-top:1px solid var(--line)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:24px;font-weight:400;line-height:1}details[open]>summary::after{content:"−"}
+@media(min-width:800px){.ppl{grid-template-columns:repeat(3,1fr);gap:36px}.ppl li:nth-child(2){margin-top:72px}.ppl li:nth-child(3){margin-top:24px}}
+@media(max-width:799px){.ppl li{display:grid;grid-template-columns:118px 1fr;gap:0 18px;align-items:start}.ppl blockquote{margin:0;font-size:19px}.ppl .nm{font-size:14px}.ppl img{grid-row:1/3}.ppl details{grid-column:1/3;margin-top:16px}}
+
+/* 正直に */
+.hon{background:var(--yel)}
+.hon dl{margin-top:44px;border-top:2px solid var(--ink)}
+.hon dl>div{display:grid;gap:4px 40px;padding:22px 0;border-bottom:2px solid var(--ink)}
+.hon dt{font-weight:700;font-size:clamp(22px,3vw,30px);line-height:1.45}
+@media(min-width:800px){.hon dl>div{grid-template-columns:5fr 7fr;align-items:baseline;padding:28px 0}}
+
+/* 給料と休み */
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:2px solid var(--ink);border-radius:4px;overflow:hidden;max-width:620px}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px;font-weight:700;line-height:1.4;border-left:2px solid var(--ink)}
+.pick label:first-of-type span{border-left:0}.pick input:checked+span{background:var(--ink);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--chalk);outline-offset:-6px}
+.pay{margin-top:28px}.pay .n{font-weight:700;font-size:clamp(46px,13vw,104px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.pay .n small{font-size:.34em;letter-spacing:0;margin-left:.15em}
+.pay p{max-width:38em;margin-top:10px}
+.cond{margin-top:48px;border-top:1px solid var(--line)}
+.cond>div{display:grid;grid-template-columns:6.5em 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cond dt{font-weight:700}
+@media(min-width:800px){.cond{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}}
+
+/* 申し込み */
+.go{background:var(--deck)}
+.gow{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:900px){.gow{grid-template-columns:5fr 7fr;gap:80px}}
+form{display:grid;gap:22px}
+form .pick{margin-top:0;max-width:none}form .pick span{background:#fff}form .pick input:checked+span{background:var(--ink)}
+.fl{display:grid;gap:6px}.fl>span,.fl>label{font-weight:700}.fl em{font-style:normal;font-weight:500;font-size:14px;color:var(--mute);margin-left:8px}
+.fl input,.fl select,.fl textarea{width:100%;min-height:54px;padding:10px 14px;border:1px solid #7b8993;border-radius:4px;background:#fff;font-size:16px}
+.fl textarea{min-height:110px;resize:vertical}
+.fl .er{color:#b3261e;font-weight:500;font-size:15px}.fl .er:empty{display:none}
+.fl [aria-invalid=true]{border:2px solid #b3261e}
+.done{background:#fff;border-left:8px solid var(--chalk);padding:24px}
+.done h3{margin-bottom:8px}
+[hidden]{display:none!important}
+footer{background:var(--ink);color:#c6d1d9;padding:40px 0 48px;font-size:14px}
+.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px var(--g) calc(8px + env(safe-area-inset-bottom));background:rgba(247,249,249,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.bar.show{transform:none}.bar .btn{min-height:52px;padding:4px}.bar:not(.show){visibility:hidden}
+@media(min-width:800px){.bar{left:auto;right:24px;bottom:24px;width:380px;border:1px solid var(--line);border-radius:6px;padding:8px}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <p class="brand">みなと坂建設<small>架空の会社の見本です</small></p>
+  <picture class="ph"><source media="(min-width:800px)" srcset="hero.webp"><img src="hero_m.webp" alt="木造の家の現場で、若い社員とベテランの大工が同じ巻尺を見て笑っている" fetchpriority="high"></picture>
+  <div class="say">
+    <i class="snap" aria-hidden="true"></i>
+    <h1>はじめての現場で、<br>ひとりにしない。</h1>
+    <p>木造の家と小さなお店を建てる、14人の会社です。<span class="nw">うち8人</span>は未経験から始めました。</p>
+    <p class="cta"><a class="btn" href="#go" data-go="応募">応募する</a><a class="btn b" href="#go" data-go="見学">まず見学する</a></p>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="grow"><div class="in">
+  <h2>3か月後には、柱に自分で線を引いています。</h2>
+  <p class="lead">道具の名前を知らなくて大丈夫です。最初の3か月は、毎日同じ先輩が隣につきます。</p>
+  <ol class="grow">
+    <li class="stp"><img src="tools.webp" width="1200" height="800" loading="lazy" alt="地面に並べた道具を、ベテランの大工が若い社員に教えている">
+      <div><span class="when">1日目</span><h3>道具の名前を覚える</h3><p>巻尺、金づち、水平器。使う物を並べて、持ち方と置き場所から始めます。</p><p class="who">この日の目標：道具を5つ、名前で呼べる</p></div></li>
+    <li class="stp"><img src="measure.webp" width="1200" height="800" loading="lazy" alt="若い社員と先輩が、柱に巻尺を当てて長さを測っている">
+      <div><span class="when">1か月</span><h3>2人で測る</h3><p>巻尺の端を持つ役から始めて、途中で目盛りを読む役に替わります。数字は必ず2人で声に出します。</p><p class="who">この月の目標：測った数字を、1人で紙に書ける</p></div></li>
+    <li class="stp"><img src="alone.webp" width="1200" height="800" loading="lazy" alt="若い社員が材木に鉛筆で印を付け、少し後ろで先輩が見守っている">
+      <div><span class="when">3か月</span><h3>自分で線を引く</h3><p>切る場所の印を1人で付けます。切る前に先輩がもう一度測るので、間違えても材木は無駄になりません。</p><p class="who">ここから先は、大工・現場の管理のどちらへ進むかを一緒に決めます</p></div></li>
+  </ol>
+</div></section>
+
+<section class="sec day" id="day"><div class="in">
+  <h2>朝8時に始まり、<br>17時に終わります。</h2>
+  <p class="now" id="now" hidden></p>
+  <div class="daywrap">
+    <div class="tlw"><span class="rope" aria-hidden="true"><i></i></span><ol class="tl" id="tl">
+      <li data-t="480"><time>8:00</time><b>朝礼と体操</b><span>今日の作業と、危ない場所を全員で確かめます。</span></li>
+      <li data-t="500"><time>8:20</time><b>午前の作業</b><span>材料を運ぶ、測る、組む。重い物は2人で持つ決まりです。</span></li>
+      <li data-t="600"><time>10:00</time><b>休憩（15分）</b><span>夏は日かげで水分をとります。</span></li>
+      <li data-t="615"><time>10:15</time><b>午前の続き</b><span>分からない事は、この時間までに聞いておくと楽です。</span></li>
+      <li data-t="720"><time>12:00</time><b>昼休み（60分）</b><span>弁当でも外食でも。昼寝をする人もいます。</span></li>
+      <li data-t="780"><time>13:00</time><b>午後の作業</b><span>途中の15:00に、もう一度15分休みます。</span></li>
+      <li data-t="1000"><time>16:40</time><b>片づけと掃除</b><span>道具を拭いて、明日使う物をそろえます。</span></li>
+      <li data-t="1020"><time>17:00</time><b>終わり</b><span>現場からそのまま帰れます。</span></li>
+    </ol></div>
+    <figure><img src="tidy.webp" width="1240" height="384" loading="lazy" alt="白い布の上に、金づち、巻尺、水平器、手袋をきちんと並べている"><figcaption>片づけの時に道具を並べて、そろっているかを2人で見ます。</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec" id="ppl"><div class="in">
+  <h2>隣にいるのは、この人たちです。</h2>
+  <ul class="ppl">
+    <li><img src="p1.webp" width="640" height="800" loading="lazy" alt="入社8か月の田辺さん"><blockquote>「分からないです」を、1日に10回は言っていました。</blockquote><p class="nm">田辺（24）<br>入社8か月・前は飲食店</p>
+      <details><summary>田辺さんの話</summary><p>最初の週は筋肉痛で、階段がつらかったです。聞くと手を止めて教えてくれるので、分からないまま進めた事はありません。入って3か月の時に1人で線を引いた柱が、今は家の中に立っています。</p></details></li>
+    <li><img src="p2.webp" width="640" height="800" loading="lazy" alt="入社6年の三浦さん"><blockquote>力より、段取りの仕事だと思っています。</blockquote><p class="nm">三浦（34）<br>入社6年・大工</p>
+      <details><summary>三浦さんの話</summary><p>重い物は2人で持つので、力の差で困った事はあまりありません。子どもの行事の日は、前の週に言えば休めます。新しく来た人には、まず休憩の取り方から教えています。</p></details></li>
+    <li><img src="p3.webp" width="640" height="800" loading="lazy" alt="親方の大西さん"><blockquote>間違えた時に、すぐ言える人が伸びます。</blockquote><p class="nm">大西（56）<br>親方・教える係</p>
+      <details><summary>大西さんの話</summary><p>測り間違いは、切る前に言ってくれれば5分で直ります。だから、言いやすいようにこちらから聞きます。器用かどうかは、3か月たつとあまり関係ありません。</p></details></li>
+  </ul>
+</div></section>
+
+<section class="sec hon" id="hon"><div class="in">
+  <h2>正直に言うと、きつい事もあります。</h2>
+  <p class="lead">入ってから「聞いていない」とならないように、先に書いておきます。</p>
+  <dl>
+    <div><dt>夏は暑い</dt><dd>風の出る作業着を会社が用意します。暑い日は、1時間ごとに休憩を入れます。</dd></div>
+    <div><dt>雨で予定が変わる</dt><dd>屋根の下の作業か、道具の手入れに替えます。月給なので、雨の日も給料は減りません。</dd></div>
+    <div><dt>最初の2週間は筋肉痛になる</dt><dd>運ぶ量を、2週間かけて少しずつ増やします。つらい日は朝礼で言ってください。</dd></div>
+    <div><dt>道具の音が大きい</dt><dd>耳を守る道具を全員に配ります。危ない時だけは、大きな声で止めます。</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec" id="pay"><div class="in">
+  <h2>給料と休み</h2>
+  <fieldset class="pick" id="exp"><legend style="position:absolute;clip-path:inset(50%)">今の経験</legend>
+    <label><input type="radio" name="exp" value="0" checked><span>未経験</span></label><label><input type="radio" name="exp" value="1"><span>経験3年</span></label><label><input type="radio" name="exp" value="2"><span>現場を<br>任せられる</span></label></fieldset>
+  <div class="pay" aria-live="polite"><p class="n"><span id="yen">235,000</span><small>円から（月給）</small></p><p id="pt"></p></div>
+  <dl class="cond">
+    <div><dt>残業</dt><dd>月に平均12時間。残業代は月給とは別に、全額払います。</dd></div>
+    <div><dt>賞与</dt><dd>年2回（7月と12月）</dd></div>
+    <div><dt>休み</dt><dd>日曜、祝日、第2・第4土曜、夏休み、年末年始。年に105日です。</dd></div>
+    <div><dt>働く時間</dt><dd>8:00〜17:00（休憩は合わせて90分）</dd></div>
+    <div><dt>道具</dt><dd>作業着、ヘルメット、安全靴、腰の道具は会社が用意します。</dd></div>
+    <div><dt>資格</dt><dd>仕事に使う講習と試験の費用は、会社が払います。</dd></div>
+    <div><dt>保険</dt><dd>健康、厚生年金、雇用、労災</dd></div>
+    <div><dt>必要な物</dt><dd>普通自動車の免許（入社後に取る方は相談してください）</dd></div>
+  </dl>
+</div></section>
+
+<section class="sec go" id="go"><div class="in gow">
+  <div><h2>迷っていたら、見学からどうぞ。</h2><p class="lead">見学は30分です。作業着も履歴書もいりません。見学の後に断っていただいて大丈夫です。</p></div>
+  <div>
+  <form id="f" novalidate>
+    <fieldset class="pick" id="kind"><legend style="position:absolute;clip-path:inset(50%)">ご用件</legend>
+      <label><input type="radio" name="kind" value="応募"><span>応募する</span></label><label><input type="radio" name="kind" value="見学" checked><span>見学する</span></label><label><input type="radio" name="kind" value="質問"><span>質問だけ</span></label></fieldset>
+    <div class="fl"><label for="nm">お名前<em>必須</em></label><input id="nm" name="nm" autocomplete="name" aria-describedby="nm-e"><p class="er" id="nm-e"></p></div>
+    <div class="fl"><label for="ct">電話番号かメール<em>必須・連絡しやすい方</em></label><input id="ct" name="ct" aria-describedby="ct-e"><p class="er" id="ct-e"></p></div>
+    <div class="fl" data-for="見学"><label for="dy">来やすい曜日</label><select id="dy" name="dy"><option>平日ならいつでも</option><option>月曜・火曜</option><option>水曜・木曜</option><option>金曜</option><option>土曜（第1・第3）</option></select></div>
+    <div class="fl" data-for="応募"><label for="ex">現場の経験</label><select id="ex" name="ex"><option>未経験</option><option>3年未満</option><option>3年以上</option></select></div>
+    <div class="fl"><label for="ms"><span id="msl">聞いておきたい事</span><em id="msq">なくても大丈夫です</em></label><textarea id="ms" name="ms" aria-describedby="ms-e"></textarea><p class="er" id="ms-e"></p></div>
+    <button class="btn" id="sb">見学を申し込む</button>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden><h3 id="dh"></h3><p id="dp"></p><p style="margin-top:12px">この画面は見本なので、入力した内容はどこにも送られていません。</p><p style="margin-top:16px"><button class="btn b" type="button" id="bk">入力の画面に戻る</button></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in"><p>架空の建設会社で作った採用LPの見本です。会社、人物、声、給料、休みは架空で、写真は生成したイメージです。</p><p>制作：株式会社CHIERO</p></div></footer>
+<nav class="bar" id="bar" aria-label="申し込み"><a class="btn" href="#go" data-go="応募">応募する</a><a class="btn b" href="#go" data-go="見学">まず見学する</a></nav>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// いまの時刻に、現場で何をしているか
+const L=$$('#tl li'),mins=L.map(l=>+l.dataset.t);
+function clock(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),h=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');let i=-1;mins.forEach((t,k)=>{if(m>=t)i=k});
+ const w=i<0?'まだ始まる前です。':i===L.length-1?'もう帰っているころです。':'「'+L[i].querySelector('b').textContent+'」のころです。';
+ $('#now').hidden=false;$('#now').textContent='いま'+h+'。働く日なら、'+w;L.forEach((l,k)=>l.classList.toggle('on',k===i&&i<L.length-1));}
+clock();setInterval(clock,30000);
+const rope=$('.rope i');function roll(){const r=$('#tl').getBoundingClientRect();rope.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight*.72-r.top)/r.height)));
+ const g=$('#go').getBoundingClientRect();$('#bar').classList.toggle('show',$('#top').getBoundingClientRect().bottom<80&&g.top>innerHeight*.6);}
+addEventListener('scroll',roll,{passive:true});addEventListener('resize',roll);roll();
+// 給料
+const P=[['235,000','最初の3か月も同じ金額です。3か月の区切りごとに、できるようになった事を一緒に見て、給料を決め直します。'],['290,000','道具を一通り使える方の目安です。見学の時に、これまでの作業を聞かせてください。'],['360,000','職人さんの手配と、お客さまとの打ち合わせまでできる方の目安です。']];
+function pay(){const i=+$('[name=exp]:checked').value;$('#yen').textContent=P[i][0];$('#pt').textContent=P[i][1]}
+$$('[name=exp]').forEach(e=>e.addEventListener('change',pay));pay();
+// 申し込み
+const T={応募:['応募する','応募を受け付けました','2日以内に、会う日の候補を3つお送りします。'],見学:['見学を申し込む','見学の申し込みを受け付けました','2日以内に、日時の候補を3つお送りします。'],質問:['質問を送る','質問を受け付けました','2日以内にお返事します。']};
+const kind=()=>$('[name=kind]:checked').value;
+function form(){const k=kind();$$('[data-for]').forEach(e=>e.hidden=e.dataset.for!==k);$('#sb').textContent=T[k][0];$('#msl').textContent=k==='質問'?'質問':'聞いておきたい事';$('#msq').textContent=k==='質問'?'必須':'なくても大丈夫です';er('ms','')}
+function er(id,t){$('#'+id+'-e').textContent=t;$('#'+id).setAttribute('aria-invalid',!!t)}
+$$('[name=kind]').forEach(e=>e.addEventListener('change',form));
+function back(){$('#done').hidden=true;$('#f').hidden=false}
+$$('[data-go]').forEach(a=>a.addEventListener('click',()=>{back();$('[name=kind][value='+a.dataset.go+']').checked=true;form()}));
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=i=>$('#'+i).value.trim(),c=v('ct');
+ er('nm',v('nm')?'':'お名前を入れてください。');
+ er('ct',!c?'電話番号かメールを入れてください。':/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)||/^(0[5789]0\d{8}|0(?![5789]0)\d{9})$/.test(c.normalize('NFKC').replace(/[-ー−\s()]/g,''))?'':'番号かアドレスが途中で切れていないか、見てください。');
+ er('ms',kind()==='質問'&&!v('ms')?'質問を書いてください。':'');
+ const b=$('#f [aria-invalid=true]');if(b){b.focus();return}
+ const t=T[kind()];$('#dh').textContent=t[1];$('#dp').textContent='本番のページなら、ここで次の案内が出ます。「'+t[2]+'」';$('#f').hidden=true;$('#done').hidden=false;$('#done').focus()});
+$('#bk').addEventListener('click',()=>{back();$('#nm').focus()});
+form();
+</script>
+</body>
+</html>
