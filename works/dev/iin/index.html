@@ -50,6 +50,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;text-align:center;table
 th,td{border:1px solid var(--line);padding:5px 0;font-weight:400}
 th:first-child{width:3.6em}
 .sw{position:fixed;z-index:5;inset:auto 0 0;background:var(--paper);border-top:1px solid var(--line);padding:10px var(--g) max(10px,env(safe-area-inset-bottom))}
+.sw{transition:transform .2s}.sw:not(.on):not(:focus-within){transform:translateY(110%)}
 .sw .two{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
 .sw label{position:relative}
 .sw span{display:grid;place-items:center;min-height:50px;font-weight:700}
@@ -58,6 +59,7 @@ th:first-child{width:3.6em}
 .chk{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}
 .chk li{padding-left:30px;position:relative}
 .chk li::before{content:"";position:absolute;left:4px;top:.5em;width:14px;height:8px;border:solid var(--deep);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.ask{padding-left:1.3em;margin-top:14px;display:grid;gap:10px}
 .end{display:grid;gap:0 56px}
 .time{width:100%;text-align:left;margin-top:14px;font-size:16px;table-layout:auto}
 .time th,.time td{border:0;border-bottom:1px solid var(--line);padding:10px 0;text-align:left}
@@ -79,7 +81,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:20px 0;font-size
 <body>
 <header class="top"><div class="in">
   <p class="who"><strong>みどり坂クリニック　更新の報告</strong><span>架空の医院の見本です</span></p>
-  <h1>1か所の変更でも、<br>載っている所を全部直します。</h1>
+  <h1>ホームページの変更は、載っている所を全部さがして直します。</h1>
   <p class="l">ご依頼は1行で大丈夫です。同じ情報が載っている場所をさがして直し、前と後を並べてお見せします。</p>
 </div></header>
 <main>
@@ -90,7 +92,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:20px 0;font-size
   <p id="lead"></p>
   <ol class="rows" id="rows"></ol>
   <div class="end">
-    <section><h2>お渡しの前に確かめた事</h2><ul class="chk" id="chk"></ul></section>
+    <section><h2>お渡しの前に確かめた事</h2><ul class="chk" id="chk"></ul><h2>医院にお願いした事</h2><ul class="ask" id="ask"></ul></section>
     <section><h2>かかった時間</h2><table class="time"><tbody id="time"></tbody></table><p class="why">時給3,000円（税抜）で計算した例です。作業していない時間は入りません。</p></section>
   </div>
 </div>
@@ -113,24 +115,27 @@ const C=[
  ['全ページのいちばん下','','休診：<s>木曜午後</s>・土曜午後・日曜・祝日','休診：<mark>水曜午後</mark>・土曜午後・日曜・祝日','1か所を直すと、全部のページに反映されます。'],
  ['予約のページの注意書き','','<s>木曜</s>の受付は、12時までです。','<mark>水曜</mark>の受付は、12時までです。','古いままだと、お休みの午後に来てしまう方が出ます。'],
  ['検索結果に出る説明文','','みどり坂クリニックは内科と皮膚科の医院です。<s>木曜</s>と土曜の午後は休診。','みどり坂クリニックは内科と皮膚科の医院です。<mark>水曜</mark>と土曜の午後は休診。','検索結果の表示が変わるまでには、数日以上かかる事があります。']],
- k:['直す前のページの控えを取りました','「木曜」でサイトの中をさがし、残りが無い事を見ました','スマートフォンとパソコンの両方で表示を見ました','2月1日の朝に切り替わるように予約しました','Googleマップの診療時間は、医院の画面で直す文をお渡ししました'],
+ k:['直す前のページの控えを取りました','切り替え後の下書きで、お休みとして書いた「木曜」が残っていない事を見ました','スマートフォンとパソコンの両方で表示を見ました','2月1日の朝に切り替わるように予約しました'],
+ q:['Googleマップの診療時間は、医院の画面で直していただきます。入れる文をお渡ししました。','患者さんへのお知らせを1月のうちに出すか、ご相談しました。文の案も付けました。'],
  t:[['さがす',10],['直す',20],['確かめる',15],['報告',5]]},
 {n:'先生が1人増える',req:'2月から、皮膚科に女性の先生が来ます。火曜と金曜の午前です。載せてください。',
  h:'先生の情報を4か所に足しました',lead:'紹介のページだけでは、予約の時に新しい先生を選べません。',
  r:[['先生の紹介のページ','','院長　坂本（内科）<br>医師　森（皮膚科）','院長　坂本（内科）<br>医師　森（皮膚科）<br><mark>医師　青木（皮膚科）火曜・金曜の午前</mark>','お名前の読み方と資格は、医院に確かめてから載せます。'],
  ['担当の表','','火曜の午前：皮膚科　森<br>金曜の午前：皮膚科　森','火曜の午前：皮膚科　森、<mark>青木</mark><br>金曜の午前：皮膚科　森、<mark>青木</mark>','森先生の担当が変わらない事も、確かめて書きました。'],
- ['予約のページの選択肢','','先生を選ぶ：坂本／森','先生を選ぶ：坂本／森／<mark>青木（火・金の午前）</mark>','選べる日も、火曜と金曜の午前だけにしました。'],
- ['トップページのお知らせ','','（お知らせはありません）','<mark>2月から、皮膚科に女性の医師が加わります。火曜と金曜の午前です。</mark>','いつから、何曜日かを、1文目で分かるようにしました。']],
- k:['直す前のページの控えを取りました','紹介、担当の表、予約で、曜日と時間が同じ事を見ました','予約の画面で、火曜と金曜の午前だけ選べる事を試しました','スマートフォンとパソコンの両方で表示を見ました'],
+ ['予約のページの選択肢','','先生を選ぶ：坂本／森','先生を選ぶ：坂本／森／<mark>青木（火・金の午前）</mark>','選べる日も、2月以降の火曜と金曜の午前だけにしました。'],
+ ['トップページのお知らせ','','（お知らせはありません）','<mark>2月から、皮膚科の火曜と金曜の午前に、女性の医師が加わります。</mark>','いつから、何曜日かを、1文目で分かるようにしました。']],
+ k:['直す前のページの控えを取りました','紹介、担当の表、予約で、曜日と時間が同じ事を見ました','予約の画面で、2月以降の火曜と金曜の午前だけ選べる事を試しました','スマートフォンとパソコンの両方で表示を見ました'],
+ q:['青木先生のお名前の読み方と資格を、確かめていただきました。'],
  t:[['さがす',10],['直す',35],['確かめる',20],['報告',5]]},
 {n:'自由診療のページを直す',req:'しみのレーザー治療のページを見直したいです。直した方がよい所をさがして、文の案も作ってください。',
  h:'自由診療のページで5つの点を直しました',lead:'先に案をお見せし、医院に読んでいただいてから載せました。',
- r:[['治療の説明','','<s>しみが1回で必ず消えます。</s>','<mark>しみを薄くするためのレーザー治療です。効果には個人差があります。</mark>','効果を言い切る書き方は、医療広告の決まりで問題になります。'],
- ['費用','','<s>今だけの特別価格！</s>','<mark>1回 11,000円（税込）。診察料は別に3,300円（税込）です。</mark>','安さを強調せず、別にかかる費用まで書きました。'],
+ r:[['治療の説明','','<s>しみが1回で必ず消えます。</s>','<mark>しみを薄くするためのレーザー治療です。公的医療保険が使えない自由診療です。効果には個人差があります。</mark>','効果を言い切る書き方は、医療広告の決まりで問題になります。保険が使えない事も書きました。'],
+ ['費用','','<s>今だけの特別価格！</s>','<mark>1回 11,000円（税込）。診察料は毎回3,300円（税込）です。1〜3回の合計は、14,300〜42,900円（税込）です。</mark>','安さを強調せず、診察料を入れた合計まで書きました。'],
  ['回数と期間','','（書かれていません）','<mark>1〜3回が目安です。2回目までは3か月ほどあけます。</mark>','数字は、医院に確かめてから載せます。'],
  ['主なリスクと副作用','','<s>安全な治療です。</s>','<mark>赤み、かさぶた、色素沈着が出る事があります。</mark>','良い点と同じくらい、見つけやすい大きさで載せます。'],
- ['問い合わせ先','','（書かれていません）','<mark>ご質問は、電話か問い合わせフォームへどうぞ。</mark>','ページの下に、番号とフォームへのリンクを置きました。']],
- k:['直す前のページの控えを取りました','費用、回数、リスクの文を、医院に読んでいただきました','同じ治療を紹介しているほかのページと、金額が同じ事を見ました','スマートフォンで、リスクの文が小さくならない事を見ました'],
+ ['問い合わせ先','','（書かれていません）','<mark>電話 000-000-0000／問い合わせフォームはこちら</mark>','電話番号とフォームへのリンクを、ページの下に置きます。番号は見本用です。']],
+ k:['直す前のページの控えを取りました','同じ治療を紹介しているほかのページと、金額が同じ事を見ました','スマートフォンで、リスクの文が小さくならない事を見ました'],
+ q:['費用、回数、リスクの数字と文を、確かめていただきました。','使う機器が国内で承認された物かを、確かめていただきました。承認されていない物なら、書き足す事が増えます。','載せてよいかの最終のご判断も、医院にお願いしました。'],
  t:[['読んで洗い出す',25],['文の案を作る',40],['直す',20],['確かめる',15],['報告',5]]}
 ];
 const $=s=>document.querySelector(s);
@@ -138,12 +143,13 @@ $('#opts').innerHTML=C.map((c,i)=>`<label><input type="radio" name="cs" value="$
 function draw(i){const c=C[i];
  $('#req').textContent=c.req;$('#ttl').textContent=c.h;$('#lead').textContent=c.lead;
  $('#rows').innerHTML=c.r.map(([p,,a,b,w],n)=>`<li><h3>${n+1}. ${p}</h3><div class="pair"><div class="v a"><small>直す前</small>${a}</div><div class="v b"><small>直した後</small>${b}</div></div><p class="why">${w}</p></li>`).join('');
- $('#chk').innerHTML=c.k.map(x=>`<li>${x}</li>`).join('');
+ $('#chk').innerHTML=c.k.map(x=>`<li>${x}</li>`).join('');$('#ask').innerHTML=c.q.map(x=>`<li>${x}</li>`).join('');
  const s=c.t.reduce((x,y)=>x+y[1],0);
  $('#time').innerHTML=c.t.map(([n,m])=>`<tr><th>${n}</th><td>${m}分</td></tr>`).join('')+`<tr><th>合計</th><td>${s>=60?Math.floor(s/60)+'時間'+(s%60?s%60+'分':''):s+'分'}・${(s*50).toLocaleString()}円</td></tr>`}
 const ba=v=>{document.body.classList.toggle('af',v==='b');$('#live').textContent=v==='b'?'直した後を表示しています':'直す前を表示しています'};
 document.addEventListener('change',e=>{if(e.target.name==='cs'){draw(+e.target.value);$('[name=ba][value=a]').checked=true;ba('a')}if(e.target.name==='ba')ba(e.target.value)});
 draw(0);
+new IntersectionObserver(e=>$(".sw").classList.toggle("on",e[0].isIntersecting),{rootMargin:"0px 0px -90px"}).observe($("#rows"));
 </script>
 </body>
 </html>
