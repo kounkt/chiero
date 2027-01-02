@@ -136,7 +136,7 @@ form.addEventListener('submit',async e=>{
  try{
   const r=await fetch(api+'/apply',{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
   let j={};try{j=await r.json();}catch{}
-  if(r.ok&&j&&j.ok&&j.receipt){finish('受付番号は '+j.receipt+' です。'+(j.mail==='sent'?'受付メールをお送りしました。':'受付メールは順次お送りします。届かない時は、受付番号を添えて info@chiero.jp へご連絡ください。'));form.reset();}
+  if(r.ok&&j&&j.ok&&j.receipt){dispatchEvent(new CustomEvent('form-sent',{detail:'edit-form'}));finish('受付番号は '+j.receipt+' です。'+(j.mail==='sent'?'受付メールをお送りしました。':'受付メールは順次お送りします。届かない時は、受付番号を添えて info@chiero.jp へご連絡ください。'));form.reset();}
   else if(j&&j.error==='validation'){const f=j.fields||[];if(f.includes('name'))showErr('name','お名前か屋号を入れてください。');if(f.includes('email'))showErr('email','メールアドレスの形を確かめてください。');if(f.includes('consent'))showErr('consent','同意の印を付けてください。');const other=f.filter(k=>!['name','email','consent'].includes(k));message(other.length?'送れませんでした。下の方法でもご連絡いただけます。':'赤い字の所を確かめてください。');if(other.length)showFallback();}
   else if(r.status===429){message('混み合っています。しばらくしてから、もう一度お試しください。急ぐ時は、下の方法でもご連絡いただけます。');showFallback();status.focus();}
   else throw Error('');

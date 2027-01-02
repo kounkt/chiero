@@ -28,5 +28,9 @@
   addEventListener('click',e=>{const a=e.target instanceof Element&&e.target.closest('a[href]');if(!a)return;
     const h=a.href,k=/^mailto:/i.test(h)?'mail':/^tel:/i.test(h)?'tel':/^https:\/\/(lin\.ee|line\.me)\//.test(h)?'line':/^https:\/\/(buy\.stripe\.com|checkout\.stripe\.com)\//.test(h)?'checkout':/^https:\/\/chiero\.jp\/go\//.test(h)?'go':'';
     if(k)gtag('event','contact_click',{contact_type:k,...(k==='go'?{go_path:new URL(h).pathname}:{})})},{capture:true,passive:true});
+  // 動画編集の主ボタン（頁の中の申込欄へ移る）を押した事と、申込フォームの送信ができた事。入力の中身は送らない
+  const MAIN={'/video-edit/':'#apply','/video-edit/short/':'#reply'}[location.pathname];
+  if(MAIN)addEventListener('click',e=>{const a=e.target instanceof Element&&e.target.closest('a[href]');if(a&&a.getAttribute('href')===MAIN)gtag('event','cta_click',{cta:MAIN.slice(1)})},{capture:true,passive:true});
+  addEventListener('form-sent',e=>{if(e.detail==='edit-form'||e.detail==='shr-f')gtag('event','form_sent',{form_id:e.detail})});
   const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.append(s);
 })();
